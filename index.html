@@ -301,6 +301,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Neuer Server: Die App wird jetzt über GitHub bereitgestellt. Neue Versionen erscheinen dadurch ohne Verzögerung durch das bisherige Kontingent.": "New server: the app is now hosted on GitHub. New versions no longer depend on the previous hosting quota.",
   "Untere Menüleiste kompakter: Auf dem iPhone ist der leere Streifen unter den Symbolen deutlich schmaler, und die schwebenden Knöpfe darüber rücken passend nach unten.": "Bottom menu bar more compact: on iPhone the empty strip under the icons is much narrower, and the floating buttons above it move down accordingly.",
   "Am Computer (breiter Bildschirm) rücken die Symbole des unteren Menüs auf die Breite der App zusammen, statt sich über den ganzen Bildschirm zu verteilen. Der Balken selbst bleibt durchgehend.": "On a computer (wide screen) the icons of the bottom menu now sit within the width of the app instead of spreading across the whole screen. The bar itself stays full width.",
   "Kindermodus: Teilaufgaben haben jetzt ein Bild (zum Beispiel 💧 für Wasser frisch machen, 🥣 für Futter; sonst die Schrittnummer 1️⃣ 2️⃣ …) und werden vorgelesen: Tippen auf Bild oder Text liest den Schritt vor, der Haken-Knopf links hakt ab. Tippen auf die Aufgabe liest Raum, Titel und alle Schritte vor.": "Kid mode: subtasks now have a picture (for example 💧 for changing water, 🥣 for food; otherwise the step number 1️⃣ 2️⃣ …) and are read aloud: tapping the picture or text reads the step, the check button on the left ticks it off. Tapping the task reads the room, title and all steps aloud.",
@@ -1359,6 +1360,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Neuer Server: Die App wird jetzt über GitHub bereitgestellt. Neue Versionen erscheinen dadurch ohne Verzögerung durch das bisherige Kontingent.": "Nuevo servidor: la app ahora se aloja en GitHub. Las nuevas versiones ya no dependen de la cuota del alojamiento anterior.",
   "Untere Menüleiste kompakter: Auf dem iPhone ist der leere Streifen unter den Symbolen deutlich schmaler, und die schwebenden Knöpfe darüber rücken passend nach unten.": "Barra de menú inferior más compacta: en el iPhone la franja vacía bajo los iconos es mucho más estrecha, y los botones flotantes de encima bajan en consecuencia.",
   "Am Computer (breiter Bildschirm) rücken die Symbole des unteren Menüs auf die Breite der App zusammen, statt sich über den ganzen Bildschirm zu verteilen. Der Balken selbst bleibt durchgehend.": "En el ordenador (pantalla ancha) los iconos del menú inferior se agrupan al ancho de la app en lugar de repartirse por toda la pantalla. La barra sigue ocupando todo el ancho.",
   "Kindermodus: Teilaufgaben haben jetzt ein Bild (zum Beispiel 💧 für Wasser frisch machen, 🥣 für Futter; sonst die Schrittnummer 1️⃣ 2️⃣ …) und werden vorgelesen: Tippen auf Bild oder Text liest den Schritt vor, der Haken-Knopf links hakt ab. Tippen auf die Aufgabe liest Raum, Titel und alle Schritte vor.": "Modo infantil: las subtareas ahora tienen una imagen (por ejemplo 💧 para cambiar el agua, 🥣 para la comida; si no, el número de paso 1️⃣ 2️⃣ …) y se leen en voz alta: tocar la imagen o el texto lee el paso, el botón de la izquierda lo marca. Tocar la tarea lee la habitación, el título y todos los pasos.",
@@ -2624,6 +2626,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Neuer Server: Die App wird jetzt über GitHub bereitgestellt. Neue Versionen erscheinen dadurch ohne Verzögerung durch das bisherige Kontingent.": "Nouveau serveur : l'application est désormais hébergée sur GitHub. Les nouvelles versions ne dépendent plus du quota de l'ancien hébergement.",
   "Untere Menüleiste kompakter: Auf dem iPhone ist der leere Streifen unter den Symbolen deutlich schmaler, und die schwebenden Knöpfe darüber rücken passend nach unten.": "Barre de menu du bas plus compacte : sur iPhone, la bande vide sous les icônes est nettement plus étroite, et les boutons flottants au-dessus descendent en conséquence.",
   "Am Computer (breiter Bildschirm) rücken die Symbole des unteren Menüs auf die Breite der App zusammen, statt sich über den ganzen Bildschirm zu verteilen. Der Balken selbst bleibt durchgehend.": "Sur ordinateur (écran large), les icônes du menu du bas se regroupent à la largeur de l’app au lieu de s’étaler sur tout l’écran. La barre reste pleine largeur.",
   "Kindermodus: Teilaufgaben haben jetzt ein Bild (zum Beispiel 💧 für Wasser frisch machen, 🥣 für Futter; sonst die Schrittnummer 1️⃣ 2️⃣ …) und werden vorgelesen: Tippen auf Bild oder Text liest den Schritt vor, der Haken-Knopf links hakt ab. Tippen auf die Aufgabe liest Raum, Titel und alle Schritte vor.": "Mode enfant : les sous-tâches ont maintenant une image (par exemple 💧 pour changer l’eau, 🥣 pour la nourriture ; sinon le numéro d’étape 1️⃣ 2️⃣ …) et sont lues à voix haute : toucher l’image ou le texte lit l’étape, le bouton à gauche la coche. Toucher la tâche lit la pièce, le titre et toutes les étapes.",
@@ -6875,7 +6878,7 @@ function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
 }
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.17";
+const APP_VERSION = "0.199.18";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -6893,6 +6896,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.18", "Neuer Server: Die App wird jetzt über GitHub bereitgestellt. Neue Versionen erscheinen dadurch ohne Verzögerung durch das bisherige Kontingent."],
   ["0.199.17", "Untere Menüleiste kompakter: Auf dem iPhone ist der leere Streifen unter den Symbolen deutlich schmaler, und die schwebenden Knöpfe darüber rücken passend nach unten."],
   ["0.199.16", "Fehler behoben: Beim Wiederherstellen einer Sicherung in der gemeinsamen Datenbank kamen Räume und Aufgaben zuerst zurück und verschwanden beim nächsten Abgleich wieder, wenn sie vorher gelöscht worden waren. Die Wiederherstellung legt Räume, Aufgaben, Verlauf und fehlende Profile jetzt mit neuen Kennungen an. Außerdem darf sie jetzt auch sehr viele Aufgaben auf einmal ersetzen."],
   ["0.199.15", "Persönliche Einstellungen folgen dir jetzt auf jedes Gerät: Theme, Sprache, Töne, Heute-Ansicht (schmal, eingeklappte Bereiche), Vorlesetempo und Startansicht werden im Profil gespeichert. Meldest du dich auf einem Tablet oder Handy an, sieht die App aus wie du es gewohnt bist. Änderungen auf einem Gerät kommen nach wenigen Sekunden auf dem anderen an. Nur die Vorlese-Stimme bleibt am Gerät. Wechselt auf einem Gerät die Person, werden die Einstellungen der vorigen nicht übernommen."],
