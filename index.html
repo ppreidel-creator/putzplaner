@@ -301,6 +301,8 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Beim Wochenputz bleibt der Termin in derselben Woche: Ist der Wochenputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag. Bei „Heute ist Wochenputz“ erscheint die Aufgabe nur an gewählten Tagen.": "For weekly clean, the due date stays in the same week: if the weekly-clean day is not selected, it moves to the next selected day. With “Today is weekly clean”, the task only appears on selected days.",
+  "Wochentage und Spielraum lassen sich jetzt auch bei Wochenputz-Aufgaben einstellen. Beim Wochenputz bleibt der Termin in derselben Woche (nächster gewählter Tag, sonst der letzte davor), und die Aufgabe erscheint bei „Heute ist Wochenputz“ nur an den gewählten Wochentagen. Die Wochenplanung darf Wochenputz-Aufgaben um den Spielraum innerhalb der Woche verschieben.": "Weekdays and margin can now also be set on weekly-clean tasks. For weekly clean the due date stays within the same week (next chosen day, otherwise the last one before it), and the task shows up on “Today is weekly clean” only on the chosen weekdays. Weekly planning may move weekly-clean tasks by the margin within the week.",
   "Schwebende Knöpfe „Schnell“ und „+ Aufgabe“ bleiben in der Browser-Ansicht innerhalb der App-Breite, wie die Menüleiste unten, und kleben nicht mehr am Fensterrand.": "The floating “Quick” and “+ Task” buttons now stay within the app width in the browser view, like the bottom menu bar, instead of sticking to the window edge.",
   "Raumansicht: Der Zurück-Knopf steht wieder wie überall in einer eigenen Zeile über dem Raumkopf.": "Room view: the back button is in its own row above the room header again, like everywhere else.",
   "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand.": "Room view and task card tidied up: the room header now fits on one line (back, name, pencil), “Delete” is only in the edit dialog. “Quick” sits next to “+ Task”. On the task card, “Skip”, “Start” and “Done” are in one row below the name, and nothing sticks out of the card any more.",
@@ -1366,6 +1368,8 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Beim Wochenputz bleibt der Termin in derselben Woche: Ist der Wochenputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag. Bei „Heute ist Wochenputz“ erscheint die Aufgabe nur an gewählten Tagen.": "En la limpieza semanal la fecha se queda en la misma semana: si el día de limpieza semanal no está elegido, pasa al siguiente día elegido. Con “Hoy es limpieza semanal” la tarea solo aparece los días elegidos.",
+  "Wochentage und Spielraum lassen sich jetzt auch bei Wochenputz-Aufgaben einstellen. Beim Wochenputz bleibt der Termin in derselben Woche (nächster gewählter Tag, sonst der letzte davor), und die Aufgabe erscheint bei „Heute ist Wochenputz“ nur an den gewählten Wochentagen. Die Wochenplanung darf Wochenputz-Aufgaben um den Spielraum innerhalb der Woche verschieben.": "Los días de la semana y el margen ahora también se pueden ajustar en tareas de limpieza semanal. En la limpieza semanal la fecha se queda en la misma semana (siguiente día elegido, si no el último anterior) y la tarea aparece en “Hoy es limpieza semanal” solo los días elegidos. La planificación semanal puede mover las tareas de limpieza semanal dentro del margen y de la semana.",
   "Schwebende Knöpfe „Schnell“ und „+ Aufgabe“ bleiben in der Browser-Ansicht innerhalb der App-Breite, wie die Menüleiste unten, und kleben nicht mehr am Fensterrand.": "Los botones flotantes “Rápida” y “+ Tarea” se quedan dentro del ancho de la app en la vista del navegador, como la barra de menú inferior, en lugar de pegarse al borde de la ventana.",
   "Raumansicht: Der Zurück-Knopf steht wieder wie überall in einer eigenen Zeile über dem Raumkopf.": "Vista de sala: el botón de atrás vuelve a estar en su propia fila sobre la cabecera de la sala, como en el resto de la app.",
   "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand.": "Vista de sala y tarjeta de tarea ordenadas: la cabecera de la sala cabe en una línea (atrás, nombre, lápiz), “Eliminar” solo está en el diálogo de edición. “Rápida” está junto a “+ Tarea”. En la tarjeta, “Omitir”, “Iniciar” y “Hecho” están en una fila bajo el nombre y nada sobresale del borde.",
@@ -2638,6 +2642,8 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Beim Wochenputz bleibt der Termin in derselben Woche: Ist der Wochenputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag. Bei „Heute ist Wochenputz“ erscheint die Aufgabe nur an gewählten Tagen.": "Pour le ménage hebdomadaire, l’échéance reste dans la même semaine : si le jour du ménage hebdomadaire n’est pas choisi, elle passe au prochain jour choisi. Avec « Aujourd’hui, ménage hebdomadaire », la tâche n’apparaît que les jours choisis.",
+  "Wochentage und Spielraum lassen sich jetzt auch bei Wochenputz-Aufgaben einstellen. Beim Wochenputz bleibt der Termin in derselben Woche (nächster gewählter Tag, sonst der letzte davor), und die Aufgabe erscheint bei „Heute ist Wochenputz“ nur an den gewählten Wochentagen. Die Wochenplanung darf Wochenputz-Aufgaben um den Spielraum innerhalb der Woche verschieben.": "Les jours de la semaine et la marge peuvent maintenant aussi être réglés sur les tâches de ménage hebdomadaire. Pour le ménage hebdomadaire, l’échéance reste dans la même semaine (prochain jour choisi, sinon le dernier avant) et la tâche n’apparaît dans « Aujourd’hui, ménage hebdomadaire » que les jours choisis. La planification hebdomadaire peut déplacer ces tâches dans la marge, au sein de la semaine.",
   "Schwebende Knöpfe „Schnell“ und „+ Aufgabe“ bleiben in der Browser-Ansicht innerhalb der App-Breite, wie die Menüleiste unten, und kleben nicht mehr am Fensterrand.": "Les boutons flottants « Rapide » et « + Tâche » restent dans la largeur de l’application dans la vue navigateur, comme la barre de menu du bas, au lieu de coller au bord de la fenêtre.",
   "Raumansicht: Der Zurück-Knopf steht wieder wie überall in einer eigenen Zeile über dem Raumkopf.": "Vue de la pièce : le bouton retour est de nouveau sur sa propre ligne au-dessus de l’en-tête de la pièce, comme partout ailleurs.",
   "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand.": "Vue de la pièce et carte de tâche remises en ordre : l’en-tête de la pièce tient sur une ligne (retour, nom, crayon), « Supprimer » n’est plus que dans la boîte de modification. « Rapide » est à côté de « + Tâche ». Sur la carte, « Passer », « Démarrer » et « Terminé » sont sur une ligne sous le nom, et plus rien ne dépasse du bord.",
@@ -4159,19 +4165,30 @@ const wcNext = (t, day) => {
   if (w === null) { const nd = nextDue(day, t); return nd ? snapDay(nd, [wcDayOf(t.household_id)]) : null; }
   const d = monday(day); d.setDate(d.getDate() + 7 * w + wcDayOf(t.household_id) - 1); return iso(d);
 };
+/* Wochentage beim Wochenputz: Der Termin bleibt in der Kalenderwoche (Mo–So). Ist der übliche Wochenputz-Tag nicht erlaubt, nimmt er den nächsten erlaubten Tag danach, sonst den letzten erlaubten davor. */
+const wcSnapWeek = (isoStr, wd) => {
+  if (!wd || !wd.length || wd.length >= 7) return isoStr;
+  const d = parse(isoStr), dow = d.getDay() || 7;
+  if (wd.includes(dow)) return isoStr;
+  for (let i = dow + 1; i <= 7; i++) if (wd.includes(i)) { d.setDate(d.getDate() + (i - dow)); return iso(d); }
+  for (let i = dow - 1; i >= 1; i--) if (wd.includes(i)) { d.setDate(d.getDate() - (dow - i)); return iso(d); }
+  return isoStr;
+};
+const dueSnap = (t, isoStr, wd) => (isWc(t) ? wcSnapWeek(isoStr, wd) : snapDay(isoStr, wd));
+const wcDayOk = (t, day) => !(t.weekdays && t.weekdays.length && t.weekdays.length < 7) || t.weekdays.includes(parse(day).getDay() || 7);
 const wcDoneOn = (d, w, day) => (d.completions || []).some((c) => c.task_id === w.id && !c.skipped && iso(new Date(c.completed_at)) === day);
 /* „Heute ist Wochenputz“ (Haushalt-Feld wc_active = Datum): Dann sind die von offenen Wochenputz-Aufgaben dieser Woche ersetzten Aufgaben heute ausgeblendet;
    ebenso, wenn die ersetzende Aufgabe heute erledigt wurde. Vergisst man den Schalter, laufen die täglichen Aufgaben einfach weiter. */
 const replacedBy = (d, t, day) => {
   const hh = d.households.find((x) => x.id === t.household_id), mode = !!(hh && hh.wc_active === day), we = weekEnd(day);
   /* Wochenputz-Aufgaben ersetzen, solange „Heute ist Wochenputz“ an ist; normale Aufgaben, solange sie fällig sind. */
-  const active = (w) => (isWc(w) ? mode && !w.done_at && w.due_date <= we : !w.done_at && w.due_date <= day);
+  const active = (w) => (isWc(w) ? mode && !w.done_at && w.due_date <= we && wcDayOk(w, day) : !w.done_at && w.due_date <= day);
   return d.tasks.find((w) => w.household_id === t.household_id && w.id !== t.id && (w.replaces || []).includes(t.id) && (active(w) || wcDoneOn(d, w, day))) || null;
 };
 /* Steht die Aufgabe heute auf der normalen Heute-Liste? Wochenputz-Aufgaben nur, wenn „Heute ist Wochenputz“ an ist (dann alle dieser Woche); ersetzte Aufgaben nie. */
 const onTodayList = (d, t, t0) => {
   if (t.done_at || t.pending || replacedBy(d, t, t0)) return false;
-  if (isWc(t)) { const hh = d.households.find((x) => x.id === t.household_id); return !!(hh && hh.wc_active === t0) && t.due_date <= weekEnd(t0); }
+  if (isWc(t)) { const hh = d.households.find((x) => x.id === t.household_id); return !!(hh && hh.wc_active === t0) && t.due_date <= weekEnd(t0) && wcDayOk(t, t0); }
   return t.due_date <= t0;
 };
 /* ---- Kapazität: Minuten pro Person und Wochentag für Gemeinschaftsaufgaben (Eigenbereiche zählen nicht) ----
@@ -4237,7 +4254,7 @@ const skipOne = (d, t, memberId) => {
   d.completions.push({ id: uid(), task_id: t.id, member_id: t.rotate === false ? memberId : curWho(t), done_by: memberId, skipped: true, completed_at: new Date().toISOString() });
   let nd = isWc(t) ? wcNext(t, today()) : nextDue(today(), t);
   if (!nd) { const x = parse(today()); x.setDate(x.getDate() + 1); nd = iso(x); }
-  t.due_date = snapDay(nd, t.weekdays); delete t.timer; delete t.sub; delete t.sub_day; delete t.pp; if (t.flex > 0) t.soll = t.due_date;
+  t.due_date = dueSnap(t, nd, t.weekdays); delete t.timer; delete t.sub; delete t.sub_day; delete t.pp; if (t.flex > 0) t.soll = t.due_date;
   (t.subtasks || []).forEach((u) => { u.done = false; });
 };
 const ppMove = (t) => {
@@ -4272,9 +4289,9 @@ function planWeek(d, h, from, to) {
   const less = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
   plan.forEach((p) => {
     const t = p.o.t; let dayOpts = [p.o.day];
-    if (p.o.k === 0 && t.flex > 0 && !isWc(t) && t.due_date === p.o.day) {
+    if (p.o.k === 0 && t.flex > 0 && t.due_date === p.o.day) {
       dayOpts = [];
-      for (let i = -t.flex; i <= t.flex; i++) { const dy = isoAdd(p.o.day, i); if (dy >= (from > t0 ? from : t0) && dy <= to && wdOk(t, dy) && !(vac && vac.from <= dy && dy <= vac.to)) dayOpts.push(dy); }
+      for (let i = -t.flex; i <= t.flex; i++) { const dy = isoAdd(p.o.day, i); if (dy >= (from > t0 ? from : t0) && dy <= to && wdOk(t, dy) && !(vac && vac.from <= dy && dy <= vac.to) && (!isWc(t) || (dy >= iso(monday(p.o.day)) && dy <= weekEnd(p.o.day)))) dayOpts.push(dy); }
       if (!dayOpts.includes(p.o.day)) dayOpts.push(p.o.day);
     }
     const cands = t.rotation.filter((id) => !kid(id) && WC[id] > 0); let best = null;
@@ -4897,7 +4914,7 @@ const api = {
       const nd = isWc(t) ? wcNext(t, today()) : nextDue(anc && Math.abs(diffDays(today(), anc)) <= t.flex ? anc : today(), t);
       if (nd) {
         if (t.rotate !== false) t.current_index = (t.current_index + 1) % t.rotation.length;
-        t.due_date = snapDay(nd, t.weekdays); delete t.pp;
+        t.due_date = dueSnap(t, nd, t.weekdays); delete t.pp;
         if (t.flex > 0) t.soll = t.due_date; else delete t.soll;
         const pi = hhP && hhP.plan && (hhP.plan.items || []).find((x) => x.t === t.id && x.day === t.due_date && t.rotation.includes(x.who));
         if (pi) { t.sub = pi.who; t.sub_day = t.due_date; hhP.plan.items = hhP.plan.items.filter((x) => x !== pi); } else { delete t.sub; delete t.sub_day; }
@@ -5624,7 +5641,7 @@ function TaskForm({ members, householdId, onClose, rooms, initialRoom, task }) {
   const [more, setMore] = useState(false);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const pOf = (m) => { const acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name }; };
-  const moreSummary = [desc.trim() && "Beschreibung", subs.some((x) => x.text.trim()) && "Teilaufgaben", useDur && mins > 0 && "Dauer", wd.length > 0 && wd.length < 7 && !(useWc && wc) && "Wochentage", useWc && wc && "Wochenputz", replOn && !replBlocked && "Ersetzt"].filter(Boolean);
+  const moreSummary = [desc.trim() && "Beschreibung", subs.some((x) => x.text.trim()) && "Teilaufgaben", useDur && mins > 0 && "Dauer", wd.length > 0 && wd.length < 7 && "Wochentage", useWc && wc && "Wochenputz", replOn && !replBlocked && "Ersetzt"].filter(Boolean);
   const [cnt, setCnt] = useState(task && task.interval_count ? task.interval_count : 2);
   const [unit, setUnit] = useState(task && task.interval_unit ? task.interval_unit : "week");
   const toggle = (id) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -5637,9 +5654,10 @@ function TaskForm({ members, householdId, onClose, rooms, initialRoom, task }) {
     e.preventDefault();
     const rotation = ordered.map((m) => m.id);
     const idx = Math.max(0, rotation.indexOf(start));
-    const fields = { title: title.trim(), room: room.trim(), interval, rotation, current_index: idx, rotate: rot, ...(useWc ? { weekly_clean: wc } : {}), replaces: !replBlocked && replOn ? repl.filter((id) => cands.some((c) => c.id === id)) : [], subtasks: subs.map((x) => ({ ...x, text: x.text.trim() })).filter((x) => x.text), weekdays: !(useWc && wc) && wd.length < 7 ? [...wd].sort() : [], duration_sec: useDur ? mins * 60 : (task && task.duration_sec) || 0, ...(planU ? { flex: flexMax > 0 && !(useWc && wc) ? Math.min(flex, flexMax) : 0 } : {}), ...(task ? { sub: undefined, sub_day: undefined, soll: undefined } : {}), description: desc.trim(), interval_count: interval === "custom" ? Number(cnt) : null, interval_unit: interval === "custom" ? unit : null, ...(useTim ? { auto_dur: autoDur } : {}), ...(resetM ? { measures: [], dur_auto: false } : task && task.dur_auto && useDur && mins * 60 !== task.duration_sec ? { dur_auto: false } : {}) };
-    if (task) await api.updateTask(task.id, { ...fields, due_date: snapDay(due, fields.weekdays) });
-    else await api.addTask({ household_id: householdId, ...fields, due_date: snapDay(due, fields.weekdays) });
+    const fields = { title: title.trim(), room: room.trim(), interval, rotation, current_index: idx, rotate: rot, ...(useWc ? { weekly_clean: wc } : {}), replaces: !replBlocked && replOn ? repl.filter((id) => cands.some((c) => c.id === id)) : [], subtasks: subs.map((x) => ({ ...x, text: x.text.trim() })).filter((x) => x.text), weekdays: wd.length < 7 ? [...wd].sort() : [], duration_sec: useDur ? mins * 60 : (task && task.duration_sec) || 0, ...(planU ? { flex: flexMax > 0 ? Math.min(flex, flexMax) : 0 } : {}), ...(task ? { sub: undefined, sub_day: undefined, soll: undefined } : {}), description: desc.trim(), interval_count: interval === "custom" ? Number(cnt) : null, interval_unit: interval === "custom" ? unit : null, ...(useTim ? { auto_dur: autoDur } : {}), ...(resetM ? { measures: [], dur_auto: false } : task && task.dur_auto && useDur && mins * 60 !== task.duration_sec ? { dur_auto: false } : {}) };
+    const dueS = useWc && wc ? wcSnapWeek(due, fields.weekdays) : snapDay(due, fields.weekdays);
+    if (task) await api.updateTask(task.id, { ...fields, due_date: dueS });
+    else await api.addTask({ household_id: householdId, ...fields, due_date: dueS });
     onClose();
   };
   return html`<form onSubmit=${submit} className=${card + " space-y-3"}>
@@ -5709,10 +5727,10 @@ function TaskForm({ members, householdId, onClose, rooms, initialRoom, task }) {
       <p className="text-xs text-stone-500 dark:text-stone-400">${mCnt === 0 || resetM ? tr("Noch keine Messungen.") : tf("Gespeicherte Messungen: {n} · Median {m}", { n: mCnt, m: tr(fmtDur(Math.round(median(task.measures.slice(-10).map((x) => x.sec))))) })}</p>
       ${mCnt > 0 && !resetM && html`<div className="flex justify-end"><button type="button" className=${btn2 + " !text-red-600 dark:!text-red-400"} onClick=${() => setResetM(true)}>Messungen löschen</button></div>`}
     </div>`}
-    <div className=${useWc && wc ? "hidden" : ""}><div className="mb-1 text-sm">Nur an diesen Wochentagen <span className="text-stone-500 dark:text-stone-400">(optional, ohne Auswahl jeden Tag)</span></div>
+    <div><div className="mb-1 text-sm">Nur an diesen Wochentagen <span className="text-stone-500 dark:text-stone-400">(optional, ohne Auswahl jeden Tag)</span></div>
       <div className="flex flex-wrap gap-2">${[1, 2, 3, 4, 5, 6, 7].map((n) => html`<button type="button" key=${n} aria-pressed=${wd.includes(n)} onClick=${() => setWd((w) => (w.includes(n) ? w.filter((x) => x !== n) : [...w, n]))} className=${"h-10 w-10 rounded-full border text-sm " + (wd.includes(n) ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 dark:border-stone-600")}>${DAYS[n - 1]}</button>`)}</div>
-      ${wd.length > 0 && wd.length < 7 && html`<p className="mt-1 text-xs text-stone-500 dark:text-stone-400">Fällt ein Termin auf einen anderen Tag, rückt er auf den nächsten gewählten Wochentag vor.</p>`}</div>
-    ${planU && flexMax > 0 && !(useWc && wc) && html`<div><div className="mb-1 text-sm">Spielraum für die Planung <span className="text-stone-500 dark:text-stone-400">(optional)</span></div>
+      ${wd.length > 0 && wd.length < 7 && html`<p className="mt-1 text-xs text-stone-500 dark:text-stone-400">${useWc && wc ? tr("Beim Wochenputz bleibt der Termin in derselben Woche: Ist der Wochenputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag. Bei „Heute ist Wochenputz“ erscheint die Aufgabe nur an gewählten Tagen.") : tr("Fällt ein Termin auf einen anderen Tag, rückt er auf den nächsten gewählten Wochentag vor.")}</p>`}</div>
+    ${planU && flexMax > 0 && html`<div><div className="mb-1 text-sm">Spielraum für die Planung <span className="text-stone-500 dark:text-stone-400">(optional)</span></div>
       <select aria-label="Spielraum" className=${inp} value=${String(Math.min(flex, flexMax))} onChange=${(e) => setFlex(Number(e.target.value))}><option value="0">${tr("Genau am Termin")}</option>${Array.from({ length: flexMax }, (_, i) => html`<option key=${i + 1} value=${String(i + 1)}>${"± " + (i + 1) + " " + tr(i === 0 ? "Tag" : "Tage")}</option>`)}</select>
       <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">Die automatische Planung darf diese Aufgabe um so viele Tage vorziehen oder verschieben. Das nächste Intervall zählt dann ab dem ursprünglichen Termin.</p></div>`}
     ${useWc && html`<div className="space-y-3 rounded-xl border border-stone-200 p-3 dark:border-stone-700">
@@ -6896,7 +6914,7 @@ function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
 }
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.22";
+const APP_VERSION = "0.199.23";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -6914,6 +6932,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.23", "Wochentage und Spielraum lassen sich jetzt auch bei Wochenputz-Aufgaben einstellen. Beim Wochenputz bleibt der Termin in derselben Woche (nächster gewählter Tag, sonst der letzte davor), und die Aufgabe erscheint bei „Heute ist Wochenputz“ nur an den gewählten Wochentagen. Die Wochenplanung darf Wochenputz-Aufgaben um den Spielraum innerhalb der Woche verschieben."],
   ["0.199.22", "Schwebende Knöpfe „Schnell“ und „+ Aufgabe“ bleiben in der Browser-Ansicht innerhalb der App-Breite, wie die Menüleiste unten, und kleben nicht mehr am Fensterrand."],
   ["0.199.21", "Raumansicht: Der Zurück-Knopf steht wieder wie überall in einer eigenen Zeile über dem Raumkopf."],
   ["0.199.20", "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand."],
