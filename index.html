@@ -301,6 +301,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand.": "Room view and task card tidied up: the room header now fits on one line (back, name, pencil), “Delete” is only in the edit dialog. “Quick” sits next to “+ Task”. On the task card, “Skip”, “Start” and “Done” are in one row below the name, and nothing sticks out of the card any more.",
   "Später": "Later",
   "🔄 Neue Version {v} verfügbar – tippen zum Neuladen": "🔄 New version {v} available – tap to reload",
   "Update-Hinweis: Gibt es eine neuere Version der App, erscheint oben ein grüner Hinweis. Ein Tipp darauf lädt die neue Version, auch wenn der Browser noch die alte zwischengespeichert hat.": "Update notice: when a newer version of the app is available, a green bar appears at the top. Tapping it loads the new version even if the browser still has the old one cached.",
@@ -1363,6 +1364,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand.": "Vista de sala y tarjeta de tarea ordenadas: la cabecera de la sala cabe en una línea (atrás, nombre, lápiz), “Eliminar” solo está en el diálogo de edición. “Rápida” está junto a “+ Tarea”. En la tarjeta, “Omitir”, “Iniciar” y “Hecho” están en una fila bajo el nombre y nada sobresale del borde.",
   "Später": "Más tarde",
   "🔄 Neue Version {v} verfügbar – tippen zum Neuladen": "🔄 Nueva versión {v} disponible: toca para recargar",
   "Update-Hinweis: Gibt es eine neuere Version der App, erscheint oben ein grüner Hinweis. Ein Tipp darauf lädt die neue Version, auch wenn der Browser noch die alte zwischengespeichert hat.": "Aviso de actualización: si hay una versión más nueva de la app, aparece una barra verde arriba. Al tocarla se carga la nueva versión aunque el navegador aún tenga la antigua en caché.",
@@ -2632,6 +2634,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand.": "Vue de la pièce et carte de tâche remises en ordre : l’en-tête de la pièce tient sur une ligne (retour, nom, crayon), « Supprimer » n’est plus que dans la boîte de modification. « Rapide » est à côté de « + Tâche ». Sur la carte, « Passer », « Démarrer » et « Terminé » sont sur une ligne sous le nom, et plus rien ne dépasse du bord.",
   "Später": "Plus tard",
   "🔄 Neue Version {v} verfügbar – tippen zum Neuladen": "🔄 Nouvelle version {v} disponible – touchez pour recharger",
   "Update-Hinweis: Gibt es eine neuere Version der App, erscheint oben ein grüner Hinweis. Ein Tipp darauf lädt die neue Version, auch wenn der Browser noch die alte zwischengespeichert hat.": "Avis de mise à jour : quand une version plus récente de l'application est disponible, une barre verte apparaît en haut. Un appui dessus charge la nouvelle version, même si le navigateur garde l'ancienne en cache.",
@@ -5949,7 +5952,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
       </div>
     </li>`;
   }
-  return html`<li tabIndex="0" title=${canEdit ? "Zum Bearbeiten anklicken" : undefined} onClick=${(e) => { if (canEdit && !e.target.closest("button, [data-nosel]")) setEditing(true); }} onKeyDown=${(e) => { if (canEdit && e.key === "Enter" && e.target === e.currentTarget) setEditing(true); }} className=${(canEdit ? "cursor-pointer " : "") + card + (mine && !t.done_at && !repBy ? " ring-2 ring-emerald-500" : "") + (t.done_at || repBy ? " opacity-60" : "")} style=${look ? { background: look.color + "18", borderColor: look.color + "88", borderLeftColor: look.color, borderLeftWidth: "6px" } : undefined}>
+  return html`<li tabIndex="0" title=${canEdit ? "Zum Bearbeiten anklicken" : undefined} onClick=${(e) => { if (canEdit && !e.target.closest("button, [data-nosel]")) setEditing(true); }} onKeyDown=${(e) => { if (canEdit && e.key === "Enter" && e.target === e.currentTarget) setEditing(true); }} className=${(canEdit ? "cursor-pointer " : "") + card + (mine && !t.done_at && !repBy ? " ring-1 ring-emerald-500/70" : "") + (t.done_at || repBy ? " opacity-60" : "")} style=${look ? { background: look.color + "18", borderColor: look.color + "88", borderLeftColor: look.color, borderLeftWidth: "6px" } : undefined}>
     <div className="flex items-start justify-between gap-2">
       <div><div className="text-xs font-medium uppercase tracking-wide text-stone-500 dark:text-stone-400">${look ? look.icon + " " : ""}${D(t.room)}</div>
         <h3 className="text-xl font-semibold leading-snug">${wcIco}${D(t.title)}</h3>
@@ -5962,12 +5965,12 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
     ${t.duration_sec > 0 && featOnId(t.household_id, "duration") && html`<div className="text-sm text-stone-500 dark:text-stone-400">⏱ Dauer: ${fmtDur(t.duration_sec)}${mTag}</div>`}
     ${canEdit && timingOn(t.household_id) && (t.measures || []).length > 0 && html`<${TimesBlock} t=${t} nameOf=${nameOf} />`}
     <${SubBlock} t=${t} disabled=${paused} nudge=${nudge} />
-    <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+    <div className="mt-3 space-y-2">
       <div className="text-sm"><span className="rounded-full bg-emerald-100 px-2 py-1 font-medium text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">${t.rotate === false ? "Zuständig: " + t.rotation.map(nameOf).join(", ") : mine ? "Du bist dran" : nameOf(cur) + " ist dran"}</span>
         ${t.rotation.length > 1 && t.interval !== "never" && t.rotate !== false && html`<span className="ml-2 text-stone-500 dark:text-stone-400">danach ${D(nameOf(next))}</span>`}</div>
-      ${paused || !canAct ? "" : t.done_at ? html`<button className=${btn2 + " ml-auto"} onClick=${() => api.reopenTask(t.id)}>↺ Wieder öffnen</button>` : html`${skipAsk
+      ${paused || !canAct ? "" : t.done_at ? html`<div className="flex justify-end"><button className=${btn2} onClick=${() => api.reopenTask(t.id)}>↺ Wieder öffnen</button></div>` : html`${skipAsk
         ? askBox(true)
-        : html`<div className="ml-auto flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">${acts("mr-auto")}</div>`}`}
+        : html`<div className="flex flex-wrap items-center justify-end gap-2">${acts("mr-auto")}</div>`}`}
     </div>
   </li>`;
 }
@@ -6887,7 +6890,7 @@ function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
 }
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.19";
+const APP_VERSION = "0.199.20";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -6905,6 +6908,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.20", "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand."],
   ["0.199.19", "Update-Hinweis: Gibt es eine neuere Version der App, erscheint oben ein grüner Hinweis. Ein Tipp darauf lädt die neue Version, auch wenn der Browser noch die alte zwischengespeichert hat."],
   ["0.199.18", "Neuer Server: Die App wird jetzt über GitHub bereitgestellt. Neue Versionen erscheinen dadurch ohne Verzögerung durch das bisherige Kontingent."],
   ["0.199.17", "Untere Menüleiste kompakter: Auf dem iPhone ist der leere Streifen unter den Symbolen deutlich schmaler, und die schwebenden Knöpfe darüber rücken passend nach unten."],
@@ -7891,17 +7895,18 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   </section>`;
   if (sel) {
     const list = inRoom(sel);
+    const backRoom = () => { setSel(null); setAdding(false); setEditing(null); };
     return html`<section className="space-y-4">
-      <div className="flex items-center justify-between">
-        <${BackButton} onClick=${() => { setSel(null); setAdding(false); setEditing(null); }} />
-        ${!adding && !editing && canTasks && html`<button className="fixed right-4 z-30 rounded-full border border-emerald-700 bg-emerald-600 px-5 py-3 text-base font-semibold text-white shadow-lg hover:bg-emerald-700" style=${{ bottom: "calc(var(--nav-pad) + 80px)" }} onClick=${() => setAdding(true)}>+ Aufgabe</button>`}
-      </div>
-      ${editing === sel ? html`<${RoomEditor} key=${sel} data=${data} h=${h} name=${sel} rooms=${rooms} onClose=${(n) => { setEditing(null); if (n) setSel(n); }} onDelete=${() => { setEditing(null); setDel(sel); }} />` : html`<div className="flex items-center justify-between gap-2 rounded-2xl p-3" style=${{ background: look(sel).color + "22", border: "1px solid " + look(sel).color + "88" }}>
-        <h2 className="text-2xl font-bold">${look(sel).icon} ${D(sel)}</h2>
-        ${canRooms && html`<div className="flex gap-2"><button className=${btn2} onClick=${() => setEditing(sel)}>✎ Anpassen</button><button className=${btnD2 + " inline-flex items-center gap-1.5"} onClick=${() => setDel(sel)}>${TrashIcon()}<span>Löschen</span></button></div>`}</div>`}
+      ${!adding && !editing && canTasks && html`<div className="fixed right-4 z-30 flex items-center gap-2" style=${{ bottom: "calc(var(--nav-pad) + 80px)" }}>
+        ${canQuick && html`<button type="button" onClick=${() => setQuick(true)} className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-3 text-base font-semibold text-stone-700 shadow-lg hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"><span aria-hidden="true">⚡</span> Schnell</button>`}
+        <button className="rounded-full border border-emerald-700 bg-emerald-600 px-5 py-3 text-base font-semibold text-white shadow-lg hover:bg-emerald-700" onClick=${() => setAdding(true)}>+ Aufgabe</button>
+      </div>`}
+      ${editing === sel ? html`<div><${BackButton} onClick=${backRoom} /></div><${RoomEditor} key=${sel} data=${data} h=${h} name=${sel} rooms=${rooms} onClose=${(n) => { setEditing(null); if (n) setSel(n); }} onDelete=${() => { setEditing(null); setDel(sel); }} />` : html`<div className="flex items-center gap-2 rounded-2xl p-2" style=${{ background: look(sel).color + "22", border: "1px solid " + look(sel).color + "88" }}>
+        <${BackButton} onClick=${backRoom} />
+        <h2 className="min-w-0 flex-1 break-words text-xl font-bold leading-tight min-[360px]:text-2xl">${look(sel).icon} ${D(sel)}</h2>
+        ${canRooms && html`<button type="button" aria-label=${tr("Raum anpassen")} title=${tr("Raum anpassen")} className=${btn2 + " !min-h-[44px] shrink-0 !px-3.5 text-base"} onClick=${() => setEditing(sel)}>✎</button>`}</div>`}
       ${modal}
       ${adding && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${rooms} initialRoom=${sel} onClose=${() => setAdding(false)} />`}
-      ${!adding && !editing && quickBtn && html`<div>${quickBtn}</div>`}
       ${list.length
         ? html`<ul className="space-y-3">${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look(t.room)} />`)}</ul>`
         : html`<p className="py-8 text-center text-stone-500 dark:text-stone-400">In diesem Raum gibt es noch keine Aufgaben.</p>`}
