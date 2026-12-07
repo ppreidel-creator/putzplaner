@@ -301,6 +301,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Raumansicht: Der Zurück-Knopf steht wieder wie überall in einer eigenen Zeile über dem Raumkopf.": "Room view: the back button is in its own row above the room header again, like everywhere else.",
   "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand.": "Room view and task card tidied up: the room header now fits on one line (back, name, pencil), “Delete” is only in the edit dialog. “Quick” sits next to “+ Task”. On the task card, “Skip”, “Start” and “Done” are in one row below the name, and nothing sticks out of the card any more.",
   "Später": "Later",
   "🔄 Neue Version {v} verfügbar – tippen zum Neuladen": "🔄 New version {v} available – tap to reload",
@@ -1364,6 +1365,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Raumansicht: Der Zurück-Knopf steht wieder wie überall in einer eigenen Zeile über dem Raumkopf.": "Vista de sala: el botón de atrás vuelve a estar en su propia fila sobre la cabecera de la sala, como en el resto de la app.",
   "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand.": "Vista de sala y tarjeta de tarea ordenadas: la cabecera de la sala cabe en una línea (atrás, nombre, lápiz), “Eliminar” solo está en el diálogo de edición. “Rápida” está junto a “+ Tarea”. En la tarjeta, “Omitir”, “Iniciar” y “Hecho” están en una fila bajo el nombre y nada sobresale del borde.",
   "Später": "Más tarde",
   "🔄 Neue Version {v} verfügbar – tippen zum Neuladen": "🔄 Nueva versión {v} disponible: toca para recargar",
@@ -2634,6 +2636,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Raumansicht: Der Zurück-Knopf steht wieder wie überall in einer eigenen Zeile über dem Raumkopf.": "Vue de la pièce : le bouton retour est de nouveau sur sa propre ligne au-dessus de l’en-tête de la pièce, comme partout ailleurs.",
   "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand.": "Vue de la pièce et carte de tâche remises en ordre : l’en-tête de la pièce tient sur une ligne (retour, nom, crayon), « Supprimer » n’est plus que dans la boîte de modification. « Rapide » est à côté de « + Tâche ». Sur la carte, « Passer », « Démarrer » et « Terminé » sont sur une ligne sous le nom, et plus rien ne dépasse du bord.",
   "Später": "Plus tard",
   "🔄 Neue Version {v} verfügbar – tippen zum Neuladen": "🔄 Nouvelle version {v} disponible – touchez pour recharger",
@@ -6890,7 +6893,7 @@ function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
 }
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.20";
+const APP_VERSION = "0.199.21";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -6908,6 +6911,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.21", "Raumansicht: Der Zurück-Knopf steht wieder wie überall in einer eigenen Zeile über dem Raumkopf."],
   ["0.199.20", "Raumansicht und Aufgabenkarte aufgeräumt: Der Raumkopf passt jetzt in eine Zeile (Zurück, Name, Stift), „Löschen“ ist nur noch im Bearbeiten-Dialog. „Schnell“ steht neben „+ Aufgabe“. Auf der Aufgabenkarte stehen „Überspringen“, „Start“ und „Erledigt“ in einer Reihe unter dem Namen, nichts ragt mehr über den Rand."],
   ["0.199.19", "Update-Hinweis: Gibt es eine neuere Version der App, erscheint oben ein grüner Hinweis. Ein Tipp darauf lädt die neue Version, auch wenn der Browser noch die alte zwischengespeichert hat."],
   ["0.199.18", "Neuer Server: Die App wird jetzt über GitHub bereitgestellt. Neue Versionen erscheinen dadurch ohne Verzögerung durch das bisherige Kontingent."],
@@ -7901,8 +7905,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
         ${canQuick && html`<button type="button" onClick=${() => setQuick(true)} className="inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-3 text-base font-semibold text-stone-700 shadow-lg hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"><span aria-hidden="true">⚡</span> Schnell</button>`}
         <button className="rounded-full border border-emerald-700 bg-emerald-600 px-5 py-3 text-base font-semibold text-white shadow-lg hover:bg-emerald-700" onClick=${() => setAdding(true)}>+ Aufgabe</button>
       </div>`}
-      ${editing === sel ? html`<div><${BackButton} onClick=${backRoom} /></div><${RoomEditor} key=${sel} data=${data} h=${h} name=${sel} rooms=${rooms} onClose=${(n) => { setEditing(null); if (n) setSel(n); }} onDelete=${() => { setEditing(null); setDel(sel); }} />` : html`<div className="flex items-center gap-2 rounded-2xl p-2" style=${{ background: look(sel).color + "22", border: "1px solid " + look(sel).color + "88" }}>
-        <${BackButton} onClick=${backRoom} />
+      ${editing === sel ? html`<div><${BackButton} onClick=${backRoom} /></div><${RoomEditor} key=${sel} data=${data} h=${h} name=${sel} rooms=${rooms} onClose=${(n) => { setEditing(null); if (n) setSel(n); }} onDelete=${() => { setEditing(null); setDel(sel); }} />` : html`<div><${BackButton} onClick=${backRoom} /></div><div className="flex items-center gap-2 rounded-2xl p-3" style=${{ background: look(sel).color + "22", border: "1px solid " + look(sel).color + "88" }}>
         <h2 className="min-w-0 flex-1 break-words text-xl font-bold leading-tight min-[360px]:text-2xl">${look(sel).icon} ${D(sel)}</h2>
         ${canRooms && html`<button type="button" aria-label=${tr("Raum anpassen")} title=${tr("Raum anpassen")} className=${btn2 + " !min-h-[44px] shrink-0 !px-3.5 text-base"} onClick=${() => setEditing(sel)}>✎</button>`}</div>`}
       ${modal}
