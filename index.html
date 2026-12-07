@@ -11,7 +11,7 @@
 /* iOS Safari: Datumsfelder haben eine feste Eigenbreite und zentrierten Text; hier auf Spaltenbreite und linksbündig zwingen */
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;text-align:left;min-height:2.5rem}
 input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-height:1.4em}
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f7f5f2;--fg:#292524;color-scheme:light}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--nav-pad:max(2px,calc(env(safe-area-inset-bottom,0px) - 20px));--bg:#f7f5f2;--fg:#292524;color-scheme:light}
 html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-y:scroll;scrollbar-gutter:stable}
 /* Hosting im Gratis-Tarif blendet unten rechts eine Plakette ein (ca. 64 px hoch): Menü und feste Knöpfe rücken so weit nach oben */
 html.nl-badge .fixed[style^="bottom:"],html.nl-badge .fixed[style*=" bottom:"]{translate:0 calc(-1 * max(0px, 52px - env(safe-area-inset-bottom,0px)))}
@@ -301,6 +301,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Untere Menüleiste kompakter: Auf dem iPhone ist der leere Streifen unter den Symbolen deutlich schmaler, und die schwebenden Knöpfe darüber rücken passend nach unten.": "Bottom menu bar more compact: on iPhone the empty strip under the icons is much narrower, and the floating buttons above it move down accordingly.",
   "Am Computer (breiter Bildschirm) rücken die Symbole des unteren Menüs auf die Breite der App zusammen, statt sich über den ganzen Bildschirm zu verteilen. Der Balken selbst bleibt durchgehend.": "On a computer (wide screen) the icons of the bottom menu now sit within the width of the app instead of spreading across the whole screen. The bar itself stays full width.",
   "Kindermodus: Teilaufgaben haben jetzt ein Bild (zum Beispiel 💧 für Wasser frisch machen, 🥣 für Futter; sonst die Schrittnummer 1️⃣ 2️⃣ …) und werden vorgelesen: Tippen auf Bild oder Text liest den Schritt vor, der Haken-Knopf links hakt ab. Tippen auf die Aufgabe liest Raum, Titel und alle Schritte vor.": "Kid mode: subtasks now have a picture (for example 💧 for changing water, 🥣 for food; otherwise the step number 1️⃣ 2️⃣ …) and are read aloud: tapping the picture or text reads the step, the check button on the left ticks it off. Tapping the task reads the room, title and all steps aloud.",
   "Abhaken": "Check off",
@@ -1358,6 +1359,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Untere Menüleiste kompakter: Auf dem iPhone ist der leere Streifen unter den Symbolen deutlich schmaler, und die schwebenden Knöpfe darüber rücken passend nach unten.": "Barra de menú inferior más compacta: en el iPhone la franja vacía bajo los iconos es mucho más estrecha, y los botones flotantes de encima bajan en consecuencia.",
   "Am Computer (breiter Bildschirm) rücken die Symbole des unteren Menüs auf die Breite der App zusammen, statt sich über den ganzen Bildschirm zu verteilen. Der Balken selbst bleibt durchgehend.": "En el ordenador (pantalla ancha) los iconos del menú inferior se agrupan al ancho de la app en lugar de repartirse por toda la pantalla. La barra sigue ocupando todo el ancho.",
   "Kindermodus: Teilaufgaben haben jetzt ein Bild (zum Beispiel 💧 für Wasser frisch machen, 🥣 für Futter; sonst die Schrittnummer 1️⃣ 2️⃣ …) und werden vorgelesen: Tippen auf Bild oder Text liest den Schritt vor, der Haken-Knopf links hakt ab. Tippen auf die Aufgabe liest Raum, Titel und alle Schritte vor.": "Modo infantil: las subtareas ahora tienen una imagen (por ejemplo 💧 para cambiar el agua, 🥣 para la comida; si no, el número de paso 1️⃣ 2️⃣ …) y se leen en voz alta: tocar la imagen o el texto lee el paso, el botón de la izquierda lo marca. Tocar la tarea lee la habitación, el título y todos los pasos.",
   "Abhaken": "Marcar",
@@ -2622,6 +2624,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Untere Menüleiste kompakter: Auf dem iPhone ist der leere Streifen unter den Symbolen deutlich schmaler, und die schwebenden Knöpfe darüber rücken passend nach unten.": "Barre de menu du bas plus compacte : sur iPhone, la bande vide sous les icônes est nettement plus étroite, et les boutons flottants au-dessus descendent en conséquence.",
   "Am Computer (breiter Bildschirm) rücken die Symbole des unteren Menüs auf die Breite der App zusammen, statt sich über den ganzen Bildschirm zu verteilen. Der Balken selbst bleibt durchgehend.": "Sur ordinateur (écran large), les icônes du menu du bas se regroupent à la largeur de l’app au lieu de s’étaler sur tout l’écran. La barre reste pleine largeur.",
   "Kindermodus: Teilaufgaben haben jetzt ein Bild (zum Beispiel 💧 für Wasser frisch machen, 🥣 für Futter; sonst die Schrittnummer 1️⃣ 2️⃣ …) und werden vorgelesen: Tippen auf Bild oder Text liest den Schritt vor, der Haken-Knopf links hakt ab. Tippen auf die Aufgabe liest Raum, Titel und alle Schritte vor.": "Mode enfant : les sous-tâches ont maintenant une image (par exemple 💧 pour changer l’eau, 🥣 pour la nourriture ; sinon le numéro d’étape 1️⃣ 2️⃣ …) et sont lues à voix haute : toucher l’image ou le texte lit l’étape, le bouton à gauche la coche. Toucher la tâche lit la pièce, le titre et toutes les étapes.",
   "Abhaken": "Cocher",
@@ -5818,7 +5821,7 @@ function TimerFocus({ tid, me, onClose }) {
 function TimerBar({ data, hid, me, onOpen }) {
   const t = timingOn(hid) ? data.tasks.find((x) => x.household_id === hid && x.timer && x.timer.by === me && !timerStale(x.timer)) : null;
   if (!t) return null;
-  return html`<div className="fixed inset-x-0 z-40 px-4" style=${{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 68px)" }}><button type="button" onClick=${() => onOpen(t.id)} className="mx-auto flex min-h-[44px] w-full max-w-2xl items-center gap-2 rounded-full bg-amber-500 px-4 py-2 text-left text-sm font-semibold text-white shadow-lg active:scale-[0.99]"><span aria-hidden="true">${t.timer.paused_at ? "⏸" : "⏱"}</span><${TimerClock} tm=${t.timer} /><span className="min-w-0 flex-1 truncate font-medium">${D(t.title)}</span><span className="shrink-0">Zur Uhr</span><span aria-hidden="true">›</span></button></div>`;
+  return html`<div className="fixed inset-x-0 z-40 px-4" style=${{ bottom: "calc(var(--nav-pad) + 64px)" }}><button type="button" onClick=${() => onOpen(t.id)} className="mx-auto flex min-h-[44px] w-full max-w-2xl items-center gap-2 rounded-full bg-amber-500 px-4 py-2 text-left text-sm font-semibold text-white shadow-lg active:scale-[0.99]"><span aria-hidden="true">${t.timer.paused_at ? "⏸" : "⏱"}</span><${TimerClock} tm=${t.timer} /><span className="min-w-0 flex-1 truncate font-medium">${D(t.title)}</span><span className="shrink-0">Zur Uhr</span><span aria-hidden="true">›</span></button></div>`;
 }
 
 function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount }) {
@@ -6872,7 +6875,7 @@ function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
 }
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.16";
+const APP_VERSION = "0.199.17";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -6890,6 +6893,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.17", "Untere Menüleiste kompakter: Auf dem iPhone ist der leere Streifen unter den Symbolen deutlich schmaler, und die schwebenden Knöpfe darüber rücken passend nach unten."],
   ["0.199.16", "Fehler behoben: Beim Wiederherstellen einer Sicherung in der gemeinsamen Datenbank kamen Räume und Aufgaben zuerst zurück und verschwanden beim nächsten Abgleich wieder, wenn sie vorher gelöscht worden waren. Die Wiederherstellung legt Räume, Aufgaben, Verlauf und fehlende Profile jetzt mit neuen Kennungen an. Außerdem darf sie jetzt auch sehr viele Aufgaben auf einmal ersetzen."],
   ["0.199.15", "Persönliche Einstellungen folgen dir jetzt auf jedes Gerät: Theme, Sprache, Töne, Heute-Ansicht (schmal, eingeklappte Bereiche), Vorlesetempo und Startansicht werden im Profil gespeichert. Meldest du dich auf einem Tablet oder Handy an, sieht die App aus wie du es gewohnt bist. Änderungen auf einem Gerät kommen nach wenigen Sekunden auf dem anderen an. Nur die Vorlese-Stimme bleibt am Gerät. Wechselt auf einem Gerät die Person, werden die Einstellungen der vorigen nicht übernommen."],
   ["0.199.14", "Neu: Einstellungen → „💾 Sicherung“ (für Besitzer und Admin). Räume, Aufgaben, Verlauf und Einstellungen des Haushalts lassen sich als Datei speichern (oder als Text kopieren) und später daraus wiederherstellen. Dazu gibt es Wiederherstellungspunkte im Browser (die letzten 10) zum schnellen Zurückholen. Vor jeder Wiederherstellung legt die App automatisch einen Punkt an, damit sich auch das rückgängig machen lässt. Mitglieder und Konten bleiben unverändert."],
@@ -7595,7 +7599,7 @@ function DebugBar({ hid, members, me, onSwitch, onHide }) {
 }
 
 function NavTab({ active, onClick, icon, badge, children }) {
-  return html`<button onClick=${onClick} aria-current=${active ? "page" : undefined} className=${"flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium " + (active ? "text-emerald-700 dark:text-emerald-400" : "text-stone-500 dark:text-stone-400")}><span className=${"flex h-8 w-14 items-center justify-center rounded-full text-xl " + (active ? "bg-emerald-100 dark:bg-emerald-900/50" : "") + " relative"}>${icon}${badge > 0 && html`<span aria-label=${badge + " ⏳"} className="absolute right-0.5 top-0 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-amber-500 px-1 text-[11px] font-bold leading-none text-white">${badge}</span>`}</span><span>${children}</span></button>`;
+  return html`<button onClick=${onClick} aria-current=${active ? "page" : undefined} className=${"flex flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium " + (active ? "text-emerald-700 dark:text-emerald-400" : "text-stone-500 dark:text-stone-400")}><span className=${"flex h-8 w-14 items-center justify-center rounded-full text-xl " + (active ? "bg-emerald-100 dark:bg-emerald-900/50" : "") + " relative"}>${icon}${badge > 0 && html`<span aria-label=${badge + " ⏳"} className="absolute right-0.5 top-0 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-amber-500 px-1 text-[11px] font-bold leading-none text-white">${badge}</span>`}</span><span>${children}</span></button>`;
 }
 
 function HistoryPage({ data, h, nameOf, me, onBack }) {
@@ -7876,7 +7880,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     return html`<section className="space-y-4">
       <div className="flex items-center justify-between">
         <${BackButton} onClick=${() => { setSel(null); setAdding(false); setEditing(null); }} />
-        ${!adding && !editing && canTasks && html`<button className="fixed right-4 z-30 rounded-full border border-emerald-700 bg-emerald-600 px-5 py-3 text-base font-semibold text-white shadow-lg hover:bg-emerald-700" style=${{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 84px)" }} onClick=${() => setAdding(true)}>+ Aufgabe</button>`}
+        ${!adding && !editing && canTasks && html`<button className="fixed right-4 z-30 rounded-full border border-emerald-700 bg-emerald-600 px-5 py-3 text-base font-semibold text-white shadow-lg hover:bg-emerald-700" style=${{ bottom: "calc(var(--nav-pad) + 80px)" }} onClick=${() => setAdding(true)}>+ Aufgabe</button>`}
       </div>
       ${editing === sel ? html`<${RoomEditor} key=${sel} data=${data} h=${h} name=${sel} rooms=${rooms} onClose=${(n) => { setEditing(null); if (n) setSel(n); }} onDelete=${() => { setEditing(null); setDel(sel); }} />` : html`<div className="flex items-center justify-between gap-2 rounded-2xl p-3" style=${{ background: look(sel).color + "22", border: "1px solid " + look(sel).color + "88" }}>
         <h2 className="text-2xl font-bold">${look(sel).icon} ${D(sel)}</h2>
@@ -8124,7 +8128,7 @@ function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account
     
     <${SyncPill} />
     ${tnote && html`<div role="status" className="flex items-start gap-2 rounded-2xl bg-amber-100 px-4 py-3 text-sm text-amber-900 dark:bg-amber-900/40 dark:text-amber-100"><span className="min-w-0 flex-1">${tf("⏱ Die Uhr bei „{n}“ war zu lange offen und wurde verworfen.", { n: D(tnote.join(", ")) })}</span><button type="button" aria-label="Schließen" onClick=${() => setTnote(null)} className="shrink-0 px-1">✕</button></div>`}
-    ${window.__ppTimeOffset ? html`<button type="button" onClick=${ppResetTime} title=${tr("Tippen, um zur echten Zeit zurückzukehren")} className="fixed left-2 z-50 rounded-full bg-red-600 px-3 py-1 text-xs font-medium text-white shadow" style=${{ bottom: "calc(env(safe-area-inset-bottom, 0px) + 76px)" }}>${tf("⏰ Testzeit: {d}", { d: new Date().toLocaleString(loc(), { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) })}</button>` : null}
+    ${window.__ppTimeOffset ? html`<button type="button" onClick=${ppResetTime} title=${tr("Tippen, um zur echten Zeit zurückzukehren")} className="fixed left-2 z-50 rounded-full bg-red-600 px-3 py-1 text-xs font-medium text-white shadow" style=${{ bottom: "calc(var(--nav-pad) + 72px)" }}>${tf("⏰ Testzeit: {d}", { d: new Date().toLocaleString(loc(), { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) })}</button>` : null}
     ${view === "home" && html`<h2 className="text-2xl font-bold">Mein Zuhause</h2>`}
     ${view === "home" && html`<header className=${card}>
       ${html`<h1 className="min-w-0 text-2xl font-bold"><button type="button" title="Haushalt wechseln" aria-label="Haushalt wechseln" aria-expanded=${switching} onClick=${() => setSwitching(!switching)} className="flex w-full min-w-0 items-center gap-2 text-left"><span>${h.icon || "🏠"}</span><span className="min-w-0 flex-1 truncate">${D(h.name)}</span><span aria-hidden="true" className=${"shrink-0 text-3xl leading-none text-stone-400 transition-transform " + (switching ? "rotate-180" : "")}>▾</span></button></h1>`}
@@ -8134,7 +8138,7 @@ function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account
       <button className=${btn + " w-full"} onClick=${() => { setSwitching(false); onAddHousehold(); }}>+ Neuer Haushalt</button>
     </div>`}
     
-    <nav aria-label="Hauptmenü" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-stone-200 bg-white/95 backdrop-blur dark:border-stone-700 dark:bg-stone-900/95" style=${{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
+    <nav aria-label="Hauptmenü" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-stone-200 bg-white/95 backdrop-blur dark:border-stone-700 dark:bg-stone-900/95" style=${{ paddingBottom: "var(--nav-pad)" }}>
       <div className="mx-auto flex w-full max-w-2xl">
       <${NavTab} icon="🏠" active=${view === "home"} onClick=${() => { setView("home"); setHomeKey((k) => k + 1); edit.set(null); window.scrollTo({ top: 0 }); }}>Zuhause<//>
       <${NavTab} icon="🧹" badge=${canReview(members.find((x) => x.id === session.memberId)) ? tasks.filter((t) => t.pending && !t.done_at).length : 0} active=${view === "today"} onClick=${() => { setView("today"); window.scrollTo({ top: 0 }); }}>Aufgaben<//>
