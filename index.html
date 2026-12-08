@@ -301,6 +301,8 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Kurz: Was ist zu tun?": "Short: what needs to be done?",
+  "Aufgabenformular: „Neue Aufgabe“ und „Aufgabe bearbeiten“ öffnen sich als eigenes Fenster, ohne die Liste darunter; die Ansicht steht oben und der Cursor im Namensfeld. Das Beschreibungsfeld hat einen kurzen Beispieltext und wächst mit, statt innen zu scrollen. Auch Wochenputz-Aufgaben lassen sich als „ersetzt“ auswählen; sie bekommen danach ihren nächsten Termin am Wochenputz-Tag.": "Task form: “New task” and “Edit task” now open in their own window without the list underneath; the view starts at the top with the cursor in the name field. The description field has a short placeholder and grows with the text instead of scrolling inside. Weekly-clean tasks can now also be chosen as “replaced”; afterwards they get their next due date on the weekly-clean day.",
   "Teilaufgaben, Dauer, Wochentage, Ersetzen …": "Subtasks, duration, weekdays, replace …",
   "Dieses Wochenende": "This weekend",
   "Neue Aufgabe: Die Personen stehen in der Reihenfolge der Mitgliederliste (Besitzer, Admin, Vollzugriff, Begrenzt, Kinder) und so wird auch die Reihum-Reihenfolge vorbelegt. Bei „Fällig am“ gibt es den Knopf „Dieses Wochenende“. Die Beschreibung steht jetzt direkt im Formular statt unter „Mehr Optionen“.": "New task: people are listed in the member-list order (owner, admin, full access, limited, children), and the rotation order is pre-filled that way. “Due date” has a new “This weekend” button. The description is now directly in the form instead of under “More options”.",
@@ -1371,6 +1373,8 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Kurz: Was ist zu tun?": "Breve: ¿qué hay que hacer?",
+  "Aufgabenformular: „Neue Aufgabe“ und „Aufgabe bearbeiten“ öffnen sich als eigenes Fenster, ohne die Liste darunter; die Ansicht steht oben und der Cursor im Namensfeld. Das Beschreibungsfeld hat einen kurzen Beispieltext und wächst mit, statt innen zu scrollen. Auch Wochenputz-Aufgaben lassen sich als „ersetzt“ auswählen; sie bekommen danach ihren nächsten Termin am Wochenputz-Tag.": "Formulario de tarea: “Nueva tarea” y “Editar tarea” se abren en su propia ventana sin la lista debajo; la vista empieza arriba y el cursor está en el nombre. El campo de descripción tiene un texto de ejemplo corto y crece con el texto en lugar de desplazarse por dentro. Las tareas de limpieza semanal también pueden elegirse como “reemplazadas”; después reciben su próxima fecha en el día de limpieza semanal.",
   "Teilaufgaben, Dauer, Wochentage, Ersetzen …": "Subtareas, duración, días de la semana, reemplazar …",
   "Dieses Wochenende": "Este fin de semana",
   "Neue Aufgabe: Die Personen stehen in der Reihenfolge der Mitgliederliste (Besitzer, Admin, Vollzugriff, Begrenzt, Kinder) und so wird auch die Reihum-Reihenfolge vorbelegt. Bei „Fällig am“ gibt es den Knopf „Dieses Wochenende“. Die Beschreibung steht jetzt direkt im Formular statt unter „Mehr Optionen“.": "Nueva tarea: las personas aparecen en el orden de la lista de miembros (propietario, admin, acceso completo, limitado, niños) y así se rellena también el orden de turnos. En “Vence el” hay un botón nuevo “Este fin de semana”. La descripción está ahora directamente en el formulario en vez de en “Más opciones”.",
@@ -2648,6 +2652,8 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Kurz: Was ist zu tun?": "Court : que faut-il faire ?",
+  "Aufgabenformular: „Neue Aufgabe“ und „Aufgabe bearbeiten“ öffnen sich als eigenes Fenster, ohne die Liste darunter; die Ansicht steht oben und der Cursor im Namensfeld. Das Beschreibungsfeld hat einen kurzen Beispieltext und wächst mit, statt innen zu scrollen. Auch Wochenputz-Aufgaben lassen sich als „ersetzt“ auswählen; sie bekommen danach ihren nächsten Termin am Wochenputz-Tag.": "Formulaire de tâche : « Nouvelle tâche » et « Modifier la tâche » s’ouvrent dans leur propre fenêtre, sans la liste en dessous ; la vue commence en haut avec le curseur dans le nom. Le champ de description a un court exemple et grandit avec le texte au lieu de défiler à l’intérieur. Les tâches de ménage hebdomadaire peuvent aussi être choisies comme « remplacées » ; elles reçoivent ensuite leur prochaine échéance le jour du ménage hebdomadaire.",
   "Teilaufgaben, Dauer, Wochentage, Ersetzen …": "Sous-tâches, durée, jours de la semaine, remplacer …",
   "Dieses Wochenende": "Ce week-end",
   "Neue Aufgabe: Die Personen stehen in der Reihenfolge der Mitgliederliste (Besitzer, Admin, Vollzugriff, Begrenzt, Kinder) und so wird auch die Reihum-Reihenfolge vorbelegt. Bei „Fällig am“ gibt es den Knopf „Dieses Wochenende“. Die Beschreibung steht jetzt direkt im Formular statt unter „Mehr Optionen“.": "Nouvelle tâche : les personnes apparaissent dans l’ordre de la liste des membres (propriétaire, admin, accès complet, limité, enfants) et l’ordre de rotation est prérempli ainsi. Pour « Échéance », un nouveau bouton « Ce week-end ». La description est maintenant directement dans le formulaire au lieu de « Plus d’options ».",
@@ -4909,14 +4915,14 @@ const api = {
       }
       (t.subtasks || []).forEach((u) => { u.done = false; });
       (t.replaces || []).forEach((rid) => {
-        const r = d.tasks.find((x) => x.id === rid && x.household_id === t.household_id); if (!r || r.done_at || r.due_date > today()) return;
+        const r = d.tasks.find((x) => x.id === rid && x.household_id === t.household_id); if (!r || r.done_at || r.due_date > (isWc(r) ? weekEnd(today()) : today())) return;
         /* Die ersetzte Aufgabe gilt als erledigt (wie normal abgehakt, Rotation rückt weiter) und kommt erst im nächsten Turnus wieder. */
         const rcid = uid();
         undo.r.push({ id: r.id, due_date: r.due_date, current_index: r.current_index, done_at: r.done_at || null, cid: rcid });
         d.completions.push({ id: rcid, task_id: r.id, member_id: r.rotate === false ? by : curWho(r), done_by: by, replaced_by: t.id, completed_at: new Date().toISOString() });
         (r.subtasks || []).forEach((u) => { u.done = false; });
-        const rn = nextDue(today(), r);
-        if (rn) { if (r.rotate !== false) r.current_index = (r.current_index + 1) % r.rotation.length; r.due_date = snapDay(rn, r.weekdays); delete r.sub; delete r.sub_day; } else r.done_at = new Date().toISOString();
+        const rn = isWc(r) ? wcNext(r, today()) : nextDue(today(), r);
+        if (rn) { if (r.rotate !== false) r.current_index = (r.current_index + 1) % r.rotation.length; r.due_date = dueSnap(r, rn, r.weekdays); delete r.sub; delete r.sub_day; } else r.done_at = new Date().toISOString();
       });
       /* Aufgaben mit Spielraum: Wird sie innerhalb des Spielraums erledigt, zählt das nächste Intervall ab dem (geplanten) Soll-Termin statt ab heute. */
       const hhP = d.households.find((x) => x.id === t.household_id), anc = t.flex > 0 ? t.soll || t.due_date : null;
@@ -5606,8 +5612,19 @@ function Setup({ onDone, onCancel, defaultName, existingIds, account, guest, onA
 
 /* Öffnet sich ein Formular oder eine Unterseite, wird sie von oben gezeigt (nicht an der Stelle, wo vorher geklickt wurde). */
 function useTop() { React.useEffect(() => { window.scrollTo({ top: 0 }); }, []); }
-function TaskForm({ members: membersIn, householdId, onClose, rooms, initialRoom, task }) {
-  useTop();
+/* Aufgabenformular als eigenes Fenster (Vollbild auf dem Handy, schmale Spalte am Desktop): Die Liste dahinter ist verdeckt und scrollt nicht mit. */
+function TaskForm(props) {
+  React.useEffect(() => { const o = document.body.style.overflow; document.body.style.overflow = "hidden"; return () => { document.body.style.overflow = o; }; }, []);
+  return ReactDOM.createPortal(html`<div role="dialog" aria-modal="true" aria-label=${props.task ? tr("Aufgabe bearbeiten") : tr("Neue Aufgabe")} className="fixed inset-0 z-[70] overflow-y-auto overscroll-contain" style=${{ background: "var(--bg)", color: "var(--fg)", paddingTop: "env(safe-area-inset-top, 0px)", paddingBottom: "env(safe-area-inset-bottom, 0px)" }}>
+    <div className="mx-auto max-w-2xl space-y-3 px-4 py-3">
+      <div><${BackButton} onClick=${props.onClose} /></div>
+      <${TaskFormBody} ...${props} />
+    </div>
+  </div>`, document.body);
+}
+function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initialRoom, task }) {
+  const titleRef = React.useRef(null), descRef = React.useRef(null);
+  React.useEffect(() => { if (task) return; const id = setTimeout(() => { try { titleRef.current && titleRef.current.focus({ preventScroll: true }); } catch (e) {} }, 60); return () => clearTimeout(id); }, []);
   /* Reihenfolge wie in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzter Zugriff, Kinder (bei gleicher Rolle bleibt die bisherige Reihenfolge). */
   const members = React.useMemo(() => [...membersIn].sort((a, b) => memberRank(a) - memberRank(b)), [membersIn]);
   const [title, setTitle] = useState(task ? task.title : "");
@@ -5635,6 +5652,7 @@ function TaskForm({ members: membersIn, householdId, onClose, rooms, initialRoom
   const [resetM, setResetM] = useState(false);
   const mCnt = task && task.measures ? task.measures.length : 0;
   const [desc, setDesc] = useState(task && task.description ? task.description : "");
+  React.useEffect(() => { const el = descRef.current; if (el) { el.style.height = "auto"; el.style.height = el.scrollHeight + 2 + "px"; } }, [desc]);
   const [subs, setSubs] = useState(() => (task && task.subtasks ? task.subtasks.map((x) => ({ ...x })) : []));
   const [focusId, setFocusId] = useState(null);
   const addSub = () => { const id = uid(); setSubs((a) => (a.length >= 15 ? a : [...a, { id, text: "", done: false }])); setFocusId(id); };
@@ -5645,9 +5663,9 @@ function TaskForm({ members: membersIn, householdId, onClose, rooms, initialRoom
   const [wc, setWc] = useState(!!(task && task.weekly_clean));
   const [repl, setRepl] = useState(task && task.replaces ? task.replaces : []);
   const [replOn, setReplOn] = useState(!!(task && task.replaces && task.replaces.length));
-  /* Ersetzen ist eine Kernfunktion (unabhängig vom Wochenputz). Keine Ketten: Wer andere ersetzt, kann nicht selbst ersetzt werden und umgekehrt; Wochenputz-Aufgaben lassen sich nicht ersetzen. */
+  /* Ersetzen ist eine Kernfunktion (unabhängig vom Wochenputz). Keine Ketten: Wer andere ersetzt, kann nicht selbst ersetzt werden und umgekehrt. Auch Wochenputz-Aufgaben lassen sich ersetzen. */
   const replBlocked = task ? store.get().tasks.find((x) => x.household_id === householdId && x.id !== task.id && (x.replaces || []).includes(task.id)) : null;
-  const cands0 = store.get().tasks.filter((x) => x.household_id === householdId && (!task || x.id !== task.id) && !x.weekly_clean && !x.done_at && !(x.replaces || []).length).sort((a, b) => a.room.localeCompare(b.room, loc()) || a.title.localeCompare(b.title, loc()));
+  const cands0 = store.get().tasks.filter((x) => x.household_id === householdId && (!task || x.id !== task.id) && !x.done_at && !(x.replaces || []).length).sort((a, b) => a.room.localeCompare(b.room, loc()) || a.title.localeCompare(b.title, loc()));
   const cands = cands0, replSel = cands.filter((c) => repl.includes(c.id)), replRest = cands.filter((c) => !repl.includes(c.id));
   const [more, setMore] = useState(false);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
@@ -5674,10 +5692,10 @@ function TaskForm({ members: membersIn, householdId, onClose, rooms, initialRoom
   return html`<form onSubmit=${submit} className=${card + " space-y-3"}>
     <h2 className="text-lg font-semibold">${task ? "Aufgabe bearbeiten" : "Neue Aufgabe"}</h2>
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      <label className="block text-sm">Aufgabe<input required autoFocus=${!task} className=${inp} value=${title} onChange=${(e) => setTitle(e.target.value)} placeholder="z. B. Boden wischen" /></label>
+      <label className="block text-sm">Aufgabe<input ref=${titleRef} required autoFocus=${!task} className=${inp} value=${title} onChange=${(e) => setTitle(e.target.value)} placeholder="z. B. Boden wischen" /></label>
       <label className="block text-sm">Raum<select required className=${inp} value=${rooms.find((r) => r.toLowerCase() === room.toLowerCase()) || ""} onChange=${(e) => setRoom(e.target.value)}><option value="" disabled>${rooms.length ? "Raum wählen …" : "Noch kein Raum – zuerst unter „Mein Zuhause“ anlegen"}</option>${rooms.map((r) => html`<option key=${r} value=${r}>${D(r)}</option>`)}</select>
         </label>
-      <label className="block text-sm sm:col-span-2">Beschreibung <span className="text-stone-500 dark:text-stone-400">(optional)</span><textarea rows=${2} className=${inp} value=${desc} onChange=${(e) => setDesc(e.target.value)} placeholder="Was genau ist zu tun? z. B. Bettwäsche abziehen, Matratzenschoner wechseln, frisch beziehen …" /></label>
+      <label className="block text-sm sm:col-span-2">Beschreibung <span className="text-stone-500 dark:text-stone-400">(optional)</span><textarea ref=${descRef} rows=${1} className=${inp + " resize-none overflow-hidden"} value=${desc} onChange=${(e) => setDesc(e.target.value)} placeholder="Kurz: Was ist zu tun?" /></label>
       ${html`<div className="min-w-0"><label className="block min-w-0 text-sm">Fällig am<input type="date" required className=${inp} value=${due} onChange=${(e) => setDue(e.target.value)} /></label>
         ${!task && html`<div role="group" aria-label="Erste Fälligkeit" className="mt-1.5 flex flex-wrap gap-1.5">${(() => { const dow = parse(today()).getDay() || 7, we = dow >= 6 ? 0 : 6 - dow; return [["Heute", 0], ["Morgen", 1], ...(we > 1 ? [["Dieses Wochenende", we]] : []), ...(we === 3 ? [] : [["In 3 Tagen", 3]]), ["Nächste Woche", 7]]; })().map(([l, n]) => { const v = inDays(n), on = due === v; return html`<button type="button" key=${l} aria-pressed=${on} onClick=${() => setDue(v)} className=${"min-h-[32px] rounded-full border px-2.5 py-1 text-xs font-medium " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${l}</button>`; })}</div>`}</div>`}
       <label className="block text-sm">Wiederholung<select className=${inp} value=${interval} onChange=${(e) => setInterval_(e.target.value)}>
@@ -6925,7 +6943,7 @@ function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
 }
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.24";
+const APP_VERSION = "0.199.25";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -6943,6 +6961,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.25", "Aufgabenformular: „Neue Aufgabe“ und „Aufgabe bearbeiten“ öffnen sich als eigenes Fenster, ohne die Liste darunter; die Ansicht steht oben und der Cursor im Namensfeld. Das Beschreibungsfeld hat einen kurzen Beispieltext und wächst mit, statt innen zu scrollen. Auch Wochenputz-Aufgaben lassen sich als „ersetzt“ auswählen; sie bekommen danach ihren nächsten Termin am Wochenputz-Tag."],
   ["0.199.24", "Neue Aufgabe: Die Personen stehen in der Reihenfolge der Mitgliederliste (Besitzer, Admin, Vollzugriff, Begrenzt, Kinder) und so wird auch die Reihum-Reihenfolge vorbelegt. Bei „Fällig am“ gibt es den Knopf „Dieses Wochenende“. Die Beschreibung steht jetzt direkt im Formular statt unter „Mehr Optionen“."],
   ["0.199.23", "Wochentage und Spielraum lassen sich jetzt auch bei Wochenputz-Aufgaben einstellen. Beim Wochenputz bleibt der Termin in derselben Woche (nächster gewählter Tag, sonst der letzte davor), und die Aufgabe erscheint bei „Heute ist Wochenputz“ nur an den gewählten Wochentagen. Die Wochenplanung darf Wochenputz-Aufgaben um den Spielraum innerhalb der Woche verschieben."],
   ["0.199.22", "Schwebende Knöpfe „Schnell“ und „+ Aufgabe“ bleiben in der Browser-Ansicht innerhalb der App-Breite, wie die Menüleiste unten, und kleben nicht mehr am Fensterrand."],
