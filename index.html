@@ -301,6 +301,9 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Teilaufgaben, Dauer, Wochentage, Ersetzen …": "Subtasks, duration, weekdays, replace …",
+  "Dieses Wochenende": "This weekend",
+  "Neue Aufgabe: Die Personen stehen in der Reihenfolge der Mitgliederliste (Besitzer, Admin, Vollzugriff, Begrenzt, Kinder) und so wird auch die Reihum-Reihenfolge vorbelegt. Bei „Fällig am“ gibt es den Knopf „Dieses Wochenende“. Die Beschreibung steht jetzt direkt im Formular statt unter „Mehr Optionen“.": "New task: people are listed in the member-list order (owner, admin, full access, limited, children), and the rotation order is pre-filled that way. “Due date” has a new “This weekend” button. The description is now directly in the form instead of under “More options”.",
   "Beim Wochenputz bleibt der Termin in derselben Woche: Ist der Wochenputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag. Bei „Heute ist Wochenputz“ erscheint die Aufgabe nur an gewählten Tagen.": "For weekly clean, the due date stays in the same week: if the weekly-clean day is not selected, it moves to the next selected day. With “Today is weekly clean”, the task only appears on selected days.",
   "Wochentage und Spielraum lassen sich jetzt auch bei Wochenputz-Aufgaben einstellen. Beim Wochenputz bleibt der Termin in derselben Woche (nächster gewählter Tag, sonst der letzte davor), und die Aufgabe erscheint bei „Heute ist Wochenputz“ nur an den gewählten Wochentagen. Die Wochenplanung darf Wochenputz-Aufgaben um den Spielraum innerhalb der Woche verschieben.": "Weekdays and margin can now also be set on weekly-clean tasks. For weekly clean the due date stays within the same week (next chosen day, otherwise the last one before it), and the task shows up on “Today is weekly clean” only on the chosen weekdays. Weekly planning may move weekly-clean tasks by the margin within the week.",
   "Schwebende Knöpfe „Schnell“ und „+ Aufgabe“ bleiben in der Browser-Ansicht innerhalb der App-Breite, wie die Menüleiste unten, und kleben nicht mehr am Fensterrand.": "The floating “Quick” and “+ Task” buttons now stay within the app width in the browser view, like the bottom menu bar, instead of sticking to the window edge.",
@@ -1368,6 +1371,9 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Teilaufgaben, Dauer, Wochentage, Ersetzen …": "Subtareas, duración, días de la semana, reemplazar …",
+  "Dieses Wochenende": "Este fin de semana",
+  "Neue Aufgabe: Die Personen stehen in der Reihenfolge der Mitgliederliste (Besitzer, Admin, Vollzugriff, Begrenzt, Kinder) und so wird auch die Reihum-Reihenfolge vorbelegt. Bei „Fällig am“ gibt es den Knopf „Dieses Wochenende“. Die Beschreibung steht jetzt direkt im Formular statt unter „Mehr Optionen“.": "Nueva tarea: las personas aparecen en el orden de la lista de miembros (propietario, admin, acceso completo, limitado, niños) y así se rellena también el orden de turnos. En “Vence el” hay un botón nuevo “Este fin de semana”. La descripción está ahora directamente en el formulario en vez de en “Más opciones”.",
   "Beim Wochenputz bleibt der Termin in derselben Woche: Ist der Wochenputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag. Bei „Heute ist Wochenputz“ erscheint die Aufgabe nur an gewählten Tagen.": "En la limpieza semanal la fecha se queda en la misma semana: si el día de limpieza semanal no está elegido, pasa al siguiente día elegido. Con “Hoy es limpieza semanal” la tarea solo aparece los días elegidos.",
   "Wochentage und Spielraum lassen sich jetzt auch bei Wochenputz-Aufgaben einstellen. Beim Wochenputz bleibt der Termin in derselben Woche (nächster gewählter Tag, sonst der letzte davor), und die Aufgabe erscheint bei „Heute ist Wochenputz“ nur an den gewählten Wochentagen. Die Wochenplanung darf Wochenputz-Aufgaben um den Spielraum innerhalb der Woche verschieben.": "Los días de la semana y el margen ahora también se pueden ajustar en tareas de limpieza semanal. En la limpieza semanal la fecha se queda en la misma semana (siguiente día elegido, si no el último anterior) y la tarea aparece en “Hoy es limpieza semanal” solo los días elegidos. La planificación semanal puede mover las tareas de limpieza semanal dentro del margen y de la semana.",
   "Schwebende Knöpfe „Schnell“ und „+ Aufgabe“ bleiben in der Browser-Ansicht innerhalb der App-Breite, wie die Menüleiste unten, und kleben nicht mehr am Fensterrand.": "Los botones flotantes “Rápida” y “+ Tarea” se quedan dentro del ancho de la app en la vista del navegador, como la barra de menú inferior, en lugar de pegarse al borde de la ventana.",
@@ -2642,6 +2648,9 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Teilaufgaben, Dauer, Wochentage, Ersetzen …": "Sous-tâches, durée, jours de la semaine, remplacer …",
+  "Dieses Wochenende": "Ce week-end",
+  "Neue Aufgabe: Die Personen stehen in der Reihenfolge der Mitgliederliste (Besitzer, Admin, Vollzugriff, Begrenzt, Kinder) und so wird auch die Reihum-Reihenfolge vorbelegt. Bei „Fällig am“ gibt es den Knopf „Dieses Wochenende“. Die Beschreibung steht jetzt direkt im Formular statt unter „Mehr Optionen“.": "Nouvelle tâche : les personnes apparaissent dans l’ordre de la liste des membres (propriétaire, admin, accès complet, limité, enfants) et l’ordre de rotation est prérempli ainsi. Pour « Échéance », un nouveau bouton « Ce week-end ». La description est maintenant directement dans le formulaire au lieu de « Plus d’options ».",
   "Beim Wochenputz bleibt der Termin in derselben Woche: Ist der Wochenputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag. Bei „Heute ist Wochenputz“ erscheint die Aufgabe nur an gewählten Tagen.": "Pour le ménage hebdomadaire, l’échéance reste dans la même semaine : si le jour du ménage hebdomadaire n’est pas choisi, elle passe au prochain jour choisi. Avec « Aujourd’hui, ménage hebdomadaire », la tâche n’apparaît que les jours choisis.",
   "Wochentage und Spielraum lassen sich jetzt auch bei Wochenputz-Aufgaben einstellen. Beim Wochenputz bleibt der Termin in derselben Woche (nächster gewählter Tag, sonst der letzte davor), und die Aufgabe erscheint bei „Heute ist Wochenputz“ nur an den gewählten Wochentagen. Die Wochenplanung darf Wochenputz-Aufgaben um den Spielraum innerhalb der Woche verschieben.": "Les jours de la semaine et la marge peuvent maintenant aussi être réglés sur les tâches de ménage hebdomadaire. Pour le ménage hebdomadaire, l’échéance reste dans la même semaine (prochain jour choisi, sinon le dernier avant) et la tâche n’apparaît dans « Aujourd’hui, ménage hebdomadaire » que les jours choisis. La planification hebdomadaire peut déplacer ces tâches dans la marge, au sein de la semaine.",
   "Schwebende Knöpfe „Schnell“ und „+ Aufgabe“ bleiben in der Browser-Ansicht innerhalb der App-Breite, wie die Menüleiste unten, und kleben nicht mehr am Fensterrand.": "Les boutons flottants « Rapide » et « + Tâche » restent dans la largeur de l’application dans la vue navigateur, comme la barre de menu du bas, au lieu de coller au bord de la fenêtre.",
@@ -5597,8 +5606,10 @@ function Setup({ onDone, onCancel, defaultName, existingIds, account, guest, onA
 
 /* Öffnet sich ein Formular oder eine Unterseite, wird sie von oben gezeigt (nicht an der Stelle, wo vorher geklickt wurde). */
 function useTop() { React.useEffect(() => { window.scrollTo({ top: 0 }); }, []); }
-function TaskForm({ members, householdId, onClose, rooms, initialRoom, task }) {
+function TaskForm({ members: membersIn, householdId, onClose, rooms, initialRoom, task }) {
   useTop();
+  /* Reihenfolge wie in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzter Zugriff, Kinder (bei gleicher Rolle bleibt die bisherige Reihenfolge). */
+  const members = React.useMemo(() => [...membersIn].sort((a, b) => memberRank(a) - memberRank(b)), [membersIn]);
   const [title, setTitle] = useState(task ? task.title : "");
   const [room, setRoom] = useState(task ? task.room : initialRoom || rooms[0] || "");
   const [interval, setInterval_] = useState(task ? task.interval : "weekly");
@@ -5612,7 +5623,7 @@ function TaskForm({ members, householdId, onClose, rooms, initialRoom, task }) {
   React.useEffect(() => {
     if (task) return;
     const o = ownersOfRoom(store.get(), householdId, room);
-    if (o) { setSel(o.filter((id) => members.some((m) => m.id === id))); setStart(o[0]); wasOwn.current = true; }
+    if (o) { const oo = members.filter((m) => o.includes(m.id)).map((m) => m.id); setSel(oo); setStart(oo[0]); wasOwn.current = true; }
     else if (wasOwn.current) { setSel(members.map((m) => m.id)); setStart(members[0].id); wasOwn.current = false; }
   }, [room]);
   const [wd, setWd] = useState(task && task.weekdays ? task.weekdays : []);
@@ -5641,7 +5652,7 @@ function TaskForm({ members, householdId, onClose, rooms, initialRoom, task }) {
   const [more, setMore] = useState(false);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const pOf = (m) => { const acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name }; };
-  const moreSummary = [desc.trim() && "Beschreibung", subs.some((x) => x.text.trim()) && "Teilaufgaben", useDur && mins > 0 && "Dauer", wd.length > 0 && wd.length < 7 && "Wochentage", useWc && wc && "Wochenputz", replOn && !replBlocked && "Ersetzt"].filter(Boolean);
+  const moreSummary = [subs.some((x) => x.text.trim()) && "Teilaufgaben", useDur && mins > 0 && "Dauer", wd.length > 0 && wd.length < 7 && "Wochentage", useWc && wc && "Wochenputz", replOn && !replBlocked && "Ersetzt"].filter(Boolean);
   const [cnt, setCnt] = useState(task && task.interval_count ? task.interval_count : 2);
   const [unit, setUnit] = useState(task && task.interval_unit ? task.interval_unit : "week");
   const toggle = (id) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -5666,8 +5677,9 @@ function TaskForm({ members, householdId, onClose, rooms, initialRoom, task }) {
       <label className="block text-sm">Aufgabe<input required autoFocus=${!task} className=${inp} value=${title} onChange=${(e) => setTitle(e.target.value)} placeholder="z. B. Boden wischen" /></label>
       <label className="block text-sm">Raum<select required className=${inp} value=${rooms.find((r) => r.toLowerCase() === room.toLowerCase()) || ""} onChange=${(e) => setRoom(e.target.value)}><option value="" disabled>${rooms.length ? "Raum wählen …" : "Noch kein Raum – zuerst unter „Mein Zuhause“ anlegen"}</option>${rooms.map((r) => html`<option key=${r} value=${r}>${D(r)}</option>`)}</select>
         </label>
+      <label className="block text-sm sm:col-span-2">Beschreibung <span className="text-stone-500 dark:text-stone-400">(optional)</span><textarea rows=${2} className=${inp} value=${desc} onChange=${(e) => setDesc(e.target.value)} placeholder="Was genau ist zu tun? z. B. Bettwäsche abziehen, Matratzenschoner wechseln, frisch beziehen …" /></label>
       ${html`<div className="min-w-0"><label className="block min-w-0 text-sm">Fällig am<input type="date" required className=${inp} value=${due} onChange=${(e) => setDue(e.target.value)} /></label>
-        ${!task && html`<div role="group" aria-label="Erste Fälligkeit" className="mt-1.5 flex flex-wrap gap-1.5">${[["Heute", 0], ["Morgen", 1], ["In 3 Tagen", 3], ["Nächste Woche", 7]].map(([l, n]) => { const v = inDays(n), on = due === v; return html`<button type="button" key=${l} aria-pressed=${on} onClick=${() => setDue(v)} className=${"min-h-[32px] rounded-full border px-2.5 py-1 text-xs font-medium " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${l}</button>`; })}</div>`}</div>`}
+        ${!task && html`<div role="group" aria-label="Erste Fälligkeit" className="mt-1.5 flex flex-wrap gap-1.5">${(() => { const dow = parse(today()).getDay() || 7, we = dow >= 6 ? 0 : 6 - dow; return [["Heute", 0], ["Morgen", 1], ...(we > 1 ? [["Dieses Wochenende", we]] : []), ...(we === 3 ? [] : [["In 3 Tagen", 3]]), ["Nächste Woche", 7]]; })().map(([l, n]) => { const v = inDays(n), on = due === v; return html`<button type="button" key=${l} aria-pressed=${on} onClick=${() => setDue(v)} className=${"min-h-[32px] rounded-full border px-2.5 py-1 text-xs font-medium " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${l}</button>`; })}</div>`}</div>`}
       <label className="block text-sm">Wiederholung<select className=${inp} value=${interval} onChange=${(e) => setInterval_(e.target.value)}>
         ${Object.entries(INTERVALS).map(([k, v]) => html`<option key=${k} value=${k}>${v.label}</option>`)}</select></label>
       ${interval === "custom" && html`<div className="flex items-center gap-2 text-sm sm:col-span-2">
@@ -5699,11 +5711,10 @@ function TaskForm({ members, householdId, onClose, rooms, initialRoom, task }) {
     <div className="rounded-xl border border-stone-200 dark:border-stone-700">
       <button type="button" aria-expanded=${more} onClick=${() => setMore(!more)} className="flex min-h-[52px] w-full items-center gap-3 px-3 py-2 text-left">
         <span className="text-xl" aria-hidden="true">⚙️</span>
-        <span className="min-w-0 flex-1"><span className="block text-sm font-medium">Mehr Optionen</span><span className="block truncate text-xs text-stone-500 dark:text-stone-400">${moreSummary.length ? moreSummary.map((x) => tr(x)).join(" · ") : tr("Beschreibung, Teilaufgaben, Dauer, Wochentage, Ersetzen …")}</span></span>
+        <span className="min-w-0 flex-1"><span className="block text-sm font-medium">Mehr Optionen</span><span className="block truncate text-xs text-stone-500 dark:text-stone-400">${moreSummary.length ? moreSummary.map((x) => tr(x)).join(" · ") : tr("Teilaufgaben, Dauer, Wochentage, Ersetzen …")}</span></span>
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0 text-stone-400 dark:text-stone-500" style=${{ transform: more ? "rotate(90deg)" : "none", transition: "transform .2s ease" }}><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </button>
       <div className=${more ? "space-y-3 border-t border-stone-200 p-3 dark:border-stone-700" : "hidden"}>
-    <label className="block text-sm">Beschreibung <span className="text-stone-500 dark:text-stone-400">(optional)</span><textarea rows=${3} className=${inp} value=${desc} onChange=${(e) => setDesc(e.target.value)} placeholder="Was genau ist zu tun? z. B. Bettwäsche abziehen, Matratzenschoner wechseln, frisch beziehen …" /></label>
     <div><div className="mb-1 text-sm">Teilaufgaben <span className="text-stone-500 dark:text-stone-400">(optional, zum Abhaken)</span></div>
       ${subs.length > 0 && html`<ul className="space-y-1.5">${subs.map((x, i) => html`<li key=${x.id} className="flex items-center gap-1">
         <input autoFocus=${x.id === focusId} maxLength="60" aria-label="Teilaufgabe" className=${inp} value=${x.text} onChange=${(e) => setSubText(x.id, e.target.value)} onKeyDown=${(e) => { if (e.key === "Enter") { e.preventDefault(); if (x.text.trim()) addSub(); } }} placeholder="z. B. Waschbecken" />
@@ -6914,7 +6925,7 @@ function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
 }
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.23";
+const APP_VERSION = "0.199.24";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -6932,6 +6943,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.24", "Neue Aufgabe: Die Personen stehen in der Reihenfolge der Mitgliederliste (Besitzer, Admin, Vollzugriff, Begrenzt, Kinder) und so wird auch die Reihum-Reihenfolge vorbelegt. Bei „Fällig am“ gibt es den Knopf „Dieses Wochenende“. Die Beschreibung steht jetzt direkt im Formular statt unter „Mehr Optionen“."],
   ["0.199.23", "Wochentage und Spielraum lassen sich jetzt auch bei Wochenputz-Aufgaben einstellen. Beim Wochenputz bleibt der Termin in derselben Woche (nächster gewählter Tag, sonst der letzte davor), und die Aufgabe erscheint bei „Heute ist Wochenputz“ nur an den gewählten Wochentagen. Die Wochenplanung darf Wochenputz-Aufgaben um den Spielraum innerhalb der Woche verschieben."],
   ["0.199.22", "Schwebende Knöpfe „Schnell“ und „+ Aufgabe“ bleiben in der Browser-Ansicht innerhalb der App-Breite, wie die Menüleiste unten, und kleben nicht mehr am Fensterrand."],
   ["0.199.21", "Raumansicht: Der Zurück-Knopf steht wieder wie überall in einer eigenen Zeile über dem Raumkopf."],
