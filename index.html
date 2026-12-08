@@ -15,6 +15,10 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0;min-heigh
 html{scroll-padding-top:env(safe-area-inset-top,0px);overflow-y:scroll;scrollbar-gutter:stable}
 /* Hosting im Gratis-Tarif blendet unten rechts eine Plakette ein (ca. 64 px hoch): Menü und feste Knöpfe rücken so weit nach oben */
 html.nl-badge .fixed[style^="bottom:"],html.nl-badge .fixed[style*=" bottom:"]{translate:0 calc(-1 * max(0px, 52px - env(safe-area-inset-bottom,0px)))}
+/* Knopfreihe der Aufgabenkarten (Überspringen | Start | Erledigt): Schrift, Innenabstand und Lücke wachsen mit der Bildschirmbreite, damit die drei Knöpfe in EINER Reihe bleiben (ab 320 px). */
+html .act-row{gap:4px}html .act-row>button{font-size:12px;padding-left:6px;padding-right:6px}
+@media (min-width:375px){html .act-row{gap:6px}html .act-row>button{font-size:13px;padding-left:8px;padding-right:8px}}
+@media (min-width:390px){html .act-row>button{font-size:14px}}
 html.nl-badge nav[aria-label="Hauptmenü"]{background-color:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;padding-bottom:max(52px,env(safe-area-inset-bottom,0px))!important}
 html.dark.nl-badge nav[aria-label="Hauptmenü"]{background-color:var(--bg)}
 html.nl-badge #root>div{padding-bottom:calc(9rem + 24px)}
@@ -301,6 +305,13 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys.": "New tasks: the description placeholder now reads “What needs to be done? (optional)”. New in “Edit household” (owner and admin): default for new tasks, “In turn” or “Together” (if unset: Together); existing tasks stay unchanged and can still be changed per task. “Skip” is a button again: on the left, plain outline, in one row with “Start” and “Done”, even on small phones.",
+  "Gemeinsam": "Together",
+  "Reihum": "In turn",
+  "Standard für neue Aufgaben: {v}": "Default for new tasks: {v}",
+  "Gilt für alle neuen Aufgaben im Haushalt und lässt sich pro Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.": "Applies to all new tasks in the household and can be changed per task. Existing tasks stay unchanged.",
+  "Neue Aufgaben: Zuständigkeit": "New tasks: responsibility",
+  "Was ist zu tun? (optional)": "What needs to be done? (optional)",
   "Kurz: Was ist zu tun?": "Short: what needs to be done?",
   "Aufgabenformular: „Neue Aufgabe“ und „Aufgabe bearbeiten“ öffnen sich als eigenes Fenster, ohne die Liste darunter; die Ansicht steht oben und der Cursor im Namensfeld. Das Beschreibungsfeld hat einen kurzen Beispieltext und wächst mit, statt innen zu scrollen. Auch Wochenputz-Aufgaben lassen sich als „ersetzt“ auswählen; sie bekommen danach ihren nächsten Termin am Wochenputz-Tag.": "Task form: “New task” and “Edit task” now open in their own window without the list underneath; the view starts at the top with the cursor in the name field. The description field has a short placeholder and grows with the text instead of scrolling inside. Weekly-clean tasks can now also be chosen as “replaced”; afterwards they get their next due date on the weekly-clean day.",
   "Teilaufgaben, Dauer, Wochentage, Ersetzen …": "Subtasks, duration, weekdays, replace …",
@@ -1373,6 +1384,13 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys.": "Tareas nuevas: el texto de ayuda de la descripción es ahora «¿Qué hay que hacer? (opcional)». Nuevo en «Editar hogar» (propietario y admin): valor predeterminado para tareas nuevas, «Por turnos» o «Juntos» (sin ajuste: Juntos); las tareas existentes no cambian y se pueden seguir cambiando por tarea. «Omitir» vuelve a ser un botón: a la izquierda, con borde simple, en una fila con «Inicio» y «Hecho», también en móviles pequeños.",
+  "Gemeinsam": "Juntos",
+  "Reihum": "Por turnos",
+  "Standard für neue Aufgaben: {v}": "Predeterminado para tareas nuevas: {v}",
+  "Gilt für alle neuen Aufgaben im Haushalt und lässt sich pro Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.": "Vale para todas las tareas nuevas del hogar y se puede cambiar por tarea. Las tareas existentes no cambian.",
+  "Neue Aufgaben: Zuständigkeit": "Tareas nuevas: responsabilidad",
+  "Was ist zu tun? (optional)": "¿Qué hay que hacer? (opcional)",
   "Kurz: Was ist zu tun?": "Breve: ¿qué hay que hacer?",
   "Aufgabenformular: „Neue Aufgabe“ und „Aufgabe bearbeiten“ öffnen sich als eigenes Fenster, ohne die Liste darunter; die Ansicht steht oben und der Cursor im Namensfeld. Das Beschreibungsfeld hat einen kurzen Beispieltext und wächst mit, statt innen zu scrollen. Auch Wochenputz-Aufgaben lassen sich als „ersetzt“ auswählen; sie bekommen danach ihren nächsten Termin am Wochenputz-Tag.": "Formulario de tarea: “Nueva tarea” y “Editar tarea” se abren en su propia ventana sin la lista debajo; la vista empieza arriba y el cursor está en el nombre. El campo de descripción tiene un texto de ejemplo corto y crece con el texto en lugar de desplazarse por dentro. Las tareas de limpieza semanal también pueden elegirse como “reemplazadas”; después reciben su próxima fecha en el día de limpieza semanal.",
   "Teilaufgaben, Dauer, Wochentage, Ersetzen …": "Subtareas, duración, días de la semana, reemplazar …",
@@ -2652,6 +2670,13 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys.": "Nouvelles tâches : le texte indicatif de la description devient « Que faut-il faire ? (facultatif) ». Nouveau dans « Modifier le foyer » (propriétaire et admin) : valeur par défaut des nouvelles tâches, « Chacun son tour » ou « Ensemble » (sans réglage : Ensemble) ; les tâches existantes restent inchangées et modifiables par tâche. « Passer » redevient un bouton : à gauche, simple contour, sur la même ligne que « Démarrer » et « Terminé », même sur petits téléphones.",
+  "Gemeinsam": "Ensemble",
+  "Reihum": "Chacun son tour",
+  "Standard für neue Aufgaben: {v}": "Par défaut pour les nouvelles tâches : {v}",
+  "Gilt für alle neuen Aufgaben im Haushalt und lässt sich pro Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.": "S’applique à toutes les nouvelles tâches du foyer et peut être modifié par tâche. Les tâches existantes restent inchangées.",
+  "Neue Aufgaben: Zuständigkeit": "Nouvelles tâches : responsabilité",
+  "Was ist zu tun? (optional)": "Que faut-il faire ? (facultatif)",
   "Kurz: Was ist zu tun?": "Court : que faut-il faire ?",
   "Aufgabenformular: „Neue Aufgabe“ und „Aufgabe bearbeiten“ öffnen sich als eigenes Fenster, ohne die Liste darunter; die Ansicht steht oben und der Cursor im Namensfeld. Das Beschreibungsfeld hat einen kurzen Beispieltext und wächst mit, statt innen zu scrollen. Auch Wochenputz-Aufgaben lassen sich als „ersetzt“ auswählen; sie bekommen danach ihren nächsten Termin am Wochenputz-Tag.": "Formulaire de tâche : « Nouvelle tâche » et « Modifier la tâche » s’ouvrent dans leur propre fenêtre, sans la liste en dessous ; la vue commence en haut avec le curseur dans le nom. Le champ de description a un court exemple et grandit avec le texte au lieu de défiler à l’intérieur. Les tâches de ménage hebdomadaire peuvent aussi être choisies comme « remplacées » ; elles reçoivent ensuite leur prochaine échéance le jour du ménage hebdomadaire.",
   "Teilaufgaben, Dauer, Wochentage, Ersetzen …": "Sous-tâches, durée, jours de la semaine, remplacer …",
@@ -4170,6 +4195,8 @@ const wcOn = (hid) => featOnId(hid, "weeklyclean");
 const isWc = (t) => !!(t.weekly_clean && wcOn(t.household_id));
 const monday = (day) => { const d = parse(day); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d; };
 const weekEnd = (day) => { const d = monday(day); d.setDate(d.getDate() + 6); return iso(d); };
+/* Haushalts-Standard für NEUE Aufgaben: features.defrot = "rot" (Reihum); ohne Wert oder „shared“ = Gemeinsam. Bestehende Aufgaben bleiben unverändert, pro Aufgabe änderbar. */
+const defRotOf = (hid) => { const h = store.get().households.find((x) => x.id === hid); return !!(h && h.features && h.features.defrot === "rot"); };
 const wcDayOf = (hid) => { const h = store.get().households.find((x) => x.id === hid), v = h && h.features && h.features.wcday; return v >= 1 && v <= 7 ? v : 6; };
 /* Wochenputz-Aufgaben zählen für die Kalenderwoche (Mo–So), in der sie erledigt werden: nächster Termin = üblicher Wochenputz-Tag
    n Wochen später (n = Intervall in Wochen). Wer mittwochs putzt, ist trotzdem in der Folgewoche am üblichen Tag wieder dran. */
@@ -5082,6 +5109,7 @@ function logPost(name, a, pre, r) {
         const fe = FEATURES.find((x) => x.key === k);
         if (fe) { const was = prev[k] === undefined ? fe.def : !!prev[k]; if (was !== !!a[1][k]) pushLog(a[0], { k: "feat", fk: k, on: !!a[1][k] }); }
         else if (k === "wcday" && prev.wcday !== undefined && prev.wcday !== a[1].wcday) pushLog(a[0], { k: "wcday", v: a[1].wcday });
+        else if (k === "defrot" && (prev.defrot || "shared") !== a[1].defrot) pushLog(a[0], { k: "defrot", v: a[1].defrot });
       });
       break;
     }
@@ -5125,6 +5153,7 @@ function logLine(e) {
     case "house.edit": return { icon: "🏠", title: tf("Haushalt geändert: „{n}“", { n }), detail: "" };
     case "feat": { const fe = FEATURES.find((x) => x.key === e.fk) || { name: e.fk, icon: "⚙️" }; return { icon: fe.icon, title: tf("Funktion „{f}“ {s}", { f: tr(fe.name), s: tr(e.on ? "eingeschaltet" : "ausgeschaltet") }), detail: "" }; }
     case "wcday": return { icon: "🧹", title: tf("Wochenputz-Tag geändert: {d}", { d: tr(DAYS[(e.v || 1) - 1] || "") }), detail: "" };
+    case "defrot": return { icon: e.v === "rot" ? "🔁" : "👥", title: tf("Standard für neue Aufgaben: {v}", { v: tr(e.v === "rot" ? "Reihum" : "Gemeinsam") }), detail: "" };
     case "vac.set": return { icon: "🌴", title: tr("Urlaubsmodus gesetzt"), detail: fmtDate(e.from) + " – " + fmtDate(e.to) };
     case "vac.end": return { icon: "🌴", title: tr("Urlaubsmodus beendet"), detail: "" };
     case "pin": return { icon: "🔒", title: tr("Kindermodus-PIN geändert"), detail: "" };
@@ -5634,7 +5663,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
   const [start, setStart] = useState(task ? task.rotation[task.current_index] : members[0].id);
   const [due, setDue] = useState(task ? task.due_date : today());
   const [cd, setCd] = useState(false);
-  const [rot, setRot] = useState(task ? task.rotate !== false : true);
+  const [rot, setRot] = useState(task ? task.rotate !== false : defRotOf(householdId));
   /* Neue Aufgabe in einem Eigenbereich: zuständig sind die Eigentümer (änderbar); beim Wechsel in einen Gemeinschaftsraum wieder alle. */
   const wasOwn = React.useRef(false);
   React.useEffect(() => {
@@ -5695,7 +5724,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
       <label className="block text-sm">Aufgabe<input ref=${titleRef} required autoFocus=${!task} className=${inp} value=${title} onChange=${(e) => setTitle(e.target.value)} placeholder="z. B. Boden wischen" /></label>
       <label className="block text-sm">Raum<select required className=${inp} value=${rooms.find((r) => r.toLowerCase() === room.toLowerCase()) || ""} onChange=${(e) => setRoom(e.target.value)}><option value="" disabled>${rooms.length ? "Raum wählen …" : "Noch kein Raum – zuerst unter „Mein Zuhause“ anlegen"}</option>${rooms.map((r) => html`<option key=${r} value=${r}>${D(r)}</option>`)}</select>
         </label>
-      <label className="block text-sm sm:col-span-2">Beschreibung <span className="text-stone-500 dark:text-stone-400">(optional)</span><textarea ref=${descRef} rows=${1} className=${inp + " resize-none overflow-hidden"} value=${desc} onChange=${(e) => setDesc(e.target.value)} placeholder="Kurz: Was ist zu tun?" /></label>
+      <label className="block text-sm sm:col-span-2">Beschreibung <span className="text-stone-500 dark:text-stone-400">(optional)</span><textarea ref=${descRef} rows=${1} className=${inp + " resize-none overflow-hidden"} value=${desc} onChange=${(e) => setDesc(e.target.value)} placeholder="Was ist zu tun? (optional)" /></label>
       ${html`<div className="min-w-0"><label className="block min-w-0 text-sm">Fällig am<input type="date" required className=${inp} value=${due} onChange=${(e) => setDue(e.target.value)} /></label>
         ${!task && html`<div role="group" aria-label="Erste Fälligkeit" className="mt-1.5 flex flex-wrap gap-1.5">${(() => { const dow = parse(today()).getDay() || 7, we = dow >= 6 ? 0 : 6 - dow; return [["Heute", 0], ["Morgen", 1], ...(we > 1 ? [["Dieses Wochenende", we]] : []), ...(we === 3 ? [] : [["In 3 Tagen", 3]]), ["Nächste Woche", 7]]; })().map(([l, n]) => { const v = inDays(n), on = due === v; return html`<button type="button" key=${l} aria-pressed=${on} onClick=${() => setDue(v)} className=${"min-h-[32px] rounded-full border px-2.5 py-1 text-xs font-medium " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${l}</button>`; })}</div>`}</div>`}
       <label className="block text-sm">Wiederholung<select className=${inp} value=${interval} onChange=${(e) => setInterval_(e.target.value)}>
@@ -5905,7 +5934,8 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
   </div>`;
   const openSubs = t.subtasks ? t.subtasks.filter((x) => !x.done).length : 0;
   const tryDone = () => { if (openSubs > 0) { setNudge((n) => n + 1); setHint(true); setTimeout(() => setHint(false), 4000); } else { api.completeTask(t.id, me); } };
-  const doneBtn = html`<${React.Fragment}><button type="button" aria-disabled=${openSubs > 0} title=${openSubs > 0 ? tr("Erst alle Teilaufgaben abhaken.") : undefined} className=${btn + (openSubs > 0 ? " !cursor-not-allowed opacity-50 hover:!bg-emerald-600" : "")} onClick=${tryDone}>✓ Erledigt</button>${hint && openSubs > 0 && html`<p role="status" className="w-full text-right text-xs font-medium text-red-600 dark:text-red-400">Erst alle Teilaufgaben abhaken.</p>`}<//>`;
+  const doneBtn = html`<${React.Fragment}><button type="button" aria-disabled=${openSubs > 0} title=${openSubs > 0 ? tr("Erst alle Teilaufgaben abhaken.") : undefined} className=${btn + " shrink-0" + (openSubs > 0 ? " !cursor-not-allowed opacity-50 hover:!bg-emerald-600" : "")} onClick=${tryDone}>✓ Erledigt</button><//>`;
+  const doneHint = hint && openSubs > 0 ? html`<p role="status" className="basis-full text-right text-xs font-medium text-red-600 dark:text-red-400">Erst alle Teilaufgaben abhaken.</p>` : null;
   
   const cur = curWho(t), next = t.rotation[(t.current_index + 1) % t.rotation.length];
   const d = diffDays(t.due_date, today());
@@ -5928,7 +5958,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
   const tmr = t.timer && !timerStale(t.timer) ? t.timer : null;
   const tOn = timingOn(t.household_id) && !t.quick && !t.done_at && !t.pending && !paused;
   const myActive = tOn && !tmr ? dnow.tasks.find((x) => x.timer && x.timer.by === me && !timerStale(x.timer)) : null;
-  /* Knopfreihe: „Überspringen“ als schlichter Link links, rechts „▶ Start“ und „✓ Erledigt“. Läuft eine Uhr, ersetzt ein Streifen die Reihe. */
+  /* Knopfreihe: links „Überspringen“ (neutraler Rahmenknopf), rechts „▶ Start“ und „✓ Erledigt“, immer in einer Reihe (auch bei 320 px). Läuft eine Uhr, ersetzt ein Streifen die Reihe. */
   const askBox = (rev) => {
     const no = html`<button key="n" className=${btn2} onClick=${() => setSkipAsk(false)}>Abbrechen</button>`, yes = html`<button key="y" className=${btn} onClick=${() => { setSkipAsk(false); api.skipTask(t.id, me); }}>Ja, überspringen</button>`;
     return html`<div className="w-full space-y-2 rounded-xl bg-emerald-50 p-3 text-sm dark:bg-emerald-900/30"><p>${tr("Bist du dir sicher, dass diese Aufgabe heute nicht erledigt werden muss?")}</p><div className="flex justify-end gap-2">${rev ? [yes, no] : [no, yes]}</div></div>`;
@@ -5937,7 +5967,8 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
     if (tOn && tmr) return tmr.by === me
       ? html`<button type="button" onClick=${() => timerFocus.set(t.id)} className="flex min-h-[44px] w-full items-center gap-2 rounded-xl bg-amber-100 px-3 py-2 text-left text-sm font-semibold text-amber-900 active:scale-[0.99] dark:bg-amber-900/40 dark:text-amber-100"><span aria-hidden="true">${tmr.paused_at ? "⏸" : "⏱"}</span><${TimerClock} tm=${tmr} /><span className="min-w-0 flex-1 truncate text-right font-medium">Zur Uhr</span><span aria-hidden="true">›</span></button>`
       : html`<span className="flex min-h-[44px] w-full flex-wrap items-center gap-2 rounded-xl bg-stone-100 px-3 py-2 text-sm dark:bg-stone-700/60"><span className="min-w-0 flex-1">${tf("⏱ Läuft bei {n}", { n: D(nameOf(tmr.by)) })} · <${TimerClock} tm=${tmr} /></span>${can(myRole, "tasks.other") && html`<button type="button" className=${btn2 + " !px-3 !py-1.5 text-sm"} onClick=${() => api.stopTimer(t.id)}>Uhr beenden</button>`}</span>`;
-    return html`<span className=${"inline-flex items-center " + lead}><button type="button" className="min-h-[44px] px-2 text-sm text-stone-500 hover:underline dark:text-stone-400" onClick=${() => setSkipAsk(true)}>Überspringen</button>${ppOn(t.household_id) && t.pp && !t.done_at ? html`<span className="px-1 text-xs text-stone-400 dark:text-stone-500">⏩ verschoben</span>` : null}</span>${tOn && !myActive ? html`<button type="button" className=${btn2} onClick=${() => { api.startTimer(t.id, me); timerFocus.set(t.id); }}>▶ Start</button>` : null}${myActive ? html`<button type="button" className=${btn2} onClick=${() => timerFocus.set(myActive.id)}>⏱ Zur Uhr</button>` : null}${doneBtn}`;
+    const row = "act-row grow flex min-w-0 flex-nowrap items-center", cp = " shrink-0";
+    return html`${ppOn(t.household_id) && t.pp && !t.done_at ? html`<span className="order-first basis-full text-right text-xs text-stone-500 dark:text-stone-400">⏩ verschoben</span>` : null}<div className=${row}><button type="button" className="mr-auto shrink-0 whitespace-nowrap rounded-xl border border-stone-300 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-300 dark:hover:bg-stone-700" onClick=${() => setSkipAsk(true)}>Überspringen</button>${tOn && !myActive ? html`<button type="button" className=${btn2 + cp} onClick=${() => { api.startTimer(t.id, me); timerFocus.set(t.id); }}>▶ Start</button>` : null}${myActive ? html`<button type="button" className=${btn2 + cp} onClick=${() => timerFocus.set(myActive.id)}>⏱ Zur Uhr</button>` : null}${doneBtn}</div>${doneHint}`;
   };
   const mTag = t.dur_auto && (t.measures || []).length >= 3 && timingOn(t.household_id) ? " (" + tf("gemessen, {n}×", { n: Math.min(10, t.measures.length) }) + ")" : "";
   const personArea = () => {
@@ -5976,7 +6007,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
         </span>`}
         ${paused || !canAct ? "" : t.done_at ? html`<button className=${btn2 + " ml-auto"} onClick=${() => api.reopenTask(t.id)}>↺ Wieder öffnen</button>` : skipAsk
           ? askBox(false)
-          : tOn ? html`<div className="flex w-full items-center justify-end gap-2">${acts("mr-auto")}</div>` : acts("ml-auto")}
+          : acts("")}
       </div>
     </li>`;
   }
@@ -6145,7 +6176,7 @@ async function addTemplateTasks(hid, roomName, tpl, pick, first, owners) {
   const dur = featOn(h, "duration"), sel = [...pick].sort((a, b) => a - b); let j = 0;
   for (let k = 0; k < sel.length; k++) {
     const [title, iv, min] = tpl.tasks[sel[k]], c = /^d(\d+)$/.exec(iv), freq = iv === "daily" || !!c;
-    await api.addTask({ household_id: hid, title: tr(title), room: roomName, ...(c ? { interval: "custom", interval_count: Number(c[1]), interval_unit: "day" } : { interval: iv, interval_count: null, interval_unit: null }), rotation: who, current_index: k % who.length, rotate: true, weekdays: [], replaces: [], subtasks: [], description: "", duration_sec: dur ? min * 60 : 0, due_date: inDays(first + (freq ? 0 : j++ % 7)) });
+    await api.addTask({ household_id: hid, title: tr(title), room: roomName, ...(c ? { interval: "custom", interval_count: Number(c[1]), interval_unit: "day" } : { interval: iv, interval_count: null, interval_unit: null }), rotation: who, current_index: k % who.length, rotate: defRotOf(hid), weekdays: [], replaces: [], subtasks: [], description: "", duration_sec: dur ? min * 60 : 0, due_date: inDays(first + (freq ? 0 : j++ % 7)) });
   }
 }
 
@@ -6943,7 +6974,7 @@ function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
 }
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.25";
+const APP_VERSION = "0.199.26";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -6961,6 +6992,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.26", "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys."],
   ["0.199.25", "Aufgabenformular: „Neue Aufgabe“ und „Aufgabe bearbeiten“ öffnen sich als eigenes Fenster, ohne die Liste darunter; die Ansicht steht oben und der Cursor im Namensfeld. Das Beschreibungsfeld hat einen kurzen Beispieltext und wächst mit, statt innen zu scrollen. Auch Wochenputz-Aufgaben lassen sich als „ersetzt“ auswählen; sie bekommen danach ihren nächsten Termin am Wochenputz-Tag."],
   ["0.199.24", "Neue Aufgabe: Die Personen stehen in der Reihenfolge der Mitgliederliste (Besitzer, Admin, Vollzugriff, Begrenzt, Kinder) und so wird auch die Reihum-Reihenfolge vorbelegt. Bei „Fällig am“ gibt es den Knopf „Dieses Wochenende“. Die Beschreibung steht jetzt direkt im Formular statt unter „Mehr Optionen“."],
   ["0.199.23", "Wochentage und Spielraum lassen sich jetzt auch bei Wochenputz-Aufgaben einstellen. Beim Wochenputz bleibt der Termin in derselben Woche (nächster gewählter Tag, sonst der letzte davor), und die Aufgabe erscheint bei „Heute ist Wochenputz“ nur an den gewählten Wochentagen. Die Wochenplanung darf Wochenputz-Aufgaben um den Spielraum innerhalb der Woche verschieben."],
@@ -7581,6 +7613,8 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack }) {
   const [profId, setProfId] = useState(null);
   const [pinEdit, setPinEdit] = useState(false);
   const [adding, setAdding] = useState(false);
+  const curDr = defRotOf(h.id) ? "rot" : "shared";
+  const [dr, setDr] = useState(curDr);
   const listPos = React.useRef(0);
   const openProf = (id) => { listPos.current = window.scrollY; setProfId(id); };
   const closeProf = () => { setProfId(null); const y = listPos.current; setTimeout(() => window.scrollTo({ top: y }), 30); };
@@ -7593,11 +7627,14 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack }) {
   const profM = profId && members.find((m) => m.id === profId);
   if (profM) return html`<${MemberProfilePage} key=${profM.id} h=${h} m=${profM} me=${memberId} mine=${myEff} onBack=${closeProf} />`;
   if (adding) return html`<${NewMemberPage} h=${h} mine=${myEff} onBack=${closeAdd} onCreated=${closeAdd} />`;
-  const dirty = n.trim() !== h.name || icon !== (h.icon || "🏠");
+  const isAdm = myEff === "owner" || myEff === "admin";
+  const baseDirty = n.trim() !== h.name || icon !== (h.icon || "🏠");
+  const dirty = baseDirty || (isAdm && dr !== curDr);
   const save = async (e) => {
     e.preventDefault();
     if (!n.trim() || !dirty) return;
-    await api.saveHousehold(h.id, { name: n.trim(), icon });
+    if (baseDirty) await api.saveHousehold(h.id, { name: n.trim(), icon });
+    if (isAdm && dr !== curDr) await api.setFeatures(h.id, { defrot: dr });
     setN(n.trim()); setSaved(true); setTimeout(() => setSaved(false), 1800);
   };
   return html`<section className="space-y-4">
@@ -7613,6 +7650,9 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack }) {
       <label className="block text-sm">Name<input required maxLength="30" className=${inp} value=${n} onChange=${(e) => setN(e.target.value)} /></label>
       <div><div className="mb-1 text-sm">Symbol</div>
         <div className="grid grid-cols-6 gap-1">${HOME_ICONS.map((i) => html`<button type="button" key=${i} onClick=${() => setIcon(i)} className=${"h-10 w-full !min-w-0 rounded-lg text-xl " + (i === icon ? "bg-emerald-100 ring-2 ring-emerald-500 dark:bg-emerald-900/40" : "hover:bg-stone-100 dark:hover:bg-stone-700")}>${i}</button>`)}</div></div>
+      ${isAdm && html`<div><div className="mb-1 text-sm">Neue Aufgaben: Zuständigkeit</div>
+        <div role="radiogroup" aria-label="Neue Aufgaben: Zuständigkeit" className="grid grid-cols-2 gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rot", "🔁 Reihum"], ["shared", "👥 Gemeinsam"]].map(([v, l]) => html`<button type="button" key=${v} role="radio" aria-checked=${dr === v} onClick=${() => setDr(v)} className=${"min-h-[40px] rounded-lg px-2 py-1.5 text-sm font-medium transition-colors " + (dr === v ? "bg-white shadow-sm dark:bg-stone-700" : "text-stone-600 dark:text-stone-400")}>${l}</button>`)}</div>
+        <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">Gilt für alle neuen Aufgaben im Haushalt und lässt sich pro Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.</p></div>`}
       <div className="flex items-center justify-end gap-2">${saved && html`<span className="mr-auto text-sm font-medium text-emerald-700 dark:text-emerald-400">✓ Gespeichert</span>`}<button type="button" className=${btn2} onClick=${onBack}>Abbrechen</button><button className=${btn}>Speichern</button></div>
     </form>`}
     <${MembersCard} h=${h} members=${members} me=${memberId} mine=${myEff} onProfile=${openProf} onAdd=${openAdd} />
