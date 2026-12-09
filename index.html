@@ -305,6 +305,42 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Einstellungen aufgeräumt: Alles besteht jetzt aus gleichen Kacheln (Symbol, Titel, aktueller Wert), erst die nächste Seite zeigt die Einstellung selbst. Drei Gruppen: „🏠 Haushalt“ (Haushalt, Mitglieder, Neue Aufgaben, Urlaubsmodus, Kindermodus, Funktionen als eine Kachel, Sicherung), „👤 Für mich“ (Konto, Themes, Sprache, Töne, Heute-Ansicht) und „ℹ️ App“. „Reihum/Gemeinsam“ ist jetzt die Kachel „Neue Aufgaben“. Der Kindermodus (PIN, Vorlesestimme) liegt eine Ebene höher. Neu: Der Besitzer kann einen Haushalt endgültig löschen (der Haushaltsname muss zur Bestätigung eingegeben werden). Alle anderen können den Austritt anfragen; Besitzer oder Admin sehen die Anfrage in der Mitgliederliste und bestätigen oder lehnen ab. Erst nach der Bestätigung wird die Person entfernt. Auf dem Server dürfen Admins jetzt Mitglieder verwalten und normale Mitglieder entfernen.": "Settings tidied up: everything is now made of identical tiles (icon, title, current value); only the next page shows the setting itself. Three groups: “🏠 Household” (household, members, new tasks, vacation mode, kid mode, features as one tile, backup), “👤 For me” (account, themes, language, sounds, today view) and “ℹ️ App”. “In turn/Together” is now the “New tasks” tile. Kid mode (PIN, reading voice) moved up one level. New: the owner can permanently delete a household (the household name must be typed to confirm). Everyone else can request to leave; the owner or an admin sees the request in the member list and confirms or declines it. The person is only removed after confirmation. On the server, admins may now manage members and remove regular members.",
+  "Nur der Besitzer darf den Haushalt löschen.": "Only the owner may delete the household.",
+  "Zur Bestätigung den Namen des Haushalts eingeben:": "To confirm, type the name of the household:",
+  "Als Besitzer kannst du den Haushalt nur löschen, nicht verlassen.": "As owner you can only delete the household, not leave it.",
+  "Löscht den Haushalt mit allen Räumen, Aufgaben, Mitgliedern, Einladungen und dem Verlauf, für alle Mitglieder. Das lässt sich nicht rückgängig machen. Tipp: Lege vorher unter „Sicherung“ eine Datei an.": "Deletes the household with all rooms, tasks, members, invitations and history, for all members. This cannot be undone. Tip: create a backup file under “Backup” first.",
+  "Haushalt löschen": "Delete household",
+  "⚠️ Haushalt löschen": "⚠️ Delete household",
+  "Austritt abgelehnt: {n}": "Exit declined: {n}",
+  "Austritt angefragt": "Exit requested",
+  "Austritt bestätigen": "Confirm exit",
+  "Ablehnen": "Decline",
+  "🚪 {n} möchte austreten.": "🚪 {n} wants to leave.",
+  "Anfrage zurückziehen": "Withdraw request",
+  "⏳ Austritt angefragt": "⏳ Exit requested",
+  "⏳ Austritt angefragt. Der Besitzer oder ein Admin muss ihn bestätigen.": "⏳ Exit requested. The owner or an admin has to confirm it.",
+  "Möchtest du den Austritt anfragen? Erst wenn der Besitzer oder ein Admin zustimmt, wirst du aus dem Haushalt entfernt.": "Do you want to request to leave? You are only removed from the household once the owner or an admin agrees.",
+  "Austritt anfragen": "Request to leave",
+  "🚪 Austritt anfragen": "🚪 Request to leave",
+  "Du kannst den Haushalt nicht einfach verlassen: Der Besitzer oder ein Admin muss deinen Austritt bestätigen, damit die Einrichtung nicht versehentlich verloren geht.": "You can’t simply leave the household: the owner or an admin has to confirm your exit so the setup isn’t lost by accident.",
+  "🚪 Austritt": "🚪 Leaving",
+  "Meine Haushalte": "My households",
+  "Gemeinsam: Die Aufgabe gehört allen eingetragenen Personen. Wer Zeit hat, erledigt sie.": "Together: the task belongs to everyone listed. Whoever has time does it.",
+  "Reihum: Die Aufgabe wandert nach jedem Erledigen zur nächsten Person.": "In turn: after each completion the task moves on to the next person.",
+  "Schalte Funktionen für den ganzen Haushalt ein oder aus. Tippe eine Funktion an, um sie zu ändern.": "Turn features on or off for the whole household. Tap a feature to change it.",
+  "🚪 Austrittsanfrage offen": "🚪 Exit request pending",
+  "{n} von {m} aktiv": "{n} of {m} on",
+  "Keine PIN": "No PIN",
+  "PIN gesetzt": "PIN set",
+  "Ohne Konto": "No account",
+  "Version {v}": "Version {v}",
+  "Über": "About",
+  "ℹ️ App": "ℹ️ App",
+  "👤 Für mich": "👤 For me",
+  "🏠 Haushalt": "🏠 Household",
+  "Haushalt": "Household",
+  "Neue Aufgaben": "New tasks",
   "Einstellungen → Über zeigt „© 2026 Patrick Preidel“. Der Standard für neue Aufgaben („Reihum“ oder „Gemeinsam“) steht jetzt direkt in den Allgemeinen Einstellungen (für Besitzer und Admin, gilt für den aktiven Haushalt) statt in „Haushalt bearbeiten“. „Neuer Haushalt“ öffnet als eigenes Fenster mit Zurück-Pfeil, ohne Logo und Slogan. Ein Tipp auf „Aufgaben“ zeigt immer „Heute“, wählt dich als Person, leert die Suche und stellt die Tagesleiste mittig auf heute.": "Settings → About shows “© 2026 Patrick Preidel”. The default for new tasks (“In turn” or “Together”) is now right in General settings (for owner and admin, applies to the active household) instead of “Edit household”. “New household” opens as its own window with a back arrow, without logo and slogan. Tapping “Tasks” always shows “Today”, selects you as the person, clears the search and centers the day strip on today.",
   "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys.": "New tasks: the description placeholder now reads “What needs to be done? (optional)”. New in “Edit household” (owner and admin): default for new tasks, “In turn” or “Together” (if unset: Together); existing tasks stay unchanged and can still be changed per task. “Skip” is a button again: on the left, plain outline, in one row with “Start” and “Done”, even on small phones.",
   "Gemeinsam": "Together",
@@ -1385,6 +1421,42 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Einstellungen aufgeräumt: Alles besteht jetzt aus gleichen Kacheln (Symbol, Titel, aktueller Wert), erst die nächste Seite zeigt die Einstellung selbst. Drei Gruppen: „🏠 Haushalt“ (Haushalt, Mitglieder, Neue Aufgaben, Urlaubsmodus, Kindermodus, Funktionen als eine Kachel, Sicherung), „👤 Für mich“ (Konto, Themes, Sprache, Töne, Heute-Ansicht) und „ℹ️ App“. „Reihum/Gemeinsam“ ist jetzt die Kachel „Neue Aufgaben“. Der Kindermodus (PIN, Vorlesestimme) liegt eine Ebene höher. Neu: Der Besitzer kann einen Haushalt endgültig löschen (der Haushaltsname muss zur Bestätigung eingegeben werden). Alle anderen können den Austritt anfragen; Besitzer oder Admin sehen die Anfrage in der Mitgliederliste und bestätigen oder lehnen ab. Erst nach der Bestätigung wird die Person entfernt. Auf dem Server dürfen Admins jetzt Mitglieder verwalten und normale Mitglieder entfernen.": "Ajustes ordenados: todo se compone ahora de fichas iguales (icono, título, valor actual); solo la página siguiente muestra el ajuste en sí. Tres grupos: «🏠 Hogar» (hogar, miembros, tareas nuevas, modo vacaciones, modo infantil, funciones como una sola ficha, copia de seguridad), «👤 Para mí» (cuenta, temas, idioma, sonidos, vista de hoy) y «ℹ️ App». «Por turnos/Juntos» es ahora la ficha «Tareas nuevas». El modo infantil (PIN, voz de lectura) sube un nivel. Novedad: el propietario puede eliminar un hogar de forma definitiva (hay que escribir el nombre del hogar para confirmar). Los demás pueden solicitar su salida; el propietario o un admin ve la solicitud en la lista de miembros y la confirma o rechaza. La persona solo se elimina tras la confirmación. En el servidor, los admins ahora pueden gestionar miembros y eliminar miembros normales.",
+  "Nur der Besitzer darf den Haushalt löschen.": "Solo el propietario puede eliminar el hogar.",
+  "Zur Bestätigung den Namen des Haushalts eingeben:": "Para confirmar, escribe el nombre del hogar:",
+  "Als Besitzer kannst du den Haushalt nur löschen, nicht verlassen.": "Como propietario solo puedes eliminar el hogar, no abandonarlo.",
+  "Löscht den Haushalt mit allen Räumen, Aufgaben, Mitgliedern, Einladungen und dem Verlauf, für alle Mitglieder. Das lässt sich nicht rückgängig machen. Tipp: Lege vorher unter „Sicherung“ eine Datei an.": "Elimina el hogar con todas las habitaciones, tareas, miembros, invitaciones y el historial, para todos los miembros. No se puede deshacer. Consejo: crea antes un archivo en «Copia de seguridad».",
+  "Haushalt löschen": "Eliminar hogar",
+  "⚠️ Haushalt löschen": "⚠️ Eliminar hogar",
+  "Austritt abgelehnt: {n}": "Salida rechazada: {n}",
+  "Austritt angefragt": "Salida solicitada",
+  "Austritt bestätigen": "Confirmar salida",
+  "Ablehnen": "Rechazar",
+  "🚪 {n} möchte austreten.": "🚪 {n} quiere salir.",
+  "Anfrage zurückziehen": "Retirar solicitud",
+  "⏳ Austritt angefragt": "⏳ Salida solicitada",
+  "⏳ Austritt angefragt. Der Besitzer oder ein Admin muss ihn bestätigen.": "⏳ Salida solicitada. El propietario o un admin debe confirmarla.",
+  "Möchtest du den Austritt anfragen? Erst wenn der Besitzer oder ein Admin zustimmt, wirst du aus dem Haushalt entfernt.": "¿Quieres solicitar la salida? Solo se te quitará del hogar cuando el propietario o un admin lo acepte.",
+  "Austritt anfragen": "Solicitar salida",
+  "🚪 Austritt anfragen": "🚪 Solicitar salida",
+  "Du kannst den Haushalt nicht einfach verlassen: Der Besitzer oder ein Admin muss deinen Austritt bestätigen, damit die Einrichtung nicht versehentlich verloren geht.": "No puedes abandonar el hogar sin más: el propietario o un admin debe confirmar tu salida para que la configuración no se pierda por accidente.",
+  "🚪 Austritt": "🚪 Salida",
+  "Meine Haushalte": "Mis hogares",
+  "Gemeinsam: Die Aufgabe gehört allen eingetragenen Personen. Wer Zeit hat, erledigt sie.": "Juntos: la tarea es de todas las personas indicadas. Quien tenga tiempo la hace.",
+  "Reihum: Die Aufgabe wandert nach jedem Erledigen zur nächsten Person.": "Por turnos: tras cada vez que se hace, la tarea pasa a la siguiente persona.",
+  "Schalte Funktionen für den ganzen Haushalt ein oder aus. Tippe eine Funktion an, um sie zu ändern.": "Activa o desactiva funciones para todo el hogar. Toca una función para cambiarla.",
+  "🚪 Austrittsanfrage offen": "🚪 Solicitud de salida pendiente",
+  "{n} von {m} aktiv": "{n} de {m} activas",
+  "Keine PIN": "Sin PIN",
+  "PIN gesetzt": "PIN establecido",
+  "Ohne Konto": "Sin cuenta",
+  "Version {v}": "Versión {v}",
+  "Über": "Acerca de",
+  "ℹ️ App": "ℹ️ App",
+  "👤 Für mich": "👤 Para mí",
+  "🏠 Haushalt": "🏠 Hogar",
+  "Haushalt": "Hogar",
+  "Neue Aufgaben": "Tareas nuevas",
   "Einstellungen → Über zeigt „© 2026 Patrick Preidel“. Der Standard für neue Aufgaben („Reihum“ oder „Gemeinsam“) steht jetzt direkt in den Allgemeinen Einstellungen (für Besitzer und Admin, gilt für den aktiven Haushalt) statt in „Haushalt bearbeiten“. „Neuer Haushalt“ öffnet als eigenes Fenster mit Zurück-Pfeil, ohne Logo und Slogan. Ein Tipp auf „Aufgaben“ zeigt immer „Heute“, wählt dich als Person, leert die Suche und stellt die Tagesleiste mittig auf heute.": "Ajustes → Acerca de muestra «© 2026 Patrick Preidel». El valor predeterminado para tareas nuevas («Por turnos» o «Juntos») está ahora directamente en Ajustes generales (para propietario y admin, vale para el hogar activo) en lugar de «Editar hogar». «Nuevo hogar» se abre como ventana propia con flecha atrás, sin logotipo ni lema. Al tocar «Tareas» siempre se muestra «Hoy», se elige a ti como persona, se vacía la búsqueda y la tira de días se centra en hoy.",
   "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys.": "Tareas nuevas: el texto de ayuda de la descripción es ahora «¿Qué hay que hacer? (opcional)». Nuevo en «Editar hogar» (propietario y admin): valor predeterminado para tareas nuevas, «Por turnos» o «Juntos» (sin ajuste: Juntos); las tareas existentes no cambian y se pueden seguir cambiando por tarea. «Omitir» vuelve a ser un botón: a la izquierda, con borde simple, en una fila con «Inicio» y «Hecho», también en móviles pequeños.",
   "Gemeinsam": "Juntos",
@@ -2672,6 +2744,42 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Einstellungen aufgeräumt: Alles besteht jetzt aus gleichen Kacheln (Symbol, Titel, aktueller Wert), erst die nächste Seite zeigt die Einstellung selbst. Drei Gruppen: „🏠 Haushalt“ (Haushalt, Mitglieder, Neue Aufgaben, Urlaubsmodus, Kindermodus, Funktionen als eine Kachel, Sicherung), „👤 Für mich“ (Konto, Themes, Sprache, Töne, Heute-Ansicht) und „ℹ️ App“. „Reihum/Gemeinsam“ ist jetzt die Kachel „Neue Aufgaben“. Der Kindermodus (PIN, Vorlesestimme) liegt eine Ebene höher. Neu: Der Besitzer kann einen Haushalt endgültig löschen (der Haushaltsname muss zur Bestätigung eingegeben werden). Alle anderen können den Austritt anfragen; Besitzer oder Admin sehen die Anfrage in der Mitgliederliste und bestätigen oder lehnen ab. Erst nach der Bestätigung wird die Person entfernt. Auf dem Server dürfen Admins jetzt Mitglieder verwalten und normale Mitglieder entfernen.": "Réglages remis en ordre : tout est désormais fait de tuiles identiques (icône, titre, valeur actuelle) ; seule la page suivante montre le réglage lui-même. Trois groupes : « 🏠 Foyer » (foyer, membres, nouvelles tâches, mode vacances, mode enfant, fonctions en une seule tuile, sauvegarde), « 👤 Pour moi » (compte, thèmes, langue, sons, vue Aujourd’hui) et « ℹ️ App ». « Chacun son tour/Ensemble » est maintenant la tuile « Nouvelles tâches ». Le mode enfant (code, voix de lecture) monte d’un niveau. Nouveau : le propriétaire peut supprimer définitivement un foyer (le nom du foyer doit être saisi pour confirmer). Tous les autres peuvent demander à partir ; le propriétaire ou un admin voit la demande dans la liste des membres et la confirme ou la refuse. La personne n’est retirée qu’après confirmation. Côté serveur, les admins peuvent désormais gérer les membres et retirer les membres ordinaires.",
+  "Nur der Besitzer darf den Haushalt löschen.": "Seul le propriétaire peut supprimer le foyer.",
+  "Zur Bestätigung den Namen des Haushalts eingeben:": "Pour confirmer, saisis le nom du foyer :",
+  "Als Besitzer kannst du den Haushalt nur löschen, nicht verlassen.": "En tant que propriétaire, tu ne peux que supprimer le foyer, pas le quitter.",
+  "Löscht den Haushalt mit allen Räumen, Aufgaben, Mitgliedern, Einladungen und dem Verlauf, für alle Mitglieder. Das lässt sich nicht rückgängig machen. Tipp: Lege vorher unter „Sicherung“ eine Datei an.": "Supprime le foyer avec toutes les pièces, tâches, membres, invitations et l’historique, pour tous les membres. Cette action est irréversible. Astuce : crée d’abord un fichier sous « Sauvegarde ».",
+  "Haushalt löschen": "Supprimer le foyer",
+  "⚠️ Haushalt löschen": "⚠️ Supprimer le foyer",
+  "Austritt abgelehnt: {n}": "Départ refusé : {n}",
+  "Austritt angefragt": "Départ demandé",
+  "Austritt bestätigen": "Confirmer le départ",
+  "Ablehnen": "Refuser",
+  "🚪 {n} möchte austreten.": "🚪 {n} souhaite partir.",
+  "Anfrage zurückziehen": "Retirer la demande",
+  "⏳ Austritt angefragt": "⏳ Départ demandé",
+  "⏳ Austritt angefragt. Der Besitzer oder ein Admin muss ihn bestätigen.": "⏳ Départ demandé. Le propriétaire ou un admin doit le confirmer.",
+  "Möchtest du den Austritt anfragen? Erst wenn der Besitzer oder ein Admin zustimmt, wirst du aus dem Haushalt entfernt.": "Veux-tu demander à partir ? Tu n’es retiré du foyer que lorsque le propriétaire ou un admin accepte.",
+  "Austritt anfragen": "Demander à partir",
+  "🚪 Austritt anfragen": "🚪 Demander à partir",
+  "Du kannst den Haushalt nicht einfach verlassen: Der Besitzer oder ein Admin muss deinen Austritt bestätigen, damit die Einrichtung nicht versehentlich verloren geht.": "Tu ne peux pas simplement quitter le foyer : le propriétaire ou un admin doit confirmer ton départ pour que la configuration ne soit pas perdue par erreur.",
+  "🚪 Austritt": "🚪 Départ",
+  "Meine Haushalte": "Mes foyers",
+  "Gemeinsam: Die Aufgabe gehört allen eingetragenen Personen. Wer Zeit hat, erledigt sie.": "Ensemble : la tâche appartient à toutes les personnes indiquées. Celui ou celle qui a le temps la fait.",
+  "Reihum: Die Aufgabe wandert nach jedem Erledigen zur nächsten Person.": "Chacun son tour : après chaque réalisation, la tâche passe à la personne suivante.",
+  "Schalte Funktionen für den ganzen Haushalt ein oder aus. Tippe eine Funktion an, um sie zu ändern.": "Active ou désactive des fonctions pour tout le foyer. Touche une fonction pour la modifier.",
+  "🚪 Austrittsanfrage offen": "🚪 Demande de départ en attente",
+  "{n} von {m} aktiv": "{n} sur {m} actives",
+  "Keine PIN": "Pas de code",
+  "PIN gesetzt": "Code défini",
+  "Ohne Konto": "Sans compte",
+  "Version {v}": "Version {v}",
+  "Über": "À propos",
+  "ℹ️ App": "ℹ️ App",
+  "👤 Für mich": "👤 Pour moi",
+  "🏠 Haushalt": "🏠 Foyer",
+  "Haushalt": "Foyer",
+  "Neue Aufgaben": "Nouvelles tâches",
   "Einstellungen → Über zeigt „© 2026 Patrick Preidel“. Der Standard für neue Aufgaben („Reihum“ oder „Gemeinsam“) steht jetzt direkt in den Allgemeinen Einstellungen (für Besitzer und Admin, gilt für den aktiven Haushalt) statt in „Haushalt bearbeiten“. „Neuer Haushalt“ öffnet als eigenes Fenster mit Zurück-Pfeil, ohne Logo und Slogan. Ein Tipp auf „Aufgaben“ zeigt immer „Heute“, wählt dich als Person, leert die Suche und stellt die Tagesleiste mittig auf heute.": "Réglages → À propos affiche « © 2026 Patrick Preidel ». La valeur par défaut des nouvelles tâches (« Chacun son tour » ou « Ensemble ») se trouve désormais directement dans les réglages généraux (pour propriétaire et admin, valable pour le foyer actif) au lieu de « Modifier le foyer ». « Nouveau foyer » s’ouvre dans sa propre fenêtre avec une flèche retour, sans logo ni slogan. Un appui sur « Tâches » affiche toujours « Aujourd’hui », vous choisit comme personne, vide la recherche et centre la bande des jours sur aujourd’hui.",
   "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys.": "Nouvelles tâches : le texte indicatif de la description devient « Que faut-il faire ? (facultatif) ». Nouveau dans « Modifier le foyer » (propriétaire et admin) : valeur par défaut des nouvelles tâches, « Chacun son tour » ou « Ensemble » (sans réglage : Ensemble) ; les tâches existantes restent inchangées et modifiables par tâche. « Passer » redevient un bouton : à gauche, simple contour, sur la même ligne que « Démarrer » et « Terminé », même sur petits téléphones.",
   "Gemeinsam": "Ensemble",
@@ -4755,6 +4863,29 @@ const api = {
   async setKidPin(hid, pin) {
     mutate((d) => { const h = d.households.find((x) => x.id === hid); if (h && /^\d{4}$/.test(pin)) h.kid_pin = pin; return d; });
   },
+  /* Haushalt endgültig löschen (nur Besitzer, Recht household.delete): entfernt lokal alles, was dazugehört. In der Cloud löscht zuerst der Server (siehe unten). */
+  async deleteHousehold(hid) {
+    mutate((d) => {
+      const tids = new Set(d.tasks.filter((t) => t.household_id === hid).map((t) => t.id));
+      d.households = d.households.filter((x) => x.id !== hid);
+      d.members = d.members.filter((x) => x.household_id !== hid);
+      d.rooms = (d.rooms || []).filter((x) => x.household_id !== hid);
+      d.tasks = d.tasks.filter((x) => x.household_id !== hid);
+      d.completions = d.completions.filter((c) => !tids.has(c.task_id));
+      d.log = (d.log || []).filter((e) => e.hid !== hid);
+      return d;
+    });
+  },
+  /* Austritt: Wer nicht Besitzer ist, kann den Austritt nur anfragen (leave_req am eigenen Mitglied). Entfernt wird erst, wenn Besitzer oder Admin bestätigen (removeMember). */
+  async requestLeave(hid, memberId) {
+    mutate((d) => { const m = d.members.find((x) => x.id === memberId && x.household_id === hid); if (m && m.role !== "owner" && !m.leave_req) m.leave_req = new Date().toISOString(); return d; });
+  },
+  async cancelLeave(hid, memberId) {
+    mutate((d) => { const m = d.members.find((x) => x.id === memberId && x.household_id === hid); if (m && m.leave_req) delete m.leave_req; return d; });
+  },
+  async declineLeave(hid, memberId) {
+    mutate((d) => { const m = d.members.find((x) => x.id === memberId && x.household_id === hid); if (m && m.leave_req) delete m.leave_req; return d; });
+  },
   async syncVacation(hid) {
     const h = db.households.find((x) => x.id === hid);
     if (!h || !h.vacation || h.vacation.to >= today()) return;
@@ -4997,7 +5128,10 @@ function permit(name, a) {
   const d = db, taskOf = (id) => d.tasks.find((x) => x.id === id);
   let hid = null, need = null, own = false;
   const t = ["updateTask", "deleteTask", "completeTask", "skipTask", "toggleSubtask", "reopenTask", "requestDone", "redoTask", "startTimer", "stopTimer", "pauseTimer", "resumeTimer"].includes(name) ? taskOf(a[0]) : null;
+  if (name === "requestLeave" || name === "cancelLeave") { const m0 = hidMap[a[0]]; return !!m0 && a[1] === m0; }
   switch (name) {
+    case "deleteHousehold": hid = a[0]; need = "household.delete"; break;
+    case "declineLeave": hid = a[0]; need = "members.remove"; break;
     case "addTask": hid = a[0] && a[0].household_id; need = "tasks.edit"; break;
     case "updateTask": case "deleteTask": hid = t && t.household_id; need = "tasks.edit"; break;
     case "addRoom": case "saveRoom": case "deleteRoom": hid = a[0]; need = "rooms.edit"; break;
@@ -5025,8 +5159,9 @@ function permit(name, a) {
   if ((name === "completeTask" || name === "skipTask" || name === "requestDone") && t && t.timer && !timerStale(t.timer) && t.timer.by !== a[1]) return false;
   const role = effRole(d, hid, mid);
   /* Besitzer und Admins schützen: den Besitzer kann niemand ändern oder entfernen, einen Admin nur der Besitzer. Admin ernennen nur der Besitzer. */
-  const tm0 = ["setRole", "setCanReview", "removeMember", "setMemberProfile", "renewInvite"].includes(name) ? d.members.find((x) => x.id === a[1] && x.household_id === hid) : null;
+  const tm0 = ["setRole", "setCanReview", "removeMember", "declineLeave", "setMemberProfile", "renewInvite"].includes(name) ? d.members.find((x) => x.id === a[1] && x.household_id === hid) : null;
   if (tm0 && tm0.id !== mid && (tm0.role === "owner" || (tm0.role === "admin" && role !== "owner"))) return false;
+  if (name === "removeMember" && tm0 && tm0.id === mid) return false; /* sich selbst entfernt niemand: Austritt wird angefragt und von anderen bestätigt */
   if (name === "setRole" && a[2] === "admin" && role !== "owner") return false;
   if (name === "addMember" && a[2] === "admin" && role !== "owner") a[2] = "full";
   if (can(role, need)) {
@@ -5078,7 +5213,7 @@ function logPre(name, a) {
     case "setFeatures": { const h = hh(a[0]); return { f: clone((h && h.features) || {}) }; }
     case "endVacation": case "setVacation": { const h = hh(a[0]); return { v: h && h.vacation ? clone(h.vacation) : null }; }
     case "setKidPin": { const h = hh(a[0]); return { p: h ? h.kid_pin : null }; }
-    case "removeMember": case "setRole": case "setCanReview": case "setMemberProfile": case "renewInvite": { const m = d.members.find((x) => x.id === a[1]); return m ? { m: clone(m) } : null; }
+    case "removeMember": case "declineLeave": case "setRole": case "setCanReview": case "setMemberProfile": case "renewInvite": { const m = d.members.find((x) => x.id === a[1]); return m ? { m: clone(m) } : null; }
     default: return null;
   }
 }
@@ -5121,6 +5256,8 @@ function logPost(name, a, pre, r) {
     case "setKidPin": { const h = d.households.find((x) => x.id === a[0]); if (h && pre && h.kid_pin !== pre.p) pushLog(a[0], { k: "pin" }); break; }
     case "addMember": pushLog(a[0], { k: "member.add", n: a[1], role: a[2], child: !!(a[4] && a[4].child) }); break;
     case "removeMember": if (pre && !d.members.some((x) => x.id === a[1])) pushLog(a[0], { k: "member.del", n: pre.m.name }); break;
+    case "requestLeave": pushLog(a[0], { k: "leave.req" }); break;
+    case "declineLeave": if (pre) pushLog(a[0], { k: "leave.no", n: pre.m.name }); break;
     case "renewInvite": { const m = d.members.find((x) => x.id === a[1]); if (pre && m && m.invite && (!pre.m.invite || pre.m.invite.code !== m.invite.code)) pushLog(a[0], { k: "member.invite", n: m.name }); break; }
     case "setRole": { const m = d.members.find((x) => x.id === a[1]); if (pre && m && m.role !== pre.m.role) pushLog(a[0], { k: "member.role", n: m.name, o: pre.m.role, role: m.role }); break; }
     case "restoreBackup": if (r) pushLog(a[0], { k: "backup.restore", t: r.tasks, r: r.rooms }); break;
@@ -5168,6 +5305,8 @@ function logLine(e) {
     case "member.review": return { icon: "✅", title: tf("Prüfen von Kinderaufgaben: {n}", { n }), detail: e.on ? tr("Darf Kinderaufgaben bestätigen") : tr("Darf Kinderaufgaben nicht bestätigen") };
     case "member.invite": return { icon: "🔗", title: tf("Einladungscode erneuert: {n}", { n }), detail: "" };
     case "member.del": return { icon: "🗑️", title: tf("Mitglied entfernt: {n}", { n }), detail: "" };
+    case "leave.req": return { icon: "🚪", title: tr("Austritt angefragt"), detail: "" };
+    case "leave.no": return { icon: "🚪", title: tf("Austritt abgelehnt: {n}", { n }), detail: "" };
     default: return { icon: "•", title: String(e.k), detail: "" };
   }
 }
@@ -5182,7 +5321,7 @@ function logLine(e) {
               Erledigt zwei Personen dieselbe Aufgabe, bleiben beide Verlaufseinträge, die Rotation rückt nur einmal weiter.
            Später mit Supabase: nur remote.push(entry) ersetzen (RPC oder Insert in eine Tabelle "ops"), plus Realtime-Abo für Änderungen anderer.
            Hier ist remote ein Simulator, der nur die verarbeiteten Eintrags-IDs merkt. */
-const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer"];
+const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
 const OUTBOX_KEY = "putzplan:outbox", SERVER_KEY = "putzplan:server";
 const sync = (() => {
   let box = [], forced = false, flushing = false, last = null, fails = 0, status = {}, cp = 0, cerr = false;
@@ -5471,6 +5610,17 @@ const cloud = (() => {
       }
     });
   }
+  /* Haushalt löschen: erst der Server (nur der Besitzer darf; Räume, Aufgaben, Mitglieder, Verlauf werden dort mitgelöscht), dann lokal – beides ohne Pause dazwischen, damit der Abgleich nichts neu hochlädt. */
+  function dropHousehold(hid, localDelete) {
+    return excl(async () => {
+      const r = await call("/rest/v1/households?id=eq." + enc(hid), { method: "DELETE", prefer: "return=representation" });
+      if (!r || !r.length) throw rejected();
+      const d = db;
+      for (const [coll] of CLOUD_COLLS) { const s = sh(coll); for (const o of d[coll] || []) { if (o && hidOf(coll, o, d) === hid) delete s[o.id]; } }
+      localDelete();
+      saveCache();
+    });
+  }
   const schedule = () => { clearTimeout(timer); timer = setTimeout(flush, 350); };
   cloudHook = { changed() { saveCache(); schedule(); } };
 
@@ -5540,7 +5690,7 @@ const cloud = (() => {
   return {
     subscribe: (f) => { subs.add(f); return () => subs.delete(f); }, get: () => st, retry() { st = { ...st, loadError: null }; emit(); clearTimeout(retryT); bootstrap(); },
     install(auth) { Object.assign(auth, { get: () => authState, subscribe: (f) => { authSubs.add(f); return () => authSubs.delete(f); }, ...A }); },
-    seed, rpc, pullNow: (full) => excl(() => pullOnce(!!full, false)), flushNow: flush, me,
+    seed, rpc, dropHousehold, pullNow: (full) => excl(() => pullOnce(!!full, false)), flushNow: flush, me,
     prefsChanged: () => prefsPushLater(1500), allowBulk: () => { bulkUntil = Date.now() + 120000; },
   };
 })();
@@ -5561,6 +5711,13 @@ if (CLOUD) {
     if (r && r.error) throw new Error(r.error);
     await cloud.pullNow(true);
     return { householdId: r.householdId, memberId: r.memberId };
+  };
+}
+if (CLOUD) {
+  const deleteLocal = api.deleteHousehold;
+  api.deleteHousehold = async function (hid) {
+    try { await cloud.dropHousehold(hid, () => deleteLocal.call(api, hid)); }
+    catch (e) { throw new Error(e.net ? "Keine Verbindung zum Server." : e.status === 403 ? "Nur der Besitzer darf den Haushalt löschen." : e.message); }
   };
 }
 SYNC_OPS.forEach((name) => {
@@ -6812,13 +6969,78 @@ function SoundPage({ onBack }) {
   </section>`;
 }
 
-function FeaturesSection({ data, activeId, onOpen }) {
-  const h = data.households.find((x) => x.id === activeId);
-  if (!h) return null;
-  const rowCls = "flex w-full items-center gap-3 rounded-xl border border-stone-200 px-3 py-2 text-left hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700";
-  return html`<div className=${card + " space-y-3"}>
-    <h3 className="text-lg font-semibold">Funktionen</h3>
-    ${FEATURES.map((x) => html`<button key=${x.key} className=${rowCls} onClick=${() => { onOpen("features:" + x.key); window.scrollTo({ top: 0 }); }}><span className="text-2xl">${x.icon}</span><span className="flex-1"><span className="block font-medium">${x.name}</span><span className="block text-sm text-stone-500 dark:text-stone-400">${featOn(h, x.key) ? "An" : "Aus"}</span></span><span className="text-stone-400">›</span></button>`)}
+const TILE = "flex w-full items-center gap-3 rounded-xl border border-stone-200 px-3 py-2 text-left hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700";
+/* Einheitliche Kachel für alle Einstellungen: Symbol, Titel, aktueller Wert. Antippen öffnet die Seite mit der eigentlichen Einstellung. */
+function Tile({ icon, title, value, onClick, warn }) {
+  return html`<button type="button" className=${TILE} onClick=${onClick}><span className="text-2xl">${icon}</span><span className="min-w-0 flex-1"><span className="block font-medium">${title}</span>${value !== undefined && value !== "" && html`<span className=${"block text-sm " + (warn ? "font-medium text-amber-700 dark:text-amber-300" : "text-stone-500 dark:text-stone-400")}>${value}</span>`}</span><span className="text-stone-400">›</span></button>`;
+}
+
+/* Funktionen: eine Kachel in den Einstellungen, hier die Liste der Schalter. */
+function FeaturesListPage({ h, onOpen, onBack }) {
+  useTop();
+  return html`<section className="space-y-4">
+    <div><${BackButton} onClick=${onBack} /></div>
+    <h2 className="text-2xl font-bold">⚙️ Funktionen</h2>
+    <p className="text-sm text-stone-500 dark:text-stone-400">Schalte Funktionen für den ganzen Haushalt ein oder aus. Tippe eine Funktion an, um sie zu ändern.</p>
+    <div className=${card + " space-y-3"}>
+      ${FEATURES.map((x) => html`<${Tile} key=${x.key} icon=${x.icon} title=${x.name} value=${featOn(h, x.key) ? "An" : "Aus"} onClick=${() => onOpen("features:" + x.key)} />`)}
+    </div>
+  </section>`;
+}
+
+/* Neue Aufgaben: Standard für die Zuständigkeit (Reihum oder Gemeinsam). */
+function DefRotPage({ h, onBack }) {
+  useTop();
+  const cur = h.features && h.features.defrot === "rot" ? "rot" : "shared";
+  return html`<section className="space-y-4">
+    <div><${BackButton} onClick=${onBack} /></div>
+    <h2 className="text-2xl font-bold">🔁 Neue Aufgaben</h2>
+    <div className=${card + " space-y-3"}>
+      <p className="text-sm text-stone-500 dark:text-stone-400">Gilt für alle neuen Aufgaben im Haushalt und lässt sich pro Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.</p>
+      <div role="radiogroup" aria-label="Neue Aufgaben: Zuständigkeit" className="grid grid-cols-2 gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rot", "🔁 Reihum"], ["shared", "👥 Gemeinsam"]].map(([v, l]) => html`<button type="button" key=${v} role="radio" aria-checked=${cur === v} onClick=${() => { if (cur !== v) api.setFeatures(h.id, { defrot: v }); }} className=${"min-h-[40px] rounded-lg px-2 py-1.5 text-sm font-medium " + (cur === v ? "bg-emerald-600 text-white" : "text-stone-600 dark:text-stone-300")}>${l}</button>`)}</div>
+      <p className="text-sm text-stone-500 dark:text-stone-400">${cur === "rot" ? "Reihum: Die Aufgabe wandert nach jedem Erledigen zur nächsten Person." : "Gemeinsam: Die Aufgabe gehört allen eingetragenen Personen. Wer Zeit hat, erledigt sie."}</p>
+    </div>
+  </section>`;
+}
+
+/* Konto: Ansicht mit Bearbeiten und Abmelden. */
+function AccountPage({ account, data, memberships, onSignOut, onLeave, onEdit, onBack }) {
+  useTop();
+  return html`<section className="space-y-4">
+    <div><${BackButton} onClick=${onBack} /></div>
+    <${AccountCard} account=${account} data=${data} memberships=${memberships} onSignOut=${onSignOut} onLeave=${onLeave} onEdit=${onEdit} />
+  </section>`;
+}
+
+/* Einstellungen: drei Gruppen mit gleichen Kacheln. */
+function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm }) {
+  const cur = LANGS.find((l) => l.code === LANG) || LANGS[0];
+  const ms = h ? data.members.filter((m) => m.household_id === h.id) : [];
+  const reqs = isAdm ? ms.filter((m) => m.leave_req && m.id !== me).length : 0;
+  const v = h && h.vacation;
+  const th = PPTheme.get();
+  const open = (p) => { onOpen(p); window.scrollTo({ top: 0 }); };
+  const grp = (title, kids) => html`<div className=${card + " space-y-3"}><h3 className="text-lg font-semibold">${title}</h3>${kids}</div>`;
+  return html`<div className="space-y-4">
+    ${h && grp("🏠 Haushalt", html`
+      <${Tile} icon=${h.icon || "🏠"} title="Haushalt" value=${D(h.name)} onClick=${() => open("hh")} />
+      <${Tile} icon="👥" title="Mitglieder" value=${ms.length + " " + cnt(ms.length, "Mitglied") + (reqs ? " · " + tr("🚪 Austrittsanfrage offen") : "")} warn=${reqs > 0} onClick=${() => open("members")} />
+      ${isAdm && html`<${Tile} icon="🔁" title="Neue Aufgaben" value=${defRotOf(h.id) ? "Reihum" : "Gemeinsam"} onClick=${() => open("defrot")} />`}
+      ${canSet && html`<${Tile} icon="🌴" title="Urlaubsmodus" value=${v ? fmtDate(v.from) + " – " + fmtDate(v.to) : "Aus"} onClick=${() => open("vacation")} />`}
+      ${canSet && html`<${Tile} icon="🧒" title="Kindermodus" value=${h.kid_pin ? "PIN gesetzt" : "Keine PIN"} onClick=${() => open("kid")} />`}
+      ${canSet && html`<${Tile} icon="⚙️" title="Funktionen" value=${tf("{n} von {m} aktiv", { n: FEATURES.filter((x) => featOn(h, x.key)).length, m: FEATURES.length })} onClick=${() => open("features")} />`}
+      ${canBackup && html`<${Tile} icon="💾" title="Sicherung" value="Räume und Aufgaben sichern und wiederherstellen" onClick=${() => open("backup")} />`}
+    `)}
+    ${grp("👤 Für mich", html`
+      <${Tile} icon="👤" title="Konto" value=${account ? D((account.name || "") + (account.email ? " · " + account.email : "")) : "Ohne Konto"} onClick=${() => open("account")} />
+      <${Tile} icon="🎨" title="Themes" value=${th.kind === "special" ? "✨ " + PPTheme.SPECIAL[th.special].n : tr((THEME_MODES.find((m) => m.k === th.mode) || {}).n) + " · " + tr((PPTheme.ACCENTS[th.accent] || {}).n)} onClick=${() => open("theme")} />
+      <${Tile} icon="🌐" title="Sprache" value=${cur.flag + " " + cur.name} onClick=${() => open("language")} />
+      <${Tile} icon="🔔" title="Töne" value=${soundOn() ? "An" : "Aus"} onClick=${() => open("sound")} />
+      <${Tile} icon="📏" title="Heute-Ansicht" value=${slimStore.get() ? "Schmal" : "Normal"} onClick=${() => open("today")} />
+    `)}
+    ${grp("ℹ️ App", html`
+      <${Tile} icon="✨" title="Über" value=${tf("Version {v}", { v: APP_VERSION })} onClick=${() => open("about")} />
+    `)}
   </div>`;
 }
 
@@ -6962,27 +7184,9 @@ function BackupPage({ h, data, onBack }) {
   </section>`;
 }
 
-function GeneralSettings({ data, activeId, onOpen, canSet, canBackup, isAdm }) {
-  const h = data.households.find((x) => x.id === activeId);
-  const v = h && h.vacation;
-  const cur = LANGS.find((l) => l.code === LANG) || LANGS[0];
-  const rowCls = "flex w-full items-center gap-3 rounded-xl border border-stone-200 px-3 py-2 text-left hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700";
-  const open = (p) => { onOpen(p); window.scrollTo({ top: 0 }); };
-  return html`<div className=${card + " space-y-3"}>
-    <h3 className="text-lg font-semibold">Allgemeine Einstellungen</h3>
-    ${h && isAdm && html`<div className="space-y-2 rounded-xl border border-stone-200 px-3 py-2 dark:border-stone-700"><div className="flex items-center gap-3"><span className="text-2xl">🔁</span><span className="flex-1"><span className="block font-medium">Neue Aufgaben: Zuständigkeit</span><span className="block text-sm text-stone-500 dark:text-stone-400">Gilt für alle neuen Aufgaben im Haushalt und lässt sich pro Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.</span></span></div>
-      <div role="radiogroup" aria-label="Neue Aufgaben: Zuständigkeit" className="grid grid-cols-2 gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rot", "🔁 Reihum"], ["shared", "👥 Gemeinsam"]].map(([v, l]) => html`<button type="button" key=${v} role="radio" aria-checked=${(defRotOf(h.id) ? "rot" : "shared") === v} onClick=${() => { if ((defRotOf(h.id) ? "rot" : "shared") !== v) api.setFeatures(h.id, { defrot: v }); }} className=${"min-h-[40px] rounded-lg px-2 py-1.5 text-sm font-medium transition-colors " + ((defRotOf(h.id) ? "rot" : "shared") === v ? "bg-white shadow-sm dark:bg-stone-700" : "text-stone-600 dark:text-stone-400")}>${l}</button>`)}</div></div>`}
-    ${h && canSet && html`<button className=${rowCls} onClick=${() => open("vacation")}><span className="text-2xl">🌴</span><span className="flex-1"><span className="block font-medium">Urlaubsmodus</span><span className="block text-sm text-stone-500 dark:text-stone-400">${v ? fmtDate(v.from) + " – " + fmtDate(v.to) : "Aus"}</span></span><span className="text-stone-400">›</span></button>`}
-    ${h && canBackup && html`<button className=${rowCls} onClick=${() => open("backup")}><span className="text-2xl">💾</span><span className="flex-1"><span className="block font-medium">Sicherung</span><span className="block text-sm text-stone-500 dark:text-stone-400">Räume und Aufgaben sichern und wiederherstellen</span></span><span className="text-stone-400">›</span></button>`}
-    <button className=${rowCls} onClick=${() => open("today")}><span className="text-2xl">📏</span><span className="flex-1"><span className="block font-medium">Heute-Ansicht</span><span className="block text-sm text-stone-500 dark:text-stone-400">${slimStore.get() ? "Schmal" : "Normal"}</span></span><span className="text-stone-400">›</span></button>
-    <button className=${rowCls} onClick=${() => open("sound")}><span className="text-2xl">🔔</span><span className="flex-1"><span className="block font-medium">Töne</span><span className="block text-sm text-stone-500 dark:text-stone-400">${soundOn() ? "An" : "Aus"}</span></span><span className="text-stone-400">›</span></button>
-    <button className=${rowCls} onClick=${() => open("theme")}><span className="text-2xl">🎨</span><span className="flex-1"><span className="block font-medium">Themes</span><span className="block text-sm text-stone-500 dark:text-stone-400">${PPTheme.get().kind === "special" ? "✨ " + PPTheme.SPECIAL[PPTheme.get().special].n : tr((THEME_MODES.find((m) => m.k === PPTheme.get().mode) || {}).n) + " · " + tr((PPTheme.ACCENTS[PPTheme.get().accent] || {}).n)}</span></span><span className="text-stone-400">›</span></button>
-    <button className=${rowCls} onClick=${() => open("language")}><span className="text-2xl">🌐</span><span className="flex-1"><span className="block font-medium">Sprache</span><span className="block text-sm text-stone-500 dark:text-stone-400">${cur.flag + " " + cur.name}</span></span><span className="text-stone-400">›</span></button>
-  </div>`;
-}
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.27";
+const APP_VERSION = "0.199.28";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7000,6 +7204,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.28", "Einstellungen aufgeräumt: Alles besteht jetzt aus gleichen Kacheln (Symbol, Titel, aktueller Wert), erst die nächste Seite zeigt die Einstellung selbst. Drei Gruppen: „🏠 Haushalt“ (Haushalt, Mitglieder, Neue Aufgaben, Urlaubsmodus, Kindermodus, Funktionen als eine Kachel, Sicherung), „👤 Für mich“ (Konto, Themes, Sprache, Töne, Heute-Ansicht) und „ℹ️ App“. „Reihum/Gemeinsam“ ist jetzt die Kachel „Neue Aufgaben“. Der Kindermodus (PIN, Vorlesestimme) liegt eine Ebene höher. Neu: Der Besitzer kann einen Haushalt endgültig löschen (der Haushaltsname muss zur Bestätigung eingegeben werden). Alle anderen können den Austritt anfragen; Besitzer oder Admin sehen die Anfrage in der Mitgliederliste und bestätigen oder lehnen ab. Erst nach der Bestätigung wird die Person entfernt. Auf dem Server dürfen Admins jetzt Mitglieder verwalten und normale Mitglieder entfernen."],
   ["0.199.27", "Einstellungen → Über zeigt „© 2026 Patrick Preidel“. Der Standard für neue Aufgaben („Reihum“ oder „Gemeinsam“) steht jetzt direkt in den Allgemeinen Einstellungen (für Besitzer und Admin, gilt für den aktiven Haushalt) statt in „Haushalt bearbeiten“. „Neuer Haushalt“ öffnet als eigenes Fenster mit Zurück-Pfeil, ohne Logo und Slogan. Ein Tipp auf „Aufgaben“ zeigt immer „Heute“, wählt dich als Person, leert die Suche und stellt die Tagesleiste mittig auf heute."],
   ["0.199.26", "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys."],
   ["0.199.25", "Aufgabenformular: „Neue Aufgabe“ und „Aufgabe bearbeiten“ öffnen sich als eigenes Fenster, ohne die Liste darunter; die Ansicht steht oben und der Cursor im Namensfeld. Das Beschreibungsfeld hat einen kurzen Beispieltext und wächst mit, statt innen zu scrollen. Auch Wochenputz-Aufgaben lassen sich als „ersetzt“ auswählen; sie bekommen danach ihren nächsten Termin am Wochenputz-Tag."],
@@ -7274,8 +7479,6 @@ function AboutView({ onBack }) {
 function SettingsView({ data, memberships, activeId, account, onSwitch, onAddHousehold, onSignOut, onLeave, debug, setDebug }) {
   const realMe0 = data.members.find((m) => m.id === (memberships.find((x) => x.householdId === activeId) || {}).memberId);
   const testOk = !!realMe0 && realMe0.role === "owner"; /* Testmodus nur für den Besitzer */
-  const [sel, setSel] = useState(null);
-  const [about, setAbout] = useState(false);
   const [page, setPage] = useState(null);
   const [wipe, setWipe] = useState(false);
   const resetAll = () => {
@@ -7288,46 +7491,24 @@ function SettingsView({ data, memberships, activeId, account, onSwitch, onAddHou
   const canSet = can(effRole(data, activeId, actorOf(activeId)), "settings.edit");
   const canBackup = can(effRole(data, activeId, actorOf(activeId)), "backup");
   const myR = effRole(data, activeId, actorOf(activeId)), isAdm = myR === "owner" || myR === "admin";
-  if (about) return html`<${AboutView} onBack=${() => setAbout(false)} />`;
-  if (page === "account" && account) return html`<${AccountEditPage} account=${account} data=${data} memberships=${memberships} onBack=${() => setPage(null)} />`;
+  const hAct = data.households.find((x) => x.id === activeId), meId = actorOf(activeId);
+  if (page === "about") return html`<${AboutView} onBack=${() => setPage(null)} />`;
+  if (page === "account" && account) return html`<${AccountPage} account=${account} data=${data} memberships=${memberships} onSignOut=${onSignOut} onLeave=${onLeave} onEdit=${() => { setPage("accountedit"); window.scrollTo({ top: 0 }); }} onBack=${() => setPage(null)} />`;
+  if (page === "account" && !account) return html`<${AccountPage} account=${account} data=${data} memberships=${memberships} onSignOut=${onSignOut} onLeave=${onLeave} onBack=${() => setPage(null)} />`;
+  if (page === "accountedit" && account) return html`<${AccountEditPage} account=${account} data=${data} memberships=${memberships} onBack=${() => setPage("account")} />`;
+  if (page === "defrot" && hAct && isAdm) return html`<${DefRotPage} h=${hAct} onBack=${() => setPage(null)} />`;
+  if (page === "features" && hAct && canSet) return html`<${FeaturesListPage} h=${hAct} onOpen=${(p) => { setPage(p); window.scrollTo({ top: 0 }); }} onBack=${() => setPage(null)} />`;
+  if ((page === "hh" || page === "members" || page === "kid") && hAct) return html`<${HouseholdSettings} key=${page} part=${page} data=${data} h=${hAct} memberId=${meId} isActive=${true} onSwitch=${onSwitch} homes=${list.map(({ hh }) => ({ id: hh.id, name: hh.name, icon: hh.icon }))} onAddHome=${onAddHousehold} onBack=${() => setPage(null)} />`;
   if (page === "vacation" && data.households.find((x) => x.id === activeId)) return html`<${VacationPage} h=${data.households.find((x) => x.id === activeId)} onBack=${() => setPage(null)} />`;
-  if (typeof page === "string" && page.startsWith("features:") && data.households.find((x) => x.id === activeId)) return html`<${FeaturesPage} key=${page} fkey=${page.slice(9)} h=${data.households.find((x) => x.id === activeId)} onBack=${() => setPage(null)} />`;
+  if (typeof page === "string" && page.startsWith("features:") && hAct) return html`<${FeaturesPage} key=${page} fkey=${page.slice(9)} h=${hAct} onBack=${() => setPage("features")} />`;
   if (page === "backup" && canBackup && data.households.find((x) => x.id === activeId)) return html`<${BackupPage} h=${data.households.find((x) => x.id === activeId)} data=${data} onBack=${() => setPage(null)} />`;
   if (page === "today") return html`<${TodayPage} onBack=${() => setPage(null)} />`;
   if (page === "sound") return html`<${SoundPage} onBack=${() => setPage(null)} />`;
   if (page === "theme") return html`<${ThemePage} onBack=${() => setPage(null)} />`;
   if (page === "language") return html`<${LanguagePage} account=${account} onBack=${() => setPage(null)} />`;
-  if (sel) {
-    const hh = data.households.find((x) => x.id === sel), mem = memberships.find((x) => x.householdId === sel);
-    if (hh && mem) return html`<${HouseholdSettings} key=${sel} data=${data} h=${hh} memberId=${actorOf(sel)} isActive=${sel === activeId} onSwitch=${onSwitch} onBack=${() => setSel(null)} />`;
-  }
   return html`<section className="space-y-4">
     <h2 className="text-2xl font-bold">Einstellungen</h2>
-    <${AccountCard} account=${account} data=${data} memberships=${memberships} onSignOut=${onSignOut} onLeave=${onLeave} onEdit=${() => { setPage("account"); window.scrollTo({ top: 0 }); }} />
-    
-    <div className=${card + " space-y-3"}>
-      <div className="flex items-center justify-between gap-2"><h3 className="text-lg font-semibold">Haushalte</h3><button aria-label="Neuen Haushalt anlegen" title="Neuer Haushalt" className=${btn + " text-xl font-semibold"} onClick=${onAddHousehold}>+</button></div>
-      <ul className="space-y-2">${list.map(({ m, hh }) => {
-        const mems = data.members.filter((x) => x.household_id === hh.id);
-        const mine = mems.find((x) => x.id === m.memberId) || {};
-        return html`<li key=${hh.id}><button className="flex w-full items-center gap-3 rounded-xl border border-stone-200 px-3 py-2 text-left hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700" onClick=${() => setSel(hh.id)}>
-          <span className="text-2xl">${hh.icon || "🏠"}</span>
-          <span className="flex-1"><span className="block font-medium">${D(hh.name)}${hh.id === activeId ? html`<span className="ml-2 rounded-full bg-emerald-100 px-2 text-xs text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">aktiv</span>` : ""}</span>
-            <span className="block text-sm text-stone-500 dark:text-stone-400">${roleLabel(mine.role)} · ${mems.length} ${cnt(mems.length, "Mitglied")}</span></span>
-          <span className="text-stone-400">›</span></button></li>`;
-      })}</ul>
-      
-      
-      
-      
-    </div>
-    
-    <${GeneralSettings} data=${data} activeId=${activeId} onOpen=${setPage} canSet=${canSet} canBackup=${canBackup} isAdm=${isAdm} />
-    ${canSet && html`<${FeaturesSection} data=${data} activeId=${activeId} onOpen=${setPage} />`}
-    <div className=${card + " space-y-3"}>
-      <h3 className="text-lg font-semibold">Support</h3>
-      <button className="flex w-full items-center justify-between gap-3 rounded-xl border border-stone-200 px-3 py-2 text-left hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700" onClick=${() => { setAbout(true); window.scrollTo({ top: 0 }); }}><span className="font-medium">✨ Über</span><span className="text-stone-400">›</span></button>
-    </div>
+    <${SettingsTiles} data=${data} h=${hAct} account=${account} me=${meId} onOpen=${setPage} canSet=${canSet} canBackup=${canBackup} isAdm=${isAdm} />
     <p className="text-center text-xs text-stone-500 dark:text-stone-400">${CLOUD ? tr("Deine Daten liegen in der gemeinsamen Datenbank. Deine persönlichen Einstellungen (Theme, Sprache, Töne, Ansichten) gehören zu deinem Profil und folgen dir auf jedes Gerät.") : tr("Vorschau-Version · Die Daten liegen vorerst nur in diesem Browser.")}</p>
     ${testOk && html`<hr className="border-stone-300 dark:border-stone-600" />`}
     ${testOk && html`<div className=${card + " space-y-3"}>
@@ -7578,6 +7759,7 @@ function MembersCard({ h, members, me, mine, onProfile, onAdd }) {
       const canInv = can(mine, "members.add") && m.role !== "owner" && !isChild(m) && !m.user_id && !m.joined && (isOwner || m.role === "limited");
       const canProf = m.id === me || (canProfile && m.role !== "owner" && (m.role !== "admin" || mine === "owner"));
       const expandable = canRemove || canRole || canProf || canInv;
+      const lr = !!m.leave_req && (isOwner || m.id === me), canLr = lr && isOwner && m.id !== me && m.role !== "owner" && (m.role !== "admin" || mine === "owner");
       const inner = html`<${Avatar} avatar=${acc.avatar || m.avatar} name=${m.name} size=${44} />
         <span className="min-w-0 flex-1"><span className="block truncate font-medium">${D(m.name)}${m.id === me ? html` <span className="text-sm font-normal text-stone-500 dark:text-stone-400">(Du)</span>` : ""}</span>
           <span className="mt-0.5 flex flex-wrap gap-1">
@@ -7589,6 +7771,7 @@ function MembersCard({ h, members, me, mine, onProfile, onAdd }) {
         ${expandable
           ? html`<button type="button" title="Mitglied verwalten" onClick=${() => onProfile(m.id)} className="flex w-full items-center gap-3 rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-left hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900/40 dark:hover:bg-stone-900">${inner}</button>`
           : html`<div className="flex items-center gap-3 rounded-xl border border-stone-200 px-3 py-2 dark:border-stone-700">${inner}</div>`}
+        ${lr && html`<div className="mt-1 flex flex-wrap items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-900/30 dark:text-amber-100"><span className="min-w-0 flex-1">${m.id === me ? tr("⏳ Austritt angefragt") : tf("🚪 {n} möchte austreten.", { n: D(m.name) })}</span>${canLr && html`<button type="button" className=${btn2} onClick=${() => api.declineLeave(h.id, m.id)}>Ablehnen</button><button type="button" className=${btnD} onClick=${() => api.removeMember(h.id, m.id)}>Austritt bestätigen</button>`}</div>`}
       </li>`;
     })}</ul>
     ${can(mine, "members.add") && html`<button type="button" className=${btn + " w-full"} onClick=${onAdd}>+ Mitglied hinzufügen</button>`}
@@ -7616,14 +7799,15 @@ function VoicePicker() {
   </div>`;
 }
 
-function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack }) {
+function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack, part, homes, onAddHome }) {
+  const pt = part || "hh";
   const [n, setN] = useState(h.name);
   const [icon, setIcon] = useState(h.icon || "🏠");
   const [saved, setSaved] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [profId, setProfId] = useState(null);
   const [pinEdit, setPinEdit] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [leaveAsk, setLeaveAsk] = useState(false), [delAsk, setDelAsk] = useState(false), [delName, setDelName] = useState(""), [busy, setBusy] = useState(false), [delErr, setDelErr] = useState("");
   const listPos = React.useRef(0);
   const openProf = (id) => { listPos.current = window.scrollY; setProfId(id); };
   const closeProf = () => { setProfId(null); const y = listPos.current; setTimeout(() => window.scrollTo({ top: y }), 30); };
@@ -7633,6 +7817,7 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack }) {
   const mine = members.find((m) => m.id === memberId) || {};
   const myEff = isChild(mine) ? "limited" : mine.role || "limited";
   const canSet = can(myEff, "settings.edit"), canAdd = can(myEff, "members.add");
+  const canDel = can(myEff, "household.delete"), canLeave = !canDel && !isChild(mine) && !!mine.id;
   const profM = profId && members.find((m) => m.id === profId);
   if (profM) return html`<${MemberProfilePage} key=${profM.id} h=${h} m=${profM} me=${memberId} mine=${myEff} onBack=${closeProf} />`;
   if (adding) return html`<${NewMemberPage} h=${h} mine=${myEff} onBack=${closeAdd} onCreated=${closeAdd} />`;
@@ -7643,13 +7828,30 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack }) {
     await api.saveHousehold(h.id, { name: n.trim(), icon });
     setN(n.trim()); setSaved(true); setTimeout(() => setSaved(false), 1800);
   };
+  const doDelete = async () => {
+    setBusy(true); setDelErr("");
+    try { await api.deleteHousehold(h.id); } catch (e) { setDelErr(e.message || "Fehler"); setBusy(false); }
+  };
+  if (pt === "members") return html`<section className="space-y-4">
+    <div><${BackButton} onClick=${onBack} /></div>
+    <${MembersCard} h=${h} members=${members} me=${memberId} mine=${myEff} onProfile=${openProf} onAdd=${openAdd} />
+  </section>`;
+  if (pt === "kid") return html`<section className="space-y-4">
+    <div><${BackButton} onClick=${onBack} /></div>
+    <h2 className="text-2xl font-bold">🧒 Kindermodus</h2>
+    ${canSet && html`<div className=${card + " space-y-3"}>
+      <p className="text-sm text-stone-500 dark:text-stone-400">${h.kid_pin ? "Die PIN ist gesetzt." : "Noch keine PIN festgelegt."} Mit der PIN verlassen Erwachsene den Kindermodus.</p>
+      <div className="flex justify-end"><button type="button" className=${btn2} onClick=${() => setPinEdit(true)}>${h.kid_pin ? "🔒 PIN ändern" : "🔒 PIN festlegen"}</button></div>
+      <${VoicePicker} />
+      ${pinEdit && html`<${PinSetup} h=${h} onDone=${() => setPinEdit(false)} onCancel=${() => setPinEdit(false)} />`}
+    </div>`}
+  </section>`;
   return html`<section className="space-y-4">
     <div><${BackButton} onClick=${onBack} /></div>
     <div>
       <h2 className="flex items-center gap-2 text-2xl font-bold"><span>${h.icon || "🏠"}</span><span className="min-w-0 truncate">${D(h.name)}</span>${isActive && html`<span className="shrink-0 rounded-full bg-emerald-100 px-2 text-xs font-medium text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">aktiv</span>`}</h2>
       <p className="text-sm text-stone-500 dark:text-stone-400">${roleLabel(mine.role)} · ${members.length} ${cnt(members.length, "Mitglied")}</p>
     </div>
-    ${!isActive && html`<button className=${btn + " w-full"} onClick=${() => onSwitch(h.id)}>Zu diesem Haushalt wechseln</button>`}
     ${!canSet && html`<p className="rounded-xl bg-stone-100 px-3 py-2 text-sm text-stone-600 dark:bg-stone-800 dark:text-stone-300">Einstellungen des Haushalts ändern nur Besitzer und Personen mit Vollzugriff.</p>`}
     ${canSet && html`<form onSubmit=${save} className=${card + " space-y-3"}>
       <h3 className="text-lg font-semibold">Allgemein</h3>
@@ -7658,13 +7860,29 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack }) {
         <div className="grid grid-cols-6 gap-1">${HOME_ICONS.map((i) => html`<button type="button" key=${i} onClick=${() => setIcon(i)} className=${"h-10 w-full !min-w-0 rounded-lg text-xl " + (i === icon ? "bg-emerald-100 ring-2 ring-emerald-500 dark:bg-emerald-900/40" : "hover:bg-stone-100 dark:hover:bg-stone-700")}>${i}</button>`)}</div></div>
       <div className="flex items-center justify-end gap-2">${saved && html`<span className="mr-auto text-sm font-medium text-emerald-700 dark:text-emerald-400">✓ Gespeichert</span>`}<button type="button" className=${btn2} onClick=${onBack}>Abbrechen</button><button className=${btn}>Speichern</button></div>
     </form>`}
-    <${MembersCard} h=${h} members=${members} me=${memberId} mine=${myEff} onProfile=${openProf} onAdd=${openAdd} />
-    ${canSet && html`<div className=${card + " space-y-3"}>
-      <h3 className="text-lg font-semibold">🧒 Kindermodus</h3>
-      <p className="text-sm text-stone-500 dark:text-stone-400">${h.kid_pin ? "Die PIN ist gesetzt." : "Noch keine PIN festgelegt."} Mit der PIN verlassen Erwachsene den Kindermodus.</p>
-      <div className="flex justify-end"><button type="button" className=${btn2} onClick=${() => setPinEdit(true)}>${h.kid_pin ? "🔒 PIN ändern" : "🔒 PIN festlegen"}</button></div>
-      <${VoicePicker} />
-      ${pinEdit && html`<${PinSetup} h=${h} onDone=${() => setPinEdit(false)} onCancel=${() => setPinEdit(false)} />`}
+    <div className=${card + " space-y-3"}>
+      <h3 className="text-lg font-semibold">Meine Haushalte</h3>
+      ${homes && homes.length > 1 && html`<ul className="space-y-2">${homes.map((x) => html`<li key=${x.id}><button type="button" disabled=${x.id === h.id} className=${"flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left " + (x.id === h.id ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20" : "border-stone-200 hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700")} onClick=${() => onSwitch(x.id)}><span className="text-2xl">${x.icon || "🏠"}</span><span className="min-w-0 flex-1 truncate font-medium">${D(x.name)}</span>${x.id === h.id ? html`<span className="shrink-0 rounded-full bg-emerald-100 px-2 text-xs font-medium text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">aktiv</span>` : html`<span className="text-stone-400">›</span>`}</button></li>`)}</ul>`}
+      <button type="button" className=${btn2 + " w-full"} onClick=${onAddHome}>+ Neuer Haushalt</button>
+    </div>
+    ${canLeave && html`<div className=${card + " space-y-3"}>
+      <h3 className="text-lg font-semibold">🚪 Austritt</h3>
+      ${mine.leave_req
+        ? html`<p className="text-sm">⏳ Austritt angefragt. Der Besitzer oder ein Admin muss ihn bestätigen.</p><button type="button" className=${btn2 + " w-full"} onClick=${() => api.cancelLeave(h.id, memberId)}>Anfrage zurückziehen</button>`
+        : leaveAsk
+          ? html`<p className="text-sm">Möchtest du den Austritt anfragen? Erst wenn der Besitzer oder ein Admin zustimmt, wirst du aus dem Haushalt entfernt.</p><div className="flex justify-end gap-2"><button type="button" className=${btn2} onClick=${() => setLeaveAsk(false)}>Abbrechen</button><button type="button" className=${btnD} onClick=${async () => { await api.requestLeave(h.id, memberId); setLeaveAsk(false); }}>Austritt anfragen</button></div>`
+          : html`<p className="text-sm text-stone-500 dark:text-stone-400">Du kannst den Haushalt nicht einfach verlassen: Der Besitzer oder ein Admin muss deinen Austritt bestätigen, damit die Einrichtung nicht versehentlich verloren geht.</p><button type="button" className=${btnD2 + " w-full"} onClick=${() => setLeaveAsk(true)}>🚪 Austritt anfragen</button>`}
+    </div>`}
+    ${canDel && html`<div className=${card + " space-y-3 !border-red-300 dark:!border-red-800"}>
+      <h3 className="text-lg font-semibold">⚠️ Haushalt löschen</h3>
+      <p className="text-sm text-stone-500 dark:text-stone-400">Löscht den Haushalt mit allen Räumen, Aufgaben, Mitgliedern, Einladungen und dem Verlauf, für alle Mitglieder. Das lässt sich nicht rückgängig machen. Tipp: Lege vorher unter „Sicherung“ eine Datei an.</p>
+      <p className="text-sm text-stone-500 dark:text-stone-400">Als Besitzer kannst du den Haushalt nur löschen, nicht verlassen.</p>
+      ${delAsk
+        ? html`<div className="space-y-2 rounded-xl bg-red-50 p-3 text-sm dark:bg-red-900/30"><p>Zur Bestätigung den Namen des Haushalts eingeben:</p><p className="font-semibold">${D(h.name)}</p>
+            <input aria-label="Name des Haushalts" autoComplete="off" className=${inp} value=${delName} onChange=${(e) => setDelName(e.target.value)} />
+            ${delErr && html`<p className="text-red-700 dark:text-red-300">${D(delErr)}</p>`}
+            <div className="flex justify-end gap-2"><button type="button" className=${btn2} disabled=${busy} onClick=${() => { setDelAsk(false); setDelName(""); setDelErr(""); }}>Abbrechen</button><button type="button" className=${btnD} disabled=${busy || delName.trim() !== h.name.trim()} onClick=${doDelete}>Endgültig löschen</button></div></div>`
+        : html`<button type="button" className=${btnD2 + " inline-flex w-full items-center justify-center gap-1.5"} onClick=${() => setDelAsk(true)}>${TrashIcon()}<span>Haushalt löschen</span></button>`}
     </div>`}
   </section>`;
 }
