@@ -305,6 +305,11 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Einstellungen: „Persönliche Einstellungen“ (vorher „Für mich“) stehen jetzt ganz oben, damit alle Mitglieder sie direkt sehen. In der Gruppe „🏠 Haushalt“ steht der aktive Haushalt im Titel; die Kachel „Haushalt“ heißt jetzt „Haushalte“ und zeigt, wie viele Haushalte du hast und welcher aktiv ist.": "Settings: “Personal settings” (formerly “For me”) now sit at the very top so every member sees them right away. The “🏠 Household” group shows the active household in its title; the “Household” tile is now “Households” and shows how many households you have and which one is active.",
+  "1 Haushalt": "1 household",
+  "{n} Haushalte · aktiv: {a}": "{n} households · active: {a}",
+  "🏠 Haushalt · {n}": "🏠 Household · {n}",
+  "👤 Persönliche Einstellungen": "👤 Personal settings",
   "Einstellungen aufgeräumt: Alles besteht jetzt aus gleichen Kacheln (Symbol, Titel, aktueller Wert), erst die nächste Seite zeigt die Einstellung selbst. Drei Gruppen: „🏠 Haushalt“ (Haushalt, Mitglieder, Neue Aufgaben, Urlaubsmodus, Kindermodus, Funktionen als eine Kachel, Sicherung), „👤 Für mich“ (Konto, Themes, Sprache, Töne, Heute-Ansicht) und „ℹ️ App“. „Reihum/Gemeinsam“ ist jetzt die Kachel „Neue Aufgaben“. Der Kindermodus (PIN, Vorlesestimme) liegt eine Ebene höher. Neu: Der Besitzer kann einen Haushalt endgültig löschen (der Haushaltsname muss zur Bestätigung eingegeben werden). Alle anderen können den Austritt anfragen; Besitzer oder Admin sehen die Anfrage in der Mitgliederliste und bestätigen oder lehnen ab. Erst nach der Bestätigung wird die Person entfernt. Auf dem Server dürfen Admins jetzt Mitglieder verwalten und normale Mitglieder entfernen.": "Settings tidied up: everything is now made of identical tiles (icon, title, current value); only the next page shows the setting itself. Three groups: “🏠 Household” (household, members, new tasks, vacation mode, kid mode, features as one tile, backup), “👤 For me” (account, themes, language, sounds, today view) and “ℹ️ App”. “In turn/Together” is now the “New tasks” tile. Kid mode (PIN, reading voice) moved up one level. New: the owner can permanently delete a household (the household name must be typed to confirm). Everyone else can request to leave; the owner or an admin sees the request in the member list and confirms or declines it. The person is only removed after confirmation. On the server, admins may now manage members and remove regular members.",
   "Nur der Besitzer darf den Haushalt löschen.": "Only the owner may delete the household.",
   "Zur Bestätigung den Namen des Haushalts eingeben:": "To confirm, type the name of the household:",
@@ -1421,6 +1426,11 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Einstellungen: „Persönliche Einstellungen“ (vorher „Für mich“) stehen jetzt ganz oben, damit alle Mitglieder sie direkt sehen. In der Gruppe „🏠 Haushalt“ steht der aktive Haushalt im Titel; die Kachel „Haushalt“ heißt jetzt „Haushalte“ und zeigt, wie viele Haushalte du hast und welcher aktiv ist.": "Ajustes: «Ajustes personales» (antes «Para mí») están ahora arriba del todo, para que todos los miembros los vean enseguida. El grupo «🏠 Hogar» muestra el hogar activo en el título; la ficha «Hogar» se llama ahora «Hogares» y muestra cuántos hogares tienes y cuál está activo.",
+  "1 Haushalt": "1 hogar",
+  "{n} Haushalte · aktiv: {a}": "{n} hogares · activo: {a}",
+  "🏠 Haushalt · {n}": "🏠 Hogar · {n}",
+  "👤 Persönliche Einstellungen": "👤 Ajustes personales",
   "Einstellungen aufgeräumt: Alles besteht jetzt aus gleichen Kacheln (Symbol, Titel, aktueller Wert), erst die nächste Seite zeigt die Einstellung selbst. Drei Gruppen: „🏠 Haushalt“ (Haushalt, Mitglieder, Neue Aufgaben, Urlaubsmodus, Kindermodus, Funktionen als eine Kachel, Sicherung), „👤 Für mich“ (Konto, Themes, Sprache, Töne, Heute-Ansicht) und „ℹ️ App“. „Reihum/Gemeinsam“ ist jetzt die Kachel „Neue Aufgaben“. Der Kindermodus (PIN, Vorlesestimme) liegt eine Ebene höher. Neu: Der Besitzer kann einen Haushalt endgültig löschen (der Haushaltsname muss zur Bestätigung eingegeben werden). Alle anderen können den Austritt anfragen; Besitzer oder Admin sehen die Anfrage in der Mitgliederliste und bestätigen oder lehnen ab. Erst nach der Bestätigung wird die Person entfernt. Auf dem Server dürfen Admins jetzt Mitglieder verwalten und normale Mitglieder entfernen.": "Ajustes ordenados: todo se compone ahora de fichas iguales (icono, título, valor actual); solo la página siguiente muestra el ajuste en sí. Tres grupos: «🏠 Hogar» (hogar, miembros, tareas nuevas, modo vacaciones, modo infantil, funciones como una sola ficha, copia de seguridad), «👤 Para mí» (cuenta, temas, idioma, sonidos, vista de hoy) y «ℹ️ App». «Por turnos/Juntos» es ahora la ficha «Tareas nuevas». El modo infantil (PIN, voz de lectura) sube un nivel. Novedad: el propietario puede eliminar un hogar de forma definitiva (hay que escribir el nombre del hogar para confirmar). Los demás pueden solicitar su salida; el propietario o un admin ve la solicitud en la lista de miembros y la confirma o rechaza. La persona solo se elimina tras la confirmación. En el servidor, los admins ahora pueden gestionar miembros y eliminar miembros normales.",
   "Nur der Besitzer darf den Haushalt löschen.": "Solo el propietario puede eliminar el hogar.",
   "Zur Bestätigung den Namen des Haushalts eingeben:": "Para confirmar, escribe el nombre del hogar:",
@@ -2744,6 +2754,11 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Einstellungen: „Persönliche Einstellungen“ (vorher „Für mich“) stehen jetzt ganz oben, damit alle Mitglieder sie direkt sehen. In der Gruppe „🏠 Haushalt“ steht der aktive Haushalt im Titel; die Kachel „Haushalt“ heißt jetzt „Haushalte“ und zeigt, wie viele Haushalte du hast und welcher aktiv ist.": "Réglages : les « Réglages personnels » (avant « Pour moi ») sont désormais tout en haut, pour que chaque membre les voie tout de suite. Le groupe « 🏠 Foyer » affiche le foyer actif dans son titre ; la tuile « Foyer » s’appelle maintenant « Foyers » et indique combien de foyers tu as et lequel est actif.",
+  "1 Haushalt": "1 foyer",
+  "{n} Haushalte · aktiv: {a}": "{n} foyers · actif : {a}",
+  "🏠 Haushalt · {n}": "🏠 Foyer · {n}",
+  "👤 Persönliche Einstellungen": "👤 Réglages personnels",
   "Einstellungen aufgeräumt: Alles besteht jetzt aus gleichen Kacheln (Symbol, Titel, aktueller Wert), erst die nächste Seite zeigt die Einstellung selbst. Drei Gruppen: „🏠 Haushalt“ (Haushalt, Mitglieder, Neue Aufgaben, Urlaubsmodus, Kindermodus, Funktionen als eine Kachel, Sicherung), „👤 Für mich“ (Konto, Themes, Sprache, Töne, Heute-Ansicht) und „ℹ️ App“. „Reihum/Gemeinsam“ ist jetzt die Kachel „Neue Aufgaben“. Der Kindermodus (PIN, Vorlesestimme) liegt eine Ebene höher. Neu: Der Besitzer kann einen Haushalt endgültig löschen (der Haushaltsname muss zur Bestätigung eingegeben werden). Alle anderen können den Austritt anfragen; Besitzer oder Admin sehen die Anfrage in der Mitgliederliste und bestätigen oder lehnen ab. Erst nach der Bestätigung wird die Person entfernt. Auf dem Server dürfen Admins jetzt Mitglieder verwalten und normale Mitglieder entfernen.": "Réglages remis en ordre : tout est désormais fait de tuiles identiques (icône, titre, valeur actuelle) ; seule la page suivante montre le réglage lui-même. Trois groupes : « 🏠 Foyer » (foyer, membres, nouvelles tâches, mode vacances, mode enfant, fonctions en une seule tuile, sauvegarde), « 👤 Pour moi » (compte, thèmes, langue, sons, vue Aujourd’hui) et « ℹ️ App ». « Chacun son tour/Ensemble » est maintenant la tuile « Nouvelles tâches ». Le mode enfant (code, voix de lecture) monte d’un niveau. Nouveau : le propriétaire peut supprimer définitivement un foyer (le nom du foyer doit être saisi pour confirmer). Tous les autres peuvent demander à partir ; le propriétaire ou un admin voit la demande dans la liste des membres et la confirme ou la refuse. La personne n’est retirée qu’après confirmation. Côté serveur, les admins peuvent désormais gérer les membres et retirer les membres ordinaires.",
   "Nur der Besitzer darf den Haushalt löschen.": "Seul le propriétaire peut supprimer le foyer.",
   "Zur Bestätigung den Namen des Haushalts eingeben:": "Pour confirmer, saisis le nom du foyer :",
@@ -7013,7 +7028,7 @@ function AccountPage({ account, data, memberships, onSignOut, onLeave, onEdit, o
 }
 
 /* Einstellungen: drei Gruppen mit gleichen Kacheln. */
-function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm }) {
+function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm, nHomes }) {
   const cur = LANGS.find((l) => l.code === LANG) || LANGS[0];
   const ms = h ? data.members.filter((m) => m.household_id === h.id) : [];
   const reqs = isAdm ? ms.filter((m) => m.leave_req && m.id !== me).length : 0;
@@ -7022,21 +7037,21 @@ function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm 
   const open = (p) => { onOpen(p); window.scrollTo({ top: 0 }); };
   const grp = (title, kids) => html`<div className=${card + " space-y-3"}><h3 className="text-lg font-semibold">${title}</h3>${kids}</div>`;
   return html`<div className="space-y-4">
-    ${h && grp("🏠 Haushalt", html`
-      <${Tile} icon=${h.icon || "🏠"} title="Haushalt" value=${D(h.name)} onClick=${() => open("hh")} />
+    ${grp("👤 Persönliche Einstellungen", html`
+      <${Tile} icon="👤" title="Konto" value=${account ? D((account.name || "") + (account.email ? " · " + account.email : "")) : "Ohne Konto"} onClick=${() => open("account")} />
+      <${Tile} icon="🎨" title="Themes" value=${th.kind === "special" ? "✨ " + PPTheme.SPECIAL[th.special].n : tr((THEME_MODES.find((m) => m.k === th.mode) || {}).n) + " · " + tr((PPTheme.ACCENTS[th.accent] || {}).n)} onClick=${() => open("theme")} />
+      <${Tile} icon="🌐" title="Sprache" value=${cur.flag + " " + cur.name} onClick=${() => open("language")} />
+      <${Tile} icon="🔔" title="Töne" value=${soundOn() ? "An" : "Aus"} onClick=${() => open("sound")} />
+      <${Tile} icon="📏" title="Heute-Ansicht" value=${slimStore.get() ? "Schmal" : "Normal"} onClick=${() => open("today")} />
+    `)}
+    ${h && grp(tf("🏠 Haushalt · {n}", { n: D(h.name) }), html`
+      <${Tile} icon=${h.icon || "🏠"} title="Haushalte" value=${nHomes > 1 ? tf("{n} Haushalte · aktiv: {a}", { n: nHomes, a: D(h.name) }) : tr("1 Haushalt")} onClick=${() => open("hh")} />
       <${Tile} icon="👥" title="Mitglieder" value=${ms.length + " " + cnt(ms.length, "Mitglied") + (reqs ? " · " + tr("🚪 Austrittsanfrage offen") : "")} warn=${reqs > 0} onClick=${() => open("members")} />
       ${isAdm && html`<${Tile} icon="🔁" title="Neue Aufgaben" value=${defRotOf(h.id) ? "Reihum" : "Gemeinsam"} onClick=${() => open("defrot")} />`}
       ${canSet && html`<${Tile} icon="🌴" title="Urlaubsmodus" value=${v ? fmtDate(v.from) + " – " + fmtDate(v.to) : "Aus"} onClick=${() => open("vacation")} />`}
       ${canSet && html`<${Tile} icon="🧒" title="Kindermodus" value=${h.kid_pin ? "PIN gesetzt" : "Keine PIN"} onClick=${() => open("kid")} />`}
       ${canSet && html`<${Tile} icon="⚙️" title="Funktionen" value=${tf("{n} von {m} aktiv", { n: FEATURES.filter((x) => featOn(h, x.key)).length, m: FEATURES.length })} onClick=${() => open("features")} />`}
       ${canBackup && html`<${Tile} icon="💾" title="Sicherung" value="Räume und Aufgaben sichern und wiederherstellen" onClick=${() => open("backup")} />`}
-    `)}
-    ${grp("👤 Für mich", html`
-      <${Tile} icon="👤" title="Konto" value=${account ? D((account.name || "") + (account.email ? " · " + account.email : "")) : "Ohne Konto"} onClick=${() => open("account")} />
-      <${Tile} icon="🎨" title="Themes" value=${th.kind === "special" ? "✨ " + PPTheme.SPECIAL[th.special].n : tr((THEME_MODES.find((m) => m.k === th.mode) || {}).n) + " · " + tr((PPTheme.ACCENTS[th.accent] || {}).n)} onClick=${() => open("theme")} />
-      <${Tile} icon="🌐" title="Sprache" value=${cur.flag + " " + cur.name} onClick=${() => open("language")} />
-      <${Tile} icon="🔔" title="Töne" value=${soundOn() ? "An" : "Aus"} onClick=${() => open("sound")} />
-      <${Tile} icon="📏" title="Heute-Ansicht" value=${slimStore.get() ? "Schmal" : "Normal"} onClick=${() => open("today")} />
     `)}
     ${grp("ℹ️ App", html`
       <${Tile} icon="✨" title="Über" value=${tf("Version {v}", { v: APP_VERSION })} onClick=${() => open("about")} />
@@ -7186,7 +7201,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.28";
+const APP_VERSION = "0.199.29";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7204,6 +7219,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.29", "Einstellungen: „Persönliche Einstellungen“ (vorher „Für mich“) stehen jetzt ganz oben, damit alle Mitglieder sie direkt sehen. In der Gruppe „🏠 Haushalt“ steht der aktive Haushalt im Titel; die Kachel „Haushalt“ heißt jetzt „Haushalte“ und zeigt, wie viele Haushalte du hast und welcher aktiv ist."],
   ["0.199.28", "Einstellungen aufgeräumt: Alles besteht jetzt aus gleichen Kacheln (Symbol, Titel, aktueller Wert), erst die nächste Seite zeigt die Einstellung selbst. Drei Gruppen: „🏠 Haushalt“ (Haushalt, Mitglieder, Neue Aufgaben, Urlaubsmodus, Kindermodus, Funktionen als eine Kachel, Sicherung), „👤 Für mich“ (Konto, Themes, Sprache, Töne, Heute-Ansicht) und „ℹ️ App“. „Reihum/Gemeinsam“ ist jetzt die Kachel „Neue Aufgaben“. Der Kindermodus (PIN, Vorlesestimme) liegt eine Ebene höher. Neu: Der Besitzer kann einen Haushalt endgültig löschen (der Haushaltsname muss zur Bestätigung eingegeben werden). Alle anderen können den Austritt anfragen; Besitzer oder Admin sehen die Anfrage in der Mitgliederliste und bestätigen oder lehnen ab. Erst nach der Bestätigung wird die Person entfernt. Auf dem Server dürfen Admins jetzt Mitglieder verwalten und normale Mitglieder entfernen."],
   ["0.199.27", "Einstellungen → Über zeigt „© 2026 Patrick Preidel“. Der Standard für neue Aufgaben („Reihum“ oder „Gemeinsam“) steht jetzt direkt in den Allgemeinen Einstellungen (für Besitzer und Admin, gilt für den aktiven Haushalt) statt in „Haushalt bearbeiten“. „Neuer Haushalt“ öffnet als eigenes Fenster mit Zurück-Pfeil, ohne Logo und Slogan. Ein Tipp auf „Aufgaben“ zeigt immer „Heute“, wählt dich als Person, leert die Suche und stellt die Tagesleiste mittig auf heute."],
   ["0.199.26", "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys."],
@@ -7508,7 +7524,7 @@ function SettingsView({ data, memberships, activeId, account, onSwitch, onAddHou
   if (page === "language") return html`<${LanguagePage} account=${account} onBack=${() => setPage(null)} />`;
   return html`<section className="space-y-4">
     <h2 className="text-2xl font-bold">Einstellungen</h2>
-    <${SettingsTiles} data=${data} h=${hAct} account=${account} me=${meId} onOpen=${setPage} canSet=${canSet} canBackup=${canBackup} isAdm=${isAdm} />
+    <${SettingsTiles} data=${data} h=${hAct} account=${account} me=${meId} onOpen=${setPage} canSet=${canSet} canBackup=${canBackup} isAdm=${isAdm} nHomes=${list.length} />
     <p className="text-center text-xs text-stone-500 dark:text-stone-400">${CLOUD ? tr("Deine Daten liegen in der gemeinsamen Datenbank. Deine persönlichen Einstellungen (Theme, Sprache, Töne, Ansichten) gehören zu deinem Profil und folgen dir auf jedes Gerät.") : tr("Vorschau-Version · Die Daten liegen vorerst nur in diesem Browser.")}</p>
     ${testOk && html`<hr className="border-stone-300 dark:border-stone-600" />`}
     ${testOk && html`<div className=${card + " space-y-3"}>
