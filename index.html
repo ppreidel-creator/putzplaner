@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Einstellungen → Über zeigt „© 2026 Patrick Preidel“. Der Standard für neue Aufgaben („Reihum“ oder „Gemeinsam“) steht jetzt direkt in den Allgemeinen Einstellungen (für Besitzer und Admin, gilt für den aktiven Haushalt) statt in „Haushalt bearbeiten“. „Neuer Haushalt“ öffnet als eigenes Fenster mit Zurück-Pfeil, ohne Logo und Slogan. Ein Tipp auf „Aufgaben“ zeigt immer „Heute“, wählt dich als Person, leert die Suche und stellt die Tagesleiste mittig auf heute.": "Settings → About shows “© 2026 Patrick Preidel”. The default for new tasks (“In turn” or “Together”) is now right in General settings (for owner and admin, applies to the active household) instead of “Edit household”. “New household” opens as its own window with a back arrow, without logo and slogan. Tapping “Tasks” always shows “Today”, selects you as the person, clears the search and centers the day strip on today.",
   "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys.": "New tasks: the description placeholder now reads “What needs to be done? (optional)”. New in “Edit household” (owner and admin): default for new tasks, “In turn” or “Together” (if unset: Together); existing tasks stay unchanged and can still be changed per task. “Skip” is a button again: on the left, plain outline, in one row with “Start” and “Done”, even on small phones.",
   "Gemeinsam": "Together",
   "Reihum": "In turn",
@@ -1384,6 +1385,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Einstellungen → Über zeigt „© 2026 Patrick Preidel“. Der Standard für neue Aufgaben („Reihum“ oder „Gemeinsam“) steht jetzt direkt in den Allgemeinen Einstellungen (für Besitzer und Admin, gilt für den aktiven Haushalt) statt in „Haushalt bearbeiten“. „Neuer Haushalt“ öffnet als eigenes Fenster mit Zurück-Pfeil, ohne Logo und Slogan. Ein Tipp auf „Aufgaben“ zeigt immer „Heute“, wählt dich als Person, leert die Suche und stellt die Tagesleiste mittig auf heute.": "Ajustes → Acerca de muestra «© 2026 Patrick Preidel». El valor predeterminado para tareas nuevas («Por turnos» o «Juntos») está ahora directamente en Ajustes generales (para propietario y admin, vale para el hogar activo) en lugar de «Editar hogar». «Nuevo hogar» se abre como ventana propia con flecha atrás, sin logotipo ni lema. Al tocar «Tareas» siempre se muestra «Hoy», se elige a ti como persona, se vacía la búsqueda y la tira de días se centra en hoy.",
   "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys.": "Tareas nuevas: el texto de ayuda de la descripción es ahora «¿Qué hay que hacer? (opcional)». Nuevo en «Editar hogar» (propietario y admin): valor predeterminado para tareas nuevas, «Por turnos» o «Juntos» (sin ajuste: Juntos); las tareas existentes no cambian y se pueden seguir cambiando por tarea. «Omitir» vuelve a ser un botón: a la izquierda, con borde simple, en una fila con «Inicio» y «Hecho», también en móviles pequeños.",
   "Gemeinsam": "Juntos",
   "Reihum": "Por turnos",
@@ -2670,6 +2672,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Einstellungen → Über zeigt „© 2026 Patrick Preidel“. Der Standard für neue Aufgaben („Reihum“ oder „Gemeinsam“) steht jetzt direkt in den Allgemeinen Einstellungen (für Besitzer und Admin, gilt für den aktiven Haushalt) statt in „Haushalt bearbeiten“. „Neuer Haushalt“ öffnet als eigenes Fenster mit Zurück-Pfeil, ohne Logo und Slogan. Ein Tipp auf „Aufgaben“ zeigt immer „Heute“, wählt dich als Person, leert die Suche und stellt die Tagesleiste mittig auf heute.": "Réglages → À propos affiche « © 2026 Patrick Preidel ». La valeur par défaut des nouvelles tâches (« Chacun son tour » ou « Ensemble ») se trouve désormais directement dans les réglages généraux (pour propriétaire et admin, valable pour le foyer actif) au lieu de « Modifier le foyer ». « Nouveau foyer » s’ouvre dans sa propre fenêtre avec une flèche retour, sans logo ni slogan. Un appui sur « Tâches » affiche toujours « Aujourd’hui », vous choisit comme personne, vide la recherche et centre la bande des jours sur aujourd’hui.",
   "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys.": "Nouvelles tâches : le texte indicatif de la description devient « Que faut-il faire ? (facultatif) ». Nouveau dans « Modifier le foyer » (propriétaire et admin) : valeur par défaut des nouvelles tâches, « Chacun son tour » ou « Ensemble » (sans réglage : Ensemble) ; les tâches existantes restent inchangées et modifiables par tâche. « Passer » redevient un bouton : à gauche, simple contour, sur la même ligne que « Démarrer » et « Terminé », même sur petits téléphones.",
   "Gemeinsam": "Ensemble",
   "Reihum": "Chacun son tour",
@@ -5620,9 +5623,12 @@ function Setup({ onDone, onCancel, defaultName, existingIds, account, guest, onA
     } catch (x) { setErr(x.message); }
   };
   const tab = (m, l) => html`<button type="button" onClick=${() => setMode(m)} className=${"flex-1 rounded-lg py-2 text-sm font-medium " + (mode === m ? "bg-emerald-600 text-white" : "text-stone-600 dark:text-stone-300")}>${l}</button>`;
-  return html`<div className="mx-auto flex min-h-screen max-w-md flex-col justify-center p-4">
-    <div className="mb-6 text-center"><div className="text-5xl">🧹</div><h1 className="mt-2 text-3xl font-bold">Putzplan</h1>
-      <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">Fair putzen im ganzen Haushalt – die Aufgaben wandern automatisch weiter.</p></div>
+  /* Ist man schon in einem Haushalt (onCancel gesetzt), erscheint „Neuer Haushalt“ als eigenes Fenster mit Zurück-Pfeil statt als Startseite mit Logo. */
+  const win = !!onCancel;
+  React.useEffect(() => { if (win) window.scrollTo({ top: 0 }); }, []);
+  return html`<div className=${win ? "mx-auto max-w-md space-y-4 p-4" : "mx-auto flex min-h-screen max-w-md flex-col justify-center p-4"}>
+    ${win ? html`<div><${BackButton} onClick=${onCancel} /></div><h2 className="text-2xl font-bold">Neuer Haushalt</h2>` : html`<div className="mb-6 text-center"><div className="text-5xl">🧹</div><h1 className="mt-2 text-3xl font-bold">Putzplan</h1>
+      <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">Fair putzen im ganzen Haushalt – die Aufgaben wandern automatisch weiter.</p></div>`}
     <form onSubmit=${submit} className=${card + " space-y-3"}>
       ${!guest && html`<div className="flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${tab("create", "Haushalt erstellen")}${tab("join", "Beitreten")}</div>`}
       ${guest && html`<h2 className="text-lg font-semibold">Einem Haushalt beitreten</h2>`}
@@ -5633,7 +5639,7 @@ function Setup({ onDone, onCancel, defaultName, existingIds, account, guest, onA
           <p className="text-xs text-stone-500 dark:text-stone-400">Den Code bekommst du von der Person, die dich eingeladen hat. Er gilt 7 Tage und nur einmal.</p>`}
       ${err && html`<p className="text-sm text-red-600 dark:text-red-400">${err}</p>`}
       <button className=${btn + " w-full"}>${mode === "create" ? "Haushalt erstellen" : "Haushalt beitreten"}</button>
-      ${onCancel && html`<button type="button" className=${btn2 + " w-full"} onClick=${onCancel}>Abbrechen</button>`}
+      
       ${guest && onAuth && html`<div className="space-y-2 pt-1 text-center"><p className="text-xs text-stone-500 dark:text-stone-400">Ohne Konto kannst du nur beitreten. Zum Erstellen eines Haushalts brauchst du ein Konto.</p><button type="button" className=${btn2 + " w-full"} onClick=${onAuth}>Konto erstellen oder anmelden</button></div>`}
     </form>
   </div>`;
@@ -6332,7 +6338,7 @@ function DayStrip({ data, h, me, members, day, setDay }) {
   const o = occ(data, h, 14), L = cap ? capLoad(data, h, 14).load : null, doneN = {};
   data.completions.forEach((c) => { if (c.skipped || c.replaced_by) return; const k = iso(new Date(c.completed_at)); if (k >= days[0] && k < t0) { const t = data.tasks.find((x) => x.id === c.task_id); if (t && t.household_id === h.id && taskSeen(data, t, me)) doneN[k] = (doneN[k] || 0) + 1; } });
   const box = React.useRef(null);
-  React.useEffect(() => { const c = box.current, el = c && c.querySelector("[aria-pressed=true]"); if (c && el) c.scrollLeft = el.offsetLeft - c.clientWidth / 2 + el.clientWidth / 2; }, [day]);
+  React.useEffect(() => { const mid = () => { const c = box.current, el = c && c.querySelector("[aria-pressed=true]"); if (c && el) c.scrollLeft = el.offsetLeft - c.clientWidth / 2 + el.clientWidth / 2; }; mid(); const id = requestAnimationFrame(mid); return () => cancelAnimationFrame(id); }, [day]);
   return html`<div ref=${box} className="no-sb -mx-4 overflow-x-auto px-4" style=${{ scrollbarWidth: "none" }} role="group" aria-label="Tag wählen"><div className="flex w-max gap-1.5">${days.map((dy) => {
     const past = dy < t0, on = dy === day, items = past ? [] : o.filter((x) => x.day === dy && taskSeen(data, x.t, me));
     const mins = items.reduce((a, x) => a + durS(x.t.duration_sec), 0) / 60;
@@ -6956,7 +6962,7 @@ function BackupPage({ h, data, onBack }) {
   </section>`;
 }
 
-function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
+function GeneralSettings({ data, activeId, onOpen, canSet, canBackup, isAdm }) {
   const h = data.households.find((x) => x.id === activeId);
   const v = h && h.vacation;
   const cur = LANGS.find((l) => l.code === LANG) || LANGS[0];
@@ -6964,6 +6970,8 @@ function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
   const open = (p) => { onOpen(p); window.scrollTo({ top: 0 }); };
   return html`<div className=${card + " space-y-3"}>
     <h3 className="text-lg font-semibold">Allgemeine Einstellungen</h3>
+    ${h && isAdm && html`<div className="space-y-2 rounded-xl border border-stone-200 px-3 py-2 dark:border-stone-700"><div className="flex items-center gap-3"><span className="text-2xl">🔁</span><span className="flex-1"><span className="block font-medium">Neue Aufgaben: Zuständigkeit</span><span className="block text-sm text-stone-500 dark:text-stone-400">Gilt für alle neuen Aufgaben im Haushalt und lässt sich pro Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.</span></span></div>
+      <div role="radiogroup" aria-label="Neue Aufgaben: Zuständigkeit" className="grid grid-cols-2 gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rot", "🔁 Reihum"], ["shared", "👥 Gemeinsam"]].map(([v, l]) => html`<button type="button" key=${v} role="radio" aria-checked=${(defRotOf(h.id) ? "rot" : "shared") === v} onClick=${() => { if ((defRotOf(h.id) ? "rot" : "shared") !== v) api.setFeatures(h.id, { defrot: v }); }} className=${"min-h-[40px] rounded-lg px-2 py-1.5 text-sm font-medium transition-colors " + ((defRotOf(h.id) ? "rot" : "shared") === v ? "bg-white shadow-sm dark:bg-stone-700" : "text-stone-600 dark:text-stone-400")}>${l}</button>`)}</div></div>`}
     ${h && canSet && html`<button className=${rowCls} onClick=${() => open("vacation")}><span className="text-2xl">🌴</span><span className="flex-1"><span className="block font-medium">Urlaubsmodus</span><span className="block text-sm text-stone-500 dark:text-stone-400">${v ? fmtDate(v.from) + " – " + fmtDate(v.to) : "Aus"}</span></span><span className="text-stone-400">›</span></button>`}
     ${h && canBackup && html`<button className=${rowCls} onClick=${() => open("backup")}><span className="text-2xl">💾</span><span className="flex-1"><span className="block font-medium">Sicherung</span><span className="block text-sm text-stone-500 dark:text-stone-400">Räume und Aufgaben sichern und wiederherstellen</span></span><span className="text-stone-400">›</span></button>`}
     <button className=${rowCls} onClick=${() => open("today")}><span className="text-2xl">📏</span><span className="flex-1"><span className="block font-medium">Heute-Ansicht</span><span className="block text-sm text-stone-500 dark:text-stone-400">${slimStore.get() ? "Schmal" : "Normal"}</span></span><span className="text-stone-400">›</span></button>
@@ -6974,7 +6982,7 @@ function GeneralSettings({ data, activeId, onOpen, canSet, canBackup }) {
 }
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.26";
+const APP_VERSION = "0.199.27";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -6992,6 +7000,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.27", "Einstellungen → Über zeigt „© 2026 Patrick Preidel“. Der Standard für neue Aufgaben („Reihum“ oder „Gemeinsam“) steht jetzt direkt in den Allgemeinen Einstellungen (für Besitzer und Admin, gilt für den aktiven Haushalt) statt in „Haushalt bearbeiten“. „Neuer Haushalt“ öffnet als eigenes Fenster mit Zurück-Pfeil, ohne Logo und Slogan. Ein Tipp auf „Aufgaben“ zeigt immer „Heute“, wählt dich als Person, leert die Suche und stellt die Tagesleiste mittig auf heute."],
   ["0.199.26", "Neue Aufgaben: Der Platzhalter der Beschreibung lautet „Was ist zu tun? (optional)“. Neu in „Haushalt bearbeiten“ (Besitzer und Admin): Standard für neue Aufgaben, „Reihum“ oder „Gemeinsam“ (ohne Einstellung: Gemeinsam); bestehende Aufgaben bleiben unverändert, pro Aufgabe weiter änderbar. „Überspringen“ ist wieder ein Knopf: links, schlicht umrandet, in einer Reihe mit „Start“ und „Erledigt“, auch auf kleinen Handys."],
   ["0.199.25", "Aufgabenformular: „Neue Aufgabe“ und „Aufgabe bearbeiten“ öffnen sich als eigenes Fenster, ohne die Liste darunter; die Ansicht steht oben und der Cursor im Namensfeld. Das Beschreibungsfeld hat einen kurzen Beispieltext und wächst mit, statt innen zu scrollen. Auch Wochenputz-Aufgaben lassen sich als „ersetzt“ auswählen; sie bekommen danach ihren nächsten Termin am Wochenputz-Tag."],
   ["0.199.24", "Neue Aufgabe: Die Personen stehen in der Reihenfolge der Mitgliederliste (Besitzer, Admin, Vollzugriff, Begrenzt, Kinder) und so wird auch die Reihum-Reihenfolge vorbelegt. Bei „Fällig am“ gibt es den Knopf „Dieses Wochenende“. Die Beschreibung steht jetzt direkt im Formular statt unter „Mehr Optionen“."],
@@ -7258,6 +7267,7 @@ function AboutView({ onBack }) {
     </div>
     ${copied && html`<p className="text-center text-sm text-emerald-700 dark:text-emerald-400">✓ Link kopiert</p>`}
     ${!STORE_LINKS[plat] && html`<p className="text-center text-xs text-stone-500 dark:text-stone-400">Store-Links folgen. Bis dahin wird der Link dieser Seite geteilt.</p>`}
+    <p className="pt-2 text-center text-xs text-stone-500 dark:text-stone-400">© 2026 Patrick Preidel</p>
   </section>`;
 }
 
@@ -7277,6 +7287,7 @@ function SettingsView({ data, memberships, activeId, account, onSwitch, onAddHou
   const actorOf = (hid) => (ACTOR.map && ACTOR.map[hid]) || (memberships.find((x) => x.householdId === hid) || {}).memberId;
   const canSet = can(effRole(data, activeId, actorOf(activeId)), "settings.edit");
   const canBackup = can(effRole(data, activeId, actorOf(activeId)), "backup");
+  const myR = effRole(data, activeId, actorOf(activeId)), isAdm = myR === "owner" || myR === "admin";
   if (about) return html`<${AboutView} onBack=${() => setAbout(false)} />`;
   if (page === "account" && account) return html`<${AccountEditPage} account=${account} data=${data} memberships=${memberships} onBack=${() => setPage(null)} />`;
   if (page === "vacation" && data.households.find((x) => x.id === activeId)) return html`<${VacationPage} h=${data.households.find((x) => x.id === activeId)} onBack=${() => setPage(null)} />`;
@@ -7311,7 +7322,7 @@ function SettingsView({ data, memberships, activeId, account, onSwitch, onAddHou
       
     </div>
     
-    <${GeneralSettings} data=${data} activeId=${activeId} onOpen=${setPage} canSet=${canSet} canBackup=${canBackup} />
+    <${GeneralSettings} data=${data} activeId=${activeId} onOpen=${setPage} canSet=${canSet} canBackup=${canBackup} isAdm=${isAdm} />
     ${canSet && html`<${FeaturesSection} data=${data} activeId=${activeId} onOpen=${setPage} />`}
     <div className=${card + " space-y-3"}>
       <h3 className="text-lg font-semibold">Support</h3>
@@ -7613,8 +7624,6 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack }) {
   const [profId, setProfId] = useState(null);
   const [pinEdit, setPinEdit] = useState(false);
   const [adding, setAdding] = useState(false);
-  const curDr = defRotOf(h.id) ? "rot" : "shared";
-  const [dr, setDr] = useState(curDr);
   const listPos = React.useRef(0);
   const openProf = (id) => { listPos.current = window.scrollY; setProfId(id); };
   const closeProf = () => { setProfId(null); const y = listPos.current; setTimeout(() => window.scrollTo({ top: y }), 30); };
@@ -7627,14 +7636,11 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack }) {
   const profM = profId && members.find((m) => m.id === profId);
   if (profM) return html`<${MemberProfilePage} key=${profM.id} h=${h} m=${profM} me=${memberId} mine=${myEff} onBack=${closeProf} />`;
   if (adding) return html`<${NewMemberPage} h=${h} mine=${myEff} onBack=${closeAdd} onCreated=${closeAdd} />`;
-  const isAdm = myEff === "owner" || myEff === "admin";
-  const baseDirty = n.trim() !== h.name || icon !== (h.icon || "🏠");
-  const dirty = baseDirty || (isAdm && dr !== curDr);
+  const dirty = n.trim() !== h.name || icon !== (h.icon || "🏠");
   const save = async (e) => {
     e.preventDefault();
     if (!n.trim() || !dirty) return;
-    if (baseDirty) await api.saveHousehold(h.id, { name: n.trim(), icon });
-    if (isAdm && dr !== curDr) await api.setFeatures(h.id, { defrot: dr });
+    await api.saveHousehold(h.id, { name: n.trim(), icon });
     setN(n.trim()); setSaved(true); setTimeout(() => setSaved(false), 1800);
   };
   return html`<section className="space-y-4">
@@ -7650,9 +7656,6 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack }) {
       <label className="block text-sm">Name<input required maxLength="30" className=${inp} value=${n} onChange=${(e) => setN(e.target.value)} /></label>
       <div><div className="mb-1 text-sm">Symbol</div>
         <div className="grid grid-cols-6 gap-1">${HOME_ICONS.map((i) => html`<button type="button" key=${i} onClick=${() => setIcon(i)} className=${"h-10 w-full !min-w-0 rounded-lg text-xl " + (i === icon ? "bg-emerald-100 ring-2 ring-emerald-500 dark:bg-emerald-900/40" : "hover:bg-stone-100 dark:hover:bg-stone-700")}>${i}</button>`)}</div></div>
-      ${isAdm && html`<div><div className="mb-1 text-sm">Neue Aufgaben: Zuständigkeit</div>
-        <div role="radiogroup" aria-label="Neue Aufgaben: Zuständigkeit" className="grid grid-cols-2 gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rot", "🔁 Reihum"], ["shared", "👥 Gemeinsam"]].map(([v, l]) => html`<button type="button" key=${v} role="radio" aria-checked=${dr === v} onClick=${() => setDr(v)} className=${"min-h-[40px] rounded-lg px-2 py-1.5 text-sm font-medium transition-colors " + (dr === v ? "bg-white shadow-sm dark:bg-stone-700" : "text-stone-600 dark:text-stone-400")}>${l}</button>`)}</div>
-        <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">Gilt für alle neuen Aufgaben im Haushalt und lässt sich pro Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.</p></div>`}
       <div className="flex items-center justify-end gap-2">${saved && html`<span className="mr-auto text-sm font-medium text-emerald-700 dark:text-emerald-400">✓ Gespeichert</span>`}<button type="button" className=${btn2} onClick=${onBack}>Abbrechen</button><button className=${btn}>Speichern</button></div>
     </form>`}
     <${MembersCard} h=${h} members=${members} me=${memberId} mine=${myEff} onProfile=${openProf} onAdd=${openAdd} />
@@ -8221,6 +8224,7 @@ function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account
   const [switching, setSwitching] = useState(false);
   const [homeKey, setHomeKey] = useState(0);
   const [settingsKey, setSettingsKey] = useState(0);
+  const [todayKey, setTodayKey] = useState(0);
   const [debug, setDebug] = useState(() => { try { return localStorage.getItem("putzplan:debug") === "on"; } catch (e) { return false; } });
   const setDbg = (v) => { setDebug(v); try { localStorage.setItem("putzplan:debug", v ? "on" : "off"); } catch (e) {} };
   const [, tick] = useState(0);
@@ -8257,7 +8261,7 @@ function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account
     <nav aria-label="Hauptmenü" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-stone-200 bg-white/95 backdrop-blur dark:border-stone-700 dark:bg-stone-900/95" style=${{ paddingBottom: "var(--nav-pad)" }}>
       <div className="mx-auto flex w-full max-w-2xl">
       <${NavTab} icon="🏠" active=${view === "home"} onClick=${() => { setView("home"); setHomeKey((k) => k + 1); edit.set(null); window.scrollTo({ top: 0 }); }}>Zuhause<//>
-      <${NavTab} icon="🧹" badge=${canReview(members.find((x) => x.id === session.memberId)) ? tasks.filter((t) => t.pending && !t.done_at).length : 0} active=${view === "today"} onClick=${() => { setView("today"); window.scrollTo({ top: 0 }); }}>Aufgaben<//>
+      <${NavTab} icon="🧹" badge=${canReview(members.find((x) => x.id === session.memberId)) ? tasks.filter((t) => t.pending && !t.done_at).length : 0} active=${view === "today"} onClick=${() => { setView("today"); setTodayKey((k) => k + 1); window.scrollTo({ top: 0 }); }}>Aufgaben<//>
       <${NavTab} icon="⚙️" active=${view === "settings"} onClick=${() => { setView("settings"); setSettingsKey((k) => k + 1); window.scrollTo({ top: 0 }); }}>Einstellungen<//>
       </div>
     </nav>
@@ -8266,7 +8270,7 @@ function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account
     ${editTask && can(myRole, "tasks.edit") && html`<${TaskForm} key=${editTask.id} task=${editTask} members=${members} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => edit.set(null)} />`}
     <div className=${editTask ? "hidden" : "space-y-4"}>
     ${vacOf(h.id) && isPaused(h.id) && html`<div className="rounded-2xl bg-sky-100 px-4 py-3 text-sm text-sky-900 dark:bg-sky-900/40 dark:text-sky-100">🌴 Urlaubsmodus bis ${fmtDate(vacOf(h.id).to)}. Alle Aufgaben sind pausiert.</div>`}
-    ${view === "home" ? html`<${ZuhauseView} key=${homeKey} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${session.memberId} onGo=${(v) => { setView(v); window.scrollTo({ top: 0 }); }} />` : view === "settings" ? html`<${SettingsView} key=${settingsKey} data=${data} memberships=${memberships} activeId=${h.id} onSwitch=${onSwitch} onAddHousehold=${onAddHousehold} account=${account} onSignOut=${onSignOut} onLeave=${onLeave} debug=${debug} setDebug=${setDbg} />` : view === "today" ? html`<${TodayView} data=${data} h=${h} tasks=${tasks} members=${members} nameOf=${nameOf} me=${session.memberId} />` : null}
+    ${view === "home" ? html`<${ZuhauseView} key=${homeKey} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${session.memberId} onGo=${(v) => { setView(v); window.scrollTo({ top: 0 }); }} />` : view === "settings" ? html`<${SettingsView} key=${settingsKey} data=${data} memberships=${memberships} activeId=${h.id} onSwitch=${onSwitch} onAddHousehold=${onAddHousehold} account=${account} onSignOut=${onSignOut} onLeave=${onLeave} debug=${debug} setDebug=${setDbg} />` : view === "today" ? html`<${TodayView} key=${todayKey} data=${data} h=${h} tasks=${tasks} members=${members} nameOf=${nameOf} me=${session.memberId} />` : null}
     </div>
   </div>`;
 }
