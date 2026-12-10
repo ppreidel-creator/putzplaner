@@ -305,6 +305,17 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Neu im Tab „Zuhause“: Karte „📊 Auslastung“. Tag wählen (wie im Aufgaben-Tab) und sehen, wie viele Minuten jede Person (auch Kinderprofile) an dem Tag hat – bei vergangenen Tagen das tatsächlich Erledigte, sonst der Plan. Mit Kapazität zeigt der Balken „25 / 30 Min“ und wird rot bei Überlast. Gemeinsam-Aufgaben stehen extra in einer eigenen Zeile und zählen bei niemandem mit. Person antippen zeigt ihre Aufgaben nach Raum, eine Aufgabe antippen öffnet sie zum Bearbeiten. Aufgaben ohne Dauer tragen ein gestricheltes „⏱ ?“ und stehen zusätzlich unter „⚠️ n Aufgaben ohne Dauer“ zum schnellen Eintragen.": "New in the “Home” tab: “📊 Workload” card. Pick a day (as in the Tasks tab) and see how many minutes each person (child profiles too) has that day – for past days what was actually done, otherwise the plan. With capacity set, the bar shows “25 / 30 min” and turns red when overloaded. Shared tasks have their own row and are not counted for anyone. Tap a person to see their tasks by room, tap a task to open it for editing. Tasks without a duration carry a dashed “⏱ ?” and are also listed under “⚠️ n tasks without duration” for quick entry.",
+  "heute": "today",
+  "Vorschau: hochgerechnet aus Wiederholung und Reihum-Zuteilung.": "Preview: projected from repetition and rotation.",
+  "⚠️ {n} Aufgaben ohne Dauer": "⚠️ {n} tasks without duration",
+  "⚠️ 1 Aufgabe ohne Dauer": "⚠️ 1 task without duration",
+  "🔒 Eigenbereich zählt bei den Minuten nicht mit.": "🔒 Own areas are not counted in the minutes.",
+  "Zählt bei keiner Person mit.": "Not counted for any person.",
+  "Keine Aufgaben an diesem Tag.": "No tasks on this day.",
+  "Dauer fehlt": "Duration missing",
+  "Minuten pro Person und Tag": "Minutes per person and day",
+  "Auslastung": "Workload",
   "Mitgliedsseite, „Aufgaben von …“: Die Aufgaben sind nach Räumen gruppiert (Räume und Aufgaben alphabetisch) und es gibt an jeder Aufgabe einen ✎-Knopf zum Bearbeiten (für Besitzer, Admin und Vollzugriff). Bis 6 Aufgaben stehen alle da, ab 7 sind zuerst 5 sichtbar und die übrigen lassen sich mit „Alle … anzeigen“ ausklappen (vorher: nur die ersten 8).": "Member page, “Tasks of …”: tasks are grouped by room (rooms and tasks in alphabetical order) and every task has a ✎ button to edit it (for owner, admin and full access). Up to 6 tasks are all shown; from 7 on, the first 5 are visible and the rest expand with “Show all …” (before: only the first 8).",
   "Alle {n} anzeigen ▾": "Show all {n} ▾",
   "Weniger anzeigen ▴": "Show less ▴",
@@ -1429,6 +1440,17 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Neu im Tab „Zuhause“: Karte „📊 Auslastung“. Tag wählen (wie im Aufgaben-Tab) und sehen, wie viele Minuten jede Person (auch Kinderprofile) an dem Tag hat – bei vergangenen Tagen das tatsächlich Erledigte, sonst der Plan. Mit Kapazität zeigt der Balken „25 / 30 Min“ und wird rot bei Überlast. Gemeinsam-Aufgaben stehen extra in einer eigenen Zeile und zählen bei niemandem mit. Person antippen zeigt ihre Aufgaben nach Raum, eine Aufgabe antippen öffnet sie zum Bearbeiten. Aufgaben ohne Dauer tragen ein gestricheltes „⏱ ?“ und stehen zusätzlich unter „⚠️ n Aufgaben ohne Dauer“ zum schnellen Eintragen.": "Novedad en la pestaña «Hogar»: tarjeta «📊 Carga». Elige un día (como en la pestaña de tareas) y ve cuántos minutos tiene cada persona (también los perfiles infantiles): en días pasados lo realmente hecho, si no el plan. Con capacidad, la barra muestra «25 / 30 min» y se pone roja si hay sobrecarga. Las tareas en común tienen su propia fila y no cuentan para nadie. Toca una persona para ver sus tareas por habitación, toca una tarea para editarla. Las tareas sin duración llevan un «⏱ ?» discontinuo y también aparecen en «⚠️ n tareas sin duración» para completarlas rápido.",
+  "heute": "hoy",
+  "Vorschau: hochgerechnet aus Wiederholung und Reihum-Zuteilung.": "Vista previa: calculada a partir de la repetición y el turno rotativo.",
+  "⚠️ {n} Aufgaben ohne Dauer": "⚠️ {n} tareas sin duración",
+  "⚠️ 1 Aufgabe ohne Dauer": "⚠️ 1 tarea sin duración",
+  "🔒 Eigenbereich zählt bei den Minuten nicht mit.": "🔒 Las áreas propias no cuentan en los minutos.",
+  "Zählt bei keiner Person mit.": "No cuenta para ninguna persona.",
+  "Keine Aufgaben an diesem Tag.": "No hay tareas este día.",
+  "Dauer fehlt": "Falta la duración",
+  "Minuten pro Person und Tag": "Minutos por persona y día",
+  "Auslastung": "Carga",
   "Mitgliedsseite, „Aufgaben von …“: Die Aufgaben sind nach Räumen gruppiert (Räume und Aufgaben alphabetisch) und es gibt an jeder Aufgabe einen ✎-Knopf zum Bearbeiten (für Besitzer, Admin und Vollzugriff). Bis 6 Aufgaben stehen alle da, ab 7 sind zuerst 5 sichtbar und die übrigen lassen sich mit „Alle … anzeigen“ ausklappen (vorher: nur die ersten 8).": "Página del miembro, «Tareas de …»: las tareas están agrupadas por habitación (habitaciones y tareas en orden alfabético) y cada tarea tiene un botón ✎ para editarla (para propietario, admin y acceso completo). Hasta 6 tareas se ven todas; a partir de 7 se ven las primeras 5 y el resto se despliega con «Mostrar las …» (antes: solo las primeras 8).",
   "Alle {n} anzeigen ▾": "Mostrar las {n} ▾",
   "Weniger anzeigen ▴": "Mostrar menos ▴",
@@ -2760,6 +2782,17 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Neu im Tab „Zuhause“: Karte „📊 Auslastung“. Tag wählen (wie im Aufgaben-Tab) und sehen, wie viele Minuten jede Person (auch Kinderprofile) an dem Tag hat – bei vergangenen Tagen das tatsächlich Erledigte, sonst der Plan. Mit Kapazität zeigt der Balken „25 / 30 Min“ und wird rot bei Überlast. Gemeinsam-Aufgaben stehen extra in einer eigenen Zeile und zählen bei niemandem mit. Person antippen zeigt ihre Aufgaben nach Raum, eine Aufgabe antippen öffnet sie zum Bearbeiten. Aufgaben ohne Dauer tragen ein gestricheltes „⏱ ?“ und stehen zusätzlich unter „⚠️ n Aufgaben ohne Dauer“ zum schnellen Eintragen.": "Nouveau dans l’onglet « Maison » : carte « 📊 Charge ». Choisis un jour (comme dans l’onglet Tâches) et vois combien de minutes chaque personne (profils enfants compris) a ce jour-là – pour les jours passés ce qui a été fait, sinon le plan. Avec une capacité, la barre affiche « 25 / 30 min » et devient rouge en cas de surcharge. Les tâches communes ont leur propre ligne et ne comptent pour personne. Touche une personne pour voir ses tâches par pièce, touche une tâche pour la modifier. Les tâches sans durée portent un « ⏱ ? » en pointillés et figurent aussi sous « ⚠️ n tâches sans durée » pour les renseigner vite.",
+  "heute": "aujourd’hui",
+  "Vorschau: hochgerechnet aus Wiederholung und Reihum-Zuteilung.": "Aperçu : estimé d’après la répétition et la rotation.",
+  "⚠️ {n} Aufgaben ohne Dauer": "⚠️ {n} tâches sans durée",
+  "⚠️ 1 Aufgabe ohne Dauer": "⚠️ 1 tâche sans durée",
+  "🔒 Eigenbereich zählt bei den Minuten nicht mit.": "🔒 Les espaces personnels ne comptent pas dans les minutes.",
+  "Zählt bei keiner Person mit.": "Ne compte pour personne.",
+  "Keine Aufgaben an diesem Tag.": "Aucune tâche ce jour-là.",
+  "Dauer fehlt": "Durée manquante",
+  "Minuten pro Person und Tag": "Minutes par personne et par jour",
+  "Auslastung": "Charge",
   "Mitgliedsseite, „Aufgaben von …“: Die Aufgaben sind nach Räumen gruppiert (Räume und Aufgaben alphabetisch) und es gibt an jeder Aufgabe einen ✎-Knopf zum Bearbeiten (für Besitzer, Admin und Vollzugriff). Bis 6 Aufgaben stehen alle da, ab 7 sind zuerst 5 sichtbar und die übrigen lassen sich mit „Alle … anzeigen“ ausklappen (vorher: nur die ersten 8).": "Page du membre, « Tâches de … » : les tâches sont regroupées par pièce (pièces et tâches par ordre alphabétique) et chaque tâche a un bouton ✎ pour la modifier (pour propriétaire, admin et accès complet). Jusqu’à 6 tâches, toutes sont affichées ; à partir de 7, les 5 premières sont visibles et le reste se déplie avec « Afficher les … » (avant : seulement les 8 premières).",
   "Alle {n} anzeigen ▾": "Afficher les {n} ▾",
   "Weniger anzeigen ▴": "Afficher moins ▴",
@@ -7210,7 +7243,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.30";
+const APP_VERSION = "0.199.31";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7228,6 +7261,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.31", "Neu im Tab „Zuhause“: Karte „📊 Auslastung“. Tag wählen (wie im Aufgaben-Tab) und sehen, wie viele Minuten jede Person (auch Kinderprofile) an dem Tag hat – bei vergangenen Tagen das tatsächlich Erledigte, sonst der Plan. Mit Kapazität zeigt der Balken „25 / 30 Min“ und wird rot bei Überlast. Gemeinsam-Aufgaben stehen extra in einer eigenen Zeile und zählen bei niemandem mit. Person antippen zeigt ihre Aufgaben nach Raum, eine Aufgabe antippen öffnet sie zum Bearbeiten. Aufgaben ohne Dauer tragen ein gestricheltes „⏱ ?“ und stehen zusätzlich unter „⚠️ n Aufgaben ohne Dauer“ zum schnellen Eintragen."],
   ["0.199.30", "Mitgliedsseite, „Aufgaben von …“: Die Aufgaben sind nach Räumen gruppiert (Räume und Aufgaben alphabetisch) und es gibt an jeder Aufgabe einen ✎-Knopf zum Bearbeiten (für Besitzer, Admin und Vollzugriff). Bis 6 Aufgaben stehen alle da, ab 7 sind zuerst 5 sichtbar und die übrigen lassen sich mit „Alle … anzeigen“ ausklappen (vorher: nur die ersten 8)."],
   ["0.199.29", "Einstellungen: „Persönliche Einstellungen“ (vorher „Für mich“) stehen jetzt ganz oben, damit alle Mitglieder sie direkt sehen. In der Gruppe „🏠 Haushalt“ steht der aktive Haushalt im Titel; die Kachel „Haushalt“ heißt jetzt „Haushalte“ und zeigt, wie viele Haushalte du hast und welcher aktiv ist."],
   ["0.199.28", "Einstellungen aufgeräumt: Alles besteht jetzt aus gleichen Kacheln (Symbol, Titel, aktueller Wert), erst die nächste Seite zeigt die Einstellung selbst. Drei Gruppen: „🏠 Haushalt“ (Haushalt, Mitglieder, Neue Aufgaben, Urlaubsmodus, Kindermodus, Funktionen als eine Kachel, Sicherung), „👤 Für mich“ (Konto, Themes, Sprache, Töne, Heute-Ansicht) und „ℹ️ App“. „Reihum/Gemeinsam“ ist jetzt die Kachel „Neue Aufgaben“. Der Kindermodus (PIN, Vorlesestimme) liegt eine Ebene höher. Neu: Der Besitzer kann einen Haushalt endgültig löschen (der Haushaltsname muss zur Bestätigung eingegeben werden). Alle anderen können den Austritt anfragen; Besitzer oder Admin sehen die Anfrage in der Mitgliederliste und bestätigen oder lehnen ab. Erst nach der Bestätigung wird die Person entfernt. Auf dem Server dürfen Admins jetzt Mitglieder verwalten und normale Mitglieder entfernen."],
@@ -8198,6 +8232,60 @@ function QuickTask({ members, householdId, rooms, initialRoom, onClose }) {
   </form>`;
 }
 
+/* ---- Karte „📊 Auslastung“ (Tab Zuhause): Minuten pro Person und Tag. Vergangene Tage = tatsächlich Erledigtes, heute/später = Plan (Hochrechnung).
+   Gemeinsam-Aufgaben (mehrere Personen, nicht reihum) stehen extra und zählen bei keiner Person. Eigenbereich-Aufgaben (🔒) werden gelistet, zählen aber wie bei der Kapazität nicht mit. ---- */
+function LoadCard({ data, h, members, nameOf, me }) {
+  const t0 = today(), users = useSyncExternalStore(auth.subscribe, auth.get).users;
+  const [open, setOpen] = useState(false), [day, setDay] = useState(t0), [sel, setSel] = useState(null), [noDur, setNoDur] = useState(false), [editT, setEditT] = useState(null);
+  if (!featOn(h, "duration")) return null;
+  const canEdit = can(effRole(data, h.id, me), "tasks.edit"), cap = capOn(h.id), past = day < t0;
+  const seen = (t) => !!t && t.household_id === h.id && taskSeen(data, t, me);
+  const done = day <= t0 ? data.completions.filter((c) => !c.skipped && !c.replaced_by && iso(new Date(c.completed_at)) === day).map((c) => ({ t: data.tasks.find((x) => x.id === c.task_id), who: [c.done_by], ok: true, key: "c" + c.id })).filter((e) => seen(e.t)) : [];
+  const plan = day >= t0 ? occ(data, h, 14).filter((x) => x.day === day && seen(x.t)).map((x) => ({ t: x.t, who: x.who, ok: false, key: "o" + x.t.id })) : [];
+  const items = [...done, ...plan], shared = (e) => e.t.rotate === false && e.who.length > 1;
+  const mins = (l) => l.filter((e) => !isOwnTask(data, e.t)).reduce((a, e) => a + durS(e.t.duration_sec), 0) / 60;
+  const cmp = (x, y) => String(x || "").localeCompare(String(y || ""), "de", { sensitivity: "base" });
+  const rows = [...members].sort((a, c) => memberRank(a) - memberRank(c) || cmp(a.name, c.name)).map((m) => { const l = items.filter((e) => !shared(e) && e.who.includes(m.id)); return { id: m.id, m, l, min: mins(l), c: cap && !past ? capOf(h, m.id, day) : { min: null } }; });
+  const sh = items.filter(shared), shMin = mins(sh), maxMin = Math.max(1, ...rows.map((r) => r.min));
+  const noD = items.filter((e) => !(e.t.duration_sec > 0)).filter((e, i, a) => a.findIndex((x) => x.t.id === e.t.id) === i);
+  const person = (m) => { const acc = m.user_id ? users.find((u) => u.id === m.user_id) || {} : {}; return { avatar: acc.avatar || m.avatar, name: m.name }; };
+  const fm = (n) => (n > 0 ? fmtMinShort(Math.round(n)) : "–");
+  const chip = (t) => t.duration_sec > 0 ? html`<span className="shrink-0 whitespace-nowrap text-xs text-stone-500 dark:text-stone-400">⏱ ${fmtDur(t.duration_sec)}</span>` : html`<span title=${tr("Dauer fehlt")} className="shrink-0 whitespace-nowrap rounded-full border border-dashed border-amber-500 bg-amber-50 px-1.5 text-xs font-semibold text-amber-800 dark:border-amber-400 dark:bg-amber-900/30 dark:text-amber-200">⏱ ?</span>`;
+  const taskRow = (e, i, withWho) => {
+    const inner = html`<span className="min-w-0 flex-1 text-left"><span className="block break-words font-medium">${e.ok ? "✓ " : ""}${D(e.t.title)}${isOwnTask(data, e.t) ? " 🔒" : ""}</span>${withWho && html`<span className="block text-xs text-stone-500 dark:text-stone-400">${D(e.who.map(nameOf).join(", "))}</span>`}</span>${chip(e.t)}`;
+    return canEdit
+      ? html`<li key=${e.key + ":" + i}><button type="button" aria-label=${tr("Aufgabe bearbeiten") + ": " + e.t.title} onClick=${() => setEditT(e.t)} className="flex min-h-[44px] w-full items-center gap-3 px-3 py-2 text-sm hover:bg-stone-50 dark:hover:bg-stone-700">${inner}<span aria-hidden="true" className="text-stone-400">✎</span></button></li>`
+      : html`<li key=${e.key + ":" + i} className="flex min-h-[44px] items-center gap-3 px-3 py-2 text-sm">${inner}</li>`;
+  };
+  const groups = (l, withWho) => [...new Set(l.map((e) => e.t.room))].sort(cmp).map((r) => { const look = roomLook(data, h.id, r); return html`<div key=${r} className="mt-2"><div className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-stone-500 dark:text-stone-400"><span aria-hidden="true">${look.icon}</span><span className="min-w-0 truncate">${D(r)}</span></div><ul className="divide-y divide-stone-200 rounded-xl border border-stone-200 dark:divide-stone-700 dark:border-stone-700">${l.filter((e) => e.t.room === r).sort((a, c) => cmp(a.t.title, c.t.title)).map((e, i) => taskRow(e, i, withWho))}</ul></div>`; });
+  const rowBtn = (id, head, right, bar, list, withWho) => html`<li key=${id}>
+    <button type="button" aria-expanded=${sel === id} onClick=${() => setSel(sel === id ? null : id)} className="w-full rounded-xl px-2 py-2 text-left hover:bg-stone-50 dark:hover:bg-stone-700">
+      <div className="flex items-center gap-2 text-sm">${head}<span className="ml-auto shrink-0">${right}</span><span aria-hidden="true" className=${"text-stone-400 transition-transform " + (sel === id ? "rotate-90" : "")}>›</span></div>${bar}
+    </button>
+    ${sel === id && html`<div className="px-1 pb-2">${list.length ? groups(list, withWho) : html`<p className="py-2 text-center text-sm text-stone-500 dark:text-stone-400">${tr("Keine Aufgaben an diesem Tag.")}</p>`}</div>`}</li>`;
+  return html`<div className=${card + " !p-0"}>
+    <button type="button" aria-expanded=${open} onClick=${() => setOpen(!open)} className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-stone-50 dark:hover:bg-stone-700"><span><span className="text-base font-semibold"><span aria-hidden="true">📊</span> ${tr("Auslastung")}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Minuten pro Person und Tag")}</span></span><span aria-hidden="true" className=${"text-stone-400 transition-transform " + (open ? "rotate-90" : "")}>›</span></button>
+    ${open && html`<div className="space-y-3 border-t border-stone-200 px-4 py-3 dark:border-stone-700">
+      <${DayStrip} data=${data} h=${h} me=${me} members=${members} day=${day} setDay=${(d) => { setDay(d); setSel(null); setNoDur(false); }} />
+      <p className="text-sm font-medium">${parse(day).toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" })} <span className="font-normal text-stone-500 dark:text-stone-400">· ${past ? tr("erledigt") : day === t0 ? tr("heute") : tr("geplant")}</span></p>
+      <ul className="space-y-1">
+        ${rows.map((r) => { const p = person(r.m), over = r.c.min != null && r.min > r.c.min;
+          const head = html`<${Avatar} avatar=${p.avatar} name=${p.name} size=${32} /><span className="min-w-0 break-words font-medium">${D(r.m.name)}${isChild(r.m) ? " 🧒" : ""}</span>`;
+          const right = html`<span className=${over ? "font-semibold text-red-600 dark:text-red-400" : "text-stone-600 dark:text-stone-300"}>${r.c.min != null ? fm(r.min) + " / " + fm(r.c.min) : fm(r.min)}</span>`;
+          const bar = r.c.min != null && r.c.min > 0 ? html`<div className="mt-1.5"><${CapBar} a=${0} b=${r.min} cap=${r.c.min} label=${fm(r.min) + " / " + fm(r.c.min)} /></div>` : html`<div className="mt-1.5 h-2 w-full overflow-hidden rounded-full bg-stone-200 dark:bg-stone-700"><div className="h-full bg-emerald-600" style=${{ width: (r.min / maxMin) * 100 + "%" }}></div></div>`;
+          return rowBtn(r.id, head, right, bar, r.l, false); })}
+        ${sh.length > 0 && rowBtn("shared", html`<span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-stone-200 dark:bg-stone-700">👥</span><span className="min-w-0 break-words font-medium">${tr("Gemeinsam")}</span>`, html`<span className="text-stone-600 dark:text-stone-300">${fm(shMin)} · ${sh.length} ${cnt(sh.length, "Aufgabe")}</span>`, html`<div className="mt-1 text-xs text-stone-500 dark:text-stone-400">${tr("Zählt bei keiner Person mit.")}</div>`, sh, true)}
+      </ul>
+      ${items.some((e) => isOwnTask(data, e.t)) && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tr("🔒 Eigenbereich zählt bei den Minuten nicht mit.")}</p>`}
+      ${noD.length > 0 && html`<div>
+        <button type="button" aria-expanded=${noDur} onClick=${() => setNoDur(!noDur)} className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl border border-dashed border-amber-500 bg-amber-50 px-3 py-2 text-left text-sm font-medium text-amber-800 dark:border-amber-400 dark:bg-amber-900/30 dark:text-amber-200"><span>${noD.length === 1 ? tr("⚠️ 1 Aufgabe ohne Dauer") : tf("⚠️ {n} Aufgaben ohne Dauer", { n: noD.length })}</span><span aria-hidden="true" className=${"transition-transform " + (noDur ? "rotate-90" : "")}>›</span></button>
+        ${noDur && html`<div className="px-1 pb-1">${groups(noD, true)}</div>`}
+      </div>`}
+      ${!past && items.length > 0 && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tr("Vorschau: hochgerechnet aus Wiederholung und Reihum-Zuteilung.")}</p>`}
+    </div>`}
+    ${editT && html`<${TaskForm} key=${editT.id} task=${editT} members=${members} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => setEditT(null)} />`}
+  </div>`;
+}
 function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   const [history, setHistory] = useState(false);
   const [logOpen, setLogOpen] = useState(false), [capOpen, setCapOpen] = useState(false), [zq, setZq] = useState("");
@@ -8277,6 +8365,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     </div>
     ${adding && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${rooms} onClose=${() => setAdding(false)} />`}
     <${KidStarter} h=${h} members=${members} me=${me} />
+    ${!nz && html`<${LoadCard} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} />`}
     <div className="flex flex-wrap items-center justify-between gap-2">
       ${!nz && html`<div role="radiogroup" aria-label="Ansicht" className="inline-flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rooms", "Räume", roomsShown.length], ["tasks", "Alle Aufgaben", tasks.length]].map(([k, label, n]) => html`<button key=${k} type="button" role="radio" aria-checked=${zv === k} onClick=${() => PPPrefs.set("homeView", k)} className=${"min-h-[40px] rounded-lg px-3 py-1.5 text-sm font-semibold " + (zv === k ? "bg-white text-stone-900 shadow dark:bg-stone-700 dark:text-white" : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white")}>${label} <span className="font-normal opacity-70">· ${n}</span></button>`)}</div>`}
       <div className="ml-auto flex shrink-0 gap-1.5">${canTasks && !adding && html`<button className=${btn} onClick=${() => { setAdding(true); window.scrollTo({ top: 0 }); }}>+ Aufgabe</button>`}${zv === "rooms" && canRooms && html`<button className=${canTasks && !adding ? btn2 : btn} onClick=${() => setEditing("")}>+ Neuer Raum</button>`}</div>
