@@ -305,6 +305,21 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Verlauf und Aufgaben: „↩ Rückgängig“ im Verlauf (bei der jüngsten Erledigung oder dem jüngsten Überspringen einer Aufgabe, für die Person, die es getan hat, und für Besitzer, Admins und Vollzugriff). Direkt nach „Erledigt“ erscheint 8 Sekunden lang ein Hinweis mit „Rückgängig“. Ein Tipp auf einen Verlaufseintrag öffnet die Aufgabe zum Bearbeiten (für Besitzer, Admins und Vollzugriff). Beim Überspringen steht immer, WER übersprungen hat. Neu: „🤝 Übernehmen“ – jedes Mitglied außer Kindern kann die Aufgabe eines anderen einmalig übernehmen (sofort, ohne Rückfrage, die Rotation bleibt unverändert; die andere Person sieht „… hat übernommen“). Woche planen: optional „Überfällige Aufgaben mit einplanen“ – jede überfällige Aufgabe bekommt einen neuen Termin in der Planwoche, kurze Turnusse zuerst und möglichst früh, Wochentags-Regeln bleiben beachtet; sie bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht. Funktionen → Aufgabendauer: optionale Standard-Dauer (Keine oder 1 bis 10 Minuten) für neue Aufgaben.": "History and tasks: “↩ Undo” in the history (for the latest completion or skip of a task, for the person who did it and for owners, admins and full access). Right after “Done” a notice with “Undo” appears for 8 seconds. Tapping a history entry opens the task for editing (owners, admins, full access). When skipped, it always says WHO skipped. New: “🤝 Take over” – every member except children can take over someone else’s task once (immediately, no confirmation, the rotation stays unchanged; the other person sees “… has taken over”). Plan the week: optional “Include overdue tasks” – each overdue task gets a new date in the plan week, short intervals first and as early as possible, weekday rules stay respected; it stays with its person as long as their time that day suffices. Features → Task duration: optional default duration (none or 1 to 10 minutes) for new tasks.",
+  "Neue Aufgaben bekommen diese Dauer vorbelegt, du kannst sie bei jeder Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.": "New tasks are prefilled with this duration; you can change it on any task. Existing tasks stay unchanged.",
+  "Keine": "None",
+  "Standard-Dauer für neue Aufgaben": "Default duration for new tasks",
+  "Überfällig, neuer Termin": "Overdue, new date",
+  "Jede überfällige Aufgabe bekommt einen neuen Termin in dieser Woche, kurze Turnusse zuerst und möglichst früh. Danach ist sie nicht mehr überfällig.": "Each overdue task gets one new date this week, short intervals first and as early as possible. After that it is no longer overdue.",
+  "Überfällige Aufgaben mit einplanen": "Include overdue tasks",
+  "von {n}": "from {n}",
+  "Aufgabe übernommen: „{n}“": "Task taken over: “{n}”",
+  "✓ „{n}“ erledigt": "✓ “{n}” done",
+  "übersprungen von {n}": "skipped by {n}",
+  "🤝 {a} hat „{t}“ von dir übernommen": "🤝 {a} took over “{t}” from you",
+  "🤝 Von {n} übernommen": "🤝 Taken over from {n}",
+  "🤝 {n} hat übernommen": "🤝 {n} has taken over",
+  "🤝 Übernehmen": "🤝 Take over",
   "Woche planen, Teil 2: Im Planer wählst du den „Hausputz am:“-Tag (nur Tage ab heute, vorbelegt mit dem üblichen Tag). Alle Hausputz-Aufgaben der Woche liegen dann an diesem einen Tag, auch wenn sie sonst nur an anderen Wochentagen dran wären, und werden fair auf die Personen verteilt. Reihenfolge der Kriterien: erst reicht die Zeit, dann möglichst wenige Personen im selben Raum, dann Abwechslung (nicht immer dieselbe Person bei derselben Aufgabe oder im selben Raum), dann gleichmäßige Auslastung; die Rotation entscheidet bei Gleichstand. Zu jeder Änderung steht der Grund. Schon erledigte Minuten der laufenden Woche zählen mit („Schon erledigt diese Woche“). Neue Einstellung „Zuteilung bei der Planung“ (Funktionen → Automatische Planung): „Flexibel, so fair wie möglich“ (Standard) oder „Nach Rotation“ (keine Personentausche). Aufgaben ohne Dauer bleiben bei ihrer Rotation, ihre Zahl steht im Planer. Hinweisschild auf „Zuhause“ für Organisatoren: ab dem Abend vor Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist, oder wenn seit der letzten Planung mindestens 3 neue Aufgaben mit Dauer dazugekommen sind; ein Klick öffnet die Vorschau, geplant wird nie automatisch. Der Kindermodus ist jetzt ein Chip in der Zeile unter dem Haushalt. Restliche Texte „Wochenputz“ heißen „Hausputz“.": "Plan the week, part 2: in the planner you pick the “House cleaning on:” day (only days from today, preset to the usual day). All house cleaning tasks of the week then sit on that one day, even if they would otherwise only be due on other weekdays, and are distributed fairly among the people. Criteria in order: enough time first, then as few people as possible in the same room, then variety (not always the same person for the same task or room), then even workload; the rotation decides on a tie. Every change shows its reason. Minutes already done this week count too (“Already done this week”). New setting “Assignment when planning” (Features → Automatic planning): “Flexible, as fair as possible” (default) or “By rotation” (no swapping people). Tasks without a duration stay with their rotation; their number is shown in the planner. A notice on “Home” for organizers: from the evening before the week starts or on the first day of the week when the week is not planned yet, or when at least 3 new tasks with a duration have been added since the last plan; a tap opens the preview, planning is never automatic. Kids mode is now a chip in the row under the household. Remaining “Wochenputz” texts are now “Hausputz”.",
   "Nur zur Orientierung: Der Hausputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.": "For orientation only: house cleaning can be done at any time. A task counts for the week in which it is done and is due again on this day the following week.",
   "✓ {m} Mitglieder, {r} Räume und {t} Aufgaben erzeugt, davon {w} Hausputz ({e} mit Ersetzt)": "✓ {m} members, {r} rooms and {t} tasks created, {w} of them house cleaning ({e} with Replaces)",
@@ -1531,6 +1546,21 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Verlauf und Aufgaben: „↩ Rückgängig“ im Verlauf (bei der jüngsten Erledigung oder dem jüngsten Überspringen einer Aufgabe, für die Person, die es getan hat, und für Besitzer, Admins und Vollzugriff). Direkt nach „Erledigt“ erscheint 8 Sekunden lang ein Hinweis mit „Rückgängig“. Ein Tipp auf einen Verlaufseintrag öffnet die Aufgabe zum Bearbeiten (für Besitzer, Admins und Vollzugriff). Beim Überspringen steht immer, WER übersprungen hat. Neu: „🤝 Übernehmen“ – jedes Mitglied außer Kindern kann die Aufgabe eines anderen einmalig übernehmen (sofort, ohne Rückfrage, die Rotation bleibt unverändert; die andere Person sieht „… hat übernommen“). Woche planen: optional „Überfällige Aufgaben mit einplanen“ – jede überfällige Aufgabe bekommt einen neuen Termin in der Planwoche, kurze Turnusse zuerst und möglichst früh, Wochentags-Regeln bleiben beachtet; sie bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht. Funktionen → Aufgabendauer: optionale Standard-Dauer (Keine oder 1 bis 10 Minuten) für neue Aufgaben.": "Historial y tareas: «↩ Deshacer» en el historial (para la última finalización u omisión de una tarea, para quien lo hizo y para propietarios, administradores y acceso completo). Justo después de «Hecho» aparece durante 8 segundos un aviso con «Deshacer». Al tocar una entrada del historial se abre la tarea para editarla (propietarios, administradores, acceso completo). Al omitir siempre consta QUIÉN omitió. Nuevo: «🤝 Asumir» – cualquier miembro salvo los niños puede asumir una vez la tarea de otra persona (de inmediato, sin confirmación, la rotación no cambia; la otra persona ve «… lo ha asumido»). Planificar la semana: opcionalmente «Incluir tareas atrasadas» – cada tarea atrasada recibe una nueva fecha en la semana planificada, primero los intervalos cortos y lo antes posible, se respetan las reglas de días; se queda con su persona mientras su tiempo ese día alcance. Funciones → Duración de tareas: duración predeterminada opcional (ninguna o de 1 a 10 minutos) para tareas nuevas.",
+  "Neue Aufgaben bekommen diese Dauer vorbelegt, du kannst sie bei jeder Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.": "Las tareas nuevas se rellenan con esta duración; puedes cambiarla en cada tarea. Las tareas existentes no cambian.",
+  "Keine": "Ninguna",
+  "Standard-Dauer für neue Aufgaben": "Duración predeterminada para tareas nuevas",
+  "Überfällig, neuer Termin": "Atrasada, nueva fecha",
+  "Jede überfällige Aufgabe bekommt einen neuen Termin in dieser Woche, kurze Turnusse zuerst und möglichst früh. Danach ist sie nicht mehr überfällig.": "Cada tarea atrasada recibe una nueva fecha esta semana, primero los intervalos cortos y lo antes posible. Después ya no está atrasada.",
+  "Überfällige Aufgaben mit einplanen": "Incluir tareas atrasadas",
+  "von {n}": "de {n}",
+  "Aufgabe übernommen: „{n}“": "Tarea asumida: «{n}»",
+  "✓ „{n}“ erledigt": "✓ «{n}» hecho",
+  "übersprungen von {n}": "omitida por {n}",
+  "🤝 {a} hat „{t}“ von dir übernommen": "🤝 {a} asumió «{t}» de ti",
+  "🤝 Von {n} übernommen": "🤝 Asumida de {n}",
+  "🤝 {n} hat übernommen": "🤝 {n} lo ha asumido",
+  "🤝 Übernehmen": "🤝 Asumir",
   "Woche planen, Teil 2: Im Planer wählst du den „Hausputz am:“-Tag (nur Tage ab heute, vorbelegt mit dem üblichen Tag). Alle Hausputz-Aufgaben der Woche liegen dann an diesem einen Tag, auch wenn sie sonst nur an anderen Wochentagen dran wären, und werden fair auf die Personen verteilt. Reihenfolge der Kriterien: erst reicht die Zeit, dann möglichst wenige Personen im selben Raum, dann Abwechslung (nicht immer dieselbe Person bei derselben Aufgabe oder im selben Raum), dann gleichmäßige Auslastung; die Rotation entscheidet bei Gleichstand. Zu jeder Änderung steht der Grund. Schon erledigte Minuten der laufenden Woche zählen mit („Schon erledigt diese Woche“). Neue Einstellung „Zuteilung bei der Planung“ (Funktionen → Automatische Planung): „Flexibel, so fair wie möglich“ (Standard) oder „Nach Rotation“ (keine Personentausche). Aufgaben ohne Dauer bleiben bei ihrer Rotation, ihre Zahl steht im Planer. Hinweisschild auf „Zuhause“ für Organisatoren: ab dem Abend vor Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist, oder wenn seit der letzten Planung mindestens 3 neue Aufgaben mit Dauer dazugekommen sind; ein Klick öffnet die Vorschau, geplant wird nie automatisch. Der Kindermodus ist jetzt ein Chip in der Zeile unter dem Haushalt. Restliche Texte „Wochenputz“ heißen „Hausputz“.": "Planificar la semana, parte 2: en el planificador eliges el día «Limpieza general el:» (solo días desde hoy, preasignado al día habitual). Todas las tareas de limpieza general de la semana quedan entonces en ese día, aunque de otro modo solo tocarían otros días, y se reparten con justicia entre las personas. Criterios por orden: primero que alcance el tiempo, luego el menor número posible de personas en la misma habitación, luego variedad (no siempre la misma persona en la misma tarea o habitación) y luego carga equilibrada; la rotación decide en caso de empate. Cada cambio muestra su motivo. Los minutos ya hechos esta semana cuentan («Ya hecho esta semana»). Nuevo ajuste «Asignación al planificar» (Funciones → Planificación automática): «Flexible, lo más justo posible» (por defecto) o «Por rotación» (sin cambiar personas). Las tareas sin duración siguen su rotación; su número aparece en el planificador. Aviso en «Inicio» para organizadores: desde la tarde anterior al inicio de semana o ese día, si la semana aún no está planificada, o si desde el último plan se añadieron al menos 3 tareas nuevas con duración; un toque abre la vista previa, nunca se planifica automáticamente. El modo infantil es ahora un chip en la fila bajo el hogar. Los textos restantes «Wochenputz» pasan a «Hausputz».",
   "Nur zur Orientierung: Der Hausputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.": "Solo como orientación: la limpieza general se puede hacer en cualquier momento. Una tarea cuenta para la semana en que se hace y vuelve a tocar ese día la semana siguiente.",
   "✓ {m} Mitglieder, {r} Räume und {t} Aufgaben erzeugt, davon {w} Hausputz ({e} mit Ersetzt)": "✓ {m} miembros, {r} habitaciones y {t} tareas creados, {w} de limpieza general ({e} con Sustituye)",
@@ -2964,6 +2994,21 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Verlauf und Aufgaben: „↩ Rückgängig“ im Verlauf (bei der jüngsten Erledigung oder dem jüngsten Überspringen einer Aufgabe, für die Person, die es getan hat, und für Besitzer, Admins und Vollzugriff). Direkt nach „Erledigt“ erscheint 8 Sekunden lang ein Hinweis mit „Rückgängig“. Ein Tipp auf einen Verlaufseintrag öffnet die Aufgabe zum Bearbeiten (für Besitzer, Admins und Vollzugriff). Beim Überspringen steht immer, WER übersprungen hat. Neu: „🤝 Übernehmen“ – jedes Mitglied außer Kindern kann die Aufgabe eines anderen einmalig übernehmen (sofort, ohne Rückfrage, die Rotation bleibt unverändert; die andere Person sieht „… hat übernommen“). Woche planen: optional „Überfällige Aufgaben mit einplanen“ – jede überfällige Aufgabe bekommt einen neuen Termin in der Planwoche, kurze Turnusse zuerst und möglichst früh, Wochentags-Regeln bleiben beachtet; sie bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht. Funktionen → Aufgabendauer: optionale Standard-Dauer (Keine oder 1 bis 10 Minuten) für neue Aufgaben.": "Historique et tâches : « ↩ Annuler » dans l’historique (pour la dernière réalisation ou le dernier passage d’une tâche, pour la personne concernée et pour les propriétaires, administrateurs et accès complet). Juste après « Fait », un message avec « Annuler » s’affiche pendant 8 secondes. Toucher une entrée de l’historique ouvre la tâche pour la modifier (propriétaires, administrateurs, accès complet). Quand une tâche est passée, on voit toujours QUI l’a passée. Nouveau : « 🤝 Reprendre » – chaque membre sauf les enfants peut reprendre une fois la tâche d’une autre personne (aussitôt, sans confirmation, la rotation reste inchangée ; l’autre personne voit « … a repris »). Planifier la semaine : en option « Inclure les tâches en retard » – chaque tâche en retard reçoit une nouvelle date dans la semaine planifiée, les intervalles courts d’abord et le plus tôt possible, les règles de jours restent respectées ; elle reste chez sa personne tant que son temps ce jour-là suffit. Fonctions → Durée des tâches : durée par défaut facultative (aucune ou 1 à 10 minutes) pour les nouvelles tâches.",
+  "Neue Aufgaben bekommen diese Dauer vorbelegt, du kannst sie bei jeder Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.": "Les nouvelles tâches sont préremplies avec cette durée ; vous pouvez la modifier pour chaque tâche. Les tâches existantes restent inchangées.",
+  "Keine": "Aucune",
+  "Standard-Dauer für neue Aufgaben": "Durée par défaut des nouvelles tâches",
+  "Überfällig, neuer Termin": "En retard, nouvelle date",
+  "Jede überfällige Aufgabe bekommt einen neuen Termin in dieser Woche, kurze Turnusse zuerst und möglichst früh. Danach ist sie nicht mehr überfällig.": "Chaque tâche en retard reçoit une nouvelle date cette semaine, les intervalles courts d’abord et le plus tôt possible. Ensuite, elle n’est plus en retard.",
+  "Überfällige Aufgaben mit einplanen": "Inclure les tâches en retard",
+  "von {n}": "de {n}",
+  "Aufgabe übernommen: „{n}“": "Tâche reprise : « {n} »",
+  "✓ „{n}“ erledigt": "✓ « {n} » fait",
+  "übersprungen von {n}": "passée par {n}",
+  "🤝 {a} hat „{t}“ von dir übernommen": "🤝 {a} a repris « {t} » à ta place",
+  "🤝 Von {n} übernommen": "🤝 Reprise de {n}",
+  "🤝 {n} hat übernommen": "🤝 {n} a repris",
+  "🤝 Übernehmen": "🤝 Reprendre",
   "Woche planen, Teil 2: Im Planer wählst du den „Hausputz am:“-Tag (nur Tage ab heute, vorbelegt mit dem üblichen Tag). Alle Hausputz-Aufgaben der Woche liegen dann an diesem einen Tag, auch wenn sie sonst nur an anderen Wochentagen dran wären, und werden fair auf die Personen verteilt. Reihenfolge der Kriterien: erst reicht die Zeit, dann möglichst wenige Personen im selben Raum, dann Abwechslung (nicht immer dieselbe Person bei derselben Aufgabe oder im selben Raum), dann gleichmäßige Auslastung; die Rotation entscheidet bei Gleichstand. Zu jeder Änderung steht der Grund. Schon erledigte Minuten der laufenden Woche zählen mit („Schon erledigt diese Woche“). Neue Einstellung „Zuteilung bei der Planung“ (Funktionen → Automatische Planung): „Flexibel, so fair wie möglich“ (Standard) oder „Nach Rotation“ (keine Personentausche). Aufgaben ohne Dauer bleiben bei ihrer Rotation, ihre Zahl steht im Planer. Hinweisschild auf „Zuhause“ für Organisatoren: ab dem Abend vor Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist, oder wenn seit der letzten Planung mindestens 3 neue Aufgaben mit Dauer dazugekommen sind; ein Klick öffnet die Vorschau, geplant wird nie automatisch. Der Kindermodus ist jetzt ein Chip in der Zeile unter dem Haushalt. Restliche Texte „Wochenputz“ heißen „Hausputz“.": "Planifier la semaine, partie 2 : dans le planificateur, vous choisissez le jour « Grand ménage le : » (uniquement à partir d’aujourd’hui, préréglé sur le jour habituel). Toutes les tâches de grand ménage de la semaine sont alors placées ce jour-là, même si elles ne seraient sinon dues que d’autres jours, et réparties équitablement entre les personnes. Critères dans l’ordre : d’abord que le temps suffise, puis le moins de personnes possible dans la même pièce, puis la variété (pas toujours la même personne pour la même tâche ou pièce), puis une charge équilibrée ; la rotation tranche en cas d’égalité. Chaque changement indique son motif. Les minutes déjà faites cette semaine comptent (« Déjà fait cette semaine »). Nouveau réglage « Attribution lors de la planification » (Fonctions → Planification automatique) : « Flexible, aussi équitable que possible » (par défaut) ou « Selon la rotation » (aucun échange de personnes). Les tâches sans durée restent dans leur rotation ; leur nombre s’affiche dans le planificateur. Un avis sur « Accueil » pour les organisateurs : dès la veille au soir du début de semaine ou ce jour-là si la semaine n’est pas encore planifiée, ou si au moins 3 nouvelles tâches avec durée ont été ajoutées depuis le dernier plan ; un clic ouvre l’aperçu, rien n’est jamais planifié automatiquement. Le mode enfant est désormais une puce dans la rangée sous le foyer. Les textes restants « Wochenputz » deviennent « Hausputz ».",
   "Nur zur Orientierung: Der Hausputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.": "À titre indicatif : le grand ménage peut se faire à tout moment. Une tâche compte pour la semaine où elle est faite et revient ce jour-là la semaine suivante.",
   "✓ {m} Mitglieder, {r} Räume und {t} Aufgaben erzeugt, davon {w} Hausputz ({e} mit Ersetzt)": "✓ {m} membres, {r} pièces et {t} tâches créés, dont {w} de grand ménage ({e} avec Remplace)",
@@ -4602,7 +4647,7 @@ const assignTargets = (d, hid, as) => {
   return d.tasks.filter((t) => t.household_id === hid && !t.done_at && !ownersOfRoom(d, hid, t.room) && (as.mode === "all" || (as.mode === "rooms" && (as.rooms || []).some((r) => low(r) === low(t.room))) || (as.mode === "like" && (t.rotation || []).includes(as.like))));
 };
 /* Wer ist bei dieser Aufgabe gerade dran? Normalerweise der Zeiger der Rotation; hat die Planung für diesen Termin eine Vertretung eingetragen (t.sub, gilt nur für den Termin t.sub_day), diese Person. Die Rotation selbst bleibt unverändert. */
-const curWho = (t) => (t.rotate !== false && t.sub && t.sub_day === t.due_date && (t.rotation || []).includes(t.sub) ? t.sub : t.rotation[t.current_index]);
+const curWho = (t) => (t.rotate !== false && t.sub && t.sub_day === t.due_date && ((t.rotation || []).includes(t.sub) || t.sub_to) ? t.sub : t.rotation[t.current_index]);
 const isMine = (t, me) => (t.rotate === false ? t.rotation.includes(me) : curWho(t) === me);
 /* Wochentage: 1 = Mo … 7 = So. Leer = jeden Tag. Ein Termin, der auf einen nicht gewählten Tag fällt, rückt auf den nächsten gewählten Tag vor. */
 /* ---- FUNKTIONEN: ein-/ausschaltbare Bausteine je Haushalt (Einstellungen → Funktionen) ----
@@ -4619,6 +4664,8 @@ const FEATURES = [
   { key: "weeklyclean", icon: "🧹", name: "Hausputz", desc: "Aufgaben als Hausputz markieren. Der Hausputz liegt in jeder Woche an einem Tag (der übliche Tag steht darunter) und lässt sich für eine Woche verschieben.", def: false },
 ];
 const featOn = (h, key) => { const f = FEATURES.find((x) => x.key === key), v = h && h.features ? h.features[key] : undefined; return v === undefined ? (f ? f.def : true) : !!v; };
+/* Standard-Dauer für neue Aufgaben in Minuten (1 bis 10), 0 = keine. */
+const defDurOf = (hid) => { const h = store.get().households.find((x) => x.id === hid), v = h && h.features ? Number(h.features.defdur) : 0; return v >= 1 && v <= 10 ? v : 0; };
 const featOnId = (hid, key) => featOn(store.get().households.find((x) => x.id === hid), key);
 /* Zeitmessung braucht die Funktion „Aufgabendauer“. Median = mittlerer Wert der sortierten Messungen (bei gerader Anzahl Mittel der beiden mittleren): unempfindlich gegen Ausreißer. */
 const timingOn = (hid) => featOnId(hid, "timing") && featOnId(hid, "duration");
@@ -4732,10 +4779,11 @@ const capLoad = (d, h, n = 7) => {
    Eigenbereiche, Kinder, Gemeinsam-Aufgaben und Personen ohne Kapazität bleiben, wie sie sind. Reihenfolge: große Aufgaben zuerst, jede an die erlaubte Person mit der niedrigsten Wochenauslastung,
    solange die Tageskapazität reicht; Änderungen kosten einen kleinen Zuschlag, damit der Plan ruhig bleibt. Aufgaben mit Spielraum (t.flex) dürfen zusätzlich um ± Tage wandern. */
 const skipOne = (d, t, memberId) => {
-  d.completions.push({ id: uid(), task_id: t.id, member_id: t.rotate === false ? memberId : curWho(t), done_by: memberId, skipped: true, completed_at: new Date().toISOString() });
+  const undo = { t: { due_date: t.due_date, current_index: t.current_index, done_at: t.done_at || null, sub: t.sub || null, sub_day: t.sub_day || null, soll: t.soll || null, pp: t.pp || 0 }, subs: false, pend: null, r: [] };
+  d.completions.push({ id: uid(), task_id: t.id, member_id: t.rotate === false ? memberId : curWho(t), done_by: memberId, skipped: true, completed_at: new Date().toISOString(), undo });
   let nd = isWc(t) ? wcNext(t, today()) : nextDue(today(), t);
   if (!nd) { const x = parse(today()); x.setDate(x.getDate() + 1); nd = iso(x); }
-  t.due_date = dueSnap(t, nd, t.weekdays); delete t.timer; delete t.sub; delete t.sub_day; delete t.pp; if (t.flex > 0) t.soll = t.due_date;
+  t.due_date = dueSnap(t, nd, t.weekdays); delete t.timer; delete t.sub; delete t.sub_day; delete t.sub_to; delete t.pp; if (t.flex > 0) t.soll = t.due_date;
   (t.subtasks || []).forEach((u) => { u.done = false; });
 };
 const ppMove = (t) => {
@@ -4789,20 +4837,26 @@ function planWeek(d, h, from, to, opt) {
   const varPen = (t, id) => Math.round(((lastBy[t.id] === id ? 0.5 : 0) + (tot28[id] ? ((roomCnt[id + "|" + rk(t)] || 0) / tot28[id]) * 0.5 : 0)) * 4) / 4;
   if (days.includes(t0)) Object.keys(done).forEach((id) => { add(A, t0, id, done[id]); add(B, t0, id, done[id]); });
   const allOccs = occ(d, h, 14).filter((o) => o.day >= from && o.day <= to && o.day >= t0 && !isOwnTask(d, o.t));
-  const occs = allOccs.filter((o) => durS(o.t.duration_sec) > 0);
+  const wdOk = (t, dy) => !(t.weekdays && t.weekdays.length && t.weekdays.length < 7) || t.weekdays.includes(parse(dy).getDay() || 7);
+  /* Überfällige Aufgaben (optional): jede bekommt genau einen neuen Termin in der Planwoche; danach ist sie nicht mehr überfällig. */
+  const ovOn = !!opt.overdue, isOv = (o) => o.k === 0 && o.t.due_date < t0;
+  const okDaysOf = (t) => days.filter((dy) => dy >= t0 && wdOk(t, dy) && !(vac && vac.from <= dy && dy <= vac.to));
+  const occs = allOccs.filter((o) => durS(o.t.duration_sec) > 0 || (ovOn && isOv(o)));
   const isHc = (o) => !!hcDay && isWc(o.t) && o.k === 0;
   const plan = [];
   occs.forEach((o) => {
     const dur = durS(o.t.duration_sec) / 60, w0 = o.who[0], t = o.t, hcO = isHc(o);
+    if (ovOn && isOv(o) && !hcO && okDaysOf(t).length) { plan.push({ o, dur, w0, ov: true, ovp: true }); add(A, o.day, w0, dur); return; }
     const cands = t.rotate !== false ? (t.rotation || []).filter((id) => !kid(id) && WC[id] > 0) : [];
     const baseOk = t.rotate !== false && o.who.length === 1 && !kid(w0) && WC[w0] > 0 && cap(w0, o.day) != null;
     const fresh = hcO || !(o.k === 0 && (t.pp || t.due_date < t0));
     const canMove = hcO || (o.k === 0 && t.flex > 0 && t.due_date === o.day);
-    if (baseOk && fresh && ((mode === "flex" && cands.length > 1) || canMove)) { plan.push({ o, dur, w0, hc: hcO }); add(A, o.day, w0, dur); }
+    if (baseOk && fresh && ((mode === "flex" && cands.length > 1) || canMove)) { plan.push({ o, dur, w0, hc: hcO, ov: ovOn && isOv(o) }); add(A, o.day, w0, dur); }
     else o.who.forEach((id) => { add(A, o.day, id, dur); add(B, hcO ? hcDay : o.day, id, dur); roomAdd(hcO ? hcDay : o.day, t, id); });
   });
-  plan.sort((a, b) => b.dur - a.dur || a.o.day.localeCompare(b.o.day));
-  const wdOk = (t, dy) => !(t.weekdays && t.weekdays.length && t.weekdays.length < 7) || t.weekdays.includes(parse(dy).getDay() || 7);
+  /* Überfällige zuerst: kurze Turnusse (täglich, wöchentlich) vor langen, länger Überfälliges vor Frischem, dann die übrigen nach Dauer. */
+  const ivDays = (t) => { const n = nextDue(t0, t); return n ? diffDays(n, t0) : 9999; };
+  plan.sort((a, b) => (b.ovp ? 1 : 0) - (a.ovp ? 1 : 0) || (a.ovp ? ivDays(a.o.t) - ivDays(b.o.t) || a.o.t.due_date.localeCompare(b.o.t.due_date) : 0) || b.dur - a.dur || a.o.day.localeCompare(b.o.day));
   const less = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
   /* Rangfolge: 1 Zeit reicht, 2 gleicher Raum, 3 Abwechslung, 4 gleichmäßige Auslastung (kleine Zuschläge für Änderungen halten den Plan ruhig, die Rotation entscheidet bei Gleichstand). */
   const scoreOf = (p, dy, id) => {
@@ -4812,7 +4866,20 @@ function planWeek(d, h, from, to, opt) {
   };
   const WHY = ["Sonst reicht die Zeit nicht", "Sonst reicht die Zeit nicht", "Im selben Raum wie andere Aufgaben dieses Tages", "Zur Abwechslung", "Gleichmäßigere Auslastung"];
   plan.forEach((p) => {
-    const t = p.o.t; let dayOpts = [p.o.day];
+    const t = p.o.t;
+    if (p.ovp) {
+      /* Möglichst früh; die Aufgabe bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht, sonst darf jemand anderes (außer bei „Nach Rotation“). */
+      const okD = okDaysOf(t), adult = t.rotate !== false && !kid(p.w0) && WC[p.w0] > 0;
+      const cands = adult ? [p.w0, ...(mode === "flex" ? t.rotation.filter((id) => id !== p.w0 && !kid(id) && WC[id] > 0) : [])] : [p.w0];
+      const fits = (dy, id) => { const c = cap(id, dy); return c != null && !(dy === t0 && offToday(h, id)) && (B.L[dy][id] || 0) + p.dur <= c; };
+      let best = null;
+      if (adult) for (const dy of okD) { const id = cands.find((x) => fits(dy, x)); if (id) { best = { dy, id }; break; } }
+      if (!best) best = { dy: okD.find((dy) => !(dy === t0 && offToday(h, p.w0))) || okD[0], id: p.w0 };
+      (p.o.who.length > 1 ? p.o.who : [best.id]).forEach((id) => { add(B, best.dy, id, p.dur); roomAdd(best.dy, t, id); });
+      p.to = { day: best.dy, who: best.id }; p.why = ["Überfällig, neuer Termin"]; if (best.id !== p.w0) p.why.push("Sonst reicht die Zeit nicht");
+      return;
+    }
+    let dayOpts = [p.o.day];
     if (p.hc) dayOpts = [hcDay];
     else if (p.o.k === 0 && t.flex > 0 && t.due_date === p.o.day) {
       dayOpts = [];
@@ -4837,14 +4904,14 @@ function planWeek(d, h, from, to, opt) {
     }
   });
   const planned = new Set(plan.map((p) => p.o));
-  const hcRest = hcDay ? allOccs.filter((o) => isHc(o) && !planned.has(o)).map((o) => ({ o, dur: durS(o.t.duration_sec) / 60, w0: o.who[0], hc: true, to: { day: hcDay, who: o.who[0] }, why: o.day !== hcDay ? ["Auf den Hausputz-Tag gelegt"] : [] })) : [];
+  const hcRest = hcDay ? allOccs.filter((o) => isHc(o) && !planned.has(o)).map((o) => ({ o, dur: durS(o.t.duration_sec) / 60, w0: o.who[0], hc: true, to: { day: hcDay, who: o.who[0] }, ov: ovOn && isOv(o), why: o.day !== hcDay ? ["Auf den Hausputz-Tag gelegt"] : [] })) : [];
   const pct = (S, id) => Math.round(((S.W[id] || 0) / WC[id]) * 100);
   const people = adults.filter((id) => WC[id] > 0).map((id) => ({ id, before: pct(A, id), after: pct(B, id) }));
   const deficits = days.map((dy) => ({ day: dy, miss: adults.reduce((a, id) => { const c = cap(id, dy); return c == null ? a : a + Math.max(0, (B.L[dy][id] || 0) - c); }, 0) })).filter((x) => x.miss >= 1);
   const hcAll = hcDay ? allOccs.filter(isHc) : [];
   const noDur = d.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isOwnTask(d, t) && !(durS(t.duration_sec) > 0)).length;
   const all = [...plan, ...hcRest];
-  return { changes: all.filter((p) => p.to.who !== p.w0 || p.to.day !== p.o.day), total: all.length, people, deficits, from, to, mode, noDur,
+  return { changes: all.filter((p) => p.ov || p.to.who !== p.w0 || p.to.day !== p.o.day), total: all.length, ov: all.filter((p) => p.ov).length, people, deficits, from, to, mode, noDur,
     pastDone: adults.filter((id) => pastDone[id] > 0).map((id) => ({ id, min: pastDone[id] })),
     hc: { day: hcDay, n: hcAll.length, restricted: hcAll.filter((o) => !wdOk(o.t, hcDay)).length } };
 }
@@ -4920,6 +4987,14 @@ const edit = {
 
 /* Welche Aufgabe gerade in der Fokus-Ansicht (Zeitmessung) offen ist (nur Oberfläche). */
 let timerFocusId = null;
+/* Kurzer Hinweis nach „Erledigt“ mit Rückgängig (8 Sekunden). */
+let undoToastV = null, undoToastTimer = null; const undoToastSubs = new Set();
+const undoToast = {
+  get: () => undoToastV,
+  set: (v) => { undoToastV = v; undoToastSubs.forEach((f) => f()); },
+  subscribe: (f) => { undoToastSubs.add(f); return () => undoToastSubs.delete(f); },
+  show: (cid, title) => { clearTimeout(undoToastTimer); undoToast.set({ cid, title }); undoToastTimer = setTimeout(() => undoToast.set(null), 8000); },
+};
 const timerFocusSubs = new Set();
 const timerFocus = {
   get: () => timerFocusId,
@@ -5167,6 +5242,16 @@ const api = {
   async skipTask(taskId, memberId) {
     mutate((d) => { const t = d.tasks.find((x) => x.id === taskId); if (t) skipOne(d, t, memberId); return d; });
   },
+  /* Einmalige Vertretung: Wer gerade dabei ist, übernimmt die Aufgabe eines anderen. Rotation und Minutenkonto bleiben unberührt. */
+  async takeOverTask(taskId, memberId) {
+    mutate((d) => {
+      const t = d.tasks.find((x) => x.id === taskId); if (!t || t.done_at || t.pending || t.rotate === false || !(t.rotation || []).length) return d;
+      const from = curWho(t); if (from === memberId) return d;
+      if ((t.rotation || []).includes(memberId)) delete t.sub_to; else t.sub_to = 1;
+      t.sub = memberId; t.sub_day = t.due_date; t.took = { from, by: memberId };
+      return d;
+    });
+  },
   async setAbsent(hid, personId, mode, memberId) {
     mutate((d) => {
       const h = d.households.find((x) => x.id === hid); if (!h || !ppState(d, h, personId, memberId).ok) return d;
@@ -5234,7 +5319,8 @@ const api = {
       (items || []).forEach((it) => {
         const t = d.tasks.find((x) => x.id === it.t && x.household_id === hid); if (!t || t.done_at || t.pending) return;
         if (it.k === 0) {
-          if (it.day1 !== it.day0 && (it.hc ? t.due_date <= weekEnd(it.day1) && t.due_date !== it.day1 : t.due_date === it.day0)) { if (!t.soll) t.soll = t.due_date; t.due_date = it.day1; }
+          if (it.ov && t.due_date < t0) { if (t.flex > 0) t.soll = it.day1; else delete t.soll; t.due_date = it.day1; delete t.pp; }
+          else if (it.day1 !== it.day0 && (it.hc ? t.due_date <= weekEnd(it.day1) && t.due_date !== it.day1 : t.due_date === it.day0)) { if (!t.soll) t.soll = t.due_date; t.due_date = it.day1; }
           if (t.rotate !== false) { if (it.who === t.rotation[t.current_index]) { delete t.sub; delete t.sub_day; } else { t.sub = it.who; t.sub_day = t.due_date; } }
         } else {
           h.plan.items = h.plan.items.filter((x) => !(x.t === it.t && x.day === it.day1));
@@ -5248,7 +5334,7 @@ const api = {
   async clearPlan(hid) {
     mutate((d) => {
       d.tasks.filter((t) => t.household_id === hid).forEach((t) => {
-        delete t.sub; delete t.sub_day;
+        delete t.sub; delete t.sub_day; delete t.sub_to; delete t.took;
         if (t.soll && t.soll !== t.due_date && t.soll >= today() && !t.done_at) t.due_date = t.soll;
       });
       const h = d.households.find((x) => x.id === hid); if (h) { h.plan = { items: [] }; delete h.plan_at; delete h.plan_wk; }
@@ -5500,9 +5586,9 @@ const api = {
   /* Nimmt die jüngste Erledigung einer Aufgabe zurück: Fälligkeit, Reihenfolge, Teilaufgaben und ersetzte Aufgaben kommen zurück. */
   async undoComplete(completionId) {
     mutate((d) => {
-      const c = d.completions.find((x) => x.id === completionId); if (!c || !c.undo || c.skipped) return d;
+      const c = d.completions.find((x) => x.id === completionId); if (!c || !c.undo) return d;
       const t = d.tasks.find((x) => x.id === c.task_id); if (!t) return d;
-      if (d.completions.some((x) => x.task_id === c.task_id && !x.skipped && x.completed_at > c.completed_at)) return d;
+      if (d.completions.some((x) => x.task_id === c.task_id && x.id !== c.id && (c.skipped || !x.skipped) && x.completed_at > c.completed_at)) return d;
       const u = c.undo;
       t.due_date = u.t.due_date; t.current_index = u.t.current_index; if (u.t.sub) { t.sub = u.t.sub; t.sub_day = u.t.sub_day; } else { delete t.sub; delete t.sub_day; } if (u.t.soll) t.soll = u.t.soll; else delete t.soll; if (u.t.pp) t.pp = u.t.pp; else delete t.pp;
       if (u.t.done_at) t.done_at = u.t.done_at; else delete t.done_at;
@@ -5526,7 +5612,7 @@ function permit(name, a) {
   const hidMap = ACTOR.map; if (!hidMap || ACTOR.bypass) return true;
   const d = db, taskOf = (id) => d.tasks.find((x) => x.id === id);
   let hid = null, need = null, own = false;
-  const t = ["updateTask", "deleteTask", "completeTask", "skipTask", "toggleSubtask", "reopenTask", "requestDone", "redoTask", "startTimer", "stopTimer", "pauseTimer", "resumeTimer"].includes(name) ? taskOf(a[0]) : null;
+  const t = ["updateTask", "deleteTask", "completeTask", "skipTask", "takeOverTask", "toggleSubtask", "reopenTask", "requestDone", "redoTask", "startTimer", "stopTimer", "pauseTimer", "resumeTimer"].includes(name) ? taskOf(a[0]) : null;
   if (name === "requestLeave" || name === "cancelLeave") { const m0 = hidMap[a[0]]; return !!m0 && a[1] === m0; }
   switch (name) {
     case "deleteHousehold": hid = a[0]; need = "household.delete"; break;
@@ -5550,10 +5636,13 @@ function permit(name, a) {
     case "completeTask": case "skipTask": hid = t && t.household_id; if (t && t.pending) need = "review"; else { need = "tasks.other"; own = true; } break;
     case "toggleSubtask": case "reopenTask": case "requestDone": case "startTimer": case "stopTimer": case "pauseTimer": case "resumeTimer": hid = t && t.household_id; need = "tasks.other"; own = true; break;
     case "undoComplete": { const c = d.completions.find((x) => x.id === a[0]); const ct = c && taskOf(c.task_id); hid = ct && ct.household_id; need = "tasks.other"; own = true; break; }
+    case "takeOverTask": hid = t && t.household_id; need = "tasks.other"; own = true; break;
     default: return true;
   }
   if (!hid) return true;
   const mid = hidMap[hid]; if (!mid) return true;
+  /* Übernehmen darf jedes Mitglied außer Kindern, auch ohne Recht auf fremde Aufgaben. */
+  if (name === "takeOverTask") { const m = d.members.find((x) => x.id === mid && x.household_id === hid); return !!m && !isChild(m) && a[1] === mid && !!t && !t.done_at; }
   /* Läuft bei jemand anderem eine Stoppuhr, ist die Aufgabe für alle anderen gesperrt (auch für Organisatoren: erst „Uhr beenden“). */
   if ((name === "completeTask" || name === "skipTask" || name === "requestDone") && t && t.timer && !timerStale(t.timer) && t.timer.by !== a[1]) return false;
   const role = effRole(d, hid, mid);
@@ -5639,6 +5728,7 @@ function logPost(name, a, pre, r) {
     case "setCapacity": { const m = d.members.find((x) => x.id === a[1]); pushLog(a[0], { k: "cap.edit", n: m ? m.name : "" }); break; }
     case "setAbsent": { const h = d.households.find((x) => x.id === a[0]), c = pre ? d.tasks.filter((t) => t.household_id === a[0] && pre.m[t.id] && pre.m[t.id] !== t.due_date).length : 0, m = d.members.find((x) => x.id === a[1]); if (h && h.off && h.off[a[1]] === today() && (!pre || pre.o !== today())) pushLog(a[0], { k: "task.absent", n: m ? m.name : "", c, md: a[2] }); break; }
     case "applyPlan": pushLog(a[0], { k: "plan.apply", n: String((a[1] || []).length) }); break;
+    case "takeOverTask": { const t = d.tasks.find((x) => x.id === a[0]); if (t && t.took) { const fm = d.members.find((x) => x.id === t.took.from); pushLog(t.household_id, { k: "task.take", n: t.title, r: t.room, fn: fm ? fm.name : "" }); } break; }
     case "moveHouseClean": pushLog(a[0], { k: "hc.move", d: a[1] }); break;
     case "clearPlan": pushLog(a[0], { k: "plan.clear" }); break;
     case "setFeatures": {
@@ -5688,6 +5778,7 @@ function logLine(e) {
     case "task.absent": return { icon: "🌙", title: tf("Heute nicht da: {n}", { n }), detail: (e.md === "move" ? tr("Aufgaben auf morgen verschoben") : tr("Aufgaben entfallen")) + (e.c ? " · " + e.c + " " + cnt(e.c, "Aufgabe") : "") };
     case "task.ppall": return { icon: "⏩", title: tf("Alles auf morgen verschoben: {n}", { n }), detail: e.c ? e.c + " " + cnt(e.c, "Aufgabe") : "" };
     case "hc.move": return { icon: "🧹", title: tf("Hausputz-Tag verschoben: {d}", { d: fmtDate(e.d) }), detail: "" };
+    case "task.take": return { icon: "🤝", title: tf("Aufgabe übernommen: „{n}“", { n }), detail: e.fn ? tf("von {n}", { n: D(e.fn) }) : "" };
     case "plan.apply": return { icon: "📅", title: tf("Woche geplant: {n} Änderungen", { n: e.n }), detail: "" };
     case "plan.clear": return { icon: "📅", title: tr("Plan zurückgesetzt"), detail: "" };
     case "cap.edit": return { icon: "📊", title: tf("Kapazität geändert: „{n}“", { n }), detail: "" };
@@ -5722,7 +5813,7 @@ function logLine(e) {
               Erledigt zwei Personen dieselbe Aufgabe, bleiben beide Verlaufseinträge, die Rotation rückt nur einmal weiter.
            Später mit Supabase: nur remote.push(entry) ersetzen (RPC oder Insert in eine Tabelle "ops"), plus Realtime-Abo für Änderungen anderer.
            Hier ist remote ein Simulator, der nur die verarbeiteten Eintrags-IDs merkt. */
-const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "moveHouseClean", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
+const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "moveHouseClean", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "takeOverTask", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
 const OUTBOX_KEY = "putzplan:outbox", SERVER_KEY = "putzplan:server";
 const sync = (() => {
   let box = [], forced = false, flushing = false, last = null, fails = 0, status = {}, cp = 0, cerr = false;
@@ -6124,7 +6215,12 @@ if (CLOUD) {
 SYNC_OPS.forEach((name) => {
   const orig = api[name];
   if (typeof orig !== "function") return;
-  api[name] = async function (...args) { if (!permit(name, args)) return; const pre = logPre(name, args); const r = await orig.apply(api, args); logPost(name, args, pre, r); sync.add(name, args); return r; };
+  api[name] = async function (...args) {
+    if (!permit(name, args)) return; const pre = logPre(name, args); const n0 = name === "completeTask" ? db.completions.length : 0;
+    const r = await orig.apply(api, args); logPost(name, args, pre, r); sync.add(name, args);
+    if (name === "completeTask") { try { const nc = db.completions.slice(n0).find((x) => x.task_id === args[0] && !x.skipped && x.undo && !x.replaced_by), tk = nc && db.tasks.find((x) => x.id === args[0]); if (nc && tk) undoToast.show(nc.id, tk.title); } catch (e) { /* kein Hinweis */ } }
+    return r;
+  };
 });
 
 /* Profil-Einstellungen: lokal über den Ausgangskorb (Op „setPrefs“), in der Cloud ins Profil (profiles.settings.prefs, siehe cloud). */
@@ -6239,7 +6335,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
   const [wd, setWd] = useState(task && task.weekdays ? task.weekdays : []);
   const [flex, setFlex] = useState(task && task.flex ? task.flex : 0);
   const useDur = featOnId(householdId, "duration");
-  const [mins, setMins] = useState(task && task.duration_sec ? Math.min(60, Math.max(1, Math.round(task.duration_sec / 60))) : 0);
+  const [mins, setMins] = useState(task && task.duration_sec ? Math.min(60, Math.max(1, Math.round(task.duration_sec / 60))) : task || !useDur ? 0 : defDurOf(householdId));
   const useTim = !!task && timingOn(householdId);
   const [autoDur, setAutoDur] = useState(task ? task.auto_dur !== false : true);
   const [resetM, setResetM] = useState(false);
@@ -6523,6 +6619,11 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
   const tOn = timingOn(t.household_id) && !t.quick && !t.done_at && !t.pending && !paused;
   const myActive = tOn && !tmr ? dnow.tasks.find((x) => x.timer && x.timer.by === me && !timerStale(x.timer)) : null;
   /* Knopfreihe: links „Überspringen“ (neutraler Rahmenknopf), rechts „▶ Start“ und „✓ Erledigt“, immer in einer Reihe (auch bei 320 px). Läuft eine Uhr, ersetzt ein Streifen die Reihe. */
+  const meM = dnow.members.find((x) => x.id === me);
+  const canTake = !mine && canAct && !paused && !t.done_at && !t.pending && t.rotate !== false && (t.rotation || []).length > 0 && !!meM && !isChild(meM) && !isOwnTask(dnow, t);
+  const takeEl = canTake ? html`<span className="order-first basis-full text-right"><button type="button" className=${btn2 + " !px-3 !py-1.5 text-sm"} onClick=${() => api.takeOverTask(t.id, me)}>🤝 Übernehmen</button></span>` : null;
+  const tookNote = t.took && t.sub && t.took.by === t.sub && t.sub_day === t.due_date && !t.done_at
+    ? html`<div className="text-xs font-medium text-sky-700 dark:text-sky-300">${t.took.by === me ? tf("🤝 Von {n} übernommen", { n: D(nameOf(t.took.from)) }) : tf("🤝 {n} hat übernommen", { n: D(nameOf(t.took.by)) })}</div>` : null;
   const askBox = (rev) => {
     const no = html`<button key="n" className=${btn2} onClick=${() => setSkipAsk(false)}>Abbrechen</button>`, yes = html`<button key="y" className=${btn} onClick=${() => { setSkipAsk(false); api.skipTask(t.id, me); }}>Ja, überspringen</button>`;
     return html`<div className="w-full space-y-2 rounded-xl bg-emerald-50 p-3 text-sm dark:bg-emerald-900/30"><p>${tr("Bist du dir sicher, dass diese Aufgabe heute nicht erledigt werden muss?")}</p><div className="flex justify-end gap-2">${rev ? [yes, no] : [no, yes]}</div></div>`;
@@ -6532,7 +6633,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
       ? html`<button type="button" onClick=${() => timerFocus.set(t.id)} className="flex min-h-[44px] w-full items-center gap-2 rounded-xl bg-amber-100 px-3 py-2 text-left text-sm font-semibold text-amber-900 active:scale-[0.99] dark:bg-amber-900/40 dark:text-amber-100"><span aria-hidden="true">${tmr.paused_at ? "⏸" : "⏱"}</span><${TimerClock} tm=${tmr} /><span className="min-w-0 flex-1 truncate text-right font-medium">Zur Uhr</span><span aria-hidden="true">›</span></button>`
       : html`<span className="flex min-h-[44px] w-full flex-wrap items-center gap-2 rounded-xl bg-stone-100 px-3 py-2 text-sm dark:bg-stone-700/60"><span className="min-w-0 flex-1">${tf("⏱ Läuft bei {n}", { n: D(nameOf(tmr.by)) })} · <${TimerClock} tm=${tmr} /></span>${can(myRole, "tasks.other") && html`<button type="button" className=${btn2 + " !px-3 !py-1.5 text-sm"} onClick=${() => api.stopTimer(t.id)}>Uhr beenden</button>`}</span>`;
     const row = "act-row grow flex min-w-0 flex-nowrap items-center", cp = " shrink-0";
-    return html`${ppOn(t.household_id) && t.pp && !t.done_at ? html`<span className="order-first basis-full text-right text-xs text-stone-500 dark:text-stone-400">⏩ verschoben</span>` : null}<div className=${row}><button type="button" className="mr-auto shrink-0 whitespace-nowrap rounded-xl border border-stone-300 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-300 dark:hover:bg-stone-700" onClick=${() => setSkipAsk(true)}>Überspringen</button>${tOn && !myActive ? html`<button type="button" className=${btn2 + cp} onClick=${() => { api.startTimer(t.id, me); timerFocus.set(t.id); }}>▶ Start</button>` : null}${myActive ? html`<button type="button" className=${btn2 + cp} onClick=${() => timerFocus.set(myActive.id)}>⏱ Zur Uhr</button>` : null}${doneBtn}</div>${doneHint}`;
+    return html`${takeEl}${ppOn(t.household_id) && t.pp && !t.done_at ? html`<span className="order-first basis-full text-right text-xs text-stone-500 dark:text-stone-400">⏩ verschoben</span>` : null}<div className=${row}><button type="button" className="mr-auto shrink-0 whitespace-nowrap rounded-xl border border-stone-300 py-2 text-sm font-medium text-stone-600 hover:bg-stone-100 dark:border-stone-600 dark:text-stone-300 dark:hover:bg-stone-700" onClick=${() => setSkipAsk(true)}>Überspringen</button>${tOn && !myActive ? html`<button type="button" className=${btn2 + cp} onClick=${() => { api.startTimer(t.id, me); timerFocus.set(t.id); }}>▶ Start</button>` : null}${myActive ? html`<button type="button" className=${btn2 + cp} onClick=${() => timerFocus.set(myActive.id)}>⏱ Zur Uhr</button>` : null}${doneBtn}</div>${doneHint}`;
   };
   const mTag = t.dur_auto && (t.measures || []).length >= 3 && timingOn(t.household_id) ? " (" + tf("gemessen, {n}×", { n: Math.min(10, t.measures.length) }) + ")" : "";
   const personArea = () => {
@@ -6563,7 +6664,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
       </div>
       <h3 className="text-lg font-semibold leading-snug">${wcIco}${D(t.title)}</h3>
       ${t.description && html`<p className="whitespace-pre-line text-sm text-stone-600 dark:text-stone-300">${D(t.description)}</p>`}
-      <${SubBlock} t=${t} disabled=${paused} nudge=${nudge} />
+      ${tookNote}<${SubBlock} t=${t} disabled=${paused} nudge=${nudge} />
       <div className="mt-2 flex flex-wrap items-center gap-2">
         ${!skipAsk && !t.done_at && !paused && html`<span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-medium">
           ${late && html`<span role="img" aria-label=${tr("Überfällig seit " + -d + (d === -1 ? " Tag" : " Tagen"))} title=${tr(status.txt)} className="inline-flex h-6 shrink-0 items-center justify-center gap-1 rounded-full bg-red-600 px-1.5 text-sm font-bold text-white"><span aria-hidden="true">!</span>${-d >= 1 && html`<span className="text-xs font-semibold">${-d + (d === -1 ? " Tag" : " Tage")}</span>`}</span>`}
@@ -6584,7 +6685,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
       </div>
       <h3 className="mt-0.5 text-xl font-semibold leading-snug">${wcIco}${D(t.title)}</h3>
       ${t.description && html`<p className="whitespace-pre-line text-sm text-stone-600 dark:text-stone-300">${D(t.description)}</p>`}
-      <${SubBlock} t=${t} disabled=${paused} nudge=${nudge} />
+      ${tookNote}<${SubBlock} t=${t} disabled=${paused} nudge=${nudge} />
       ${(paused || t.done_at || late || d >= 0 || durOn) && html`<div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         ${paused ? html`<span className="font-medium text-sky-700 dark:text-sky-300">⏸ Pausiert bis ${fmtDate(vacOf(t.household_id).to)}</span>` : t.done_at ? html`<span className="font-medium text-emerald-700 dark:text-emerald-400">✓ Erledigt am ${new Date(t.done_at).toLocaleDateString(loc())}</span>` : html`
           ${late && html`<span className="inline-flex items-center gap-1.5 font-semibold text-red-600 dark:text-red-400"><span role="img" aria-label="Aufgabe überfällig" className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-600 text-sm font-bold text-white">!</span>${status.txt}</span>`}
@@ -6612,7 +6713,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
     ${repBy && html`<div className="text-sm font-medium text-sky-700 dark:text-sky-300">${tf("↪ Heute ersetzt durch „{n}“", { n: D(repBy.title) })}</div>`}
     ${t.duration_sec > 0 && featOnId(t.household_id, "duration") && html`<div className="text-sm text-stone-500 dark:text-stone-400">⏱ Dauer: ${fmtDur(t.duration_sec)}${mTag}</div>`}
     ${canEdit && timingOn(t.household_id) && (t.measures || []).length > 0 && html`<${TimesBlock} t=${t} nameOf=${nameOf} />`}
-    <${SubBlock} t=${t} disabled=${paused} nudge=${nudge} />
+    ${tookNote}<${SubBlock} t=${t} disabled=${paused} nudge=${nudge} />
     <div className="mt-3 space-y-2">
       <div className="text-sm"><span className="rounded-full bg-emerald-100 px-2 py-1 font-medium text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">${t.rotate === false ? "Zuständig: " + t.rotation.map(nameOf).join(", ") : mine ? "Du bist dran" : nameOf(cur) + " ist dran"}</span>
         ${t.rotation.length > 1 && t.interval !== "never" && t.rotate !== false && html`<span className="ml-2 text-stone-500 dark:text-stone-400">danach ${D(nameOf(next))}</span>`}</div>
@@ -7051,6 +7152,8 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     ...data.completions.filter((c) => !c.skipped && !c.replaced_by && hTaskIds.has(c.task_id) && iso(new Date(c.completed_at)) === t0).map((c) => ({ id: c.id, c, t: data.tasks.find((x) => x.id === c.task_id) || {}, by: c.done_by, at: c.completed_at })),
     ...data.tasks.filter((t) => t.household_id === h.id && t.pending && !t.done_at).map((t) => ({ id: "p" + t.id, c: null, t, by: t.pending.by, at: t.pending.at })),
   ].filter((e) => !e.t.id || taskSeen(data, e.t, me)).sort((a, b) => b.at.localeCompare(a.at));
+  const tookFromMe = dueAll.filter((t) => t.took && t.took.from === me && t.took.by !== me && t.sub === t.took.by && t.sub_day === t.due_date && !t.done_at);
+  const tookBox = tookFromMe.length ? html`<div className="space-y-1 rounded-2xl bg-sky-50 px-4 py-2.5 text-sm text-sky-900 dark:bg-sky-900/30 dark:text-sky-100">${tookFromMe.map((t) => html`<div key=${t.id}>${tf("🤝 {a} hat „{t}“ von dir übernommen", { a: D(nameOf(t.took.by)), t: D(t.title) })}</div>`)}</div>` : null;
   const myRoleT = effRole(data, h.id, me);
   const canUndo = (c) => !!c.undo && (can(myRoleT, "tasks.other") || c.done_by === me) && !data.completions.some((x) => x.task_id === c.task_id && !x.skipped && x.completed_at > c.completed_at);
   const sumOf = (id, late) => dueAll.filter((t) => (id === "all" || mineT(t, id)) && (t.due_date < t0) === late && !isOwnTask(data, t)).reduce((a, t) => a + durS(t.duration_sec), 0);
@@ -7102,7 +7205,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     ${due.length === 0
       ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${paused ? "Urlaubsmodus: Alle Aufgaben sind pausiert. 🌴" : who !== "all" && offToday(h, who) ? tf("🌙 {n} ist heute nicht da. Die Liste ist leer.", { n: D(nameOf(who)) }) : who !== "all" ? "Für diese Person ist heute nichts offen. 🎉" : "Für heute ist alles erledigt. 🎉"}</p>`
       : dueShown.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: q.trim() })}</p>`
-      : html`${ppAllBox}<${TaskGroups} data=${data} h=${h} shown=${dueShown} openAll=${!!nq} nameOf=${nameOf} me=${me} showTime=${true} compact=${true} slim=${slim} personOf=${slim && who !== "all" ? null : personOf} memberCount=${members.length} />`}
+      : html`${ppAllBox}${tookBox}<${TaskGroups} data=${data} h=${h} shown=${dueShown} openAll=${!!nq} nameOf=${nameOf} me=${me} showTime=${true} compact=${true} slim=${slim} personOf=${slim && who !== "all" ? null : personOf} memberCount=${members.length} />`}
     ${doneToday.length > 0 && html`<div className="space-y-3 pt-1">
       <div className="flex items-center gap-3"><span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span>
         <button type="button" aria-expanded=${doneOpen} onClick=${toggleDone} className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-600 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"><span aria-hidden="true">${doneOpen ? "▴" : "▾"}</span>${tf("✓ Heute erledigt ({n})", { n: doneToday.length })}</button>
@@ -7360,8 +7463,8 @@ function FeaturesPage({ h, fkey, onBack }) {
   const x = FEATURES.find((y) => y.key === fkey) || FEATURES[0];
   const [on, setOn] = useState(() => featOn(h, x.key));
   const [wcd, setWcd] = useState(() => wcDayOf(h.id));
-  const [pm, setPm] = useState(() => (h.features && h.features.planmode === "rot" ? "rot" : "flex"));
-  const save = () => { api.setFeatures(h.id, { [x.key]: on, ...(x.key === "weeklyclean" ? { wcday: wcd } : {}), ...(x.key === "autoplan" ? { planmode: pm } : {}) }); onBack(); };
+  const [pm, setPm] = useState(() => (h.features && h.features.planmode === "rot" ? "rot" : "flex")), [dd, setDd] = useState(() => defDurOf(h.id));
+  const save = () => { api.setFeatures(h.id, { [x.key]: on, ...(x.key === "weeklyclean" ? { wcday: wcd } : {}), ...(x.key === "autoplan" ? { planmode: pm } : {}), ...(x.key === "duration" ? { defdur: dd } : {}) }); onBack(); };
   return html`<section className="space-y-4">
     <div><${BackButton} onClick=${onBack} /></div>
     <h2 className="text-2xl font-bold">${x.icon} ${x.name}</h2>
@@ -7373,6 +7476,8 @@ function FeaturesPage({ h, fkey, onBack }) {
         <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (on ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (on ? "left-[22px]" : "left-0.5")}></span></span>
       </button>
       ${x.key === "weeklyclean" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">Üblicher Hausputz-Tag<select className=${inp + " mt-1"} value=${wcd} onChange=${(e) => setWcd(Number(e.target.value))}>${[1, 2, 3, 4, 5, 6, 7].map((n) => html`<option key=${n} value=${n}>${new Date(2024, 0, n).toLocaleDateString(loc(), { weekday: "long" })}</option>`)}</select><span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">Nur zur Orientierung: Der Hausputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.</span></label>`}
+      ${x.key === "duration" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">${tr("Standard-Dauer für neue Aufgaben")}<select className=${inp + " mt-1"} value=${dd} onChange=${(e) => setDd(Number(e.target.value))}><option value=${0}>${tr("Keine")}</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => html`<option key=${n} value=${n}>${n + " " + tr("Min")}</option>`)}</select>
+        <span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">${tr("Neue Aufgaben bekommen diese Dauer vorbelegt, du kannst sie bei jeder Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.")}</span></label>`}
       ${x.key === "autoplan" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">Zuteilung bei der Planung<select className=${inp + " mt-1"} value=${pm} onChange=${(e) => setPm(e.target.value)}><option value="flex">${tr("Flexibel, so fair wie möglich")}</option><option value="rot">${tr("Nach Rotation")}</option></select>
         <span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">${pm === "rot" ? tr("Die Rotation bleibt fest. Es werden keine Personen getauscht, höchstens Termine im Spielraum verschoben.") : tr("Personen dürfen getauscht werden: nach Zeit, ganzen Räumen, Abwechslung und gleichmäßiger Auslastung. Die Rotation entscheidet bei Gleichstand.")}</span>
         <span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">${tr("Für ein gutes Ergebnis sollten alle Aufgaben eine Dauer haben. Aufgaben ohne Dauer bleiben bei ihrer Rotation.")}</span></label>`}
@@ -7637,7 +7742,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.41";
+const APP_VERSION = "0.199.42";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7655,6 +7760,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.42", "Verlauf und Aufgaben: „↩ Rückgängig“ im Verlauf (bei der jüngsten Erledigung oder dem jüngsten Überspringen einer Aufgabe, für die Person, die es getan hat, und für Besitzer, Admins und Vollzugriff). Direkt nach „Erledigt“ erscheint 8 Sekunden lang ein Hinweis mit „Rückgängig“. Ein Tipp auf einen Verlaufseintrag öffnet die Aufgabe zum Bearbeiten (für Besitzer, Admins und Vollzugriff). Beim Überspringen steht immer, WER übersprungen hat. Neu: „🤝 Übernehmen“ – jedes Mitglied außer Kindern kann die Aufgabe eines anderen einmalig übernehmen (sofort, ohne Rückfrage, die Rotation bleibt unverändert; die andere Person sieht „… hat übernommen“). Woche planen: optional „Überfällige Aufgaben mit einplanen“ – jede überfällige Aufgabe bekommt einen neuen Termin in der Planwoche, kurze Turnusse zuerst und möglichst früh, Wochentags-Regeln bleiben beachtet; sie bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht. Funktionen → Aufgabendauer: optionale Standard-Dauer (Keine oder 1 bis 10 Minuten) für neue Aufgaben."],
   ["0.199.41", "Woche planen, Teil 2: Im Planer wählst du den „Hausputz am:“-Tag (nur Tage ab heute, vorbelegt mit dem üblichen Tag). Alle Hausputz-Aufgaben der Woche liegen dann an diesem einen Tag, auch wenn sie sonst nur an anderen Wochentagen dran wären, und werden fair auf die Personen verteilt. Reihenfolge der Kriterien: erst reicht die Zeit, dann möglichst wenige Personen im selben Raum, dann Abwechslung (nicht immer dieselbe Person bei derselben Aufgabe oder im selben Raum), dann gleichmäßige Auslastung; die Rotation entscheidet bei Gleichstand. Zu jeder Änderung steht der Grund. Schon erledigte Minuten der laufenden Woche zählen mit („Schon erledigt diese Woche“). Neue Einstellung „Zuteilung bei der Planung“ (Funktionen → Automatische Planung): „Flexibel, so fair wie möglich“ (Standard) oder „Nach Rotation“ (keine Personentausche). Aufgaben ohne Dauer bleiben bei ihrer Rotation, ihre Zahl steht im Planer. Hinweisschild auf „Zuhause“ für Organisatoren: ab dem Abend vor Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist, oder wenn seit der letzten Planung mindestens 3 neue Aufgaben mit Dauer dazugekommen sind; ein Klick öffnet die Vorschau, geplant wird nie automatisch. Der Kindermodus ist jetzt ein Chip in der Zeile unter dem Haushalt. Restliche Texte „Wochenputz“ heißen „Hausputz“."],
   ["0.199.40", "Zuhause aufgeräumt: „Mein Zuhause“ und die Suche sind weg. Oben steht der Haushalt mit Dropdown, darunter eine Chip-Zeile (Verlauf, Kapazität bzw. Auslastung, Planen, Protokoll), dann direkt die Räume und Aufgaben. Die Auslastungskarte liegt jetzt unter „Kapazität“ (ohne Kapazität gibt es den Chip „Auslastung“). Haushalt-Dropdown: zeigt pro Haushalt die Mitglieder und bietet neben „+ Neuer Haushalt“ auch „🔑 Einem Haushalt beitreten“ mit Code. Verlauf: Filter für Zeitraum (Heute, Gestern, 7/14/30 Tage, 6/12 Monate) und Person. Seitliche Leisten (Kalendertage, Personenwahl, Chip-Zeile) lassen sich am PC mit Mausrad, Ziehen und Pfeilen ‹ › bedienen."],
   ["0.199.39", "Wochenputz heißt jetzt „Hausputz“ und braucht keinen Schalter mehr. Der Schalter „Heute ist Wochenputz“ entfällt: Hausputz-Aufgaben sind am Hausputz-Tag ganz normal fällig, bleiben danach überfällig stehen und ersetzen andere Aufgaben nach derselben Regel wie alle (ersetzte Aufgaben sind ausgeblendet, solange die ersetzende fällig oder überfällig ist, und gelten als erledigt, wenn sie abgehakt wird). Die Terminberechnung nach Kalenderwoche bleibt. Auf der Hausputz-Karte steht der Tag („Hausputz am Samstag“), und „Tag verschieben“ legt alle offenen Hausputz-Aufgaben dieser Woche auf einen anderen Tag bis Sonntag; ab nächster Woche gilt wieder der übliche Tag. „Woche planen“ ist aus dem Tab „Aufgaben“ nach „Zuhause“ gezogen (neben Verlauf und Kapazität)."],
@@ -8451,7 +8557,7 @@ function HistoryPage({ data, h, nameOf, me, onBack }) {
   useTop();
   const myRole = effRole(data, h.id, me);
   const ids = data.tasks.filter((t) => t.household_id === h.id && taskSeen(data, t, me)).map((t) => t.id);
-  const [per, setPer] = useState("all"), [who, setWho] = useState("all");
+  const [per, setPer] = useState("all"), [who, setWho] = useState("all"), [editT, setEditT] = useState(null);
   const allLog = data.completions.filter((c) => ids.includes(c.task_id)).sort((a, b) => b.completed_at.localeCompare(a.completed_at));
   const latestId = {}; allLog.forEach((c) => { if (!(c.task_id in latestId)) latestId[c.task_id] = c.id; });
   const t0 = today(), monthsAgo = (n) => { const d = parse(t0); d.setMonth(d.getMonth() - n); return iso(d); };
@@ -8465,7 +8571,8 @@ function HistoryPage({ data, h, nameOf, me, onBack }) {
       <select aria-label=${tr("Zeitraum")} className=${inp} value=${per} onChange=${(e) => setPer(e.target.value)}>${[["all", "Gesamter Zeitraum"], ["today", "Heute"], ["yday", "Gestern"], ["d7", "Letzte 7 Tage"], ["d14", "Letzte 14 Tage"], ["d30", "Letzte 30 Tage"], ["m6", "Letzte 6 Monate"], ["m12", "Letzte 12 Monate"]].map(([k, l]) => html`<option key=${k} value=${k}>${tr(l)}</option>`)}</select>
       <select aria-label=${tr("Person")} className=${inp} value=${who} onChange=${(e) => setWho(e.target.value)}><option value="all">${tr("Alle Mitglieder")}</option>${hMembers.map((m) => html`<option key=${m.id} value=${m.id}>${D(m.name)}</option>`)}</select>
     </div>`}
-    ${log.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${allLog.length === 0 ? tr("Noch nichts erledigt.") : tr("Keine Einträge für diese Auswahl.")}</p>` : html`<ul className=${card + " divide-y divide-stone-200 text-sm dark:divide-stone-700"}>${log.map((c) => { const t = data.tasks.find((x) => x.id === c.task_id) || {}; const r = roomLook(data, h.id, t.room || ""); return html`<li key=${c.id} className=${"flex items-center gap-3 py-2" + (c.skipped ? " -mx-2 rounded-xl bg-orange-100 px-2 text-orange-900 dark:bg-orange-900/40 dark:text-orange-100" : "")}><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl" style=${{ background: r.color + "33" }} title=${D(t.room)}>${ri(r.icon, "1.25rem", r.color)}</span><span className="min-w-0 flex-1"><span className="block truncate font-medium">${c.skipped ? "⏭" : "✓"} ${D(t.title)}</span><span className=${"block " + (c.skipped ? "text-orange-800 dark:text-orange-200" : "text-stone-500 dark:text-stone-400")}>${D(t.room)} · ${D(nameOf(c.member_id))} · ${new Date(c.completed_at).toLocaleDateString(loc())} ${new Date(c.completed_at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}${c.skipped ? " · übersprungen" : ""}${c.replaced_by ? " · 🧹 durch Hausputz erledigt" : ""}${c.confirmed_by ? " · ✓ " + tf("bestätigt von {n}", { n: nameOf(c.confirmed_by) }) : ""}${c.sec && can(myRole, "tasks.edit") && timingOn(h.id) ? " · ⏱ " + fmtTime(c.sec) + (c.done_by && c.done_by !== c.member_id ? " (" + nameOf(c.done_by) + ")" : "") : ""}</span></span>${t.done_at && latestId[c.task_id] === c.id && (can(myRole, "tasks.other") || isMine(t, me)) && html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.reopenTask(t.id)}>↺ Wieder öffnen</button>`}</li>`; })}</ul>`}
+    ${log.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${allLog.length === 0 ? tr("Noch nichts erledigt.") : tr("Keine Einträge für diese Auswahl.")}</p>` : html`<ul className=${card + " divide-y divide-stone-200 text-sm dark:divide-stone-700"}>${log.map((c) => { const t = data.tasks.find((x) => x.id === c.task_id) || {}; const r = roomLook(data, h.id, t.room || ""); const edit = !!t.id && can(myRole, "tasks.edit"), canU = !!c.undo && latestId[c.task_id] === c.id && (can(myRole, "tasks.other") || c.done_by === me); return html`<li key=${c.id} className=${"flex items-center gap-3 py-2" + (c.skipped ? " -mx-2 rounded-xl bg-orange-100 px-2 text-orange-900 dark:bg-orange-900/40 dark:text-orange-100" : "")}><${edit ? "button" : "div"} type=${edit ? "button" : undefined} onClick=${edit ? () => setEditT(t) : undefined} aria-label=${edit ? tr("Aufgabe bearbeiten") + ": " + t.title : undefined} className="flex min-w-0 flex-1 items-center gap-3 text-left"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl" style=${{ background: r.color + "33" }} title=${D(t.room)}>${ri(r.icon, "1.25rem", r.color)}</span><span className="min-w-0 flex-1"><span className="block truncate font-medium">${c.skipped ? "⏭" : "✓"} ${D(t.title)}</span><span className=${"block " + (c.skipped ? "text-orange-800 dark:text-orange-200" : "text-stone-500 dark:text-stone-400")}>${D(t.room)} · ${D(nameOf(c.member_id))} · ${new Date(c.completed_at).toLocaleDateString(loc())} ${new Date(c.completed_at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}${c.skipped ? " · " + tf("übersprungen von {n}", { n: nameOf(c.done_by || c.member_id) }) : ""}${c.replaced_by ? " · 🧹 durch Hausputz erledigt" : ""}${c.confirmed_by ? " · ✓ " + tf("bestätigt von {n}", { n: nameOf(c.confirmed_by) }) : ""}${c.sec && can(myRole, "tasks.edit") && timingOn(h.id) ? " · ⏱ " + fmtTime(c.sec) + (c.done_by && c.done_by !== c.member_id ? " (" + nameOf(c.done_by) + ")" : "") : ""}</span></span><//>${canU ? html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.undoComplete(c.id)}>${tr("↩ Rückgängig")}</button>` : t.done_at && latestId[c.task_id] === c.id && (can(myRole, "tasks.other") || isMine(t, me)) && html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.reopenTask(t.id)}>↺ Wieder öffnen</button>`}</li>`; })}</ul>`}
+    ${editT && html`<${TaskForm} key=${editT.id} task=${editT} members=${hMembers} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => setEditT(null)} />`}
   </section>`;
 }
 
@@ -8482,7 +8589,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   useTop();
   const t0 = today(), s = planStartOf(h), canCfg = canDo(data, h.id, me, "settings.edit");
   const [off, setOff] = useState(() => (startOff != null ? startOff : ((parse(t0).getDay() || 7) - s + 7) % 7 >= 5 ? 1 : 0)), [hcSel, setHcSel] = useState(null);
-  const [done, setDone] = useState(null), [note, setNote] = useState("");
+  const [done, setDone] = useState(null), [note, setNote] = useState(""), [ovOn, setOvOn] = useState(false);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const [from, to] = planBounds(h, off);
   /* Hausputz-Tag der Planwoche: nur Tage ab heute; Vorgabe = üblicher Hausputz-Tag (liegt er schon hinter uns, dann heute) */
@@ -8490,12 +8597,13 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   const hcTasks = featOn(h, "weeklyclean") ? data.tasks.filter((t) => t.household_id === h.id && isWc(t) && !t.done_at && !t.pending && (t.rotation || []).length && t.due_date <= to) : [];
   const wcStd = hcDays.find((dy) => (parse(dy).getDay() || 7) === wcDayOf(h.id)) || hcDays[0];
   const hcDay = hcTasks.length && hcDays.length ? (hcSel && hcDays.includes(hcSel) ? hcSel : wcStd) : null;
-  const res = planWeek(data, h, from, to, { hcDay });
+  const ovCnt = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && t.due_date < t0 && !isOwnTask(data, t)).length;
+  const res = planWeek(data, h, from, to, { hcDay, overdue: ovOn && ovCnt > 0 });
   const fmtD = (x) => parse(x).toLocaleDateString(loc(), { weekday: "short", day: "2-digit", month: "2-digit" });
   const fm = (n) => tr(fmtTotal(Math.round(n) * 60));
   const person = (id) => { const m = members.find((x) => x.id === id) || {}, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name || nameOf(id) }; };
   const anyPlan = data.tasks.some((t) => t.household_id === h.id && t.sub) || ((h.plan && h.plan.items) || []).length > 0;
-  const apply = async () => { const n = res.changes.length; await api.applyPlan(h.id, res.changes.map((p) => ({ t: p.o.t.id, k: p.o.k, day0: p.o.day, day1: p.to.day, who: p.to.who, hc: !!p.hc })), planWkStart(h, from)); setDone(n); };
+  const apply = async () => { const n = res.changes.length; await api.applyPlan(h.id, res.changes.map((p) => ({ t: p.o.t.id, k: p.o.k, day0: p.o.day, day1: p.to.day, who: p.to.who, hc: !!p.hc, ov: !!p.ov })), planWkStart(h, from)); setDone(n); };
   const reset = async () => { await api.clearPlan(h.id); setNote("Plan zurückgesetzt. Alles läuft wieder nach der normalen Rotation."); };
   const head = html`<div className="flex items-center gap-3"><${BackButton} onClick=${onBack} /><h2 className="text-2xl font-bold"><span aria-hidden="true">📅</span> Woche planen</h2></div>`;
   if (done !== null) return html`<section className="space-y-4">${head}
@@ -8508,6 +8616,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
       ${hcDay && html`<div className="space-y-1.5"><div className="text-sm font-medium">Hausputz am:</div>
         <div role="group" aria-label=${tr("Hausputz-Tag wählen")} className="flex flex-wrap gap-1.5">${hcDays.map((dy) => { const on = dy === hcDay; return html`<button type="button" key=${dy} aria-pressed=${on} onClick=${() => { setHcSel(dy); setNote(""); }} className=${"flex min-h-[48px] min-w-[56px] flex-col items-center justify-center rounded-xl border px-2 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><span className="font-semibold">${dy === t0 ? tr("Heute") : parse(dy).toLocaleDateString(loc(), { weekday: "short" })}</span><span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span></button>`; })}</div>
         ${res.hc.restricted > 0 && html`<p className="text-xs text-stone-600 dark:text-stone-300">${tf("{n} Aufgaben sind sonst nur an anderen Wochentagen dran. Sie wandern auf {d}.", { n: res.hc.restricted, d: parse(hcDay).toLocaleDateString(loc(), { weekday: "long" }) })}</p>`}</div>`}
+      ${ovCnt > 0 && html`<label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked=${ovOn} onChange=${(e) => { setOvOn(e.target.checked); setNote(""); }} /><span className="min-w-0"><span className="block font-medium">${tr("Überfällige Aufgaben mit einplanen")} (${ovCnt})</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Jede überfällige Aufgabe bekommt einen neuen Termin in dieser Woche, kurze Turnusse zuerst und möglichst früh. Danach ist sie nicht mehr überfällig.")}</span></span></label>`}
       ${res.pastDone.length > 0 && html`<p className="text-xs text-stone-600 dark:text-stone-300">${tr("Schon erledigt diese Woche:")} ${D(res.pastDone.map((x) => nameOf(x.id) + " " + fm(x.min)).join(" · "))}</p>`}
       ${note && html`<p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">${tr(note)}</p>`}
       ${res.total === 0 ? html`<p className="text-sm text-stone-600 dark:text-stone-300">Für diese Woche gibt es nichts zu verteilen. Es braucht Aufgaben mit Dauer, die reihum von mehreren Erwachsenen gemacht werden, und Kapazitäten.</p>`
@@ -8518,7 +8627,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
       <p className="text-xs text-stone-500 dark:text-stone-400">Auslastung der Woche: Zeit der zugeteilten Aufgaben im Verhältnis zur Kapazität. Kinder und Eigenbereiche bleiben unberührt.</p>`}
     </div>
     ${res.changes.length > 0 && html`<div className=${card + " space-y-2"}><div className="text-sm font-medium">Änderungen</div>
-      <ul className="divide-y divide-stone-200 dark:divide-stone-700">${res.changes.slice(0, 40).map((p, i) => { const who = p.to.who !== p.w0 ? nameOf(p.w0) + " → " + nameOf(p.to.who) : nameOf(p.to.who), day = p.to.day !== p.o.day ? fmtD(p.o.day) + " → " + fmtD(p.to.day) : fmtD(p.o.day);
+      <ul className="divide-y divide-stone-200 dark:divide-stone-700">${res.changes.slice(0, 40).map((p, i) => { const who = p.to.who !== p.w0 ? nameOf(p.w0) + " → " + nameOf(p.to.who) : nameOf(p.to.who), day = p.ov ? fmtD(p.o.t.due_date) + " → " + fmtD(p.to.day) : p.to.day !== p.o.day ? fmtD(p.o.day) + " → " + fmtD(p.to.day) : fmtD(p.o.day);
         return html`<li key=${i} className="py-2 text-sm"><div className="break-words font-medium">${D(p.o.t.title)}<span className="font-normal text-stone-500 dark:text-stone-400">${" · "}${D(p.o.t.room)}</span></div><div className="text-xs text-stone-600 dark:text-stone-300">${D(day + " · " + who)}</div>${p.why && p.why.length > 0 && html`<div className="text-xs text-stone-500 dark:text-stone-400">${p.why.map((x) => tr(x)).join(" · ")}</div>`}</li>`; })}</ul>
       ${res.changes.length > 40 && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tf("… und {n} weitere", { n: res.changes.length - 40 })}</p>`}</div>`}
     <div className=${card + " space-y-3"}>
@@ -8658,7 +8767,7 @@ function QuickTask({ members, householdId, rooms, initialRoom, onClose }) {
   const [sel, setSel] = useState(adults);
   const [busy, setBusy] = useState(false);
   const useDur = featOnId(householdId, "duration");
-  const [mins, setMins] = useState(5);
+  const [mins, setMins] = useState(() => defDurOf(householdId) || 5);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const pOf = (m) => { const acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name }; };
   const wasOwn = React.useRef(false);
@@ -9026,6 +9135,16 @@ function HhMembers({ data, hid }) {
   const ms = data.members.filter((x) => x.household_id === hid).sort((a, c) => memberRank(a) - memberRank(c));
   return html`<ul aria-label=${tr("Mitglieder")} className="flex flex-wrap gap-1.5 px-3 pb-2.5">${ms.map((x) => { const acc = x.user_id ? users.find((u) => u.id === x.user_id) || {} : {}; return html`<li key=${x.id} className="inline-flex items-center gap-1 rounded-full bg-white/80 py-0.5 pl-0.5 pr-2 text-xs dark:bg-stone-800/80"><${Avatar} avatar=${acc.avatar || x.avatar} name=${x.name} size=${20} /><span>${D(x.name)}</span></li>`; })}</ul>`;
 }
+function UndoToast() {
+  const v = useSyncExternalStore(undoToast.subscribe, undoToast.get);
+  if (!v) return null;
+  return html`<div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 z-50 flex justify-center px-4" style=${{ bottom: "calc(4.75rem + var(--nav-pad, 0px))" }}>
+    <div className="pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl bg-stone-900 px-4 py-2.5 text-sm text-white shadow-lg dark:bg-stone-100 dark:text-stone-900">
+      <span className="min-w-0 truncate">${tf("✓ „{n}“ erledigt", { n: D(v.title) })}</span>
+      <button type="button" className="shrink-0 rounded-lg px-2 py-1 font-semibold text-emerald-300 dark:text-emerald-700" onClick=${() => { api.undoComplete(v.cid); undoToast.set(null); }}>${tr("↩ Rückgängig")}</button>
+    </div>
+  </div>`;
+}
 function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account, onSignOut, onAsMember }) {
   const data = useSyncExternalStore(store.subscribe, store.get);
   const h = data.households.find((x) => x.id === session.householdId);
@@ -9087,6 +9206,7 @@ function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account
       <${NavTab} icon="mdi:cog-outline" iconOn="mdi:cog" active=${view === "settings"} onClick=${() => { setView("settings"); setSettingsKey((k) => k + 1); window.scrollTo({ top: 0 }); }}>Einstellungen<//>
       </div>
     </nav>
+    <${UndoToast} />
     ${!focusId && html`<${TimerBar} data=${data} hid=${h.id} me=${session.memberId} onOpen=${(id) => timerFocus.set(id)} />`}
     ${focusId && html`<${TimerFocus} key=${focusId} tid=${focusId} me=${session.memberId} onClose=${() => timerFocus.set(null)} />`}
     ${editTask && can(myRole, "tasks.edit") && html`<${TaskForm} key=${editTask.id} task=${editTask} members=${members} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => edit.set(null)} />`}
