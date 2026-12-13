@@ -305,6 +305,30 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Woche planen, Teil 2: Im Planer wählst du den „Hausputz am:“-Tag (nur Tage ab heute, vorbelegt mit dem üblichen Tag). Alle Hausputz-Aufgaben der Woche liegen dann an diesem einen Tag, auch wenn sie sonst nur an anderen Wochentagen dran wären, und werden fair auf die Personen verteilt. Reihenfolge der Kriterien: erst reicht die Zeit, dann möglichst wenige Personen im selben Raum, dann Abwechslung (nicht immer dieselbe Person bei derselben Aufgabe oder im selben Raum), dann gleichmäßige Auslastung; die Rotation entscheidet bei Gleichstand. Zu jeder Änderung steht der Grund. Schon erledigte Minuten der laufenden Woche zählen mit („Schon erledigt diese Woche“). Neue Einstellung „Zuteilung bei der Planung“ (Funktionen → Automatische Planung): „Flexibel, so fair wie möglich“ (Standard) oder „Nach Rotation“ (keine Personentausche). Aufgaben ohne Dauer bleiben bei ihrer Rotation, ihre Zahl steht im Planer. Hinweisschild auf „Zuhause“ für Organisatoren: ab dem Abend vor Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist, oder wenn seit der letzten Planung mindestens 3 neue Aufgaben mit Dauer dazugekommen sind; ein Klick öffnet die Vorschau, geplant wird nie automatisch. Der Kindermodus ist jetzt ein Chip in der Zeile unter dem Haushalt. Restliche Texte „Wochenputz“ heißen „Hausputz“.": "Plan the week, part 2: in the planner you pick the “House cleaning on:” day (only days from today, preset to the usual day). All house cleaning tasks of the week then sit on that one day, even if they would otherwise only be due on other weekdays, and are distributed fairly among the people. Criteria in order: enough time first, then as few people as possible in the same room, then variety (not always the same person for the same task or room), then even workload; the rotation decides on a tie. Every change shows its reason. Minutes already done this week count too (“Already done this week”). New setting “Assignment when planning” (Features → Automatic planning): “Flexible, as fair as possible” (default) or “By rotation” (no swapping people). Tasks without a duration stay with their rotation; their number is shown in the planner. A notice on “Home” for organizers: from the evening before the week starts or on the first day of the week when the week is not planned yet, or when at least 3 new tasks with a duration have been added since the last plan; a tap opens the preview, planning is never automatic. Kids mode is now a chip in the row under the household. Remaining “Wochenputz” texts are now “Hausputz”.",
+  "Nur zur Orientierung: Der Hausputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.": "For orientation only: house cleaning can be done at any time. A task counts for the week in which it is done and is due again on this day the following week.",
+  "✓ {m} Mitglieder, {r} Räume und {t} Aufgaben erzeugt, davon {w} Hausputz ({e} mit Ersetzt)": "✓ {m} members, {r} rooms and {t} tasks created, {w} of them house cleaning ({e} with Replaces)",
+  "Für heute ausblenden": "Hide for today",
+  "Plan ansehen": "View plan",
+  "Seit der letzten Planung sind {n} neue Aufgaben dazugekommen.": "{n} new tasks have been added since the last plan.",
+  "Diese Woche ist noch nicht geplant.": "This week is not planned yet.",
+  "Die nächste Woche ist noch nicht geplant.": "Next week is not planned yet.",
+  "Für ein gutes Ergebnis sollten alle Aufgaben eine Dauer haben. Aufgaben ohne Dauer bleiben bei ihrer Rotation.": "For a good result all tasks should have a duration. Tasks without a duration stay with their rotation.",
+  "Personen dürfen getauscht werden: nach Zeit, ganzen Räumen, Abwechslung und gleichmäßiger Auslastung. Die Rotation entscheidet bei Gleichstand.": "People may be swapped: by time, whole rooms, variety and even workload. The rotation decides on a tie.",
+  "Die Rotation bleibt fest. Es werden keine Personen getauscht, höchstens Termine im Spielraum verschoben.": "The rotation stays fixed. No people are swapped; at most dates are moved within their flexibility.",
+  "{n} Aufgaben haben keine Dauer und bleiben bei ihrer Rotation.": "{n} tasks have no duration and stay with their rotation.",
+  "Einstellungen → Funktionen → Automatische Planung": "Settings → Features → Automatic planning",
+  "Nach Rotation": "By rotation",
+  "Flexibel, so fair wie möglich": "Flexible, as fair as possible",
+  "Zuteilung bei der Planung": "Assignment when planning",
+  "Schon erledigt diese Woche:": "Already done this week:",
+  "{n} Aufgaben sind sonst nur an anderen Wochentagen dran. Sie wandern auf {d}.": "{n} tasks are otherwise only due on other weekdays. They move to {d}.",
+  "Hausputz am:": "House cleaning on:",
+  "Gleichmäßigere Auslastung": "More even workload",
+  "Zur Abwechslung": "For variety",
+  "Im selben Raum wie andere Aufgaben dieses Tages": "In the same room as other tasks that day",
+  "Sonst reicht die Zeit nicht": "Otherwise there is not enough time",
+  "Auf den Hausputz-Tag gelegt": "Moved to the house cleaning day",
   "Zuhause aufgeräumt: „Mein Zuhause“ und die Suche sind weg. Oben steht der Haushalt mit Dropdown, darunter eine Chip-Zeile (Verlauf, Kapazität bzw. Auslastung, Planen, Protokoll), dann direkt die Räume und Aufgaben. Die Auslastungskarte liegt jetzt unter „Kapazität“ (ohne Kapazität gibt es den Chip „Auslastung“). Haushalt-Dropdown: zeigt pro Haushalt die Mitglieder und bietet neben „+ Neuer Haushalt“ auch „🔑 Einem Haushalt beitreten“ mit Code. Verlauf: Filter für Zeitraum (Heute, Gestern, 7/14/30 Tage, 6/12 Monate) und Person. Seitliche Leisten (Kalendertage, Personenwahl, Chip-Zeile) lassen sich am PC mit Mausrad, Ziehen und Pfeilen ‹ › bedienen.": "Home tidied up: “My Home” and the search are gone. The household with its dropdown is at the top, then a chip row (History, Capacity or Load, Plan, Log), then the rooms and tasks right away. The load card now lives under “Capacity” (without capacity there is a “Load” chip). Household dropdown: shows the members of each household and offers “🔑 Join a household” with a code next to “+ New household”. History: filters for period (Today, Yesterday, 7/14/30 days, 6/12 months) and person. Sideways strips (calendar days, person picker, chip row) can be used on a PC with the mouse wheel, dragging and ‹ › arrows.",
   " · 🧹 durch Hausputz erledigt": " · 🧹 done by house cleaning",
   "Nach rechts scrollen": "Scroll right",
@@ -1507,6 +1531,30 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Woche planen, Teil 2: Im Planer wählst du den „Hausputz am:“-Tag (nur Tage ab heute, vorbelegt mit dem üblichen Tag). Alle Hausputz-Aufgaben der Woche liegen dann an diesem einen Tag, auch wenn sie sonst nur an anderen Wochentagen dran wären, und werden fair auf die Personen verteilt. Reihenfolge der Kriterien: erst reicht die Zeit, dann möglichst wenige Personen im selben Raum, dann Abwechslung (nicht immer dieselbe Person bei derselben Aufgabe oder im selben Raum), dann gleichmäßige Auslastung; die Rotation entscheidet bei Gleichstand. Zu jeder Änderung steht der Grund. Schon erledigte Minuten der laufenden Woche zählen mit („Schon erledigt diese Woche“). Neue Einstellung „Zuteilung bei der Planung“ (Funktionen → Automatische Planung): „Flexibel, so fair wie möglich“ (Standard) oder „Nach Rotation“ (keine Personentausche). Aufgaben ohne Dauer bleiben bei ihrer Rotation, ihre Zahl steht im Planer. Hinweisschild auf „Zuhause“ für Organisatoren: ab dem Abend vor Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist, oder wenn seit der letzten Planung mindestens 3 neue Aufgaben mit Dauer dazugekommen sind; ein Klick öffnet die Vorschau, geplant wird nie automatisch. Der Kindermodus ist jetzt ein Chip in der Zeile unter dem Haushalt. Restliche Texte „Wochenputz“ heißen „Hausputz“.": "Planificar la semana, parte 2: en el planificador eliges el día «Limpieza general el:» (solo días desde hoy, preasignado al día habitual). Todas las tareas de limpieza general de la semana quedan entonces en ese día, aunque de otro modo solo tocarían otros días, y se reparten con justicia entre las personas. Criterios por orden: primero que alcance el tiempo, luego el menor número posible de personas en la misma habitación, luego variedad (no siempre la misma persona en la misma tarea o habitación) y luego carga equilibrada; la rotación decide en caso de empate. Cada cambio muestra su motivo. Los minutos ya hechos esta semana cuentan («Ya hecho esta semana»). Nuevo ajuste «Asignación al planificar» (Funciones → Planificación automática): «Flexible, lo más justo posible» (por defecto) o «Por rotación» (sin cambiar personas). Las tareas sin duración siguen su rotación; su número aparece en el planificador. Aviso en «Inicio» para organizadores: desde la tarde anterior al inicio de semana o ese día, si la semana aún no está planificada, o si desde el último plan se añadieron al menos 3 tareas nuevas con duración; un toque abre la vista previa, nunca se planifica automáticamente. El modo infantil es ahora un chip en la fila bajo el hogar. Los textos restantes «Wochenputz» pasan a «Hausputz».",
+  "Nur zur Orientierung: Der Hausputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.": "Solo como orientación: la limpieza general se puede hacer en cualquier momento. Una tarea cuenta para la semana en que se hace y vuelve a tocar ese día la semana siguiente.",
+  "✓ {m} Mitglieder, {r} Räume und {t} Aufgaben erzeugt, davon {w} Hausputz ({e} mit Ersetzt)": "✓ {m} miembros, {r} habitaciones y {t} tareas creados, {w} de limpieza general ({e} con Sustituye)",
+  "Für heute ausblenden": "Ocultar por hoy",
+  "Plan ansehen": "Ver plan",
+  "Seit der letzten Planung sind {n} neue Aufgaben dazugekommen.": "Desde la última planificación se añadieron {n} tareas nuevas.",
+  "Diese Woche ist noch nicht geplant.": "Esta semana aún no está planificada.",
+  "Die nächste Woche ist noch nicht geplant.": "La semana que viene aún no está planificada.",
+  "Für ein gutes Ergebnis sollten alle Aufgaben eine Dauer haben. Aufgaben ohne Dauer bleiben bei ihrer Rotation.": "Para un buen resultado, todas las tareas deberían tener duración. Las tareas sin duración siguen su rotación.",
+  "Personen dürfen getauscht werden: nach Zeit, ganzen Räumen, Abwechslung und gleichmäßiger Auslastung. Die Rotation entscheidet bei Gleichstand.": "Se pueden cambiar personas: según tiempo, habitaciones enteras, variedad y carga equilibrada. La rotación decide en caso de empate.",
+  "Die Rotation bleibt fest. Es werden keine Personen getauscht, höchstens Termine im Spielraum verschoben.": "La rotación se mantiene. No se cambian personas, como mucho se mueven fechas dentro del margen.",
+  "{n} Aufgaben haben keine Dauer und bleiben bei ihrer Rotation.": "{n} tareas no tienen duración y siguen su rotación.",
+  "Einstellungen → Funktionen → Automatische Planung": "Ajustes → Funciones → Planificación automática",
+  "Nach Rotation": "Por rotación",
+  "Flexibel, so fair wie möglich": "Flexible, lo más justo posible",
+  "Zuteilung bei der Planung": "Asignación al planificar",
+  "Schon erledigt diese Woche:": "Ya hecho esta semana:",
+  "{n} Aufgaben sind sonst nur an anderen Wochentagen dran. Sie wandern auf {d}.": "{n} tareas solo tocan otros días de la semana. Pasan al {d}.",
+  "Hausputz am:": "Limpieza general el:",
+  "Gleichmäßigere Auslastung": "Carga más equilibrada",
+  "Zur Abwechslung": "Para variar",
+  "Im selben Raum wie andere Aufgaben dieses Tages": "En la misma habitación que otras tareas de ese día",
+  "Sonst reicht die Zeit nicht": "Si no, no alcanza el tiempo",
+  "Auf den Hausputz-Tag gelegt": "Pasada al día de limpieza general",
   "Zuhause aufgeräumt: „Mein Zuhause“ und die Suche sind weg. Oben steht der Haushalt mit Dropdown, darunter eine Chip-Zeile (Verlauf, Kapazität bzw. Auslastung, Planen, Protokoll), dann direkt die Räume und Aufgaben. Die Auslastungskarte liegt jetzt unter „Kapazität“ (ohne Kapazität gibt es den Chip „Auslastung“). Haushalt-Dropdown: zeigt pro Haushalt die Mitglieder und bietet neben „+ Neuer Haushalt“ auch „🔑 Einem Haushalt beitreten“ mit Code. Verlauf: Filter für Zeitraum (Heute, Gestern, 7/14/30 Tage, 6/12 Monate) und Person. Seitliche Leisten (Kalendertage, Personenwahl, Chip-Zeile) lassen sich am PC mit Mausrad, Ziehen und Pfeilen ‹ › bedienen.": "Inicio ordenado: «Mi hogar» y la búsqueda desaparecen. Arriba está el hogar con su menú, debajo una fila de chips (Historial, Capacidad o Carga, Planificar, Registro) y luego las habitaciones y tareas. La tarjeta de carga está ahora en «Capacidad» (sin capacidad hay un chip «Carga»). El menú de hogares muestra los miembros de cada hogar y ofrece «🔑 Unirse a un hogar» con código junto a «+ Nuevo hogar». Historial: filtros de periodo (hoy, ayer, 7/14/30 días, 6/12 meses) y persona. Las barras laterales (días, personas, chips) se pueden usar en el PC con la rueda del ratón, arrastrando y con las flechas ‹ ›.",
   " · 🧹 durch Hausputz erledigt": " · 🧹 hecho por la limpieza general",
   "Nach rechts scrollen": "Desplazar a la derecha",
@@ -2916,6 +2964,30 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Woche planen, Teil 2: Im Planer wählst du den „Hausputz am:“-Tag (nur Tage ab heute, vorbelegt mit dem üblichen Tag). Alle Hausputz-Aufgaben der Woche liegen dann an diesem einen Tag, auch wenn sie sonst nur an anderen Wochentagen dran wären, und werden fair auf die Personen verteilt. Reihenfolge der Kriterien: erst reicht die Zeit, dann möglichst wenige Personen im selben Raum, dann Abwechslung (nicht immer dieselbe Person bei derselben Aufgabe oder im selben Raum), dann gleichmäßige Auslastung; die Rotation entscheidet bei Gleichstand. Zu jeder Änderung steht der Grund. Schon erledigte Minuten der laufenden Woche zählen mit („Schon erledigt diese Woche“). Neue Einstellung „Zuteilung bei der Planung“ (Funktionen → Automatische Planung): „Flexibel, so fair wie möglich“ (Standard) oder „Nach Rotation“ (keine Personentausche). Aufgaben ohne Dauer bleiben bei ihrer Rotation, ihre Zahl steht im Planer. Hinweisschild auf „Zuhause“ für Organisatoren: ab dem Abend vor Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist, oder wenn seit der letzten Planung mindestens 3 neue Aufgaben mit Dauer dazugekommen sind; ein Klick öffnet die Vorschau, geplant wird nie automatisch. Der Kindermodus ist jetzt ein Chip in der Zeile unter dem Haushalt. Restliche Texte „Wochenputz“ heißen „Hausputz“.": "Planifier la semaine, partie 2 : dans le planificateur, vous choisissez le jour « Grand ménage le : » (uniquement à partir d’aujourd’hui, préréglé sur le jour habituel). Toutes les tâches de grand ménage de la semaine sont alors placées ce jour-là, même si elles ne seraient sinon dues que d’autres jours, et réparties équitablement entre les personnes. Critères dans l’ordre : d’abord que le temps suffise, puis le moins de personnes possible dans la même pièce, puis la variété (pas toujours la même personne pour la même tâche ou pièce), puis une charge équilibrée ; la rotation tranche en cas d’égalité. Chaque changement indique son motif. Les minutes déjà faites cette semaine comptent (« Déjà fait cette semaine »). Nouveau réglage « Attribution lors de la planification » (Fonctions → Planification automatique) : « Flexible, aussi équitable que possible » (par défaut) ou « Selon la rotation » (aucun échange de personnes). Les tâches sans durée restent dans leur rotation ; leur nombre s’affiche dans le planificateur. Un avis sur « Accueil » pour les organisateurs : dès la veille au soir du début de semaine ou ce jour-là si la semaine n’est pas encore planifiée, ou si au moins 3 nouvelles tâches avec durée ont été ajoutées depuis le dernier plan ; un clic ouvre l’aperçu, rien n’est jamais planifié automatiquement. Le mode enfant est désormais une puce dans la rangée sous le foyer. Les textes restants « Wochenputz » deviennent « Hausputz ».",
+  "Nur zur Orientierung: Der Hausputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.": "À titre indicatif : le grand ménage peut se faire à tout moment. Une tâche compte pour la semaine où elle est faite et revient ce jour-là la semaine suivante.",
+  "✓ {m} Mitglieder, {r} Räume und {t} Aufgaben erzeugt, davon {w} Hausputz ({e} mit Ersetzt)": "✓ {m} membres, {r} pièces et {t} tâches créés, dont {w} de grand ménage ({e} avec Remplace)",
+  "Für heute ausblenden": "Masquer pour aujourd’hui",
+  "Plan ansehen": "Voir le plan",
+  "Seit der letzten Planung sind {n} neue Aufgaben dazugekommen.": "{n} nouvelles tâches ont été ajoutées depuis la dernière planification.",
+  "Diese Woche ist noch nicht geplant.": "Cette semaine n’est pas encore planifiée.",
+  "Die nächste Woche ist noch nicht geplant.": "La semaine prochaine n’est pas encore planifiée.",
+  "Für ein gutes Ergebnis sollten alle Aufgaben eine Dauer haben. Aufgaben ohne Dauer bleiben bei ihrer Rotation.": "Pour un bon résultat, toutes les tâches devraient avoir une durée. Les tâches sans durée restent dans leur rotation.",
+  "Personen dürfen getauscht werden: nach Zeit, ganzen Räumen, Abwechslung und gleichmäßiger Auslastung. Die Rotation entscheidet bei Gleichstand.": "Les personnes peuvent être échangées : selon le temps, les pièces entières, la variété et une charge équilibrée. La rotation tranche en cas d’égalité.",
+  "Die Rotation bleibt fest. Es werden keine Personen getauscht, höchstens Termine im Spielraum verschoben.": "La rotation reste fixe. Personne n’est échangé, seules les dates peuvent bouger dans la marge.",
+  "{n} Aufgaben haben keine Dauer und bleiben bei ihrer Rotation.": "{n} tâches n’ont pas de durée et restent dans leur rotation.",
+  "Einstellungen → Funktionen → Automatische Planung": "Réglages → Fonctions → Planification automatique",
+  "Nach Rotation": "Selon la rotation",
+  "Flexibel, so fair wie möglich": "Flexible, aussi équitable que possible",
+  "Zuteilung bei der Planung": "Attribution lors de la planification",
+  "Schon erledigt diese Woche:": "Déjà fait cette semaine :",
+  "{n} Aufgaben sind sonst nur an anderen Wochentagen dran. Sie wandern auf {d}.": "{n} tâches ne sont sinon dues que d’autres jours. Elles passent au {d}.",
+  "Hausputz am:": "Grand ménage le :",
+  "Gleichmäßigere Auslastung": "Charge plus équilibrée",
+  "Zur Abwechslung": "Pour varier",
+  "Im selben Raum wie andere Aufgaben dieses Tages": "Dans la même pièce que d’autres tâches ce jour-là",
+  "Sonst reicht die Zeit nicht": "Sinon le temps ne suffit pas",
+  "Auf den Hausputz-Tag gelegt": "Placée le jour du grand ménage",
   "Zuhause aufgeräumt: „Mein Zuhause“ und die Suche sind weg. Oben steht der Haushalt mit Dropdown, darunter eine Chip-Zeile (Verlauf, Kapazität bzw. Auslastung, Planen, Protokoll), dann direkt die Räume und Aufgaben. Die Auslastungskarte liegt jetzt unter „Kapazität“ (ohne Kapazität gibt es den Chip „Auslastung“). Haushalt-Dropdown: zeigt pro Haushalt die Mitglieder und bietet neben „+ Neuer Haushalt“ auch „🔑 Einem Haushalt beitreten“ mit Code. Verlauf: Filter für Zeitraum (Heute, Gestern, 7/14/30 Tage, 6/12 Monate) und Person. Seitliche Leisten (Kalendertage, Personenwahl, Chip-Zeile) lassen sich am PC mit Mausrad, Ziehen und Pfeilen ‹ › bedienen.": "Accueil rangé : « Ma maison » et la recherche disparaissent. En haut, le foyer avec son menu, dessous une rangée de puces (Historique, Capacité ou Charge, Planifier, Journal), puis les pièces et tâches. La carte de charge se trouve désormais sous « Capacité » (sans capacité, il y a une puce « Charge »). Le menu des foyers affiche les membres de chaque foyer et propose « 🔑 Rejoindre un foyer » avec un code à côté de « + Nouveau foyer ». Historique : filtres de période (aujourd’hui, hier, 7/14/30 jours, 6/12 mois) et de personne. Les barres latérales (jours, personnes, puces) se manipulent sur PC avec la molette, le glisser et les flèches ‹ ›.",
   " · 🧹 durch Hausputz erledigt": " · 🧹 fait par le grand ménage",
   "Nach rechts scrollen": "Défiler vers la droite",
@@ -4673,50 +4745,108 @@ const ppMove = (t) => {
 };
 const isoAdd = (s, n) => { const x = parse(s); x.setDate(x.getDate() + n); return iso(x); };
 const planStartOf = (h) => (h && h.plan_start >= 1 && h.plan_start <= 7 ? h.plan_start : 1);
+const planWkStart = (h, day) => isoAdd(day, -((((parse(day).getDay() || 7) - planStartOf(h)) + 7) % 7));
+/* Hinweisschild „Woche planen“ (nur Organisatoren, nur mit Automatischer Planung): ab dem Abend vor dem Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist; oder wenn seit der letzten Planung mehrere Aufgaben mit Dauer dazugekommen sind. Geplant wird nie automatisch, die Vorschau muss bestätigt werden. */
+const planHintOf = (d, h) => {
+  const t0 = today(), now = new Date(), dow = parse(t0).getDay() || 7, ps = planStartOf(h), before = ((ps + 5) % 7) + 1;
+  const thisWk = planWkStart(h, t0), nextWk = isoAdd(thisWk, 7);
+  let off = null;
+  if (dow === before && now.getHours() >= 17) off = 1; else if (dow === ps) off = 0;
+  if (off !== null && h.plan_wk !== (off === 1 ? nextWk : thisWk)) { const [a, z] = planBounds(h, off); if (planWeek(d, h, a, z).total > 0) return { kind: "week", off }; }
+  if (h.plan_at && h.plan_wk && h.plan_wk >= thisWk) {
+    const n = d.tasks.filter((t) => t.household_id === h.id && !t.done_at && (t.created_at || "") > h.plan_at && durS(t.duration_sec) > 0 && !isOwnTask(d, t)).length;
+    if (n >= 3) return { kind: "new", n, off: h.plan_wk > thisWk ? 1 : 0 };
+  }
+  return null;
+};
 const planBounds = (h, off) => { const t0 = today(), back = ((parse(t0).getDay() || 7) - planStartOf(h) + 7) % 7; return [off === 0 ? t0 : inDays(-back + 7), inDays(-back + 7 * off + 6)]; };
-function planWeek(d, h, from, to) {
+function planWeek(d, h, from, to, opt) {
+  opt = opt || {};
   const t0 = today(), mem = d.members.filter((m) => m.household_id === h.id), vac = vacOf(h.id);
   const kid = (id) => { const m = mem.find((x) => x.id === id); return !m || isChild(m); };
   const days = []; for (let c = from; c <= to; c = isoAdd(c, 1)) days.push(c);
   const cap = (id, dy) => capOf(h, id, dy).min;
-  const adults = mem.filter((m) => !isChild(m)).map((m) => m.id), WC = {};
-  adults.forEach((id) => { WC[id] = days.reduce((a, dy) => a + (cap(id, dy) || 0), 0); });
-  const mkS = () => { const L = {}; days.forEach((dy) => { L[dy] = {}; }); return { L, W: {} }; };
+  const mode = h.features && h.features.planmode === "rot" ? "rot" : "flex";
+  const hcDay = featOn(h, "weeklyclean") && opt.hcDay && days.includes(opt.hcDay) && opt.hcDay >= t0 ? opt.hcDay : null;
+  /* Schon vergangene Tage der Planwoche: erledigte Minuten zählen für die Fairness mit (und deren Kapazität). */
+  const wk0 = planWkStart(h, from), past = []; for (let c = wk0; c < from && c < t0; c = isoAdd(c, 1)) past.push(c);
+  const adults = mem.filter((m) => !isChild(m)).map((m) => m.id), WC = {}, pastDone = {};
+  adults.forEach((id) => { WC[id] = days.reduce((a, dy) => a + (cap(id, dy) || 0), 0) + past.reduce((a, dy) => a + (cap(id, dy) || 0), 0); pastDone[id] = 0; });
+  if (past.length) d.completions.forEach((c) => { if (c.skipped || c.replaced_by) return; const dy = iso(new Date(c.completed_at)); if (dy < wk0 || dy >= from) return; const t = d.tasks.find((x) => x.id === c.task_id); if (t && t.household_id === h.id && durS(t.duration_sec) > 0 && !isOwnTask(d, t) && c.done_by in pastDone) pastDone[c.done_by] += durS(t.duration_sec) / 60; });
+  const mkS = () => { const L = {}; days.forEach((dy) => { L[dy] = {}; }); return { L, W: { ...pastDone } }; };
   const add = (S, dy, id, m) => { if (!S.L[dy]) return; S.L[dy][id] = (S.L[dy][id] || 0) + m; S.W[id] = (S.W[id] || 0) + m; };
   const A = mkS(), B = mkS(), done = capLoad(d, h, 14).done;
+  /* Räume je Tag (nur Plan B): möglichst wenige Personen im selben Raum */
+  const Rm = {}, rk = (t) => String(t.room || "").toLowerCase();
+  const roomAdd = (dy, t, id) => { ((Rm[dy] = Rm[dy] || {})[rk(t)] = (Rm[dy] || {})[rk(t)] || new Set()).add(id); };
+  /* Abwechslung: wer hat die Aufgabe zuletzt gemacht, wer wie oft in den letzten 4 Wochen in welchem Raum */
+  const lastBy = {}, roomCnt = {}, tot28 = {}, since = isoAdd(t0, -28);
+  [...d.completions].sort((a, c) => String(c.completed_at).localeCompare(String(a.completed_at))).forEach((c) => {
+    if (c.skipped || c.replaced_by) return; const t = d.tasks.find((x) => x.id === c.task_id); if (!t || t.household_id !== h.id) return;
+    if (!(t.id in lastBy)) lastBy[t.id] = c.done_by;
+    if (iso(new Date(c.completed_at)) >= since) { const k = c.done_by + "|" + rk(t); roomCnt[k] = (roomCnt[k] || 0) + 1; tot28[c.done_by] = (tot28[c.done_by] || 0) + 1; }
+  });
+  const varPen = (t, id) => Math.round(((lastBy[t.id] === id ? 0.5 : 0) + (tot28[id] ? ((roomCnt[id + "|" + rk(t)] || 0) / tot28[id]) * 0.5 : 0)) * 4) / 4;
   if (days.includes(t0)) Object.keys(done).forEach((id) => { add(A, t0, id, done[id]); add(B, t0, id, done[id]); });
-  const occs = occ(d, h, 14).filter((o) => o.day >= from && o.day <= to && o.day >= t0 && !isOwnTask(d, o.t) && durS(o.t.duration_sec) > 0);
+  const allOccs = occ(d, h, 14).filter((o) => o.day >= from && o.day <= to && o.day >= t0 && !isOwnTask(d, o.t));
+  const occs = allOccs.filter((o) => durS(o.t.duration_sec) > 0);
+  const isHc = (o) => !!hcDay && isWc(o.t) && o.k === 0;
   const plan = [];
   occs.forEach((o) => {
-    const dur = durS(o.t.duration_sec) / 60, w0 = o.who[0], t = o.t;
+    const dur = durS(o.t.duration_sec) / 60, w0 = o.who[0], t = o.t, hcO = isHc(o);
     const cands = t.rotate !== false ? (t.rotation || []).filter((id) => !kid(id) && WC[id] > 0) : [];
-    if (t.rotate !== false && o.who.length === 1 && !kid(w0) && WC[w0] > 0 && cap(w0, o.day) != null && cands.length > 1 && !(o.k === 0 && (t.pp || t.due_date < t0))) { plan.push({ o, dur, w0 }); add(A, o.day, w0, dur); }
-    else o.who.forEach((id) => { add(A, o.day, id, dur); add(B, o.day, id, dur); });
+    const baseOk = t.rotate !== false && o.who.length === 1 && !kid(w0) && WC[w0] > 0 && cap(w0, o.day) != null;
+    const fresh = hcO || !(o.k === 0 && (t.pp || t.due_date < t0));
+    const canMove = hcO || (o.k === 0 && t.flex > 0 && t.due_date === o.day);
+    if (baseOk && fresh && ((mode === "flex" && cands.length > 1) || canMove)) { plan.push({ o, dur, w0, hc: hcO }); add(A, o.day, w0, dur); }
+    else o.who.forEach((id) => { add(A, o.day, id, dur); add(B, hcO ? hcDay : o.day, id, dur); roomAdd(hcO ? hcDay : o.day, t, id); });
   });
   plan.sort((a, b) => b.dur - a.dur || a.o.day.localeCompare(b.o.day));
   const wdOk = (t, dy) => !(t.weekdays && t.weekdays.length && t.weekdays.length < 7) || t.weekdays.includes(parse(dy).getDay() || 7);
   const less = (a, b) => { for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] < b[i]; return false; };
+  /* Rangfolge: 1 Zeit reicht, 2 gleicher Raum, 3 Abwechslung, 4 gleichmäßige Auslastung (kleine Zuschläge für Änderungen halten den Plan ruhig, die Rotation entscheidet bei Gleichstand). */
+  const scoreOf = (p, dy, id) => {
+    const c = cap(id, dy); if (c == null) return null;
+    const over = Math.max(0, (B.L[dy][id] || 0) + p.dur - c), util = ((B.W[id] || 0) + p.dur) / WC[id], rs = (Rm[dy] || {})[rk(p.o.t)];
+    return [over > 0 ? 1 : 0, over / Math.max(c, 1), rs && rs.size > 0 && !rs.has(id) ? 1 : 0, mode === "flex" ? varPen(p.o.t, id) : 0, util + (id !== p.w0 ? 0.04 : 0) + (dy !== p.o.day ? 0.03 : 0)];
+  };
+  const WHY = ["Sonst reicht die Zeit nicht", "Sonst reicht die Zeit nicht", "Im selben Raum wie andere Aufgaben dieses Tages", "Zur Abwechslung", "Gleichmäßigere Auslastung"];
   plan.forEach((p) => {
     const t = p.o.t; let dayOpts = [p.o.day];
-    if (p.o.k === 0 && t.flex > 0 && t.due_date === p.o.day) {
+    if (p.hc) dayOpts = [hcDay];
+    else if (p.o.k === 0 && t.flex > 0 && t.due_date === p.o.day) {
       dayOpts = [];
       for (let i = -t.flex; i <= t.flex; i++) { const dy = isoAdd(p.o.day, i); if (dy >= (from > t0 ? from : t0) && dy <= to && wdOk(t, dy) && !(vac && vac.from <= dy && dy <= vac.to) && (!isWc(t) || (dy >= iso(monday(p.o.day)) && dy <= weekEnd(p.o.day)))) dayOpts.push(dy); }
       if (!dayOpts.includes(p.o.day)) dayOpts.push(p.o.day);
     }
-    const cands = t.rotation.filter((id) => !kid(id) && WC[id] > 0); let best = null;
+    const cands = mode === "flex" ? t.rotation.filter((id) => !kid(id) && WC[id] > 0) : [p.w0]; let best = null;
     dayOpts.forEach((dy) => cands.forEach((id) => {
-      const c = cap(id, dy); if (c == null) return;
-      const over = Math.max(0, (B.L[dy][id] || 0) + p.dur - c), util = ((B.W[id] || 0) + p.dur) / WC[id];
-      const score = [over > 0 ? 1 : 0, over / Math.max(c, 1), util + (id !== p.w0 ? 0.04 : 0) + (dy !== p.o.day ? 0.03 : 0)];
+      if (dy === t0 && offToday(h, id)) return;
+      const score = scoreOf(p, dy, id); if (!score) return;
       if (!best || less(score, best.score)) best = { dy, id, score };
     }));
-    if (!best) best = { dy: p.o.day, id: p.w0 };
-    add(B, best.dy, best.id, p.dur); p.to = { day: best.dy, who: best.id };
+    if (!best) best = { dy: p.hc ? hcDay : p.o.day, id: p.w0 };
+    add(B, best.dy, best.id, p.dur); roomAdd(best.dy, t, best.id); p.to = { day: best.dy, who: best.id };
+    /* Begründung */
+    p.why = [];
+    if (p.hc && best.dy !== p.o.day) p.why.push("Auf den Hausputz-Tag gelegt");
+    if (best.id !== p.w0 || (!p.hc && best.dy !== p.o.day)) {
+      const orig = scoreOf(p, p.o.day, p.w0);
+      if (!orig || !best.score) p.why.push(WHY[0]);
+      else { let k = 0; while (k < 4 && orig[k] === best.score[k]) k++; p.why.push(WHY[k] || WHY[4]); }
+    }
   });
+  const planned = new Set(plan.map((p) => p.o));
+  const hcRest = hcDay ? allOccs.filter((o) => isHc(o) && !planned.has(o)).map((o) => ({ o, dur: durS(o.t.duration_sec) / 60, w0: o.who[0], hc: true, to: { day: hcDay, who: o.who[0] }, why: o.day !== hcDay ? ["Auf den Hausputz-Tag gelegt"] : [] })) : [];
   const pct = (S, id) => Math.round(((S.W[id] || 0) / WC[id]) * 100);
   const people = adults.filter((id) => WC[id] > 0).map((id) => ({ id, before: pct(A, id), after: pct(B, id) }));
   const deficits = days.map((dy) => ({ day: dy, miss: adults.reduce((a, id) => { const c = cap(id, dy); return c == null ? a : a + Math.max(0, (B.L[dy][id] || 0) - c); }, 0) })).filter((x) => x.miss >= 1);
-  return { changes: plan.filter((p) => p.to.who !== p.w0 || p.to.day !== p.o.day), total: plan.length, people, deficits, from, to };
+  const hcAll = hcDay ? allOccs.filter(isHc) : [];
+  const noDur = d.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isOwnTask(d, t) && !(durS(t.duration_sec) > 0)).length;
+  const all = [...plan, ...hcRest];
+  return { changes: all.filter((p) => p.to.who !== p.w0 || p.to.day !== p.o.day), total: all.length, people, deficits, from, to, mode, noDur,
+    pastDone: adults.filter((id) => pastDone[id] > 0).map((id) => ({ id, min: pastDone[id] })),
+    hc: { day: hcDay, n: hcAll.length, restricted: hcAll.filter((o) => !wdOk(o.t, hcDay)).length } };
 }
 const vacOf = (hid) => { const h = store.get().households.find((x) => x.id === hid); return h && h.vacation ? h.vacation : null; };
 const isPaused = (hid) => { const v = vacOf(hid); return !!(v && v.from <= today() && today() <= v.to); };
@@ -5097,21 +5227,21 @@ const api = {
     mutate((d) => { const h = d.households.find((x) => x.id === hid); if (h) h.plan_start = Math.max(1, Math.min(7, Number(n) || 1)); return d; });
   },
   /* Plan übernehmen: der erste Termin einer Aufgabe bekommt die Vertretung (t.sub) bzw. den neuen Tag (t.soll merkt den ursprünglichen Termin); spätere Termine derselben Woche stehen in h.plan.items. */
-  async applyPlan(hid, items) {
+  async applyPlan(hid, items, wk) {
     mutate((d) => {
       const h = d.households.find((x) => x.id === hid); if (!h) return d;
       const t0 = today(); h.plan = { items: ((h.plan && h.plan.items) || []).filter((x) => x.day >= t0) };
       (items || []).forEach((it) => {
         const t = d.tasks.find((x) => x.id === it.t && x.household_id === hid); if (!t || t.done_at || t.pending) return;
         if (it.k === 0) {
-          if (it.day1 !== it.day0 && t.due_date === it.day0) { if (!t.soll) t.soll = t.due_date; t.due_date = it.day1; }
-          if (it.who === t.rotation[t.current_index]) { delete t.sub; delete t.sub_day; } else { t.sub = it.who; t.sub_day = t.due_date; }
+          if (it.day1 !== it.day0 && (it.hc ? t.due_date <= weekEnd(it.day1) && t.due_date !== it.day1 : t.due_date === it.day0)) { if (!t.soll) t.soll = t.due_date; t.due_date = it.day1; }
+          if (t.rotate !== false) { if (it.who === t.rotation[t.current_index]) { delete t.sub; delete t.sub_day; } else { t.sub = it.who; t.sub_day = t.due_date; } }
         } else {
           h.plan.items = h.plan.items.filter((x) => !(x.t === it.t && x.day === it.day1));
           if (it.who !== t.rotation[(t.current_index + it.k) % t.rotation.length]) h.plan.items.push({ t: it.t, day: it.day1, who: it.who });
         }
       });
-      h.plan_at = new Date().toISOString();
+      h.plan_at = new Date().toISOString(); if (wk) h.plan_wk = wk;
       return d;
     });
   },
@@ -5121,7 +5251,7 @@ const api = {
         delete t.sub; delete t.sub_day;
         if (t.soll && t.soll !== t.due_date && t.soll >= today() && !t.done_at) t.due_date = t.soll;
       });
-      const h = d.households.find((x) => x.id === hid); if (h) { h.plan = { items: [] }; delete h.plan_at; }
+      const h = d.households.find((x) => x.id === hid); if (h) { h.plan = { items: [] }; delete h.plan_at; delete h.plan_wk; }
       return d;
     });
   },
@@ -5456,7 +5586,7 @@ function permit(name, a) {
    sehen nur Besitzer und Vollzugriff (Recht log.view). Es wird zentral in der Datenschicht geschrieben (Wrapper um die api-Operationen),
    gespeichert wird nur WAS (k = Art), an WEM/WORAN (n, r, o …) und WER (by + Namensabzug bn). Der Text wird erst beim Anzeigen
    zusammengesetzt (logLine): so lässt er sich übersetzen, Nutzereingaben bleiben unverändert. Später: Tabelle „audit_log“ in Supabase. */
-const LOG_FIELDS = { suggest: "Vorschlag bei neuen Aufgaben", title: "Titel", room: "Raum", due_date: "Fällig am", interval: "Wiederholung", interval_count: "Wiederholung", interval_unit: "Wiederholung", weekdays: "Wochentage", rotation: "Wer macht diese Aufgabe?", rotate: "Wer macht diese Aufgabe?", current_index: "Wer macht diese Aufgabe?", description: "Beschreibung", subtasks: "Teilaufgaben", duration_sec: "Dauer", replaces: "Wochenputz", weekly_clean: "Wochenputz", flex: "Spielraum", name: "Name", avatar: "Bild", child: "Profil-Art", kid_view: "Ansicht", read_aloud: "Vorlesen", confirm: "Bestätigung durch Erwachsene" };
+const LOG_FIELDS = { suggest: "Vorschlag bei neuen Aufgaben", title: "Titel", room: "Raum", due_date: "Fällig am", interval: "Wiederholung", interval_count: "Wiederholung", interval_unit: "Wiederholung", weekdays: "Wochentage", rotation: "Wer macht diese Aufgabe?", rotate: "Wer macht diese Aufgabe?", current_index: "Wer macht diese Aufgabe?", description: "Beschreibung", subtasks: "Teilaufgaben", duration_sec: "Dauer", replaces: "Wochenputz", weekly_clean: "Hausputz", flex: "Spielraum", name: "Name", avatar: "Bild", child: "Profil-Art", kid_view: "Ansicht", read_aloud: "Vorlesen", confirm: "Bestätigung durch Erwachsene" };
 const logNorm = (k, v) => {
   if (k === "subtasks") return JSON.stringify((v || []).map((x) => x.text));
   if (k === "rotate") return String(v !== false);
@@ -7230,7 +7360,8 @@ function FeaturesPage({ h, fkey, onBack }) {
   const x = FEATURES.find((y) => y.key === fkey) || FEATURES[0];
   const [on, setOn] = useState(() => featOn(h, x.key));
   const [wcd, setWcd] = useState(() => wcDayOf(h.id));
-  const save = () => { api.setFeatures(h.id, { [x.key]: on, ...(x.key === "weeklyclean" ? { wcday: wcd } : {}) }); onBack(); };
+  const [pm, setPm] = useState(() => (h.features && h.features.planmode === "rot" ? "rot" : "flex"));
+  const save = () => { api.setFeatures(h.id, { [x.key]: on, ...(x.key === "weeklyclean" ? { wcday: wcd } : {}), ...(x.key === "autoplan" ? { planmode: pm } : {}) }); onBack(); };
   return html`<section className="space-y-4">
     <div><${BackButton} onClick=${onBack} /></div>
     <h2 className="text-2xl font-bold">${x.icon} ${x.name}</h2>
@@ -7241,7 +7372,10 @@ function FeaturesPage({ h, fkey, onBack }) {
         <span className="min-w-0 flex-1"><span className="block font-medium">${x.name}</span><span className="block text-sm text-stone-500 dark:text-stone-400">${x.desc}</span></span>
         <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (on ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (on ? "left-[22px]" : "left-0.5")}></span></span>
       </button>
-      ${x.key === "weeklyclean" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">Üblicher Hausputz-Tag<select className=${inp + " mt-1"} value=${wcd} onChange=${(e) => setWcd(Number(e.target.value))}>${[1, 2, 3, 4, 5, 6, 7].map((n) => html`<option key=${n} value=${n}>${new Date(2024, 0, n).toLocaleDateString(loc(), { weekday: "long" })}</option>`)}</select><span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">Nur zur Orientierung: Der Wochenputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.</span></label>`}
+      ${x.key === "weeklyclean" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">Üblicher Hausputz-Tag<select className=${inp + " mt-1"} value=${wcd} onChange=${(e) => setWcd(Number(e.target.value))}>${[1, 2, 3, 4, 5, 6, 7].map((n) => html`<option key=${n} value=${n}>${new Date(2024, 0, n).toLocaleDateString(loc(), { weekday: "long" })}</option>`)}</select><span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">Nur zur Orientierung: Der Hausputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.</span></label>`}
+      ${x.key === "autoplan" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">Zuteilung bei der Planung<select className=${inp + " mt-1"} value=${pm} onChange=${(e) => setPm(e.target.value)}><option value="flex">${tr("Flexibel, so fair wie möglich")}</option><option value="rot">${tr("Nach Rotation")}</option></select>
+        <span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">${pm === "rot" ? tr("Die Rotation bleibt fest. Es werden keine Personen getauscht, höchstens Termine im Spielraum verschoben.") : tr("Personen dürfen getauscht werden: nach Zeit, ganzen Räumen, Abwechslung und gleichmäßiger Auslastung. Die Rotation entscheidet bei Gleichstand.")}</span>
+        <span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">${tr("Für ein gutes Ergebnis sollten alle Aufgaben eine Dauer haben. Aufgaben ohne Dauer bleiben bei ihrer Rotation.")}</span></label>`}
     </div>
     <div className="flex justify-end gap-2"><button className=${btn2} onClick=${onBack}>Abbrechen</button><button className=${btn} onClick=${save}>Speichern</button></div>
   </section>`;
@@ -7503,7 +7637,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.40";
+const APP_VERSION = "0.199.41";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7521,6 +7655,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.41", "Woche planen, Teil 2: Im Planer wählst du den „Hausputz am:“-Tag (nur Tage ab heute, vorbelegt mit dem üblichen Tag). Alle Hausputz-Aufgaben der Woche liegen dann an diesem einen Tag, auch wenn sie sonst nur an anderen Wochentagen dran wären, und werden fair auf die Personen verteilt. Reihenfolge der Kriterien: erst reicht die Zeit, dann möglichst wenige Personen im selben Raum, dann Abwechslung (nicht immer dieselbe Person bei derselben Aufgabe oder im selben Raum), dann gleichmäßige Auslastung; die Rotation entscheidet bei Gleichstand. Zu jeder Änderung steht der Grund. Schon erledigte Minuten der laufenden Woche zählen mit („Schon erledigt diese Woche“). Neue Einstellung „Zuteilung bei der Planung“ (Funktionen → Automatische Planung): „Flexibel, so fair wie möglich“ (Standard) oder „Nach Rotation“ (keine Personentausche). Aufgaben ohne Dauer bleiben bei ihrer Rotation, ihre Zahl steht im Planer. Hinweisschild auf „Zuhause“ für Organisatoren: ab dem Abend vor Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist, oder wenn seit der letzten Planung mindestens 3 neue Aufgaben mit Dauer dazugekommen sind; ein Klick öffnet die Vorschau, geplant wird nie automatisch. Der Kindermodus ist jetzt ein Chip in der Zeile unter dem Haushalt. Restliche Texte „Wochenputz“ heißen „Hausputz“."],
   ["0.199.40", "Zuhause aufgeräumt: „Mein Zuhause“ und die Suche sind weg. Oben steht der Haushalt mit Dropdown, darunter eine Chip-Zeile (Verlauf, Kapazität bzw. Auslastung, Planen, Protokoll), dann direkt die Räume und Aufgaben. Die Auslastungskarte liegt jetzt unter „Kapazität“ (ohne Kapazität gibt es den Chip „Auslastung“). Haushalt-Dropdown: zeigt pro Haushalt die Mitglieder und bietet neben „+ Neuer Haushalt“ auch „🔑 Einem Haushalt beitreten“ mit Code. Verlauf: Filter für Zeitraum (Heute, Gestern, 7/14/30 Tage, 6/12 Monate) und Person. Seitliche Leisten (Kalendertage, Personenwahl, Chip-Zeile) lassen sich am PC mit Mausrad, Ziehen und Pfeilen ‹ › bedienen."],
   ["0.199.39", "Wochenputz heißt jetzt „Hausputz“ und braucht keinen Schalter mehr. Der Schalter „Heute ist Wochenputz“ entfällt: Hausputz-Aufgaben sind am Hausputz-Tag ganz normal fällig, bleiben danach überfällig stehen und ersetzen andere Aufgaben nach derselben Regel wie alle (ersetzte Aufgaben sind ausgeblendet, solange die ersetzende fällig oder überfällig ist, und gelten als erledigt, wenn sie abgehakt wird). Die Terminberechnung nach Kalenderwoche bleibt. Auf der Hausputz-Karte steht der Tag („Hausputz am Samstag“), und „Tag verschieben“ legt alle offenen Hausputz-Aufgaben dieser Woche auf einen anderen Tag bis Sonntag; ab nächster Woche gilt wieder der übliche Tag. „Woche planen“ ist aus dem Tab „Aufgaben“ nach „Zuhause“ gezogen (neben Verlauf und Kapazität)."],
   ["0.199.38", "Gesammelte Änderungen: (1) „Neue Aufgabe“ → „Fällig am“ hat den Knopf „Nächsten Samstag“ (Samstag der kommenden Woche). (2) „Ersetzt andere Aufgaben“: In der Auswahl stehen zuerst die Aufgaben des aktuellen Raums, danach die übrigen Räume alphabetisch, jeweils mit Raumüberschrift und alphabetisch sortierten Aufgaben. (3) Zuhause: Die Raumkarten sind alphabetisch sortiert. (4) Mitglieder: Neue Option „Bei neuen Aufgaben vorschlagen“ im Profil (nur Besitzer, Admin und Vollzugriff). Wer nicht vorgeschlagen wird, ist bei „Neue Aufgabe“ nicht vorab angehakt und lässt sich dort trotzdem dazunehmen. Kinderprofile sind standardmäßig ausgeschaltet, alle anderen eingeschaltet."],
@@ -8296,7 +8431,7 @@ function DebugBar({ hid, members, me, onSwitch, onHide }) {
         ? html`<span className="flex flex-wrap items-center gap-2 text-xs">Alle anderen Mitglieder, Räume und Aufgaben dieses Haushalts werden gelöscht und durch Testdaten ersetzt. <button type="button" className="rounded-lg bg-red-600 px-3 text-xs font-medium text-white" onClick=${async () => { setAsk(false); const n = await admin(seedMembers); const r = await api.seedDemo(hid); setMsg({ m: n, r: r.rooms, t: r.tasks, w: r.wc, e: r.wcRepl }); }}>Ja, ersetzen</button><button type="button" className="rounded-lg border border-amber-400 bg-white px-3 text-xs text-stone-900 dark:bg-stone-900 dark:text-stone-100" onClick=${() => setAsk(false)}>Abbrechen</button></span>`
         : CLOUD ? null : html`<button type="button" className="rounded-lg border border-amber-400 bg-white px-3 text-xs text-stone-900 dark:bg-stone-900 dark:text-stone-100" onClick=${() => { setMsg(""); setAsk(true); }}>🎲 Testdaten erzeugen</button>`}
       <button type="button" aria-pressed=${sy.forced} className=${"rounded-lg border px-3 text-xs " + (sy.forced ? "border-red-500 bg-red-600 text-white" : "border-amber-400 bg-white text-stone-900 dark:bg-stone-900 dark:text-stone-100")} onClick=${() => sync.setForced(!sy.forced)}>${sy.forced ? "📴 Offline (zum Beenden tippen)" : "📴 Offline simulieren"}</button>
-      ${msg && html`<span className="text-xs">${tf("✓ {m} Mitglieder, {r} Räume und {t} Aufgaben erzeugt, davon {w} Wochenputz ({e} mit Ersetzt)", msg)}</span>`}
+      ${msg && html`<span className="text-xs">${tf("✓ {m} Mitglieder, {r} Räume und {t} Aufgaben erzeugt, davon {w} Hausputz ({e} mit Ersetzt)", msg)}</span>`}
     </div>
     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
       <span>🕐 Testzeit</span>
@@ -8343,18 +8478,24 @@ function CapBar({ a, b, cap, label }) {
     ${over && html`<div className="absolute top-0 h-full w-0.5 bg-stone-900 dark:bg-stone-100" style=${{ left: (cap / full) * 100 + "%" }}></div>`}
   </div>`;
 }
-function PlanPage({ data, h, members, nameOf, me, onBack }) {
+function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   useTop();
   const t0 = today(), s = planStartOf(h), canCfg = canDo(data, h.id, me, "settings.edit");
-  const [off, setOff] = useState(() => (((parse(t0).getDay() || 7) - s + 7) % 7 >= 5 ? 1 : 0));
+  const [off, setOff] = useState(() => (startOff != null ? startOff : ((parse(t0).getDay() || 7) - s + 7) % 7 >= 5 ? 1 : 0)), [hcSel, setHcSel] = useState(null);
   const [done, setDone] = useState(null), [note, setNote] = useState("");
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
-  const [from, to] = planBounds(h, off), res = planWeek(data, h, from, to);
+  const [from, to] = planBounds(h, off);
+  /* Hausputz-Tag der Planwoche: nur Tage ab heute; Vorgabe = üblicher Hausputz-Tag (liegt er schon hinter uns, dann heute) */
+  const hcDays = []; for (let c = from > t0 ? from : t0; c <= to; c = isoAdd(c, 1)) hcDays.push(c);
+  const hcTasks = featOn(h, "weeklyclean") ? data.tasks.filter((t) => t.household_id === h.id && isWc(t) && !t.done_at && !t.pending && (t.rotation || []).length && t.due_date <= to) : [];
+  const wcStd = hcDays.find((dy) => (parse(dy).getDay() || 7) === wcDayOf(h.id)) || hcDays[0];
+  const hcDay = hcTasks.length && hcDays.length ? (hcSel && hcDays.includes(hcSel) ? hcSel : wcStd) : null;
+  const res = planWeek(data, h, from, to, { hcDay });
   const fmtD = (x) => parse(x).toLocaleDateString(loc(), { weekday: "short", day: "2-digit", month: "2-digit" });
   const fm = (n) => tr(fmtTotal(Math.round(n) * 60));
   const person = (id) => { const m = members.find((x) => x.id === id) || {}, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name || nameOf(id) }; };
   const anyPlan = data.tasks.some((t) => t.household_id === h.id && t.sub) || ((h.plan && h.plan.items) || []).length > 0;
-  const apply = async () => { const n = res.changes.length; await api.applyPlan(h.id, res.changes.map((p) => ({ t: p.o.t.id, k: p.o.k, day0: p.o.day, day1: p.to.day, who: p.to.who }))); setDone(n); };
+  const apply = async () => { const n = res.changes.length; await api.applyPlan(h.id, res.changes.map((p) => ({ t: p.o.t.id, k: p.o.k, day0: p.o.day, day1: p.to.day, who: p.to.who, hc: !!p.hc })), planWkStart(h, from)); setDone(n); };
   const reset = async () => { await api.clearPlan(h.id); setNote("Plan zurückgesetzt. Alles läuft wieder nach der normalen Rotation."); };
   const head = html`<div className="flex items-center gap-3"><${BackButton} onClick=${onBack} /><h2 className="text-2xl font-bold"><span aria-hidden="true">📅</span> Woche planen</h2></div>`;
   if (done !== null) return html`<section className="space-y-4">${head}
@@ -8363,7 +8504,11 @@ function PlanPage({ data, h, members, nameOf, me, onBack }) {
   const dayNames = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, i + 1).toLocaleDateString(loc(), { weekday: "long" }));
   return html`<section className="space-y-4">${head}
     <div className=${card + " space-y-3"}>
-      <div role="group" aria-label="Woche wählen" className="grid grid-cols-2 gap-2">${[0, 1].map((o) => { const [a, z] = planBounds(h, o); return html`<button type="button" key=${o} aria-pressed=${off === o} onClick=${() => { setOff(o); setNote(""); }} className=${"rounded-xl border px-3 py-2 text-left text-sm " + (off === o ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-300 dark:border-stone-600")}><span className="block font-medium">${o === 0 ? "Diese Woche" : "Nächste Woche"}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${fmtD(a) + " – " + fmtD(z)}</span></button>`; })}</div>
+      <div role="group" aria-label="Woche wählen" className="grid grid-cols-2 gap-2">${[0, 1].map((o) => { const [a, z] = planBounds(h, o); return html`<button type="button" key=${o} aria-pressed=${off === o} onClick=${() => { setOff(o); setHcSel(null); setNote(""); }} className=${"rounded-xl border px-3 py-2 text-left text-sm " + (off === o ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-300 dark:border-stone-600")}><span className="block font-medium">${o === 0 ? "Diese Woche" : "Nächste Woche"}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${fmtD(a) + " – " + fmtD(z)}</span></button>`; })}</div>
+      ${hcDay && html`<div className="space-y-1.5"><div className="text-sm font-medium">Hausputz am:</div>
+        <div role="group" aria-label=${tr("Hausputz-Tag wählen")} className="flex flex-wrap gap-1.5">${hcDays.map((dy) => { const on = dy === hcDay; return html`<button type="button" key=${dy} aria-pressed=${on} onClick=${() => { setHcSel(dy); setNote(""); }} className=${"flex min-h-[48px] min-w-[56px] flex-col items-center justify-center rounded-xl border px-2 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><span className="font-semibold">${dy === t0 ? tr("Heute") : parse(dy).toLocaleDateString(loc(), { weekday: "short" })}</span><span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span></button>`; })}</div>
+        ${res.hc.restricted > 0 && html`<p className="text-xs text-stone-600 dark:text-stone-300">${tf("{n} Aufgaben sind sonst nur an anderen Wochentagen dran. Sie wandern auf {d}.", { n: res.hc.restricted, d: parse(hcDay).toLocaleDateString(loc(), { weekday: "long" }) })}</p>`}</div>`}
+      ${res.pastDone.length > 0 && html`<p className="text-xs text-stone-600 dark:text-stone-300">${tr("Schon erledigt diese Woche:")} ${D(res.pastDone.map((x) => nameOf(x.id) + " " + fm(x.min)).join(" · "))}</p>`}
       ${note && html`<p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">${tr(note)}</p>`}
       ${res.total === 0 ? html`<p className="text-sm text-stone-600 dark:text-stone-300">Für diese Woche gibt es nichts zu verteilen. Es braucht Aufgaben mit Dauer, die reihum von mehreren Erwachsenen gemacht werden, und Kapazitäten.</p>`
         : res.changes.length === 0 ? html`<p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">✅ Die Verteilung passt schon. Es ist nichts zu ändern.</p>`
@@ -8374,11 +8519,13 @@ function PlanPage({ data, h, members, nameOf, me, onBack }) {
     </div>
     ${res.changes.length > 0 && html`<div className=${card + " space-y-2"}><div className="text-sm font-medium">Änderungen</div>
       <ul className="divide-y divide-stone-200 dark:divide-stone-700">${res.changes.slice(0, 40).map((p, i) => { const who = p.to.who !== p.w0 ? nameOf(p.w0) + " → " + nameOf(p.to.who) : nameOf(p.to.who), day = p.to.day !== p.o.day ? fmtD(p.o.day) + " → " + fmtD(p.to.day) : fmtD(p.o.day);
-        return html`<li key=${i} className="py-2 text-sm"><div className="break-words font-medium">${D(p.o.t.title)}<span className="font-normal text-stone-500 dark:text-stone-400">${" · "}${D(p.o.t.room)}</span></div><div className="text-xs text-stone-600 dark:text-stone-300">${D(day + " · " + who)}</div></li>`; })}</ul>
+        return html`<li key=${i} className="py-2 text-sm"><div className="break-words font-medium">${D(p.o.t.title)}<span className="font-normal text-stone-500 dark:text-stone-400">${" · "}${D(p.o.t.room)}</span></div><div className="text-xs text-stone-600 dark:text-stone-300">${D(day + " · " + who)}</div>${p.why && p.why.length > 0 && html`<div className="text-xs text-stone-500 dark:text-stone-400">${p.why.map((x) => tr(x)).join(" · ")}</div>`}</li>`; })}</ul>
       ${res.changes.length > 40 && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tf("… und {n} weitere", { n: res.changes.length - 40 })}</p>`}</div>`}
     <div className=${card + " space-y-3"}>
       <div className="flex items-center justify-between gap-2"><label htmlFor="plan-start" className="text-sm">Die Woche beginnt am</label>
         <select id="plan-start" className=${inp + " !w-auto"} value=${String(s)} disabled=${!canCfg} onChange=${(e) => { api.setPlanStart(h.id, Number(e.target.value)); setNote(""); }}>${dayNames.map((nm, i) => html`<option key=${i} value=${String(i + 1)}>${nm}</option>`)}</select></div>
+      <p className="text-xs text-stone-500 dark:text-stone-400">${tr("Zuteilung bei der Planung")}: ${tr(res.mode === "rot" ? "Nach Rotation" : "Flexibel, so fair wie möglich")} · ${tr("Einstellungen → Funktionen → Automatische Planung")}</p>
+      ${res.noDur > 0 && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tf("{n} Aufgaben haben keine Dauer und bleiben bei ihrer Rotation.", { n: res.noDur })}</p>`}
       ${anyPlan && html`<div><button type="button" className=${btn2} onClick=${reset}>Plan zurücksetzen</button></div>`}
     </div>
     <div className="flex flex-nowrap items-center justify-end gap-1.5"><button type="button" className=${btn2} onClick=${onBack}>Abbrechen</button><button type="button" className=${btn} disabled=${res.changes.length === 0} onClick=${apply}>Plan übernehmen</button></div>
@@ -8605,7 +8752,7 @@ function LoadCard({ data, h, members, nameOf, me, bare }) {
 }
 function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   const [history, setHistory] = useState(false);
-  const [logOpen, setLogOpen] = useState(false), [capOpen, setCapOpen] = useState(false), [loadOpen, setLoadOpen] = useState(false), [planOpen, setPlanOpen] = useState(false), [zq, setZq] = useState("");
+  const [logOpen, setLogOpen] = useState(false), [capOpen, setCapOpen] = useState(false), [loadOpen, setLoadOpen] = useState(false), [planOpen, setPlanOpen] = useState(false), [planOff, setPlanOff] = useState(null), [kidOpen, setKidOpen] = useState(false), [hintGone, setHintGone] = useState(false), [zq, setZq] = useState("");
   const canPlan = planOn(h.id) && canDo(data, h.id, me, "plan");
   const zv = usePref("homeView") === "tasks" ? "tasks" : "rooms", rv = usePref("roomView") === "list" ? "list" : "grid";
   const [sel, setSel] = useState(null);
@@ -8644,7 +8791,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
       </div>
     </div></div>`;
   if (quick && canQuick) return html`<section className="space-y-4"><${BackButton} onClick=${() => setQuick(false)} /><${QuickTask} members=${members} householdId=${h.id} rooms=${rooms} initialRoom=${sel || ""} onClose=${() => setQuick(false)} /></section>`;
-  if (planOpen && canPlan) return html`<${PlanPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setPlanOpen(false)} />`;
+  if (planOpen && canPlan) return html`<${PlanPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} startOff=${planOff} onBack=${() => { setPlanOpen(false); setPlanOff(null); }} />`;
   if (loadOpen) return html`<${LoadPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setLoadOpen(false)} />`;
   if (capOpen) return html`<${CapacityPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setCapOpen(false)} />`;
   if (logOpen) return html`<${LogPage} data=${data} h=${h} me=${me} onBack=${() => setLogOpen(false)} />`;
@@ -8675,17 +8822,26 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
         : html`<p className="py-8 text-center text-stone-500 dark:text-stone-400">In diesem Raum gibt es noch keine Aufgaben.</p>`}
     </section>`;
   }
+  const hintKey = "putzplan:planhint:" + h.id;
+  const hint = canPlan && !hintGone ? planHintOf(data, h) : null;
+  const hintSeen = hint && (() => { try { return localStorage.getItem(hintKey) === today() + hint.kind; } catch (e) { return false; } })();
+  const hideHint = () => { try { localStorage.setItem(hintKey, today() + hint.kind); } catch (e) {} setHintGone(true); };
   return html`<section className="space-y-4">
+    ${hint && !hintSeen && html`<div role="status" className="flex items-start gap-2 rounded-2xl border border-sky-300 bg-sky-50 px-3 py-2.5 text-sm text-sky-900 dark:border-sky-700 dark:bg-sky-900/30 dark:text-sky-100">
+      <span aria-hidden="true" className="text-lg">📅</span>
+      <button type="button" onClick=${() => { setPlanOff(hint.off); setPlanOpen(true); window.scrollTo({ top: 0 }); }} className="min-w-0 flex-1 text-left"><span className="block font-medium">${hint.kind === "week" ? tr(hint.off === 1 ? "Die nächste Woche ist noch nicht geplant." : "Diese Woche ist noch nicht geplant.") : tf("Seit der letzten Planung sind {n} neue Aufgaben dazugekommen.", { n: hint.n })}</span><span className="block underline">${tr("Plan ansehen")}</span></button>
+      <button type="button" aria-label=${tr("Für heute ausblenden")} onClick=${hideHint} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-sky-100 dark:hover:bg-sky-800">✕</button></div>`}
     <${HScroll} className="-mx-4 px-4"><div className="flex w-max gap-2">
       <button type="button" onClick=${() => { setHistory(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📜</span> Verlauf</button>
       ${capOn(h.id) && html`<button type="button" onClick=${() => { setCapOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📊</span> Kapazität</button>`}
       ${featOn(h, "duration") && !capOn(h.id) && html`<button type="button" onClick=${() => { setLoadOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📊</span> Auslastung</button>`}
       ${canPlan && html`<button type="button" onClick=${() => { setPlanOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📅</span> Planen</button>`}
       ${can(myRole, "log.view") && html`<button type="button" onClick=${() => { setLogOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📝</span> Protokoll</button>`}
+      <${KidChip} members=${members} me=${me} open=${kidOpen} setOpen=${setKidOpen} className=${pill + " shrink-0"} />
       ${quickBtn}
     </div><//>
     ${adding && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${rooms} onClose=${() => setAdding(false)} />`}
-    <${KidStarter} h=${h} members=${members} me=${me} />
+    <${KidStarter} h=${h} members=${members} me=${me} open=${kidOpen} setOpen=${setKidOpen} />
     <div className="flex flex-wrap items-center justify-between gap-2">
       ${!nz && html`<div role="radiogroup" aria-label="Ansicht" className="inline-flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rooms", "Räume", roomsShown.length], ["tasks", "Alle Aufgaben", tasks.length]].map(([k, label, n]) => html`<button key=${k} type="button" role="radio" aria-checked=${zv === k} onClick=${() => PPPrefs.set("homeView", k)} className=${"min-h-[40px] rounded-lg px-3 py-1.5 text-sm font-semibold " + (zv === k ? "bg-white text-stone-900 shadow dark:bg-stone-700 dark:text-white" : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white")}>${label} <span className="font-normal opacity-70">· ${n}</span></button>`)}</div>`}
       <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">${!nz && zv === "rooms" && html`<div role="radiogroup" aria-label=${tr("Raumansicht")} className="inline-flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["grid", "Raster", "mdi:view-grid"], ["list", "Liste", "mdi:view-list"]].map(([k, lab, ic]) => html`<button key=${k} type="button" role="radio" aria-checked=${rv === k} aria-label=${tr(lab)} title=${tr(lab)} onClick=${() => PPPrefs.set("roomView", k)} className=${"flex h-10 w-10 items-center justify-center rounded-lg text-xl " + (rv === k ? "bg-white text-stone-900 shadow dark:bg-stone-700 dark:text-white" : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white")}>${ri(ic, "1.35rem")}</button>`)}</div>`}${canTasks && !adding && html`<button className=${btn} onClick=${() => { setAdding(true); window.scrollTo({ top: 0 }); }}>+ Aufgabe</button>`}${zv === "rooms" && canRooms && html`<button className=${canTasks && !adding ? btn2 : btn} onClick=${() => setEditing("")}>+ Neuer Raum</button>`}</div>
@@ -8785,21 +8941,21 @@ function useKidStart(h) {
   const dialog = pending && html`<${PinSetup} h=${h} intro=${true} onCancel=${() => setPending(null)} onDone=${() => { kidMode.start(h.id, pending.id); setPending(null); }} />`;
   return { start, dialog };
 }
-function KidStarter({ h, members, me }) {
+function KidChip({ members, me, open, setOpen, className }) {
+  if (!members.some(isChild) || isChild(members.find((x) => x.id === me))) return null;
+  return html`<button type="button" aria-expanded=${open} onClick=${() => setOpen(!open)} className=${className}><span aria-hidden="true">🧒</span> Kindermodus</button>`;
+}
+function KidStarter({ h, members, me, open, setOpen }) {
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const { start, dialog } = useKidStart(h);
-  const [open, setOpen] = useState(false);
   const kids = members.filter(isChild);
   if (!kids.length || isChild(members.find((x) => x.id === me))) return null;
   /* Heute offene Aufgaben je Kind (ohne die, die auf Bestätigung warten). */
   const data = store.get(), t0 = today();
   const nOf = (id) => (isPaused(h.id) ? 0 : data.tasks.filter((t) => t.household_id === h.id && !t.done_at && onTodayList(data, t, t0) && isMine(t, id) && taskSeen(data, t, me)).length);
   const av = (m) => { const acc = m.user_id ? users.find((u) => u.id === m.user_id) || {} : {}; return acc.avatar || m.avatar; };
-  return html`<div className=${card + " !p-0"}>
-    <button type="button" aria-expanded=${open} onClick=${() => setOpen(!open)} className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-stone-50 dark:hover:bg-stone-700"><span className="text-base text-stone-600 dark:text-stone-300"><span aria-hidden="true" className="mr-2 text-lg">🧒</span>Kindermodus</span>
-      <span className="ml-auto flex items-center gap-2">${!open && kids.map((m) => html`<span key=${m.id} className="inline-flex items-center gap-1 rounded-full bg-emerald-100 py-0.5 pl-0.5 pr-2 text-sm font-bold text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200" title=${m.name} aria-label=${m.name + ": " + nOf(m.id)}><${Avatar} avatar=${av(m)} name=${m.name} size=${22} />${nOf(m.id)}</span>`)}</span>
-      <span aria-hidden="true" className=${"text-stone-400 transition-transform " + (open ? "rotate-90" : "")}>›</span></button>
-    ${open && html`<div className="space-y-3 border-t border-stone-200 px-4 py-3 dark:border-stone-700">
+  return html`<div className=${open ? card + " !p-0" : ""}>
+    ${open && html`<div className="space-y-3 px-4 py-3">
       <p className="text-sm text-stone-500 dark:text-stone-400">Startet die einfache Ansicht für ein Kind. Zum Beenden brauchst du die PIN.</p>
       <div className="flex flex-wrap gap-2">${kids.map((m) => { const acc = m.user_id ? users.find((u) => u.id === m.user_id) || {} : {}; return html`<button key=${m.id} type="button" onClick=${() => start(m)} className=${btn2 + " inline-flex items-center gap-2"}><${Avatar} avatar=${acc.avatar || m.avatar} name=${m.name} size=${28} /><span>${D(m.name)}</span><span className="rounded-full bg-emerald-100 px-2 text-sm font-bold text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">${nOf(m.id)}</span><span aria-hidden="true">▶</span></button>`; })}</div>
       <p className="text-xs text-stone-500 dark:text-stone-400">Die Zahl zeigt die heute offenen Aufgaben.</p>
