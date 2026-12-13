@@ -305,6 +305,24 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Zuhause aufgeräumt: „Mein Zuhause“ und die Suche sind weg. Oben steht der Haushalt mit Dropdown, darunter eine Chip-Zeile (Verlauf, Kapazität bzw. Auslastung, Planen, Protokoll), dann direkt die Räume und Aufgaben. Die Auslastungskarte liegt jetzt unter „Kapazität“ (ohne Kapazität gibt es den Chip „Auslastung“). Haushalt-Dropdown: zeigt pro Haushalt die Mitglieder und bietet neben „+ Neuer Haushalt“ auch „🔑 Einem Haushalt beitreten“ mit Code. Verlauf: Filter für Zeitraum (Heute, Gestern, 7/14/30 Tage, 6/12 Monate) und Person. Seitliche Leisten (Kalendertage, Personenwahl, Chip-Zeile) lassen sich am PC mit Mausrad, Ziehen und Pfeilen ‹ › bedienen.": "Home tidied up: “My Home” and the search are gone. The household with its dropdown is at the top, then a chip row (History, Capacity or Load, Plan, Log), then the rooms and tasks right away. The load card now lives under “Capacity” (without capacity there is a “Load” chip). Household dropdown: shows the members of each household and offers “🔑 Join a household” with a code next to “+ New household”. History: filters for period (Today, Yesterday, 7/14/30 days, 6/12 months) and person. Sideways strips (calendar days, person picker, chip row) can be used on a PC with the mouse wheel, dragging and ‹ › arrows.",
+  " · 🧹 durch Hausputz erledigt": " · 🧹 done by house cleaning",
+  "Nach rechts scrollen": "Scroll right",
+  "Nach links scrollen": "Scroll left",
+  "🔑 Einem Haushalt beitreten": "🔑 Join a household",
+  "Protokoll": "Log",
+  "Planen": "Plan",
+  "Keine Einträge für diese Auswahl.": "No entries for this selection.",
+  "Alle Mitglieder": "All members",
+  "Person": "Person",
+  "Zeitraum": "Period",
+  "Letzte 12 Monate": "Last 12 months",
+  "Letzte 6 Monate": "Last 6 months",
+  "Letzte 30 Tage": "Last 30 days",
+  "Letzte 14 Tage": "Last 14 days",
+  "Letzte 7 Tage": "Last 7 days",
+  "Gestern": "Yesterday",
+  "Gesamter Zeitraum": "All time",
   "Wochenputz heißt jetzt „Hausputz“ und braucht keinen Schalter mehr. Der Schalter „Heute ist Wochenputz“ entfällt: Hausputz-Aufgaben sind am Hausputz-Tag ganz normal fällig, bleiben danach überfällig stehen und ersetzen andere Aufgaben nach derselben Regel wie alle (ersetzte Aufgaben sind ausgeblendet, solange die ersetzende fällig oder überfällig ist, und gelten als erledigt, wenn sie abgehakt wird). Die Terminberechnung nach Kalenderwoche bleibt. Auf der Hausputz-Karte steht der Tag („Hausputz am Samstag“), und „Tag verschieben“ legt alle offenen Hausputz-Aufgaben dieser Woche auf einen anderen Tag bis Sonntag; ab nächster Woche gilt wieder der übliche Tag. „Woche planen“ ist aus dem Tab „Aufgaben“ nach „Zuhause“ gezogen (neben Verlauf und Kapazität).": "Weekly clean is now called “House cleaning” and no longer needs a switch. The “Today is weekly clean” switch is gone: house cleaning tasks are simply due on the house cleaning day, stay overdue afterwards, and replace other tasks by the same rule as all tasks (replaced tasks are hidden while the replacing one is due or overdue, and count as done when it is ticked off). Dates still follow the calendar week. The house cleaning card shows the day (“House cleaning on Saturday”), and “Move day” puts all open house cleaning tasks of this week on another day up to Sunday; from next week the usual day applies again. “Plan the week” moved from the “Tasks” tab to “Home” (next to History and Capacity).",
   "Hausputz-Tag wählen": "Choose house cleaning day",
   "Alle offenen Hausputz-Aufgaben dieser Woche kommen auf den gewählten Tag. Nächste Woche gilt wieder dein üblicher Hausputz-Tag.": "All open house cleaning tasks of this week move to the chosen day. Next week your usual house cleaning day applies again.",
@@ -1489,6 +1507,24 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Zuhause aufgeräumt: „Mein Zuhause“ und die Suche sind weg. Oben steht der Haushalt mit Dropdown, darunter eine Chip-Zeile (Verlauf, Kapazität bzw. Auslastung, Planen, Protokoll), dann direkt die Räume und Aufgaben. Die Auslastungskarte liegt jetzt unter „Kapazität“ (ohne Kapazität gibt es den Chip „Auslastung“). Haushalt-Dropdown: zeigt pro Haushalt die Mitglieder und bietet neben „+ Neuer Haushalt“ auch „🔑 Einem Haushalt beitreten“ mit Code. Verlauf: Filter für Zeitraum (Heute, Gestern, 7/14/30 Tage, 6/12 Monate) und Person. Seitliche Leisten (Kalendertage, Personenwahl, Chip-Zeile) lassen sich am PC mit Mausrad, Ziehen und Pfeilen ‹ › bedienen.": "Inicio ordenado: «Mi hogar» y la búsqueda desaparecen. Arriba está el hogar con su menú, debajo una fila de chips (Historial, Capacidad o Carga, Planificar, Registro) y luego las habitaciones y tareas. La tarjeta de carga está ahora en «Capacidad» (sin capacidad hay un chip «Carga»). El menú de hogares muestra los miembros de cada hogar y ofrece «🔑 Unirse a un hogar» con código junto a «+ Nuevo hogar». Historial: filtros de periodo (hoy, ayer, 7/14/30 días, 6/12 meses) y persona. Las barras laterales (días, personas, chips) se pueden usar en el PC con la rueda del ratón, arrastrando y con las flechas ‹ ›.",
+  " · 🧹 durch Hausputz erledigt": " · 🧹 hecho por la limpieza general",
+  "Nach rechts scrollen": "Desplazar a la derecha",
+  "Nach links scrollen": "Desplazar a la izquierda",
+  "🔑 Einem Haushalt beitreten": "🔑 Unirse a un hogar",
+  "Protokoll": "Registro",
+  "Planen": "Planificar",
+  "Keine Einträge für diese Auswahl.": "No hay entradas para esta selección.",
+  "Alle Mitglieder": "Todos los miembros",
+  "Person": "Persona",
+  "Zeitraum": "Periodo",
+  "Letzte 12 Monate": "Últimos 12 meses",
+  "Letzte 6 Monate": "Últimos 6 meses",
+  "Letzte 30 Tage": "Últimos 30 días",
+  "Letzte 14 Tage": "Últimos 14 días",
+  "Letzte 7 Tage": "Últimos 7 días",
+  "Gestern": "Ayer",
+  "Gesamter Zeitraum": "Todo el periodo",
   "Wochenputz heißt jetzt „Hausputz“ und braucht keinen Schalter mehr. Der Schalter „Heute ist Wochenputz“ entfällt: Hausputz-Aufgaben sind am Hausputz-Tag ganz normal fällig, bleiben danach überfällig stehen und ersetzen andere Aufgaben nach derselben Regel wie alle (ersetzte Aufgaben sind ausgeblendet, solange die ersetzende fällig oder überfällig ist, und gelten als erledigt, wenn sie abgehakt wird). Die Terminberechnung nach Kalenderwoche bleibt. Auf der Hausputz-Karte steht der Tag („Hausputz am Samstag“), und „Tag verschieben“ legt alle offenen Hausputz-Aufgaben dieser Woche auf einen anderen Tag bis Sonntag; ab nächster Woche gilt wieder der übliche Tag. „Woche planen“ ist aus dem Tab „Aufgaben“ nach „Zuhause“ gezogen (neben Verlauf und Kapazität).": "La limpieza semanal ahora se llama «Limpieza general» y ya no necesita interruptor. El interruptor «Hoy es limpieza general» desaparece: las tareas de limpieza general vencen simplemente el día de la limpieza general, siguen atrasadas después y sustituyen a otras tareas con la misma regla que todas (las sustituidas se ocultan mientras la que sustituye está vencida o atrasada y cuentan como hechas cuando se marca). El cálculo de fechas sigue la semana natural. La tarjeta muestra el día («Limpieza general el sábado») y «Mover día» pone todas las tareas abiertas de esta semana en otro día hasta el domingo; desde la semana siguiente vuelve el día habitual. «Planificar la semana» pasa de «Tareas» a «Inicio» (junto a Historial y Capacidad).",
   "Hausputz-Tag wählen": "Elegir día de limpieza general",
   "Alle offenen Hausputz-Aufgaben dieser Woche kommen auf den gewählten Tag. Nächste Woche gilt wieder dein üblicher Hausputz-Tag.": "Todas las tareas abiertas de limpieza general de esta semana pasan al día elegido. La semana que viene vuelve a valer tu día habitual.",
@@ -2880,6 +2916,24 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Zuhause aufgeräumt: „Mein Zuhause“ und die Suche sind weg. Oben steht der Haushalt mit Dropdown, darunter eine Chip-Zeile (Verlauf, Kapazität bzw. Auslastung, Planen, Protokoll), dann direkt die Räume und Aufgaben. Die Auslastungskarte liegt jetzt unter „Kapazität“ (ohne Kapazität gibt es den Chip „Auslastung“). Haushalt-Dropdown: zeigt pro Haushalt die Mitglieder und bietet neben „+ Neuer Haushalt“ auch „🔑 Einem Haushalt beitreten“ mit Code. Verlauf: Filter für Zeitraum (Heute, Gestern, 7/14/30 Tage, 6/12 Monate) und Person. Seitliche Leisten (Kalendertage, Personenwahl, Chip-Zeile) lassen sich am PC mit Mausrad, Ziehen und Pfeilen ‹ › bedienen.": "Accueil rangé : « Ma maison » et la recherche disparaissent. En haut, le foyer avec son menu, dessous une rangée de puces (Historique, Capacité ou Charge, Planifier, Journal), puis les pièces et tâches. La carte de charge se trouve désormais sous « Capacité » (sans capacité, il y a une puce « Charge »). Le menu des foyers affiche les membres de chaque foyer et propose « 🔑 Rejoindre un foyer » avec un code à côté de « + Nouveau foyer ». Historique : filtres de période (aujourd’hui, hier, 7/14/30 jours, 6/12 mois) et de personne. Les barres latérales (jours, personnes, puces) se manipulent sur PC avec la molette, le glisser et les flèches ‹ ›.",
+  " · 🧹 durch Hausputz erledigt": " · 🧹 fait par le grand ménage",
+  "Nach rechts scrollen": "Défiler vers la droite",
+  "Nach links scrollen": "Défiler vers la gauche",
+  "🔑 Einem Haushalt beitreten": "🔑 Rejoindre un foyer",
+  "Protokoll": "Journal",
+  "Planen": "Planifier",
+  "Keine Einträge für diese Auswahl.": "Aucune entrée pour cette sélection.",
+  "Alle Mitglieder": "Tous les membres",
+  "Person": "Personne",
+  "Zeitraum": "Période",
+  "Letzte 12 Monate": "12 derniers mois",
+  "Letzte 6 Monate": "6 derniers mois",
+  "Letzte 30 Tage": "30 derniers jours",
+  "Letzte 14 Tage": "14 derniers jours",
+  "Letzte 7 Tage": "7 derniers jours",
+  "Gestern": "Hier",
+  "Gesamter Zeitraum": "Toute la période",
   "Wochenputz heißt jetzt „Hausputz“ und braucht keinen Schalter mehr. Der Schalter „Heute ist Wochenputz“ entfällt: Hausputz-Aufgaben sind am Hausputz-Tag ganz normal fällig, bleiben danach überfällig stehen und ersetzen andere Aufgaben nach derselben Regel wie alle (ersetzte Aufgaben sind ausgeblendet, solange die ersetzende fällig oder überfällig ist, und gelten als erledigt, wenn sie abgehakt wird). Die Terminberechnung nach Kalenderwoche bleibt. Auf der Hausputz-Karte steht der Tag („Hausputz am Samstag“), und „Tag verschieben“ legt alle offenen Hausputz-Aufgaben dieser Woche auf einen anderen Tag bis Sonntag; ab nächster Woche gilt wieder der übliche Tag. „Woche planen“ ist aus dem Tab „Aufgaben“ nach „Zuhause“ gezogen (neben Verlauf und Kapazität).": "Le ménage hebdomadaire s’appelle désormais « Grand ménage » et n’a plus besoin d’interrupteur. L’interrupteur « Aujourd’hui, c’est le grand ménage » disparaît : les tâches du grand ménage sont simplement dues le jour du grand ménage, restent en retard ensuite et remplacent d’autres tâches selon la même règle que toutes (les tâches remplacées sont masquées tant que celle qui remplace est due ou en retard, et comptent comme faites quand elle est cochée). Le calcul des dates suit toujours la semaine civile. La carte indique le jour (« Grand ménage le samedi ») et « Déplacer le jour » met toutes les tâches ouvertes de cette semaine sur un autre jour jusqu’à dimanche ; dès la semaine suivante, le jour habituel s’applique de nouveau. « Planifier la semaine » passe de « Tâches » à « Accueil » (à côté de Historique et Capacité).",
   "Hausputz-Tag wählen": "Choisir le jour du grand ménage",
   "Alle offenen Hausputz-Aufgaben dieser Woche kommen auf den gewählten Tag. Nächste Woche gilt wieder dein üblicher Hausputz-Tag.": "Toutes les tâches de grand ménage ouvertes de cette semaine passent au jour choisi. La semaine prochaine, votre jour habituel s’applique de nouveau.",
@@ -5982,8 +6036,8 @@ function SyncPill() {
     : tf("⚠️ Der Server ist gerade nicht erreichbar. Deine Änderungen werden später gesendet.")}</div>`;
 }
 
-function Setup({ onDone, onCancel, defaultName, existingIds, account, guest, onAuth }) {
-  const [mode, setMode] = useState(guest ? "join" : "create");
+function Setup({ onDone, onCancel, defaultName, existingIds, account, guest, onAuth, initMode }) {
+  const [mode, setMode] = useState(guest ? "join" : initMode || "create");
   const [name, setName] = useState(defaultName || "");
   const [hname, setHname] = useState("");
   const [code, setCode] = useState("");
@@ -6001,7 +6055,7 @@ function Setup({ onDone, onCancel, defaultName, existingIds, account, guest, onA
   const win = !!onCancel;
   React.useEffect(() => { if (win) window.scrollTo({ top: 0 }); }, []);
   return html`<div className=${win ? "mx-auto max-w-md space-y-4 p-4" : "mx-auto flex min-h-screen max-w-md flex-col justify-center p-4"}>
-    ${win ? html`<div><${BackButton} onClick=${onCancel} /></div><h2 className="text-2xl font-bold">Neuer Haushalt</h2>` : html`<div className="mb-6 text-center"><div className="text-5xl">🧹</div><h1 className="mt-2 text-3xl font-bold">Putzplan</h1>
+    ${win ? html`<div><${BackButton} onClick=${onCancel} /></div><h2 className="text-2xl font-bold">${mode === "join" ? "Einem Haushalt beitreten" : "Neuer Haushalt"}</h2>` : html`<div className="mb-6 text-center"><div className="text-5xl">🧹</div><h1 className="mt-2 text-3xl font-bold">Putzplan</h1>
       <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">Fair putzen im ganzen Haushalt – die Aufgaben wandern automatisch weiter.</p></div>`}
     <form onSubmit=${submit} className=${card + " space-y-3"}>
       ${!guest && html`<div className="flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${tab("create", "Haushalt erstellen")}${tab("join", "Beitreten")}</div>`}
@@ -6722,6 +6776,39 @@ function ReviewCard({ data, h, members, me }) {
 const dayLong = (dy) => parse(dy).toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" });
 const fmtMinShort = (m) => (m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) : "") : m + " " + tr("Min"));
 let stripKeep = null;
+/* Seitlich scrollbare Leisten am PC: Mausrad scrollt seitlich, mit gedrückter Maus ziehen, Pfeile ‹ › an den Rändern (nur mit Maus, nur wenn die Leiste überläuft). Am Handy bleibt das Wischen. */
+function useHScroll(ref) {
+  const [st, setSt] = useState({ l: false, r: false });
+  const [fine] = useState(() => { try { return window.matchMedia("(hover: hover) and (pointer: fine)").matches; } catch (e) { return false; } });
+  React.useEffect(() => {
+    const el = ref.current; if (!el) return;
+    const upd = () => setSt((o) => { const l = el.scrollLeft > 2, r = el.scrollLeft + el.clientWidth < el.scrollWidth - 2; return o.l === l && o.r === r ? o : { l, r }; });
+    const wheel = (e) => {
+      if (el.scrollWidth <= el.clientWidth + 1 || Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.ctrlKey) return;
+      const max = el.scrollWidth - el.clientWidth;
+      if ((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= max - 1)) return; /* am Rand scrollt die Seite weiter */
+      el.scrollLeft += e.deltaY; e.preventDefault();
+    };
+    let down = null, moved = false;
+    const pd = (e) => { if (e.pointerType !== "mouse" || e.button !== 0) return; down = { x: e.clientX, s: el.scrollLeft }; moved = false; };
+    const pm = (e) => { if (!down) return; const dx = e.clientX - down.x; if (Math.abs(dx) > 5) { moved = true; el.style.cursor = "grabbing"; } if (moved) el.scrollLeft = down.s - dx; };
+    const pu = () => { if (down) { down = null; el.style.cursor = ""; } };
+    const clk = (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } };
+    el.addEventListener("wheel", wheel, { passive: false }); el.addEventListener("scroll", upd, { passive: true });
+    el.addEventListener("pointerdown", pd); window.addEventListener("pointermove", pm); window.addEventListener("pointerup", pu); el.addEventListener("click", clk, true);
+    window.addEventListener("resize", upd);
+    let ro = null; try { ro = new ResizeObserver(upd); ro.observe(el); if (el.firstElementChild) ro.observe(el.firstElementChild); } catch (e) {}
+    upd(); const id = setTimeout(upd, 300);
+    return () => { clearTimeout(id); el.removeEventListener("wheel", wheel); el.removeEventListener("scroll", upd); el.removeEventListener("pointerdown", pd); window.removeEventListener("pointermove", pm); window.removeEventListener("pointerup", pu); el.removeEventListener("click", clk, true); window.removeEventListener("resize", upd); if (ro) ro.disconnect(); };
+  }, []);
+  return { st, fine };
+}
+function HScroll({ boxRef, className, style, role, label, children }) {
+  const own = React.useRef(null), ref = boxRef || own, { st, fine } = useHScroll(ref);
+  const go = (d) => { const el = ref.current; if (el) el.scrollBy({ left: d * Math.max(120, el.clientWidth * 0.7), behavior: "smooth" }); };
+  const arrow = (side, d, lab, ch) => html`<button type="button" aria-label=${tr(lab)} onClick=${() => go(d)} className=${"absolute top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-stone-300 bg-white/95 text-xl leading-none text-stone-700 shadow hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800/95 dark:text-stone-200 dark:hover:bg-stone-700 " + side}>${ch}</button>`;
+  return html`<div className="relative"><div ref=${ref} className=${"no-sb overflow-x-auto " + (fine ? "select-none " : "") + (className || "")} style=${{ scrollbarWidth: "none", ...(style || {}) }} role=${role} aria-label=${label}>${children}</div>${fine && st.l && arrow("left-1", -1, "Nach links scrollen", "‹")}${fine && st.r && arrow("right-1", 1, "Nach rechts scrollen", "›")}</div>`;
+}
 function DayStrip({ data, h, me, members, day, setDay }) {
   const t0 = today(), dur = featOn(h, "duration"), cap = capOn(h.id);
   const days = Array.from({ length: 21 }, (_, i) => inDays(i - 7));
@@ -6730,7 +6817,7 @@ function DayStrip({ data, h, me, members, day, setDay }) {
   const box = React.useRef(null);
   /* Beim Öffnen wird „Heute“ in die Mitte gerückt. Ein angeklickter Tag verschiebt die Leiste nicht: Die Leiste wird beim Wechsel zwischen „Heute“ und anderen Tagen neu aufgebaut, darum merkt sich ein Klick die Position (stripKeep) und der Neuaufbau stellt sie wieder her. */
   React.useLayoutEffect(() => { const c = box.current; if (!c) return; if (stripKeep != null) { c.scrollLeft = stripKeep; stripKeep = null; return; } const mid = () => { const el = c.querySelector("[data-today]"); if (el) { const cr = c.getBoundingClientRect(), er = el.getBoundingClientRect(); c.scrollLeft += (er.left + er.width / 2) - (cr.left + cr.width / 2); } }; mid(); const id = requestAnimationFrame(mid); return () => cancelAnimationFrame(id); }, []);
-  return html`<div ref=${box} className="no-sb -mx-4 overflow-x-auto px-4" style=${{ scrollbarWidth: "none" }} role="group" aria-label="Tag wählen"><div className="flex w-max gap-1.5" style=${{ paddingLeft: "max(0px, calc(50% - 492px))", paddingRight: "max(0px, calc(50% - 492px))" }}>${days.map((dy) => {
+  return html`<${HScroll} boxRef=${box} className="-mx-4 px-4" role="group" label=${tr("Tag wählen")}><div className="flex w-max gap-1.5" style=${{ paddingLeft: "max(0px, calc(50% - 492px))", paddingRight: "max(0px, calc(50% - 492px))" }}>${days.map((dy) => {
     const past = dy < t0, on = dy === day, items = past ? [] : o.filter((x) => x.day === dy && taskSeen(data, x.t, me));
     const mins = items.reduce((a, x) => a + durS(x.t.duration_sec), 0) / 60;
     const cp = !past && L ? members.filter((m) => capOf(h, m.id, dy).min != null) : [], cs = cp.reduce((a, m) => a + capOf(h, m.id, dy).min, 0), lo = cp.reduce((a, m) => a + (((L || {})[dy] || {})[m.id] || 0), 0);
@@ -6741,7 +6828,7 @@ function DayStrip({ data, h, me, members, day, setDay }) {
       <span className="text-[11px] leading-tight">${label}</span>
       ${cp.length > 0 && cs > 0 ? html`<span className=${"block h-1 w-full overflow-hidden rounded-full " + (on ? "bg-white/40" : "bg-stone-200 dark:bg-stone-700")}><span className=${"block h-full " + (lo > cs ? "bg-red-500" : on ? "bg-white" : "bg-emerald-600")} style=${{ width: Math.min(100, (lo / cs) * 100) + "%" }}></span></span>` : html`<span className="block h-1"></span>`}
     </button>`;
-  })}</div></div>`;
+  })}</div><//>`;
 }
 function CapDay({ data, h, members, day }) {
   const L = capLoad(data, h, 14).load, rows = members.map((m) => ({ m, c: capOf(h, m.id, day), o: (L[day] || {})[m.id] || 0 })).filter((x) => x.c.min != null);
@@ -6763,9 +6850,9 @@ function TaskSearch({ q, setQ }) {
 /* Personenwahl (Ich, Alle, dann die anderen nach Name) – gleich auf „Heute“ und auf anderen Tagen. */
 function WhoPills({ members, me, who, setWho }) {
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
-  return html`<div className="no-sb -mx-4 overflow-x-auto px-4" style=${{ scrollbarWidth: "none" }}><div className="flex w-max min-w-full justify-center gap-2" role="group" aria-label="Mitglied wählen">
+  return html`<${HScroll} className="-mx-4 px-4"><div className="flex w-max min-w-full justify-center gap-2" role="group" aria-label="Mitglied wählen">
       ${[...members.filter((x) => x.id === me), { id: "all" }, ...members.filter((x) => x.id !== me).sort((a, b) => a.name.localeCompare(b.name, loc()))].map((m) => { const on = who === m.id, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return html`<button key=${m.id} type="button" aria-pressed=${on} onClick=${() => setWho(m.id)} className=${"flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-sm " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${m.id === "all" ? html`<span className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-200 text-lg dark:bg-stone-700">👥</span><span>Alle</span>` : html`<${Avatar} avatar=${acc.avatar || m.avatar} name=${m.name} size=${32} /><span className="max-w-[9rem] truncate">${D(m.name)}${m.id === me ? " (Du)" : ""}</span>`}</button>`; })}
-    </div></div>`;
+    </div><//>`;
 }
 
 function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, setQ }) {
@@ -7416,7 +7503,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.39";
+const APP_VERSION = "0.199.40";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7434,6 +7521,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.40", "Zuhause aufgeräumt: „Mein Zuhause“ und die Suche sind weg. Oben steht der Haushalt mit Dropdown, darunter eine Chip-Zeile (Verlauf, Kapazität bzw. Auslastung, Planen, Protokoll), dann direkt die Räume und Aufgaben. Die Auslastungskarte liegt jetzt unter „Kapazität“ (ohne Kapazität gibt es den Chip „Auslastung“). Haushalt-Dropdown: zeigt pro Haushalt die Mitglieder und bietet neben „+ Neuer Haushalt“ auch „🔑 Einem Haushalt beitreten“ mit Code. Verlauf: Filter für Zeitraum (Heute, Gestern, 7/14/30 Tage, 6/12 Monate) und Person. Seitliche Leisten (Kalendertage, Personenwahl, Chip-Zeile) lassen sich am PC mit Mausrad, Ziehen und Pfeilen ‹ › bedienen."],
   ["0.199.39", "Wochenputz heißt jetzt „Hausputz“ und braucht keinen Schalter mehr. Der Schalter „Heute ist Wochenputz“ entfällt: Hausputz-Aufgaben sind am Hausputz-Tag ganz normal fällig, bleiben danach überfällig stehen und ersetzen andere Aufgaben nach derselben Regel wie alle (ersetzte Aufgaben sind ausgeblendet, solange die ersetzende fällig oder überfällig ist, und gelten als erledigt, wenn sie abgehakt wird). Die Terminberechnung nach Kalenderwoche bleibt. Auf der Hausputz-Karte steht der Tag („Hausputz am Samstag“), und „Tag verschieben“ legt alle offenen Hausputz-Aufgaben dieser Woche auf einen anderen Tag bis Sonntag; ab nächster Woche gilt wieder der übliche Tag. „Woche planen“ ist aus dem Tab „Aufgaben“ nach „Zuhause“ gezogen (neben Verlauf und Kapazität)."],
   ["0.199.38", "Gesammelte Änderungen: (1) „Neue Aufgabe“ → „Fällig am“ hat den Knopf „Nächsten Samstag“ (Samstag der kommenden Woche). (2) „Ersetzt andere Aufgaben“: In der Auswahl stehen zuerst die Aufgaben des aktuellen Raums, danach die übrigen Räume alphabetisch, jeweils mit Raumüberschrift und alphabetisch sortierten Aufgaben. (3) Zuhause: Die Raumkarten sind alphabetisch sortiert. (4) Mitglieder: Neue Option „Bei neuen Aufgaben vorschlagen“ im Profil (nur Besitzer, Admin und Vollzugriff). Wer nicht vorgeschlagen wird, ist bei „Neue Aufgabe“ nicht vorab angehakt und lässt sich dort trotzdem dazunehmen. Kinderprofile sind standardmäßig ausgeschaltet, alle anderen eingeschaltet."],
   ["0.199.37", "Tagesleiste in „Aufgaben“: Nur „Heute“ wird beim Öffnen in die Mitte gerückt. Ein angeklickter Tag bleibt jetzt an seiner Stelle, die Leiste springt nicht mehr."],
@@ -8147,7 +8235,8 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack, part
     <div className=${card + " space-y-3"}>
       <h3 className="text-lg font-semibold">Meine Haushalte</h3>
       ${homes && homes.length > 1 && html`<ul className="space-y-2">${homes.map((x) => html`<li key=${x.id}><button type="button" disabled=${x.id === h.id} className=${"flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left " + (x.id === h.id ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20" : "border-stone-200 hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700")} onClick=${() => onSwitch(x.id)}><span className="text-2xl">${x.icon || "🏠"}</span><span className="min-w-0 flex-1 truncate font-medium">${D(x.name)}</span>${x.id === h.id ? html`<span className="shrink-0 rounded-full bg-emerald-100 px-2 text-xs font-medium text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">aktiv</span>` : html`<span className="text-stone-400">›</span>`}</button></li>`)}</ul>`}
-      <button type="button" className=${btn2 + " w-full"} onClick=${onAddHome}>+ Neuer Haushalt</button>
+      <button type="button" className=${btn2 + " w-full"} onClick=${() => onAddHome()}>+ Neuer Haushalt</button>
+      <button type="button" className=${btn2 + " w-full"} onClick=${() => onAddHome("join")}>🔑 Einem Haushalt beitreten</button>
     </div>
     ${canLeave && html`<div className=${card + " space-y-3"}>
       <h3 className="text-lg font-semibold">🚪 Austritt</h3>
@@ -8227,12 +8316,21 @@ function HistoryPage({ data, h, nameOf, me, onBack }) {
   useTop();
   const myRole = effRole(data, h.id, me);
   const ids = data.tasks.filter((t) => t.household_id === h.id && taskSeen(data, t, me)).map((t) => t.id);
-  const log = data.completions.filter((c) => ids.includes(c.task_id)).sort((a, b) => b.completed_at.localeCompare(a.completed_at)).slice(0, 100);
-  const latestId = {}; log.forEach((c) => { if (!(c.task_id in latestId)) latestId[c.task_id] = c.id; });
+  const [per, setPer] = useState("all"), [who, setWho] = useState("all");
+  const allLog = data.completions.filter((c) => ids.includes(c.task_id)).sort((a, b) => b.completed_at.localeCompare(a.completed_at));
+  const latestId = {}; allLog.forEach((c) => { if (!(c.task_id in latestId)) latestId[c.task_id] = c.id; });
+  const t0 = today(), monthsAgo = (n) => { const d = parse(t0); d.setMonth(d.getMonth() - n); return iso(d); };
+  const range = { all: [null, null], today: [t0, t0], yday: [inDays(-1), inDays(-1)], d7: [inDays(-6), null], d14: [inDays(-13), null], d30: [inDays(-29), null], m6: [monthsAgo(6), null], m12: [monthsAgo(12), null] }[per];
+  const log = allLog.filter((c) => { const dy = iso(new Date(c.completed_at)); return (!range[0] || dy >= range[0]) && (!range[1] || dy <= range[1]) && (who === "all" || c.member_id === who); }).slice(0, 200);
+  const hMembers = data.members.filter((m) => m.household_id === h.id).sort((a, b) => memberRank(a) - memberRank(b));
   return html`<section className="space-y-4">
     <div><${BackButton} onClick=${onBack} /></div>
     <h2 className="text-2xl font-bold">📜 Verlauf</h2>
-    ${log.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Noch nichts erledigt.</p>` : html`<ul className=${card + " divide-y divide-stone-200 text-sm dark:divide-stone-700"}>${log.map((c) => { const t = data.tasks.find((x) => x.id === c.task_id) || {}; const r = roomLook(data, h.id, t.room || ""); return html`<li key=${c.id} className=${"flex items-center gap-3 py-2" + (c.skipped ? " -mx-2 rounded-xl bg-orange-100 px-2 text-orange-900 dark:bg-orange-900/40 dark:text-orange-100" : "")}><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl" style=${{ background: r.color + "33" }} title=${D(t.room)}>${ri(r.icon, "1.25rem", r.color)}</span><span className="min-w-0 flex-1"><span className="block truncate font-medium">${c.skipped ? "⏭" : "✓"} ${D(t.title)}</span><span className=${"block " + (c.skipped ? "text-orange-800 dark:text-orange-200" : "text-stone-500 dark:text-stone-400")}>${D(t.room)} · ${D(nameOf(c.member_id))} · ${new Date(c.completed_at).toLocaleDateString(loc())} ${new Date(c.completed_at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}${c.skipped ? " · übersprungen" : ""}${c.replaced_by ? " · 🧹 durch Wochenputz erledigt" : ""}${c.confirmed_by ? " · ✓ " + tf("bestätigt von {n}", { n: nameOf(c.confirmed_by) }) : ""}${c.sec && can(myRole, "tasks.edit") && timingOn(h.id) ? " · ⏱ " + fmtTime(c.sec) + (c.done_by && c.done_by !== c.member_id ? " (" + nameOf(c.done_by) + ")" : "") : ""}</span></span>${t.done_at && latestId[c.task_id] === c.id && (can(myRole, "tasks.other") || isMine(t, me)) && html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.reopenTask(t.id)}>↺ Wieder öffnen</button>`}</li>`; })}</ul>`}
+    ${allLog.length > 0 && html`<div className="grid grid-cols-2 gap-2">
+      <select aria-label=${tr("Zeitraum")} className=${inp} value=${per} onChange=${(e) => setPer(e.target.value)}>${[["all", "Gesamter Zeitraum"], ["today", "Heute"], ["yday", "Gestern"], ["d7", "Letzte 7 Tage"], ["d14", "Letzte 14 Tage"], ["d30", "Letzte 30 Tage"], ["m6", "Letzte 6 Monate"], ["m12", "Letzte 12 Monate"]].map(([k, l]) => html`<option key=${k} value=${k}>${tr(l)}</option>`)}</select>
+      <select aria-label=${tr("Person")} className=${inp} value=${who} onChange=${(e) => setWho(e.target.value)}><option value="all">${tr("Alle Mitglieder")}</option>${hMembers.map((m) => html`<option key=${m.id} value=${m.id}>${D(m.name)}</option>`)}</select>
+    </div>`}
+    ${log.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${allLog.length === 0 ? tr("Noch nichts erledigt.") : tr("Keine Einträge für diese Auswahl.")}</p>` : html`<ul className=${card + " divide-y divide-stone-200 text-sm dark:divide-stone-700"}>${log.map((c) => { const t = data.tasks.find((x) => x.id === c.task_id) || {}; const r = roomLook(data, h.id, t.room || ""); return html`<li key=${c.id} className=${"flex items-center gap-3 py-2" + (c.skipped ? " -mx-2 rounded-xl bg-orange-100 px-2 text-orange-900 dark:bg-orange-900/40 dark:text-orange-100" : "")}><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl" style=${{ background: r.color + "33" }} title=${D(t.room)}>${ri(r.icon, "1.25rem", r.color)}</span><span className="min-w-0 flex-1"><span className="block truncate font-medium">${c.skipped ? "⏭" : "✓"} ${D(t.title)}</span><span className=${"block " + (c.skipped ? "text-orange-800 dark:text-orange-200" : "text-stone-500 dark:text-stone-400")}>${D(t.room)} · ${D(nameOf(c.member_id))} · ${new Date(c.completed_at).toLocaleDateString(loc())} ${new Date(c.completed_at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}${c.skipped ? " · übersprungen" : ""}${c.replaced_by ? " · 🧹 durch Hausputz erledigt" : ""}${c.confirmed_by ? " · ✓ " + tf("bestätigt von {n}", { n: nameOf(c.confirmed_by) }) : ""}${c.sec && can(myRole, "tasks.edit") && timingOn(h.id) ? " · ⏱ " + fmtTime(c.sec) + (c.done_by && c.done_by !== c.member_id ? " (" + nameOf(c.done_by) + ")" : "") : ""}</span></span>${t.done_at && latestId[c.task_id] === c.id && (can(myRole, "tasks.other") || isMine(t, me)) && html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.reopenTask(t.id)}>↺ Wieder öffnen</button>`}</li>`; })}</ul>`}
   </section>`;
 }
 
@@ -8377,6 +8475,7 @@ function CapacityPage({ data, h, members, nameOf, me, onBack }) {
       ${day !== t0 && html`<p className="text-xs text-stone-500 dark:text-stone-400">Für kommende Tage ist die Last geschätzt: Wiederholungen und die Reihum-Zuteilung werden hochgerechnet.</p>`}
       <p className="text-xs text-stone-500 dark:text-stone-400">Gezählt werden nur Gemeinschaftsaufgaben mit Dauer. Eigenbereiche sind nicht enthalten.${!canEdit ? " " + tr("Ändern dürfen nur Besitzer und Vollzugriff.") : ""}</p>
     </div>
+    <${LoadCard} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} />
   </section>`;
 }
 
@@ -8447,10 +8546,15 @@ function QuickTask({ members, householdId, rooms, initialRoom, onClose }) {
 
 /* ---- Karte „📊 Auslastung“ (Tab Zuhause): Minuten pro Person und Tag. Vergangene Tage = tatsächlich Erledigtes, heute/später = Plan (Hochrechnung).
    Gemeinsam-Aufgaben (mehrere Personen, nicht reihum) stehen extra und zählen bei keiner Person. Eigenbereich-Aufgaben (🔒) werden gelistet, zählen aber wie bei der Kapazität nicht mit. ---- */
-function LoadCard({ data, h, members, nameOf, me }) {
+function LoadPage({ data, h, members, nameOf, me, onBack }) {
+  useTop();
+  return html`<section className="space-y-4"><div className="flex items-center gap-3"><${BackButton} onClick=${onBack} /><h2 className="text-2xl font-bold"><span aria-hidden="true">📊</span> Auslastung</h2></div><${LoadCard} bare=${true} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} /></section>`;
+}
+function LoadCard({ data, h, members, nameOf, me, bare }) {
   const t0 = today(), users = useSyncExternalStore(auth.subscribe, auth.get).users;
-  const [open, setOpen] = useState(false), [day, setDay] = useState(t0), [sel, setSel] = useState(null), [noDur, setNoDur] = useState(false), [editT, setEditT] = useState(null);
+  const [open0, setOpen] = useState(false), [day, setDay] = useState(t0), [sel, setSel] = useState(null), [noDur, setNoDur] = useState(false), [editT, setEditT] = useState(null);
   if (!featOn(h, "duration")) return null;
+  const open = bare || open0;
   const canEdit = can(effRole(data, h.id, me), "tasks.edit"), cap = capOn(h.id), past = day < t0;
   const seen = (t) => !!t && t.household_id === h.id && taskSeen(data, t, me);
   const done = day <= t0 ? data.completions.filter((c) => !c.skipped && !c.replaced_by && iso(new Date(c.completed_at)) === day).map((c) => ({ t: data.tasks.find((x) => x.id === c.task_id), who: [c.done_by], ok: true, key: "c" + c.id })).filter((e) => seen(e.t)) : [];
@@ -8477,7 +8581,7 @@ function LoadCard({ data, h, members, nameOf, me }) {
     </button>
     ${sel === id && html`<div className="px-1 pb-2">${list.length ? groups(list, withWho) : html`<p className="py-2 text-center text-sm text-stone-500 dark:text-stone-400">${tr("Keine Aufgaben an diesem Tag.")}</p>`}</div>`}</li>`;
   return html`<div className=${card + " !p-0"}>
-    <button type="button" aria-expanded=${open} onClick=${() => setOpen(!open)} className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-stone-50 dark:hover:bg-stone-700"><span><span className="text-base font-semibold"><span aria-hidden="true">📊</span> ${tr("Auslastung")}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Minuten pro Person und Tag")}</span></span><span aria-hidden="true" className=${"text-stone-400 transition-transform " + (open ? "rotate-90" : "")}>›</span></button>
+    ${!bare && html`<button type="button" aria-expanded=${open} onClick=${() => setOpen(!open)} className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-stone-50 dark:hover:bg-stone-700"><span><span className="text-base font-semibold"><span aria-hidden="true">📊</span> ${tr("Auslastung")}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Minuten pro Person und Tag")}</span></span><span aria-hidden="true" className=${"text-stone-400 transition-transform " + (open ? "rotate-90" : "")}>›</span></button>`}
     ${open && html`<div className="space-y-3 border-t border-stone-200 px-4 py-3 dark:border-stone-700">
       <${DayStrip} data=${data} h=${h} me=${me} members=${members} day=${day} setDay=${(d) => { setDay(d); setSel(null); setNoDur(false); }} />
       <p className="text-sm font-medium">${parse(day).toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" })} <span className="font-normal text-stone-500 dark:text-stone-400">· ${past ? tr("erledigt") : day === t0 ? tr("heute") : tr("geplant")}</span></p>
@@ -8501,7 +8605,7 @@ function LoadCard({ data, h, members, nameOf, me }) {
 }
 function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   const [history, setHistory] = useState(false);
-  const [logOpen, setLogOpen] = useState(false), [capOpen, setCapOpen] = useState(false), [planOpen, setPlanOpen] = useState(false), [zq, setZq] = useState("");
+  const [logOpen, setLogOpen] = useState(false), [capOpen, setCapOpen] = useState(false), [loadOpen, setLoadOpen] = useState(false), [planOpen, setPlanOpen] = useState(false), [zq, setZq] = useState("");
   const canPlan = planOn(h.id) && canDo(data, h.id, me, "plan");
   const zv = usePref("homeView") === "tasks" ? "tasks" : "rooms", rv = usePref("roomView") === "list" ? "list" : "grid";
   const [sel, setSel] = useState(null);
@@ -8541,6 +8645,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     </div></div>`;
   if (quick && canQuick) return html`<section className="space-y-4"><${BackButton} onClick=${() => setQuick(false)} /><${QuickTask} members=${members} householdId=${h.id} rooms=${rooms} initialRoom=${sel || ""} onClose=${() => setQuick(false)} /></section>`;
   if (planOpen && canPlan) return html`<${PlanPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setPlanOpen(false)} />`;
+  if (loadOpen) return html`<${LoadPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setLoadOpen(false)} />`;
   if (capOpen) return html`<${CapacityPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setCapOpen(false)} />`;
   if (logOpen) return html`<${LogPage} data=${data} h=${h} me=${me} onBack=${() => setLogOpen(false)} />`;
   if (history) return html`<${HistoryPage} data=${data} h=${h} nameOf=${nameOf} me=${me} onBack=${() => setHistory(false)} />`;
@@ -8571,17 +8676,16 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     </section>`;
   }
   return html`<section className="space-y-4">
-    ${tasks.length > 0 && html`<div className="relative"><span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm">🔍</span><input type="text" inputMode="search" autoComplete="off" aria-label="Aufgaben suchen …" placeholder="Aufgaben suchen …" className=${inp + " !pl-9 !pr-9"} value=${zq} onChange=${(e) => setZq(e.target.value)} />${zq && html`<button type="button" aria-label="Suche leeren" onClick=${() => setZq("")} className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-stone-500 hover:bg-stone-100 dark:hover:bg-stone-700">✕</button>`}</div>`}
-    <div className="flex flex-wrap gap-2">
-      <button type="button" onClick=${() => { setHistory(true); window.scrollTo({ top: 0 }); }} className=${pill}><span aria-hidden="true">📜</span> Verlauf</button>
-      ${capOn(h.id) && html`<button type="button" onClick=${() => { setCapOpen(true); window.scrollTo({ top: 0 }); }} className=${pill}><span aria-hidden="true">📊</span> Kapazität</button>`}
-      ${canPlan && html`<button type="button" onClick=${() => { setPlanOpen(true); window.scrollTo({ top: 0 }); }} className=${pill}><span aria-hidden="true">📅</span> Woche planen</button>`}
-      ${can(myRole, "log.view") && html`<button type="button" onClick=${() => { setLogOpen(true); window.scrollTo({ top: 0 }); }} className=${pill}><span aria-hidden="true">📝</span> Änderungsprotokoll</button>`}
+    <${HScroll} className="-mx-4 px-4"><div className="flex w-max gap-2">
+      <button type="button" onClick=${() => { setHistory(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📜</span> Verlauf</button>
+      ${capOn(h.id) && html`<button type="button" onClick=${() => { setCapOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📊</span> Kapazität</button>`}
+      ${featOn(h, "duration") && !capOn(h.id) && html`<button type="button" onClick=${() => { setLoadOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📊</span> Auslastung</button>`}
+      ${canPlan && html`<button type="button" onClick=${() => { setPlanOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📅</span> Planen</button>`}
+      ${can(myRole, "log.view") && html`<button type="button" onClick=${() => { setLogOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📝</span> Protokoll</button>`}
       ${quickBtn}
-    </div>
+    </div><//>
     ${adding && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${rooms} onClose=${() => setAdding(false)} />`}
     <${KidStarter} h=${h} members=${members} me=${me} />
-    ${!nz && html`<${LoadCard} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} />`}
     <div className="flex flex-wrap items-center justify-between gap-2">
       ${!nz && html`<div role="radiogroup" aria-label="Ansicht" className="inline-flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rooms", "Räume", roomsShown.length], ["tasks", "Alle Aufgaben", tasks.length]].map(([k, label, n]) => html`<button key=${k} type="button" role="radio" aria-checked=${zv === k} onClick=${() => PPPrefs.set("homeView", k)} className=${"min-h-[40px] rounded-lg px-3 py-1.5 text-sm font-semibold " + (zv === k ? "bg-white text-stone-900 shadow dark:bg-stone-700 dark:text-white" : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white")}>${label} <span className="font-normal opacity-70">· ${n}</span></button>`)}</div>`}
       <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">${!nz && zv === "rooms" && html`<div role="radiogroup" aria-label=${tr("Raumansicht")} className="inline-flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["grid", "Raster", "mdi:view-grid"], ["list", "Liste", "mdi:view-list"]].map(([k, lab, ic]) => html`<button key=${k} type="button" role="radio" aria-checked=${rv === k} aria-label=${tr(lab)} title=${tr(lab)} onClick=${() => PPPrefs.set("roomView", k)} className=${"flex h-10 w-10 items-center justify-center rounded-lg text-xl " + (rv === k ? "bg-white text-stone-900 shadow dark:bg-stone-700 dark:text-white" : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white")}>${ri(ic, "1.35rem")}</button>`)}</div>`}${canTasks && !adding && html`<button className=${btn} onClick=${() => { setAdding(true); window.scrollTo({ top: 0 }); }}>+ Aufgabe</button>`}${zv === "rooms" && canRooms && html`<button className=${canTasks && !adding ? btn2 : btn} onClick=${() => setEditing("")}>+ Neuer Raum</button>`}</div>
@@ -8761,6 +8865,11 @@ function KidMode({ h, m, onExit }) {
   </div>`;
 }
 
+function HhMembers({ data, hid }) {
+  const users = useSyncExternalStore(auth.subscribe, auth.get).users;
+  const ms = data.members.filter((x) => x.household_id === hid).sort((a, c) => memberRank(a) - memberRank(c));
+  return html`<ul aria-label=${tr("Mitglieder")} className="flex flex-wrap gap-1.5 px-3 pb-2.5">${ms.map((x) => { const acc = x.user_id ? users.find((u) => u.id === x.user_id) || {} : {}; return html`<li key=${x.id} className="inline-flex items-center gap-1 rounded-full bg-white/80 py-0.5 pl-0.5 pr-2 text-xs dark:bg-stone-800/80"><${Avatar} avatar=${acc.avatar || x.avatar} name=${x.name} size=${20} /><span>${D(x.name)}</span></li>`; })}</ul>`;
+}
 function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account, onSignOut, onAsMember }) {
   const data = useSyncExternalStore(store.subscribe, store.get);
   const h = data.households.find((x) => x.id === session.householdId);
@@ -8806,13 +8915,13 @@ function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account
     <${SyncPill} />
     ${tnote && html`<div role="status" className="flex items-start gap-2 rounded-2xl bg-amber-100 px-4 py-3 text-sm text-amber-900 dark:bg-amber-900/40 dark:text-amber-100"><span className="min-w-0 flex-1">${tf("⏱ Die Uhr bei „{n}“ war zu lange offen und wurde verworfen.", { n: D(tnote.join(", ")) })}</span><button type="button" aria-label="Schließen" onClick=${() => setTnote(null)} className="shrink-0 px-1">✕</button></div>`}
     ${window.__ppTimeOffset ? html`<button type="button" onClick=${ppResetTime} title=${tr("Tippen, um zur echten Zeit zurückzukehren")} className="fixed left-2 z-50 rounded-full bg-red-600 px-3 py-1 text-xs font-medium text-white shadow" style=${{ bottom: "calc(var(--nav-pad) + 72px)" }}>${tf("⏰ Testzeit: {d}", { d: new Date().toLocaleString(loc(), { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) })}</button>` : null}
-    ${view === "home" && html`<h2 className="text-2xl font-bold">Mein Zuhause</h2>`}
-    ${view === "home" && html`<header className=${card}>
+    ${view === "home" && html`<header className=${card + (testOk && !debug ? " !pr-14" : "")}>
       ${html`<h1 className="min-w-0 text-2xl font-bold"><button type="button" title="Haushalt wechseln" aria-label="Haushalt wechseln" aria-expanded=${switching} onClick=${() => setSwitching(!switching)} className="flex w-full min-w-0 items-center gap-2 text-left"><span>${h.icon || "🏠"}</span><span className="min-w-0 flex-1 truncate">${D(h.name)}</span><span aria-hidden="true" className=${"shrink-0 text-3xl leading-none text-stone-400 transition-transform " + (switching ? "rotate-180" : "")}>▾</span></button></h1>`}
     </header>`}
     ${view === "home" && switching && html`<div className=${card + " space-y-2"}>
-      ${memberships.map((m) => { const hh = data.households.find((x) => x.id === m.householdId); if (!hh) return null; return html`<button key=${hh.id} className=${"flex w-full items-center gap-3 rounded-xl border px-3 py-2 text-left " + (hh.id === h.id ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-200 dark:border-stone-700")} onClick=${() => { setSwitching(false); onSwitch(hh.id); }}><span className="text-2xl">${hh.icon || "🏠"}</span><span className="flex-1 font-medium">${D(hh.name)}</span>${hh.id === h.id ? html`<span className="text-emerald-700 dark:text-emerald-400">✓</span>` : ""}</button>`; })}
+      ${memberships.map((m) => { const hh = data.households.find((x) => x.id === m.householdId); if (!hh) return null; const cur = hh.id === h.id; return html`<div key=${hh.id} className=${"rounded-xl border " + (cur ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-200 dark:border-stone-700")}><button type="button" className="flex w-full items-center gap-3 px-3 py-2 text-left" onClick=${() => { setSwitching(false); onSwitch(hh.id); }}><span className="text-2xl">${hh.icon || "🏠"}</span><span className="flex-1 font-medium">${D(hh.name)}</span>${cur ? html`<span className="text-emerald-700 dark:text-emerald-400">✓</span>` : ""}</button><${HhMembers} data=${data} hid=${hh.id} /></div>`; })}
       <button className=${btn + " w-full"} onClick=${() => { setSwitching(false); onAddHousehold(); }}>+ Neuer Haushalt</button>
+      <button className=${btn2 + " w-full"} onClick=${() => { setSwitching(false); onAddHousehold("join"); }}>🔑 Einem Haushalt beitreten</button>
     </div>`}
     
     <nav aria-label="Hauptmenü" className="fixed inset-x-0 bottom-0 z-40 flex border-t border-stone-200 bg-white/95 backdrop-blur dark:border-stone-700 dark:bg-stone-900/95" style=${{ paddingBottom: "var(--nav-pad)" }}>
@@ -8860,8 +8969,8 @@ function Main({ skey, account, guest, onBackToAuth, onSignOut }) {
   ACTOR.map = Object.fromEntries(ms.map((m) => [m.householdId, m.memberId]));
   if (current) ACTOR.map[current.householdId] = kidM ? kidM.id : current.memberId;
   if (kidM) return html`<${KidMode} key=${kidM.id} h=${data.households.find((x) => x.id === current.householdId)} m=${kidM} onExit=${() => { kidMode.stop(); setUnlocked(true); }} />`;
-  if (!current || adding) return html`<${Setup} onDone=${add} onCancel=${current ? () => setAdding(false) : undefined} defaultName=${current ? (data.members.find((x) => x.id === current.memberId) || {}).name : account ? account.name : ""} account=${account} guest=${guest} onAuth=${onBackToAuth} existingIds=${ms.map((m) => m.householdId)} />`;
-  return html`<${Home} key=${current.householdId} session=${current} memberships=${ms} onSwitch=${switchTo} onAddHousehold=${() => setAdding(true)} onLeave=${leave} account=${account} onSignOut=${onSignOut} onAsMember=${setAsMember} />`;
+  if (!current || adding) return html`<${Setup} onDone=${add} onCancel=${current ? () => setAdding(false) : undefined} defaultName=${current ? (data.members.find((x) => x.id === current.memberId) || {}).name : account ? account.name : ""} account=${account} guest=${guest} onAuth=${onBackToAuth} existingIds=${ms.map((m) => m.householdId)} initMode=${adding === "join" ? "join" : undefined} />`;
+  return html`<${Home} key=${current.householdId} session=${current} memberships=${ms} onSwitch=${switchTo} onAddHousehold=${(m) => setAdding(m === "join" ? "join" : true)} onLeave=${leave} account=${account} onSignOut=${onSignOut} onAsMember=${setAsMember} />`;
 }
 /* ---- Konten: lokale Simulation. Später Supabase Auth (signUp, signInWithPassword, signOut, getUser). Nur Vorschau, keine echte Sicherheit. ---- */
 const AUTH_KEY = "putzplan:auth";
