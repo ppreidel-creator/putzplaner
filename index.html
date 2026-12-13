@@ -305,6 +305,24 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Wochenputz heißt jetzt „Hausputz“ und braucht keinen Schalter mehr. Der Schalter „Heute ist Wochenputz“ entfällt: Hausputz-Aufgaben sind am Hausputz-Tag ganz normal fällig, bleiben danach überfällig stehen und ersetzen andere Aufgaben nach derselben Regel wie alle (ersetzte Aufgaben sind ausgeblendet, solange die ersetzende fällig oder überfällig ist, und gelten als erledigt, wenn sie abgehakt wird). Die Terminberechnung nach Kalenderwoche bleibt. Auf der Hausputz-Karte steht der Tag („Hausputz am Samstag“), und „Tag verschieben“ legt alle offenen Hausputz-Aufgaben dieser Woche auf einen anderen Tag bis Sonntag; ab nächster Woche gilt wieder der übliche Tag. „Woche planen“ ist aus dem Tab „Aufgaben“ nach „Zuhause“ gezogen (neben Verlauf und Kapazität).": "Weekly clean is now called “House cleaning” and no longer needs a switch. The “Today is weekly clean” switch is gone: house cleaning tasks are simply due on the house cleaning day, stay overdue afterwards, and replace other tasks by the same rule as all tasks (replaced tasks are hidden while the replacing one is due or overdue, and count as done when it is ticked off). Dates still follow the calendar week. The house cleaning card shows the day (“House cleaning on Saturday”), and “Move day” puts all open house cleaning tasks of this week on another day up to Sunday; from next week the usual day applies again. “Plan the week” moved from the “Tasks” tab to “Home” (next to History and Capacity).",
+  "Hausputz-Tag wählen": "Choose house cleaning day",
+  "Alle offenen Hausputz-Aufgaben dieser Woche kommen auf den gewählten Tag. Nächste Woche gilt wieder dein üblicher Hausputz-Tag.": "All open house cleaning tasks of this week move to the chosen day. Next week your usual house cleaning day applies again.",
+  "Tag verschieben": "Move day",
+  "Hausputz: Es ist etwas überfällig.": "House cleaning: something is overdue.",
+  "Hausputz an mehreren Tagen: {d}": "House cleaning on several days: {d}",
+  "Hausputz am {d}": "House cleaning on {d}",
+  "Hausputz heute": "House cleaning today",
+  "Hausputz-Tag verschoben: {d}": "House cleaning day moved: {d}",
+  "Hausputz-Tag geändert: {d}": "House cleaning day changed: {d}",
+  "Beim Hausputz bleibt der Termin in derselben Woche: Ist der übliche Hausputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag.": "For house cleaning the date stays in the same week: if the usual house cleaning day is not selected, it moves to the next selected day.",
+  "Üblicher Hausputz-Tag": "Usual house cleaning day",
+  "🧹 Hausputz · ersetzt: {n}": "🧹 House cleaning · replaces: {n}",
+  "🧹 Hausputz": "🧹 House cleaning",
+  "Aufgaben als Hausputz markieren. Der Hausputz liegt in jeder Woche an einem Tag (der übliche Tag steht darunter) und lässt sich für eine Woche verschieben.": "Mark tasks as house cleaning. It takes place on one day each week (the usual day is shown below) and can be moved for a single week.",
+  "Der Hausputz richtet sich nach der Woche: Wer mal mittwochs putzt, ist in der Folgewoche trotzdem wieder am üblichen Hausputz-Tag dran.": "The house cleaning follows the week: if you clean on a Wednesday, you are still due again on the usual house cleaning day the following week.",
+  "Gehört zum Hausputz": "Part of the house cleaning",
+  "Hausputz": "House cleaning",
   "Gesammelte Änderungen: (1) „Neue Aufgabe“ → „Fällig am“ hat den Knopf „Nächsten Samstag“ (Samstag der kommenden Woche). (2) „Ersetzt andere Aufgaben“: In der Auswahl stehen zuerst die Aufgaben des aktuellen Raums, danach die übrigen Räume alphabetisch, jeweils mit Raumüberschrift und alphabetisch sortierten Aufgaben. (3) Zuhause: Die Raumkarten sind alphabetisch sortiert. (4) Mitglieder: Neue Option „Bei neuen Aufgaben vorschlagen“ im Profil (nur Besitzer, Admin und Vollzugriff). Wer nicht vorgeschlagen wird, ist bei „Neue Aufgabe“ nicht vorab angehakt und lässt sich dort trotzdem dazunehmen. Kinderprofile sind standardmäßig ausgeschaltet, alle anderen eingeschaltet.": "Collected changes: (1) “New task” → “Due on” has a “Next Saturday” button (Saturday of the coming week). (2) “Replaces other tasks”: the picker lists the tasks of the current room first, then the other rooms alphabetically, each with a room heading and tasks sorted alphabetically. (3) Home: room cards are sorted alphabetically. (4) Members: new option “Suggest for new tasks” in the profile (owner, admin and full access only). People who are not suggested are not pre-selected in “New task” but can still be added there. Child profiles are off by default, everyone else is on.",
   "Vorschlag bei neuen Aufgaben": "Suggestion for new tasks",
   "Mit Haken ist diese Person in „Neue Aufgabe“ unter „Wer macht diese Aufgabe?“ vorab angehakt. Ohne Haken kannst du sie dort bei Bedarf selbst dazunehmen. Bestehende Aufgaben bleiben unverändert.": "With the tick, this person is pre-selected under “Who does this task?” in “New task”. Without it, you can still add them there yourself when needed. Existing tasks stay unchanged.",
@@ -1471,6 +1489,24 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Wochenputz heißt jetzt „Hausputz“ und braucht keinen Schalter mehr. Der Schalter „Heute ist Wochenputz“ entfällt: Hausputz-Aufgaben sind am Hausputz-Tag ganz normal fällig, bleiben danach überfällig stehen und ersetzen andere Aufgaben nach derselben Regel wie alle (ersetzte Aufgaben sind ausgeblendet, solange die ersetzende fällig oder überfällig ist, und gelten als erledigt, wenn sie abgehakt wird). Die Terminberechnung nach Kalenderwoche bleibt. Auf der Hausputz-Karte steht der Tag („Hausputz am Samstag“), und „Tag verschieben“ legt alle offenen Hausputz-Aufgaben dieser Woche auf einen anderen Tag bis Sonntag; ab nächster Woche gilt wieder der übliche Tag. „Woche planen“ ist aus dem Tab „Aufgaben“ nach „Zuhause“ gezogen (neben Verlauf und Kapazität).": "La limpieza semanal ahora se llama «Limpieza general» y ya no necesita interruptor. El interruptor «Hoy es limpieza general» desaparece: las tareas de limpieza general vencen simplemente el día de la limpieza general, siguen atrasadas después y sustituyen a otras tareas con la misma regla que todas (las sustituidas se ocultan mientras la que sustituye está vencida o atrasada y cuentan como hechas cuando se marca). El cálculo de fechas sigue la semana natural. La tarjeta muestra el día («Limpieza general el sábado») y «Mover día» pone todas las tareas abiertas de esta semana en otro día hasta el domingo; desde la semana siguiente vuelve el día habitual. «Planificar la semana» pasa de «Tareas» a «Inicio» (junto a Historial y Capacidad).",
+  "Hausputz-Tag wählen": "Elegir día de limpieza general",
+  "Alle offenen Hausputz-Aufgaben dieser Woche kommen auf den gewählten Tag. Nächste Woche gilt wieder dein üblicher Hausputz-Tag.": "Todas las tareas abiertas de limpieza general de esta semana pasan al día elegido. La semana que viene vuelve a valer tu día habitual.",
+  "Tag verschieben": "Mover día",
+  "Hausputz: Es ist etwas überfällig.": "Limpieza general: algo está atrasado.",
+  "Hausputz an mehreren Tagen: {d}": "Limpieza general en varios días: {d}",
+  "Hausputz am {d}": "Limpieza general el {d}",
+  "Hausputz heute": "Limpieza general hoy",
+  "Hausputz-Tag verschoben: {d}": "Día de limpieza general movido: {d}",
+  "Hausputz-Tag geändert: {d}": "Día de limpieza general cambiado: {d}",
+  "Beim Hausputz bleibt der Termin in derselben Woche: Ist der übliche Hausputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag.": "En la limpieza general la fecha se queda en la misma semana: si el día habitual no está elegido, pasa al siguiente día elegido.",
+  "Üblicher Hausputz-Tag": "Día habitual de limpieza general",
+  "🧹 Hausputz · ersetzt: {n}": "🧹 Limpieza general · sustituye: {n}",
+  "🧹 Hausputz": "🧹 Limpieza general",
+  "Aufgaben als Hausputz markieren. Der Hausputz liegt in jeder Woche an einem Tag (der übliche Tag steht darunter) und lässt sich für eine Woche verschieben.": "Marca tareas como limpieza general. Tiene lugar un día cada semana (el día habitual aparece debajo) y se puede mover para una semana.",
+  "Der Hausputz richtet sich nach der Woche: Wer mal mittwochs putzt, ist in der Folgewoche trotzdem wieder am üblichen Hausputz-Tag dran.": "La limpieza general sigue la semana: quien limpia un miércoles vuelve a tocar la semana siguiente en el día habitual de limpieza general.",
+  "Gehört zum Hausputz": "Forma parte de la limpieza general",
+  "Hausputz": "Limpieza general",
   "Gesammelte Änderungen: (1) „Neue Aufgabe“ → „Fällig am“ hat den Knopf „Nächsten Samstag“ (Samstag der kommenden Woche). (2) „Ersetzt andere Aufgaben“: In der Auswahl stehen zuerst die Aufgaben des aktuellen Raums, danach die übrigen Räume alphabetisch, jeweils mit Raumüberschrift und alphabetisch sortierten Aufgaben. (3) Zuhause: Die Raumkarten sind alphabetisch sortiert. (4) Mitglieder: Neue Option „Bei neuen Aufgaben vorschlagen“ im Profil (nur Besitzer, Admin und Vollzugriff). Wer nicht vorgeschlagen wird, ist bei „Neue Aufgabe“ nicht vorab angehakt und lässt sich dort trotzdem dazunehmen. Kinderprofile sind standardmäßig ausgeschaltet, alle anderen eingeschaltet.": "Cambios reunidos: (1) «Nueva tarea» → «Vence el» tiene el botón «Próximo sábado» (el sábado de la semana próxima). (2) «Sustituye otras tareas»: la selección muestra primero las tareas de la habitación actual y luego las demás habitaciones en orden alfabético, cada una con su encabezado y las tareas ordenadas alfabéticamente. (3) Inicio: las tarjetas de habitación están ordenadas alfabéticamente. (4) Miembros: nueva opción «Proponer en tareas nuevas» en el perfil (solo propietario, admin y acceso completo). Quien no se propone no aparece preseleccionado en «Nueva tarea», pero se puede añadir allí. Los perfiles infantiles están desactivados por defecto, todos los demás activados.",
   "Vorschlag bei neuen Aufgaben": "Propuesta en tareas nuevas",
   "Mit Haken ist diese Person in „Neue Aufgabe“ unter „Wer macht diese Aufgabe?“ vorab angehakt. Ohne Haken kannst du sie dort bei Bedarf selbst dazunehmen. Bestehende Aufgaben bleiben unverändert.": "Con la marca, esta persona aparece preseleccionada en «Nueva tarea» bajo «¿Quién hace esta tarea?». Sin marca, puedes añadirla tú mismo cuando haga falta. Las tareas existentes no cambian.",
@@ -2844,6 +2880,24 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Wochenputz heißt jetzt „Hausputz“ und braucht keinen Schalter mehr. Der Schalter „Heute ist Wochenputz“ entfällt: Hausputz-Aufgaben sind am Hausputz-Tag ganz normal fällig, bleiben danach überfällig stehen und ersetzen andere Aufgaben nach derselben Regel wie alle (ersetzte Aufgaben sind ausgeblendet, solange die ersetzende fällig oder überfällig ist, und gelten als erledigt, wenn sie abgehakt wird). Die Terminberechnung nach Kalenderwoche bleibt. Auf der Hausputz-Karte steht der Tag („Hausputz am Samstag“), und „Tag verschieben“ legt alle offenen Hausputz-Aufgaben dieser Woche auf einen anderen Tag bis Sonntag; ab nächster Woche gilt wieder der übliche Tag. „Woche planen“ ist aus dem Tab „Aufgaben“ nach „Zuhause“ gezogen (neben Verlauf und Kapazität).": "Le ménage hebdomadaire s’appelle désormais « Grand ménage » et n’a plus besoin d’interrupteur. L’interrupteur « Aujourd’hui, c’est le grand ménage » disparaît : les tâches du grand ménage sont simplement dues le jour du grand ménage, restent en retard ensuite et remplacent d’autres tâches selon la même règle que toutes (les tâches remplacées sont masquées tant que celle qui remplace est due ou en retard, et comptent comme faites quand elle est cochée). Le calcul des dates suit toujours la semaine civile. La carte indique le jour (« Grand ménage le samedi ») et « Déplacer le jour » met toutes les tâches ouvertes de cette semaine sur un autre jour jusqu’à dimanche ; dès la semaine suivante, le jour habituel s’applique de nouveau. « Planifier la semaine » passe de « Tâches » à « Accueil » (à côté de Historique et Capacité).",
+  "Hausputz-Tag wählen": "Choisir le jour du grand ménage",
+  "Alle offenen Hausputz-Aufgaben dieser Woche kommen auf den gewählten Tag. Nächste Woche gilt wieder dein üblicher Hausputz-Tag.": "Toutes les tâches de grand ménage ouvertes de cette semaine passent au jour choisi. La semaine prochaine, votre jour habituel s’applique de nouveau.",
+  "Tag verschieben": "Déplacer le jour",
+  "Hausputz: Es ist etwas überfällig.": "Grand ménage : quelque chose est en retard.",
+  "Hausputz an mehreren Tagen: {d}": "Grand ménage sur plusieurs jours : {d}",
+  "Hausputz am {d}": "Grand ménage le {d}",
+  "Hausputz heute": "Grand ménage aujourd’hui",
+  "Hausputz-Tag verschoben: {d}": "Jour du grand ménage déplacé : {d}",
+  "Hausputz-Tag geändert: {d}": "Jour du grand ménage modifié : {d}",
+  "Beim Hausputz bleibt der Termin in derselben Woche: Ist der übliche Hausputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag.": "Pour le grand ménage, la date reste dans la même semaine : si le jour habituel n’est pas choisi, elle passe au prochain jour choisi.",
+  "Üblicher Hausputz-Tag": "Jour habituel du grand ménage",
+  "🧹 Hausputz · ersetzt: {n}": "🧹 Grand ménage · remplace : {n}",
+  "🧹 Hausputz": "🧹 Grand ménage",
+  "Aufgaben als Hausputz markieren. Der Hausputz liegt in jeder Woche an einem Tag (der übliche Tag steht darunter) und lässt sich für eine Woche verschieben.": "Marquez des tâches comme grand ménage. Il a lieu un jour par semaine (le jour habituel est indiqué dessous) et peut être déplacé pour une semaine.",
+  "Der Hausputz richtet sich nach der Woche: Wer mal mittwochs putzt, ist in der Folgewoche trotzdem wieder am üblichen Hausputz-Tag dran.": "Le grand ménage suit la semaine : qui fait le ménage un mercredi est quand même de nouveau de service la semaine suivante le jour habituel.",
+  "Gehört zum Hausputz": "Fait partie du grand ménage",
+  "Hausputz": "Grand ménage",
   "Gesammelte Änderungen: (1) „Neue Aufgabe“ → „Fällig am“ hat den Knopf „Nächsten Samstag“ (Samstag der kommenden Woche). (2) „Ersetzt andere Aufgaben“: In der Auswahl stehen zuerst die Aufgaben des aktuellen Raums, danach die übrigen Räume alphabetisch, jeweils mit Raumüberschrift und alphabetisch sortierten Aufgaben. (3) Zuhause: Die Raumkarten sind alphabetisch sortiert. (4) Mitglieder: Neue Option „Bei neuen Aufgaben vorschlagen“ im Profil (nur Besitzer, Admin und Vollzugriff). Wer nicht vorgeschlagen wird, ist bei „Neue Aufgabe“ nicht vorab angehakt und lässt sich dort trotzdem dazunehmen. Kinderprofile sind standardmäßig ausgeschaltet, alle anderen eingeschaltet.": "Modifications regroupées : (1) « Nouvelle tâche » → « Échéance » a le bouton « Samedi prochain » (le samedi de la semaine prochaine). (2) « Remplace d’autres tâches » : la sélection affiche d’abord les tâches de la pièce actuelle, puis les autres pièces par ordre alphabétique, chacune avec son titre et ses tâches triées alphabétiquement. (3) Accueil : les cartes de pièces sont triées alphabétiquement. (4) Membres : nouvelle option « Proposer pour les nouvelles tâches » dans le profil (propriétaire, admin et accès complet uniquement). Les personnes non proposées ne sont pas présélectionnées dans « Nouvelle tâche », mais peuvent y être ajoutées. Les profils enfants sont désactivés par défaut, tous les autres activés.",
   "Vorschlag bei neuen Aufgaben": "Proposition pour les nouvelles tâches",
   "Mit Haken ist diese Person in „Neue Aufgabe“ unter „Wer macht diese Aufgabe?“ vorab angehakt. Ohne Haken kannst du sie dort bei Bedarf selbst dazunehmen. Bestehende Aufgaben bleiben unverändert.": "Cochée, cette personne est présélectionnée dans « Nouvelle tâche » sous « Qui fait cette tâche ? ». Décochée, vous pouvez l’ajouter vous-même au besoin. Les tâches existantes ne changent pas.",
@@ -4436,7 +4490,7 @@ const FEATURES = [
   { key: "autoplan", icon: "📅", name: "Automatische Planung", desc: "Ein Klick auf „Woche planen“ verteilt die Aufgaben der Woche möglichst fair auf die Erwachsenen, passend zu ihrer Kapazität. Aufgaben können einen Spielraum von ± Tagen haben. Braucht „Aufgabendauer“ und „Kapazität“.", def: false },
   { key: "postpone", icon: "🌙", name: "Heute nicht da", desc: "Besitzer und Vollzugriff können eine Person für heute abmelden („🌙 Heute nicht da“): Ihre Liste ist heute leer, auch Gemeinsam-Aufgaben (bei den anderen bleiben sie sichtbar). Ihre Reihum-Aufgaben entfallen oder wandern auf morgen. Eingeschränkte Konten und Kinder haben den Knopf nicht.", def: false },
   { key: "quick", icon: "⚡", name: "Schnellaufgabe", desc: "Ein „⚡ Schnell“-Knopf legt in wenigen Tipps eine einmalige Aufgabe an, wenn dir etwas auffällt (z. B. Spinnenweben). Raum ist Pflicht, die Dauer ist mit 5 Min vorbelegt, zuständig sind alle außer Kinderprofilen (Gemeinsam: wer zuerst abhakt, erledigt sie für alle), fällig heute. Nur Besitzer und Vollzugriff.", def: false },
-  { key: "weeklyclean", icon: "🧹", name: "Wochenputz", desc: "Aufgaben als Wochenputz markieren. Sie können tägliche Aufgaben an den Wochenputz-Tagen ersetzen.", def: false },
+  { key: "weeklyclean", icon: "🧹", name: "Hausputz", desc: "Aufgaben als Hausputz markieren. Der Hausputz liegt in jeder Woche an einem Tag (der übliche Tag steht darunter) und lässt sich für eine Woche verschieben.", def: false },
 ];
 const featOn = (h, key) => { const f = FEATURES.find((x) => x.key === key), v = h && h.features ? h.features[key] : undefined; return v === undefined ? (f ? f.def : true) : !!v; };
 const featOnId = (hid, key) => featOn(store.get().households.find((x) => x.id === hid), key);
@@ -4480,18 +4534,16 @@ const wcSnapWeek = (isoStr, wd) => {
 const dueSnap = (t, isoStr, wd) => (isWc(t) ? wcSnapWeek(isoStr, wd) : snapDay(isoStr, wd));
 const wcDayOk = (t, day) => !(t.weekdays && t.weekdays.length && t.weekdays.length < 7) || t.weekdays.includes(parse(day).getDay() || 7);
 const wcDoneOn = (d, w, day) => (d.completions || []).some((c) => c.task_id === w.id && !c.skipped && iso(new Date(c.completed_at)) === day);
-/* „Heute ist Wochenputz“ (Haushalt-Feld wc_active = Datum): Dann sind die von offenen Wochenputz-Aufgaben dieser Woche ersetzten Aufgaben heute ausgeblendet;
-   ebenso, wenn die ersetzende Aufgabe heute erledigt wurde. Vergisst man den Schalter, laufen die täglichen Aufgaben einfach weiter. */
+/* Die von einer fälligen oder überfälligen Aufgabe ersetzten Aufgaben sind ausgeblendet, bis sie erledigt ist; ebenso, wenn sie heute erledigt wurde.
+   (Den Schalter „Heute ist Wochenputz“ gibt es seit 0.199.39 nicht mehr: Hausputz-Aufgaben verhalten sich wie normale Aufgaben.) */
 const replacedBy = (d, t, day) => {
-  const hh = d.households.find((x) => x.id === t.household_id), mode = !!(hh && hh.wc_active === day), we = weekEnd(day);
-  /* Wochenputz-Aufgaben ersetzen, solange „Heute ist Wochenputz“ an ist; normale Aufgaben, solange sie fällig sind. */
-  const active = (w) => (isWc(w) ? mode && !w.done_at && w.due_date <= we && wcDayOk(w, day) : !w.done_at && w.due_date <= day);
+  /* Alle Aufgaben (auch Hausputz-Aufgaben) ersetzen, solange sie fällig oder überfällig sind. */
+  const active = (w) => !w.done_at && w.due_date <= day;
   return d.tasks.find((w) => w.household_id === t.household_id && w.id !== t.id && (w.replaces || []).includes(t.id) && (active(w) || wcDoneOn(d, w, day))) || null;
 };
-/* Steht die Aufgabe heute auf der normalen Heute-Liste? Wochenputz-Aufgaben nur, wenn „Heute ist Wochenputz“ an ist (dann alle dieser Woche); ersetzte Aufgaben nie. */
+/* Steht die Aufgabe heute auf der normalen Heute-Liste? Fällige und überfällige Aufgaben (auch Hausputz); ersetzte Aufgaben nie. */
 const onTodayList = (d, t, t0) => {
   if (t.done_at || t.pending || replacedBy(d, t, t0)) return false;
-  if (isWc(t)) { const hh = d.households.find((x) => x.id === t.household_id); return !!(hh && hh.wc_active === t0) && t.due_date <= weekEnd(t0) && wcDayOk(t, t0); }
   return t.due_date <= t0;
 };
 /* ---- Kapazität: Minuten pro Person und Wochentag für Gemeinschaftsaufgaben (Eigenbereiche zählen nicht) ----
@@ -4958,6 +5010,18 @@ const api = {
   async stopTimer(taskId) {
     mutate((d) => { const t = d.tasks.find((x) => x.id === taskId); if (t) delete t.timer; return d; });
   },
+  /* Hausputz-Tag dieser Woche verschieben: Alle offenen Hausputz-Aufgaben, die bis Sonntag fällig (oder überfällig) sind, bekommen den gewählten Tag (heute bis Sonntag). Der Wunsch-Tag gewinnt gegenüber Wochentagsregeln, der nächste Termin richtet sich danach wieder nach dem üblichen Hausputz-Tag. */
+  async moveHouseClean(hid, day) {
+    mutate((d) => {
+      const t0 = today(), we = weekEnd(t0); if (!day || day < t0 || day > we) return d;
+      d.tasks.forEach((t) => {
+        if (t.household_id !== hid || !isWc(t) || t.done_at || t.pending || t.due_date > we || t.due_date === day) return;
+        const old = t.due_date; if (!t.soll) t.soll = old; t.due_date = day;
+        if (t.sub && t.sub_day === old) t.sub_day = day;
+      });
+      return d;
+    });
+  },
   async setWcActive(hid, on) {
     mutate((d) => { const h = d.households.find((x) => x.id === hid); if (h) h.wc_active = on ? today() : null; return d; });
   },
@@ -5291,7 +5355,7 @@ function permit(name, a) {
     case "applyPlan": case "clearPlan": hid = a[0]; need = "plan"; break;
     case "setAbsent": hid = a[0]; need = "tasks.edit"; break;
     case "setKidPin": { hid = a[0]; const h = d.households.find((x) => x.id === hid); need = "settings.edit"; own = !!h && !h.kid_pin; break; }
-    case "setWcActive": hid = a[0]; need = "wc.start"; break;
+    case "setWcActive": case "moveHouseClean": hid = a[0]; need = "wc.start"; break;
     case "addMember": hid = a[0]; need = "members.add"; break;
     case "setRole": case "setCanReview": hid = a[0]; need = "members.role"; break;
     case "restoreBackup": hid = a[0]; need = "backup"; break;
@@ -5391,6 +5455,7 @@ function logPost(name, a, pre, r) {
     case "setCapacity": { const m = d.members.find((x) => x.id === a[1]); pushLog(a[0], { k: "cap.edit", n: m ? m.name : "" }); break; }
     case "setAbsent": { const h = d.households.find((x) => x.id === a[0]), c = pre ? d.tasks.filter((t) => t.household_id === a[0] && pre.m[t.id] && pre.m[t.id] !== t.due_date).length : 0, m = d.members.find((x) => x.id === a[1]); if (h && h.off && h.off[a[1]] === today() && (!pre || pre.o !== today())) pushLog(a[0], { k: "task.absent", n: m ? m.name : "", c, md: a[2] }); break; }
     case "applyPlan": pushLog(a[0], { k: "plan.apply", n: String((a[1] || []).length) }); break;
+    case "moveHouseClean": pushLog(a[0], { k: "hc.move", d: a[1] }); break;
     case "clearPlan": pushLog(a[0], { k: "plan.clear" }); break;
     case "setFeatures": {
       const prev = (pre && pre.f) || {};
@@ -5438,12 +5503,13 @@ function logLine(e) {
     case "task.pp": return { icon: "⏩", title: tf("Auf morgen verschoben: „{n}“", { n }), detail: e.r ? D(e.r) : "" };
     case "task.absent": return { icon: "🌙", title: tf("Heute nicht da: {n}", { n }), detail: (e.md === "move" ? tr("Aufgaben auf morgen verschoben") : tr("Aufgaben entfallen")) + (e.c ? " · " + e.c + " " + cnt(e.c, "Aufgabe") : "") };
     case "task.ppall": return { icon: "⏩", title: tf("Alles auf morgen verschoben: {n}", { n }), detail: e.c ? e.c + " " + cnt(e.c, "Aufgabe") : "" };
+    case "hc.move": return { icon: "🧹", title: tf("Hausputz-Tag verschoben: {d}", { d: fmtDate(e.d) }), detail: "" };
     case "plan.apply": return { icon: "📅", title: tf("Woche geplant: {n} Änderungen", { n: e.n }), detail: "" };
     case "plan.clear": return { icon: "📅", title: tr("Plan zurückgesetzt"), detail: "" };
     case "cap.edit": return { icon: "📊", title: tf("Kapazität geändert: „{n}“", { n }), detail: "" };
     case "house.edit": return { icon: "🏠", title: tf("Haushalt geändert: „{n}“", { n }), detail: "" };
     case "feat": { const fe = FEATURES.find((x) => x.key === e.fk) || { name: e.fk, icon: "⚙️" }; return { icon: fe.icon, title: tf("Funktion „{f}“ {s}", { f: tr(fe.name), s: tr(e.on ? "eingeschaltet" : "ausgeschaltet") }), detail: "" }; }
-    case "wcday": return { icon: "🧹", title: tf("Wochenputz-Tag geändert: {d}", { d: tr(DAYS[(e.v || 1) - 1] || "") }), detail: "" };
+    case "wcday": return { icon: "🧹", title: tf("Hausputz-Tag geändert: {d}", { d: tr(DAYS[(e.v || 1) - 1] || "") }), detail: "" };
     case "defrot": return { icon: e.v === "rot" ? "🔁" : "👥", title: tf("Standard für neue Aufgaben: {v}", { v: tr(e.v === "rot" ? "Reihum" : "Gemeinsam") }), detail: "" };
     case "vac.set": return { icon: "🌴", title: tr("Urlaubsmodus gesetzt"), detail: fmtDate(e.from) + " – " + fmtDate(e.to) };
     case "vac.end": return { icon: "🌴", title: tr("Urlaubsmodus beendet"), detail: "" };
@@ -5472,7 +5538,7 @@ function logLine(e) {
               Erledigt zwei Personen dieselbe Aufgabe, bleiben beide Verlaufseinträge, die Rotation rückt nur einmal weiter.
            Später mit Supabase: nur remote.push(entry) ersetzen (RPC oder Insert in eine Tabelle "ops"), plus Realtime-Abo für Änderungen anderer.
            Hier ist remote ein Simulator, der nur die verarbeiteten Eintrags-IDs merkt. */
-const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
+const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "moveHouseClean", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
 const OUTBOX_KEY = "putzplan:outbox", SERVER_KEY = "putzplan:server";
 const sync = (() => {
   let box = [], forced = false, flushing = false, last = null, fails = 0, status = {}, cp = 0, cerr = false;
@@ -6016,7 +6082,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
   const [more, setMore] = useState(false);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const pOf = (m) => { const acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name }; };
-  const moreSummary = [subs.some((x) => x.text.trim()) && "Teilaufgaben", useDur && mins > 0 && "Dauer", wd.length > 0 && wd.length < 7 && "Wochentage", useWc && wc && "Wochenputz", replOn && !replBlocked && "Ersetzt"].filter(Boolean);
+  const moreSummary = [subs.some((x) => x.text.trim()) && "Teilaufgaben", useDur && mins > 0 && "Dauer", wd.length > 0 && wd.length < 7 && "Wochentage", useWc && wc && "Hausputz", replOn && !replBlocked && "Ersetzt"].filter(Boolean);
   const [cnt, setCnt] = useState(task && task.interval_count ? task.interval_count : 2);
   const [unit, setUnit] = useState(task && task.interval_unit ? task.interval_unit : "week");
   const toggle = (id) => setSel((s) => (s.includes(id) ? s.filter((x) => x !== id) : [...s, id]));
@@ -6104,14 +6170,14 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
     </div>`}
     <div><div className="mb-1 text-sm">Nur an diesen Wochentagen <span className="text-stone-500 dark:text-stone-400">(optional, ohne Auswahl jeden Tag)</span></div>
       <div className="flex flex-wrap gap-2">${[1, 2, 3, 4, 5, 6, 7].map((n) => html`<button type="button" key=${n} aria-pressed=${wd.includes(n)} onClick=${() => setWd((w) => (w.includes(n) ? w.filter((x) => x !== n) : [...w, n]))} className=${"h-10 w-10 rounded-full border text-sm " + (wd.includes(n) ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 dark:border-stone-600")}>${DAYS[n - 1]}</button>`)}</div>
-      ${wd.length > 0 && wd.length < 7 && html`<p className="mt-1 text-xs text-stone-500 dark:text-stone-400">${useWc && wc ? tr("Beim Wochenputz bleibt der Termin in derselben Woche: Ist der Wochenputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag. Bei „Heute ist Wochenputz“ erscheint die Aufgabe nur an gewählten Tagen.") : tr("Fällt ein Termin auf einen anderen Tag, rückt er auf den nächsten gewählten Wochentag vor.")}</p>`}</div>
+      ${wd.length > 0 && wd.length < 7 && html`<p className="mt-1 text-xs text-stone-500 dark:text-stone-400">${useWc && wc ? tr("Beim Hausputz bleibt der Termin in derselben Woche: Ist der übliche Hausputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag.") : tr("Fällt ein Termin auf einen anderen Tag, rückt er auf den nächsten gewählten Wochentag vor.")}</p>`}</div>
     ${planU && flexMax > 0 && html`<div><div className="mb-1 text-sm">Spielraum für die Planung <span className="text-stone-500 dark:text-stone-400">(optional)</span></div>
       <select aria-label="Spielraum" className=${inp} value=${String(Math.min(flex, flexMax))} onChange=${(e) => setFlex(Number(e.target.value))}><option value="0">${tr("Genau am Termin")}</option>${Array.from({ length: flexMax }, (_, i) => html`<option key=${i + 1} value=${String(i + 1)}>${"± " + (i + 1) + " " + tr(i === 0 ? "Tag" : "Tage")}</option>`)}</select>
       <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">Die automatische Planung darf diese Aufgabe um so viele Tage vorziehen oder verschieben. Das nächste Intervall zählt dann ab dem ursprünglichen Termin.</p></div>`}
     ${useWc && html`<div className="space-y-3 rounded-xl border border-stone-200 p-3 dark:border-stone-700">
       <button type="button" role="switch" aria-checked=${wc} onClick=${() => setWc(!wc)} className="flex w-full items-center gap-3 text-left">
         <span className="text-xl">🧹</span>
-        <span className="min-w-0 flex-1"><span className="block text-sm font-medium">Gehört zum Wochenputz</span><span className="block text-xs text-stone-500 dark:text-stone-400">Der Wochenputz richtet sich nach der Woche: Wer mal mittwochs putzt, ist in der Folgewoche trotzdem wieder am üblichen Wochenputz-Tag dran.</span></span>
+        <span className="min-w-0 flex-1"><span className="block text-sm font-medium">Gehört zum Hausputz</span><span className="block text-xs text-stone-500 dark:text-stone-400">Der Hausputz richtet sich nach der Woche: Wer mal mittwochs putzt, ist in der Folgewoche trotzdem wieder am üblichen Hausputz-Tag dran.</span></span>
         <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (wc ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (wc ? "left-[22px]" : "left-0.5")}></span></span>
       </button>
     </div>`}
@@ -6120,7 +6186,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
       : html`<div className="space-y-2 rounded-xl border border-stone-200 p-3 dark:border-stone-700">
         <button type="button" role="switch" aria-checked=${replOn} onClick=${() => setReplOn(!replOn)} className="flex w-full items-center gap-3 text-left">
           <span className="text-xl">🔄</span>
-          <span className="min-w-0 flex-1"><span className="block text-sm font-medium">Ersetzt andere Aufgaben</span><span className="block text-xs text-stone-500 dark:text-stone-400">${useWc && wc ? "Ist „Heute ist Wochenputz“ eingeschaltet, werden sie für den Tag ausgeblendet, damit nichts doppelt gemacht wird. Wird diese Aufgabe erledigt, gelten sie als erledigt und kommen am nächsten Tag wieder." : "Solange diese Aufgabe fällig ist, werden die gewählten Aufgaben ausgeblendet, damit nichts doppelt gemacht wird. Wird diese Aufgabe erledigt, gelten sie als erledigt und kommen erst im nächsten Turnus wieder."}</span></span>
+          <span className="min-w-0 flex-1"><span className="block text-sm font-medium">Ersetzt andere Aufgaben</span><span className="block text-xs text-stone-500 dark:text-stone-400">${"Solange diese Aufgabe fällig ist, werden die gewählten Aufgaben ausgeblendet, damit nichts doppelt gemacht wird. Wird diese Aufgabe erledigt, gelten sie als erledigt und kommen erst im nächsten Turnus wieder."}</span></span>
           <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (replOn ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (replOn ? "left-[22px]" : "left-0.5")}></span></span>
         </button>
         ${replOn && (cands.length ? html`<div className="overflow-hidden rounded-xl border border-stone-200 dark:border-stone-700">
@@ -6265,10 +6331,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
   const myRole = effRole(dnow, t.household_id, me), canEdit = can(myRole, "tasks.edit"), canAct = can(myRole, "tasks.other") || mine;
   const repBy = replacedBy(dnow, t, today());
   const wcTask = !!(wcFeat && t.weekly_clean);
-  const wcIco = wcTask ? html`<span aria-hidden="true" title=${tr("Wochenputz")}>🧹 </span>` : null;
-  const hhT = dnow.households.find((x) => x.id === t.household_id);
-  const wcNow = wcTask && d > 0 && !!(hhT && hhT.wc_active === today());
-  if (wcNow) status = { txt: "Heute im Wochenputz", cls: "text-green-700 dark:text-green-400" };
+  const wcIco = wcTask ? html`<span aria-hidden="true" title=${tr("Hausputz")}>🧹 </span>` : null;
   const replNames = (t.replaces || []).map((id) => (dnow.tasks.find((x) => x.id === id) || {}).title).filter(Boolean);
   const durOn = t.duration_sec > 0 && featOnId(t.household_id, "duration");
   const paused = isPaused(t.household_id) && !t.done_at;
@@ -6320,7 +6383,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
       <div className="mt-2 flex flex-wrap items-center gap-2">
         ${!skipAsk && !t.done_at && !paused && html`<span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-medium">
           ${late && html`<span role="img" aria-label=${tr("Überfällig seit " + -d + (d === -1 ? " Tag" : " Tagen"))} title=${tr(status.txt)} className="inline-flex h-6 shrink-0 items-center justify-center gap-1 rounded-full bg-red-600 px-1.5 text-sm font-bold text-white"><span aria-hidden="true">!</span>${-d >= 1 && html`<span className="text-xs font-semibold">${-d + (d === -1 ? " Tag" : " Tage")}</span>`}</span>`}
-          ${(d === 0 || wcNow) && html`<span className="rounded-full bg-green-100 px-2 py-0.5 text-green-800 dark:bg-green-900/40 dark:text-green-300">Heute</span>`}
+          ${d === 0 && html`<span className="rounded-full bg-green-100 px-2 py-0.5 text-green-800 dark:bg-green-900/40 dark:text-green-300">Heute</span>`}
         </span>`}
         ${paused || !canAct ? "" : t.done_at ? html`<button className=${btn2 + " ml-auto"} onClick=${() => api.reopenTask(t.id)}>↺ Wieder öffnen</button>` : skipAsk
           ? askBox(false)
@@ -6341,8 +6404,8 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
       ${(paused || t.done_at || late || d >= 0 || durOn) && html`<div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         ${paused ? html`<span className="font-medium text-sky-700 dark:text-sky-300">⏸ Pausiert bis ${fmtDate(vacOf(t.household_id).to)}</span>` : t.done_at ? html`<span className="font-medium text-emerald-700 dark:text-emerald-400">✓ Erledigt am ${new Date(t.done_at).toLocaleDateString(loc())}</span>` : html`
           ${late && html`<span className="inline-flex items-center gap-1.5 font-semibold text-red-600 dark:text-red-400"><span role="img" aria-label="Aufgabe überfällig" className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red-600 text-sm font-bold text-white">!</span>${status.txt}</span>`}
-          ${(d === 0 || wcNow) && html`<span className=${"inline-flex items-center gap-1.5 font-semibold " + status.cls}><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-green-600 dark:bg-green-400"></span>${status.txt}</span>`}
-          ${d > 0 && !wcNow && html`<span className="font-medium text-stone-500 dark:text-stone-400">${status.txt}</span>`}
+          ${d === 0 && html`<span className=${"inline-flex items-center gap-1.5 font-semibold " + status.cls}><span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-green-600 dark:bg-green-400"></span>${status.txt}</span>`}
+          ${d > 0 && html`<span className="font-medium text-stone-500 dark:text-stone-400">${status.txt}</span>`}
           ${durOn && html`<span className="whitespace-nowrap text-stone-500 dark:text-stone-400">⏱ ${fmtDur(t.duration_sec)}${mTag}</span>`}`}
       </div>`}
       ${canEdit && timingOn(t.household_id) && (t.measures || []).length > 0 && html`<div className="mt-1"><${TimesBlock} t=${t} nameOf=${nameOf} /></div>`}
@@ -6361,7 +6424,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
     </div>
     ${paused ? html`<div className="mt-1 text-sm font-medium text-sky-700 dark:text-sky-300">⏸ Pausiert bis ${fmtDate(vacOf(t.household_id).to)}</div>` : t.done_at ? html`<div className="mt-1 text-sm font-medium text-emerald-700 dark:text-emerald-400">✓ Erledigt am ${new Date(t.done_at).toLocaleDateString(loc())}</div>` : html`<div className=${"mt-1 text-sm font-medium " + status.cls}>${status.txt} · ${fmt(t.due_date)}</div>`}
     ${!compact && html`<div className="text-sm text-stone-500 dark:text-stone-400">↻ Wiederholung: ${repeatLabel(t)}${t.weekdays && t.weekdays.length > 0 && t.weekdays.length < 7 ? " · nur " + wdLabel(t.weekdays) : ""}</div>`}
-    ${(wcTask || replNames.length > 0) && html`<div className="text-sm text-stone-500 dark:text-stone-400">${wcTask ? (replNames.length ? tf("🧹 Wochenputz · ersetzt: {n}", { n: D(replNames.join(", ")) }) : "🧹 Wochenputz") : tf("🔄 Ersetzt: {n}", { n: D(replNames.join(", ")) })}</div>`}
+    ${(wcTask || replNames.length > 0) && html`<div className="text-sm text-stone-500 dark:text-stone-400">${wcTask ? (replNames.length ? tf("🧹 Hausputz · ersetzt: {n}", { n: D(replNames.join(", ")) }) : "🧹 Hausputz") : tf("🔄 Ersetzt: {n}", { n: D(replNames.join(", ")) })}</div>`}
     ${repBy && html`<div className="text-sm font-medium text-sky-700 dark:text-sky-300">${tf("↪ Heute ersetzt durch „{n}“", { n: D(repBy.title) })}</div>`}
     ${t.duration_sec > 0 && featOnId(t.household_id, "duration") && html`<div className="text-sm text-stone-500 dark:text-stone-400">⏱ Dauer: ${fmtDur(t.duration_sec)}${mTag}</div>`}
     ${canEdit && timingOn(t.household_id) && (t.measures || []).length > 0 && html`<${TimesBlock} t=${t} nameOf=${nameOf} />`}
@@ -6587,11 +6650,11 @@ function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, compact, sl
 
 function WcCard({ data, h, tasks, nameOf, me, slim, personOf, memberCount }) {
   const t0 = today(), wk = weekEnd(t0), mon = iso(monday(t0));
-  const on = h.wc_active === t0;
   const canWc = canDo(data, h.id, me, "wc.start");
-  /* Zwei Stufen: Kopfzeile (immer) → Schalter + Fortschritt (1. Klick) → enthaltene Aufgaben (2. Klick, nur wenn Wochenputz nicht läuft) */
+  /* Zwei Stufen: Kopfzeile (immer) → Fortschritt, Hausputz-Tag und „Tag verschieben“ (1. Klick) → enthaltene Aufgaben (2. Klick) */
   const [open, setOpen] = useState(false);
   const [list, setList] = useState(false);
+  const [mv, setMv] = useState(false), [pick, setPick] = useState(null);
   if (!tasks.length) return null;
   const openT = tasks.filter((t) => !t.done_at && t.due_date <= wk);
   const late = openT.filter((t) => t.due_date < t0).length;
@@ -6600,12 +6663,18 @@ function WcCard({ data, h, tasks, nameOf, me, slim, personOf, memberCount }) {
   const doneN = [...doneIds].filter((id) => !openT.some((t) => t.id === id)).length, total = openT.length + doneN;
   const sec = openT.reduce((a, t) => a + durS(t.duration_sec), 0), showT = featOn(h, "duration") && sec > 0;
   const pct = total ? (doneN / total) * 100 : 100, all = openT.length === 0;
+  const dueNow = openT.some((t) => t.due_date <= t0);
+  const fut = [...new Set(openT.filter((t) => t.due_date >= t0).map((t) => t.due_date))].sort();
+  const wdL = (dy, style) => parse(dy).toLocaleDateString(loc(), { weekday: style });
+  const dayLine = all ? "" : fut.length === 1 ? (fut[0] === t0 ? tr("Hausputz heute") : tf("Hausputz am {d}", { d: wdL(fut[0], "long") })) : fut.length > 1 ? tf("Hausputz an mehreren Tagen: {d}", { d: fut.map((x) => wdL(x, "short")).join(", ") }) : tr("Hausputz: Es ist etwas überfällig.");
+  const days = []; for (let c = t0; c <= wk; c = isoAdd(c, 1)) days.push(c);
+  const doMove = async () => { if (pick) await api.moveHouseClean(h.id, pick); setMv(false); setPick(null); };
   const chev = (o) => html`<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0 text-stone-400 dark:text-stone-500" style=${{ transform: o ? "rotate(90deg)" : "none", transition: "transform .2s ease" }}><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>`;
-  return html`<section aria-label="Wochenputz" className="overflow-hidden rounded-2xl border border-emerald-600/40 bg-white/70 shadow-sm dark:bg-stone-800/70">
+  return html`<section aria-label="Hausputz" className="overflow-hidden rounded-2xl border border-emerald-600/40 bg-white/70 shadow-sm dark:bg-stone-800/70">
     <button type="button" aria-expanded=${open} onClick=${() => setOpen(!open)} className="flex w-full items-center gap-2.5 px-3 py-2 text-left">
       <span className="text-xl" aria-hidden="true">🧹</span>
       <span className="min-w-0 flex-1">
-        <span className="flex flex-wrap items-center gap-x-2"><span className="font-semibold">Wochenputz</span><span className="text-sm tabular-nums text-stone-500 dark:text-stone-400">${D(doneN + " / " + total)}</span>${on && html`<span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/40 dark:text-green-300">Heute</span>`}</span>
+        <span className="flex flex-wrap items-center gap-x-2"><span className="font-semibold">Hausputz</span><span className="text-sm tabular-nums text-stone-500 dark:text-stone-400">${D(doneN + " / " + total)}</span>${dueNow && html`<span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/40 dark:text-green-300">Heute</span>`}</span>
         <span className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-xs">
           ${all ? html`<span className="font-medium text-green-700 dark:text-green-400">✅ Diese Woche alles erledigt</span>` : html`<span className="text-stone-500 dark:text-stone-400">${tf("{n} offen", { n: openT.length })}</span>`}
           ${late > 0 && html`<span className="rounded-full bg-red-100 px-2 font-medium text-red-700 dark:bg-red-900/40 dark:text-red-300">${tf("{n} überfällig", { n: late })}</span>`}
@@ -6616,13 +6685,12 @@ function WcCard({ data, h, tasks, nameOf, me, slim, personOf, memberCount }) {
     </button>
     ${open && html`<div className="border-t border-black/5 dark:border-white/10">
       <div className="px-3.5 pt-2.5"><span className="block h-1.5 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-700"><span className="block h-full rounded-full bg-emerald-600 transition-all" style=${{ width: pct + "%" }}></span></span></div>
-      ${(!all || on) && canWc && html`<button type="button" role="switch" aria-checked=${on} onClick=${() => { api.setWcActive(h.id, !on); setList(false); }} className="flex min-h-[52px] w-full items-center gap-3 px-3.5 py-2 text-left">
-        <span className="min-w-0 flex-1"><span className="block text-[15px] font-medium">Heute ist Wochenputz</span><span className=${"block text-xs " + (late > 0 && !on ? "font-medium text-red-600 dark:text-red-400" : "text-stone-500 dark:text-stone-400")}>${late > 0 && !on ? "Es ist etwas überfällig. Jetzt nachholen?" : "Zeigt die Wochenputz-Aufgaben in der Liste und blendet die ersetzten aus."}</span></span>
-        <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (on ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (on ? "left-[22px]" : "left-0.5")}></span></span>
-      </button>`}
-      ${on && openT.length > 0 && html`<p className="border-t border-black/5 px-3.5 py-2 text-sm text-stone-500 dark:border-white/10 dark:text-stone-400">Die Wochenputz-Aufgaben stehen jetzt in der Liste unten.</p>`}
-      ${!on && openT.length > 0 && html`<button type="button" aria-expanded=${list} onClick=${() => setList(!list)} className="flex min-h-[44px] w-full items-center gap-3 border-t border-black/5 px-3.5 py-2 text-left dark:border-white/10"><span className="min-w-0 flex-1 text-[15px] font-medium">${tf("Enthaltene Aufgaben ({n})", { n: openT.length })}</span>${chev(list)}</button>`}
-      ${!on && list && openT.length > 0 && html`<div className="border-t border-black/5 p-3 dark:border-white/10"><${TaskGroups} data=${data} h=${h} shown=${openT} nameOf=${nameOf} me=${me} showTime=${true} compact=${true} openAll=${true} slim=${slim} personOf=${personOf} memberCount=${memberCount} /></div>`}
+      ${dayLine && html`<div className="flex items-center gap-3 px-3.5 py-2"><span className="min-w-0 flex-1 text-[15px] font-medium">${dayLine}</span>${canWc && !mv && html`<button type="button" className=${btn2 + " shrink-0"} onClick=${() => { setMv(true); setPick(fut[0] || null); }}>Tag verschieben</button>`}</div>`}
+      ${mv && html`<div className="space-y-2 px-3.5 pb-3"><p className="text-xs text-stone-500 dark:text-stone-400">Alle offenen Hausputz-Aufgaben dieser Woche kommen auf den gewählten Tag. Nächste Woche gilt wieder dein üblicher Hausputz-Tag.</p>
+        <div role="group" aria-label="Hausputz-Tag wählen" className="flex flex-wrap gap-1.5">${days.map((dy) => { const on = pick === dy; return html`<button type="button" key=${dy} aria-pressed=${on} onClick=${() => setPick(dy)} className=${"flex min-h-[48px] min-w-[56px] flex-col items-center justify-center rounded-xl border px-2 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><span className="font-semibold">${dy === t0 ? tr("Heute") : wdL(dy, "short")}</span><span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span></button>`; })}</div>
+        <div className="flex justify-end gap-2"><button type="button" className=${btn2} onClick=${() => { setMv(false); setPick(null); }}>Abbrechen</button><button type="button" className=${btn} disabled=${!pick} onClick=${doMove}>Speichern</button></div></div>`}
+      ${openT.length > 0 && html`<button type="button" aria-expanded=${list} onClick=${() => setList(!list)} className="flex min-h-[44px] w-full items-center gap-3 border-t border-black/5 px-3.5 py-2 text-left dark:border-white/10"><span className="min-w-0 flex-1 text-[15px] font-medium">${tf("Enthaltene Aufgaben ({n})", { n: openT.length })}</span>${chev(list)}</button>`}
+      ${list && openT.length > 0 && html`<div className="border-t border-black/5 p-3 dark:border-white/10"><${TaskGroups} data=${data} h=${h} shown=${openT} nameOf=${nameOf} me=${me} showTime=${true} compact=${true} openAll=${true} slim=${slim} personOf=${personOf} memberCount=${memberCount} /></div>`}
     </div>`}
   </section>`;
 }
@@ -6700,7 +6768,7 @@ function WhoPills({ members, me, who, setWho }) {
     </div></div>`;
 }
 
-function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, setQ, planBtn }) {
+function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, setQ }) {
   const t0 = today(), past = day < t0, dur = featOn(h, "duration"), cap = capOn(h.id);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const seen = (t) => !!t && t.household_id === h.id && taskSeen(data, t, me);
@@ -6716,7 +6784,7 @@ function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, s
   return html`<section className="space-y-4">
     <div className="flex items-start justify-between gap-2">
       <div><h2 className="text-2xl font-bold">Aufgaben</h2><p className="text-sm text-stone-500 dark:text-stone-400">${parse(day).toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" })}</p></div>
-      <div className="flex shrink-0 flex-wrap justify-end gap-2">${planBtn}<button type="button" className=${btn2} onClick=${() => setDay(t0)}>Zurück zu Heute</button></div>
+      <div className="flex shrink-0 flex-wrap justify-end gap-2"><button type="button" className=${btn2} onClick=${() => setDay(t0)}>Zurück zu Heute</button></div>
     </div>
     <${TaskSearch} q=${q} setQ=${setQ} />
     <${DayStrip} data=${data} h=${h} me=${me} members=${members} day=${day} setDay=${setDay} />
@@ -6743,7 +6811,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
   const [who, setWho] = useState(() => (members.some((x) => x.id === me) ? me : "all"));
   const [day, setDay] = useState(today());
   const [q, setQ] = useState("");
-  const [planOpen, setPlanOpen] = useState(false), [absAsk, setAbsAsk] = useState(false), [absMode, setAbsMode] = useState("skip");
+  const [absAsk, setAbsAsk] = useState(false), [absMode, setAbsMode] = useState("skip");
   /* Kopfbereich (Kennzahlen und Personenwahl) einklappbar, im Profil gemerkt. */
   const head = usePref("todayHead") !== false;
   const toggleHead = () => PPPrefs.set("todayHead", !head);
@@ -6789,7 +6857,6 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     </div>${own > 0 && html`<p className="text-center text-xs text-stone-500 dark:text-stone-400">${tf("🔒 Eigenbereich: {t} (nicht in der Gemeinschaftszeit)", { t: tr(fmtTotal(own)) })}</p>`}</div>`;
   };
   const date = new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" });
-  const canPlan = planOn(h.id) && canDo(data, h.id, me, "plan");
   const absWho = !nq && who !== "all" && ppOn(h.id) && !paused ? who : null;
   const absSt = absWho ? ppState(data, h, absWho, me) : null, absN = absWho ? dueAll.filter((t) => isMine(t, absWho)).length : 0;
   const ppAllBox = !absSt || !absSt.ok || absN === 0 ? null : absAsk
@@ -6798,14 +6865,11 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
       <div role="radiogroup" className="space-y-2">${[["skip", tr("Sie entfallen"), tr("Wie „Überspringen“: Der nächste Termin richtet sich nach der Wiederholung.")], ["move", tr("Auf morgen verschieben"), tr("Sie bleiben bei dieser Person und sind morgen dran.")]].map(([v, l, sub]) => html`<button type="button" key=${v} role="radio" aria-checked=${absMode === v} onClick=${() => setAbsMode(v)} className=${"flex w-full items-start gap-2 rounded-xl border px-3 py-2 text-left " + (absMode === v ? "border-emerald-600 bg-white dark:bg-stone-800" : "border-stone-300 dark:border-stone-600")}><span aria-hidden="true">${absMode === v ? "◉" : "○"}</span><span><span className="block font-medium">${l}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${sub}</span></span></button>`)}</div>
       <div className="flex justify-end gap-2"><button type="button" className=${btn2} onClick=${() => setAbsAsk(false)}>Abbrechen</button><button type="button" className=${btn} onClick=${() => { setAbsAsk(false); api.setAbsent(h.id, who, absMode, me); }}>Ja, heute nicht da</button></div></div>`
     : html`<div className="flex justify-end"><button type="button" className="min-h-[36px] px-1 text-xs text-stone-500 underline hover:text-stone-700 dark:text-stone-400 dark:hover:text-stone-200" onClick=${() => { setAbsMode("skip"); setAbsAsk(true); }}>🌙 Heute nicht da …</button></div>`;
-  const planBtn = canPlan ? html`<button type="button" className=${btn2 + " shrink-0"} onClick=${() => setPlanOpen(true)}>📅 Woche planen</button>` : null;
-  if (planOpen && canPlan) return html`<${PlanPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setPlanOpen(false)} />`;
-  if (day !== t0) return html`<${DayOther} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} who=${who} setWho=${setWho} day=${day} setDay=${setDay} q=${q} setQ=${setQ} planBtn=${planBtn} />`;
+  if (day !== t0) return html`<${DayOther} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} who=${who} setWho=${setWho} day=${day} setDay=${setDay} q=${q} setQ=${setQ} />`;
   return html`<section className="space-y-4">
     <div className="flex items-start justify-between gap-2">
       <div><h2 className="text-2xl font-bold">Aufgaben</h2>
         <p className="text-sm text-stone-500 dark:text-stone-400">${date}</p></div>
-      ${planBtn}
     </div>
     <${TaskSearch} q=${q} setQ=${setQ} />
     <${DayStrip} data=${data} h=${h} me=${me} members=${members} day=${day} setDay=${setDay} />
@@ -7090,7 +7154,7 @@ function FeaturesPage({ h, fkey, onBack }) {
         <span className="min-w-0 flex-1"><span className="block font-medium">${x.name}</span><span className="block text-sm text-stone-500 dark:text-stone-400">${x.desc}</span></span>
         <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (on ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (on ? "left-[22px]" : "left-0.5")}></span></span>
       </button>
-      ${x.key === "weeklyclean" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">Üblicher Wochenputz-Tag<select className=${inp + " mt-1"} value=${wcd} onChange=${(e) => setWcd(Number(e.target.value))}>${[1, 2, 3, 4, 5, 6, 7].map((n) => html`<option key=${n} value=${n}>${new Date(2024, 0, n).toLocaleDateString(loc(), { weekday: "long" })}</option>`)}</select><span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">Nur zur Orientierung: Der Wochenputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.</span></label>`}
+      ${x.key === "weeklyclean" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">Üblicher Hausputz-Tag<select className=${inp + " mt-1"} value=${wcd} onChange=${(e) => setWcd(Number(e.target.value))}>${[1, 2, 3, 4, 5, 6, 7].map((n) => html`<option key=${n} value=${n}>${new Date(2024, 0, n).toLocaleDateString(loc(), { weekday: "long" })}</option>`)}</select><span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">Nur zur Orientierung: Der Wochenputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.</span></label>`}
     </div>
     <div className="flex justify-end gap-2"><button className=${btn2} onClick=${onBack}>Abbrechen</button><button className=${btn} onClick=${save}>Speichern</button></div>
   </section>`;
@@ -7352,7 +7416,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.38";
+const APP_VERSION = "0.199.39";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7370,6 +7434,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.39", "Wochenputz heißt jetzt „Hausputz“ und braucht keinen Schalter mehr. Der Schalter „Heute ist Wochenputz“ entfällt: Hausputz-Aufgaben sind am Hausputz-Tag ganz normal fällig, bleiben danach überfällig stehen und ersetzen andere Aufgaben nach derselben Regel wie alle (ersetzte Aufgaben sind ausgeblendet, solange die ersetzende fällig oder überfällig ist, und gelten als erledigt, wenn sie abgehakt wird). Die Terminberechnung nach Kalenderwoche bleibt. Auf der Hausputz-Karte steht der Tag („Hausputz am Samstag“), und „Tag verschieben“ legt alle offenen Hausputz-Aufgaben dieser Woche auf einen anderen Tag bis Sonntag; ab nächster Woche gilt wieder der übliche Tag. „Woche planen“ ist aus dem Tab „Aufgaben“ nach „Zuhause“ gezogen (neben Verlauf und Kapazität)."],
   ["0.199.38", "Gesammelte Änderungen: (1) „Neue Aufgabe“ → „Fällig am“ hat den Knopf „Nächsten Samstag“ (Samstag der kommenden Woche). (2) „Ersetzt andere Aufgaben“: In der Auswahl stehen zuerst die Aufgaben des aktuellen Raums, danach die übrigen Räume alphabetisch, jeweils mit Raumüberschrift und alphabetisch sortierten Aufgaben. (3) Zuhause: Die Raumkarten sind alphabetisch sortiert. (4) Mitglieder: Neue Option „Bei neuen Aufgaben vorschlagen“ im Profil (nur Besitzer, Admin und Vollzugriff). Wer nicht vorgeschlagen wird, ist bei „Neue Aufgabe“ nicht vorab angehakt und lässt sich dort trotzdem dazunehmen. Kinderprofile sind standardmäßig ausgeschaltet, alle anderen eingeschaltet."],
   ["0.199.37", "Tagesleiste in „Aufgaben“: Nur „Heute“ wird beim Öffnen in die Mitte gerückt. Ein angeklickter Tag bleibt jetzt an seiner Stelle, die Leiste springt nicht mehr."],
   ["0.199.36", "Tagesleiste in „Aufgaben“: Links sind jetzt 7 vergangene Tage sichtbar (vorher 3), damit du weiter zurückblicken kannst."],
@@ -8436,7 +8501,8 @@ function LoadCard({ data, h, members, nameOf, me }) {
 }
 function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   const [history, setHistory] = useState(false);
-  const [logOpen, setLogOpen] = useState(false), [capOpen, setCapOpen] = useState(false), [zq, setZq] = useState("");
+  const [logOpen, setLogOpen] = useState(false), [capOpen, setCapOpen] = useState(false), [planOpen, setPlanOpen] = useState(false), [zq, setZq] = useState("");
+  const canPlan = planOn(h.id) && canDo(data, h.id, me, "plan");
   const zv = usePref("homeView") === "tasks" ? "tasks" : "rooms", rv = usePref("roomView") === "list" ? "list" : "grid";
   const [sel, setSel] = useState(null);
   const [editing, setEditing] = useState(null);
@@ -8474,6 +8540,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
       </div>
     </div></div>`;
   if (quick && canQuick) return html`<section className="space-y-4"><${BackButton} onClick=${() => setQuick(false)} /><${QuickTask} members=${members} householdId=${h.id} rooms=${rooms} initialRoom=${sel || ""} onClose=${() => setQuick(false)} /></section>`;
+  if (planOpen && canPlan) return html`<${PlanPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setPlanOpen(false)} />`;
   if (capOpen) return html`<${CapacityPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setCapOpen(false)} />`;
   if (logOpen) return html`<${LogPage} data=${data} h=${h} me=${me} onBack=${() => setLogOpen(false)} />`;
   if (history) return html`<${HistoryPage} data=${data} h=${h} nameOf=${nameOf} me=${me} onBack=${() => setHistory(false)} />`;
@@ -8508,6 +8575,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     <div className="flex flex-wrap gap-2">
       <button type="button" onClick=${() => { setHistory(true); window.scrollTo({ top: 0 }); }} className=${pill}><span aria-hidden="true">📜</span> Verlauf</button>
       ${capOn(h.id) && html`<button type="button" onClick=${() => { setCapOpen(true); window.scrollTo({ top: 0 }); }} className=${pill}><span aria-hidden="true">📊</span> Kapazität</button>`}
+      ${canPlan && html`<button type="button" onClick=${() => { setPlanOpen(true); window.scrollTo({ top: 0 }); }} className=${pill}><span aria-hidden="true">📅</span> Woche planen</button>`}
       ${can(myRole, "log.view") && html`<button type="button" onClick=${() => { setLogOpen(true); window.scrollTo({ top: 0 }); }} className=${pill}><span aria-hidden="true">📝</span> Änderungsprotokoll</button>`}
       ${quickBtn}
     </div>
