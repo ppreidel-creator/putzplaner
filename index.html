@@ -305,6 +305,12 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Gesammelte Änderungen: (1) „Neue Aufgabe“ → „Fällig am“ hat den Knopf „Nächsten Samstag“ (Samstag der kommenden Woche). (2) „Ersetzt andere Aufgaben“: In der Auswahl stehen zuerst die Aufgaben des aktuellen Raums, danach die übrigen Räume alphabetisch, jeweils mit Raumüberschrift und alphabetisch sortierten Aufgaben. (3) Zuhause: Die Raumkarten sind alphabetisch sortiert. (4) Mitglieder: Neue Option „Bei neuen Aufgaben vorschlagen“ im Profil (nur Besitzer, Admin und Vollzugriff). Wer nicht vorgeschlagen wird, ist bei „Neue Aufgabe“ nicht vorab angehakt und lässt sich dort trotzdem dazunehmen. Kinderprofile sind standardmäßig ausgeschaltet, alle anderen eingeschaltet.": "Collected changes: (1) “New task” → “Due on” has a “Next Saturday” button (Saturday of the coming week). (2) “Replaces other tasks”: the picker lists the tasks of the current room first, then the other rooms alphabetically, each with a room heading and tasks sorted alphabetically. (3) Home: room cards are sorted alphabetically. (4) Members: new option “Suggest for new tasks” in the profile (owner, admin and full access only). People who are not suggested are not pre-selected in “New task” but can still be added there. Child profiles are off by default, everyone else is on.",
+  "Vorschlag bei neuen Aufgaben": "Suggestion for new tasks",
+  "Mit Haken ist diese Person in „Neue Aufgabe“ unter „Wer macht diese Aufgabe?“ vorab angehakt. Ohne Haken kannst du sie dort bei Bedarf selbst dazunehmen. Bestehende Aufgaben bleiben unverändert.": "With the tick, this person is pre-selected under “Who does this task?” in “New task”. Without it, you can still add them there yourself when needed. Existing tasks stay unchanged.",
+  "Bei neuen Aufgaben vorschlagen": "Suggest for new tasks",
+  "Aktueller Raum": "Current room",
+  "Nächsten Samstag": "Next Saturday",
   "Tagesleiste in „Aufgaben“: Nur „Heute“ wird beim Öffnen in die Mitte gerückt. Ein angeklickter Tag bleibt jetzt an seiner Stelle, die Leiste springt nicht mehr.": "Day strip in “Tasks”: only “Today” is centered when you open it. A day you tap now stays where it is, the strip no longer jumps.",
   "Tagesleiste in „Aufgaben“: Links sind jetzt 7 vergangene Tage sichtbar (vorher 3), damit du weiter zurückblicken kannst.": "Day strip in “Tasks”: 7 past days are now shown on the left (before: 3), so you can look back further.",
   "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy.": "Day strip in “Tasks”: the selected day (e.g. “Today”) is now reliably centered on wide screens (computer, tablet) too. Before, it was only centered correctly on phones.",
@@ -1465,6 +1471,12 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Gesammelte Änderungen: (1) „Neue Aufgabe“ → „Fällig am“ hat den Knopf „Nächsten Samstag“ (Samstag der kommenden Woche). (2) „Ersetzt andere Aufgaben“: In der Auswahl stehen zuerst die Aufgaben des aktuellen Raums, danach die übrigen Räume alphabetisch, jeweils mit Raumüberschrift und alphabetisch sortierten Aufgaben. (3) Zuhause: Die Raumkarten sind alphabetisch sortiert. (4) Mitglieder: Neue Option „Bei neuen Aufgaben vorschlagen“ im Profil (nur Besitzer, Admin und Vollzugriff). Wer nicht vorgeschlagen wird, ist bei „Neue Aufgabe“ nicht vorab angehakt und lässt sich dort trotzdem dazunehmen. Kinderprofile sind standardmäßig ausgeschaltet, alle anderen eingeschaltet.": "Cambios reunidos: (1) «Nueva tarea» → «Vence el» tiene el botón «Próximo sábado» (el sábado de la semana próxima). (2) «Sustituye otras tareas»: la selección muestra primero las tareas de la habitación actual y luego las demás habitaciones en orden alfabético, cada una con su encabezado y las tareas ordenadas alfabéticamente. (3) Inicio: las tarjetas de habitación están ordenadas alfabéticamente. (4) Miembros: nueva opción «Proponer en tareas nuevas» en el perfil (solo propietario, admin y acceso completo). Quien no se propone no aparece preseleccionado en «Nueva tarea», pero se puede añadir allí. Los perfiles infantiles están desactivados por defecto, todos los demás activados.",
+  "Vorschlag bei neuen Aufgaben": "Propuesta en tareas nuevas",
+  "Mit Haken ist diese Person in „Neue Aufgabe“ unter „Wer macht diese Aufgabe?“ vorab angehakt. Ohne Haken kannst du sie dort bei Bedarf selbst dazunehmen. Bestehende Aufgaben bleiben unverändert.": "Con la marca, esta persona aparece preseleccionada en «Nueva tarea» bajo «¿Quién hace esta tarea?». Sin marca, puedes añadirla tú mismo cuando haga falta. Las tareas existentes no cambian.",
+  "Bei neuen Aufgaben vorschlagen": "Proponer en tareas nuevas",
+  "Aktueller Raum": "Habitación actual",
+  "Nächsten Samstag": "Próximo sábado",
   "Tagesleiste in „Aufgaben“: Nur „Heute“ wird beim Öffnen in die Mitte gerückt. Ein angeklickter Tag bleibt jetzt an seiner Stelle, die Leiste springt nicht mehr.": "Barra de días en «Tareas»: solo «Hoy» se centra al abrirla. Un día que toques se queda donde está, la barra ya no salta.",
   "Tagesleiste in „Aufgaben“: Links sind jetzt 7 vergangene Tage sichtbar (vorher 3), damit du weiter zurückblicken kannst.": "Barra de días en «Tareas»: ahora se muestran 7 días pasados a la izquierda (antes 3), para poder mirar más atrás.",
   "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy.": "Barra de días en «Tareas»: el día elegido (p. ej. «Hoy») ahora se centra de forma fiable también en pantallas anchas (ordenador, tableta). Antes solo estaba bien centrado en el móvil.",
@@ -2832,6 +2844,12 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Gesammelte Änderungen: (1) „Neue Aufgabe“ → „Fällig am“ hat den Knopf „Nächsten Samstag“ (Samstag der kommenden Woche). (2) „Ersetzt andere Aufgaben“: In der Auswahl stehen zuerst die Aufgaben des aktuellen Raums, danach die übrigen Räume alphabetisch, jeweils mit Raumüberschrift und alphabetisch sortierten Aufgaben. (3) Zuhause: Die Raumkarten sind alphabetisch sortiert. (4) Mitglieder: Neue Option „Bei neuen Aufgaben vorschlagen“ im Profil (nur Besitzer, Admin und Vollzugriff). Wer nicht vorgeschlagen wird, ist bei „Neue Aufgabe“ nicht vorab angehakt und lässt sich dort trotzdem dazunehmen. Kinderprofile sind standardmäßig ausgeschaltet, alle anderen eingeschaltet.": "Modifications regroupées : (1) « Nouvelle tâche » → « Échéance » a le bouton « Samedi prochain » (le samedi de la semaine prochaine). (2) « Remplace d’autres tâches » : la sélection affiche d’abord les tâches de la pièce actuelle, puis les autres pièces par ordre alphabétique, chacune avec son titre et ses tâches triées alphabétiquement. (3) Accueil : les cartes de pièces sont triées alphabétiquement. (4) Membres : nouvelle option « Proposer pour les nouvelles tâches » dans le profil (propriétaire, admin et accès complet uniquement). Les personnes non proposées ne sont pas présélectionnées dans « Nouvelle tâche », mais peuvent y être ajoutées. Les profils enfants sont désactivés par défaut, tous les autres activés.",
+  "Vorschlag bei neuen Aufgaben": "Proposition pour les nouvelles tâches",
+  "Mit Haken ist diese Person in „Neue Aufgabe“ unter „Wer macht diese Aufgabe?“ vorab angehakt. Ohne Haken kannst du sie dort bei Bedarf selbst dazunehmen. Bestehende Aufgaben bleiben unverändert.": "Cochée, cette personne est présélectionnée dans « Nouvelle tâche » sous « Qui fait cette tâche ? ». Décochée, vous pouvez l’ajouter vous-même au besoin. Les tâches existantes ne changent pas.",
+  "Bei neuen Aufgaben vorschlagen": "Proposer pour les nouvelles tâches",
+  "Aktueller Raum": "Pièce actuelle",
+  "Nächsten Samstag": "Samedi prochain",
   "Tagesleiste in „Aufgaben“: Nur „Heute“ wird beim Öffnen in die Mitte gerückt. Ein angeklickter Tag bleibt jetzt an seiner Stelle, die Leiste springt nicht mehr.": "Barre des jours dans « Tâches » : seul « Aujourd’hui » est centré à l’ouverture. Un jour touché reste à sa place, la barre ne saute plus.",
   "Tagesleiste in „Aufgaben“: Links sind jetzt 7 vergangene Tage sichtbar (vorher 3), damit du weiter zurückblicken kannst.": "Barre des jours dans « Tâches » : 7 jours passés sont désormais affichés à gauche (avant : 3), pour regarder plus loin en arrière.",
   "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy.": "Barre des jours dans « Tâches » : le jour choisi (p. ex. « Aujourd’hui ») est désormais centré de façon fiable aussi sur les grands écrans (ordinateur, tablette). Avant, le centrage n’était correct que sur téléphone.",
@@ -4794,6 +4812,7 @@ const api = {
       if (typeof f.name === "string" && f.name.trim()) m.name = f.name.trim().slice(0, 20);
       if ("avatar" in f) { if (f.avatar) m.avatar = f.avatar; else delete m.avatar; }
       if (typeof f.child === "boolean") { m.child = f.child; delete m.ui_level; if (!f.child) { delete m.kid_view; m.read_aloud = "off"; m.confirm = "never"; } }
+      if (typeof f.suggest === "boolean") { if (f.suggest === !isChild(m)) delete m.suggest; else m.suggest = f.suggest; }
       if (["tiles", "list"].includes(f.kid_view) && m.child) m.kid_view = f.kid_view;
       if (typeof f.email === "string") { const em = f.email.trim().slice(0, 120); if (em) m.email = em; else delete m.email; }
       if (["off", "tap", "auto"].includes(f.read_aloud)) m.read_aloud = f.read_aloud;
@@ -5319,7 +5338,7 @@ function permit(name, a) {
    sehen nur Besitzer und Vollzugriff (Recht log.view). Es wird zentral in der Datenschicht geschrieben (Wrapper um die api-Operationen),
    gespeichert wird nur WAS (k = Art), an WEM/WORAN (n, r, o …) und WER (by + Namensabzug bn). Der Text wird erst beim Anzeigen
    zusammengesetzt (logLine): so lässt er sich übersetzen, Nutzereingaben bleiben unverändert. Später: Tabelle „audit_log“ in Supabase. */
-const LOG_FIELDS = { title: "Titel", room: "Raum", due_date: "Fällig am", interval: "Wiederholung", interval_count: "Wiederholung", interval_unit: "Wiederholung", weekdays: "Wochentage", rotation: "Wer macht diese Aufgabe?", rotate: "Wer macht diese Aufgabe?", current_index: "Wer macht diese Aufgabe?", description: "Beschreibung", subtasks: "Teilaufgaben", duration_sec: "Dauer", replaces: "Wochenputz", weekly_clean: "Wochenputz", flex: "Spielraum", name: "Name", avatar: "Bild", child: "Profil-Art", kid_view: "Ansicht", read_aloud: "Vorlesen", confirm: "Bestätigung durch Erwachsene" };
+const LOG_FIELDS = { suggest: "Vorschlag bei neuen Aufgaben", title: "Titel", room: "Raum", due_date: "Fällig am", interval: "Wiederholung", interval_count: "Wiederholung", interval_unit: "Wiederholung", weekdays: "Wochentage", rotation: "Wer macht diese Aufgabe?", rotate: "Wer macht diese Aufgabe?", current_index: "Wer macht diese Aufgabe?", description: "Beschreibung", subtasks: "Teilaufgaben", duration_sec: "Dauer", replaces: "Wochenputz", weekly_clean: "Wochenputz", flex: "Spielraum", name: "Name", avatar: "Bild", child: "Profil-Art", kid_view: "Ansicht", read_aloud: "Vorlesen", confirm: "Bestätigung durch Erwachsene" };
 const logNorm = (k, v) => {
   if (k === "subtasks") return JSON.stringify((v || []).map((x) => x.text));
   if (k === "rotate") return String(v !== false);
@@ -5396,7 +5415,7 @@ function logPost(name, a, pre, r) {
     case "setCanReview": { const m = d.members.find((x) => x.id === a[1]); if (pre && m && !!m.can_review !== !!pre.m.can_review) pushLog(a[0], { k: "member.review", n: m.name, on: !!m.can_review }); break; }
     case "setMemberProfile": {
       const m = d.members.find((x) => x.id === a[1]); if (!pre || !m) break;
-      const ch = ["name", "avatar", "child", "kid_view", "read_aloud", "confirm"].filter((k) => logNorm(k, pre.m[k]) !== logNorm(k, m[k]));
+      const ch = ["name", "avatar", "child", "kid_view", "read_aloud", "confirm", "suggest"].filter((k) => (k === "suggest" ? suggestOf(pre.m) !== suggestOf(m) : logNorm(k, pre.m[k]) !== logNorm(k, m[k])));
       if (ch.length) pushLog(a[0], { k: "member.edit", n: m.name, f: ch, ...(ch.includes("name") ? { o: pre.m.name } : {}) });
       break;
     }
@@ -5954,8 +5973,8 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
   const [title, setTitle] = useState(task ? task.title : "");
   const [room, setRoom] = useState(task ? task.room : initialRoom || rooms[0] || "");
   const [interval, setInterval_] = useState(task ? task.interval : "weekly");
-  const [sel, setSel] = useState(task ? task.rotation : members.map((m) => m.id));
-  const [start, setStart] = useState(task ? task.rotation[task.current_index] : members[0].id);
+  const [sel, setSel] = useState(task ? task.rotation : members.filter(suggestOf).map((m) => m.id));
+  const [start, setStart] = useState(task ? task.rotation[task.current_index] : (members.find(suggestOf) || members[0]).id);
   const [due, setDue] = useState(task ? task.due_date : today());
   const [cd, setCd] = useState(false);
   const [rot, setRot] = useState(task ? task.rotate !== false : defRotOf(householdId));
@@ -5965,7 +5984,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
     if (task) return;
     const o = ownersOfRoom(store.get(), householdId, room);
     if (o) { const oo = members.filter((m) => o.includes(m.id)).map((m) => m.id); setSel(oo); setStart(oo[0]); wasOwn.current = true; }
-    else if (wasOwn.current) { setSel(members.map((m) => m.id)); setStart(members[0].id); wasOwn.current = false; }
+    else if (wasOwn.current) { setSel(members.filter(suggestOf).map((m) => m.id)); setStart((members.find(suggestOf) || members[0]).id); wasOwn.current = false; }
   }, [room]);
   const [wd, setWd] = useState(task && task.weekdays ? task.weekdays : []);
   const [flex, setFlex] = useState(task && task.flex ? task.flex : 0);
@@ -5991,6 +6010,9 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
   const replBlocked = task ? store.get().tasks.find((x) => x.household_id === householdId && x.id !== task.id && (x.replaces || []).includes(task.id)) : null;
   const cands0 = store.get().tasks.filter((x) => x.household_id === householdId && (!task || x.id !== task.id) && !x.done_at && !(x.replaces || []).length).sort((a, b) => a.room.localeCompare(b.room, loc()) || a.title.localeCompare(b.title, loc()));
   const cands = cands0, replSel = cands.filter((c) => repl.includes(c.id)), replRest = cands.filter((c) => !repl.includes(c.id));
+  const cmpDe = (x, y) => String(x || "").localeCompare(String(y || ""), "de", { sensitivity: "base" });
+  const curRoom = String(room || "").trim().toLowerCase();
+  const replGroups = (() => { const mp = new Map(); replRest.forEach((c) => { const k = String(c.room || "").toLowerCase(); if (!mp.has(k)) mp.set(k, { key: k, name: c.room, cur: k === curRoom, items: [] }); mp.get(k).items.push(c); }); const gs = [...mp.values()]; gs.forEach((g) => g.items.sort((x, y) => cmpDe(x.title, y.title))); gs.sort((x, y) => (y.cur ? 1 : 0) - (x.cur ? 1 : 0) || cmpDe(x.name, y.name)); return gs; })();
   const [more, setMore] = useState(false);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const pOf = (m) => { const acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name }; };
@@ -6021,7 +6043,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
         </label>
       <label className="block text-sm sm:col-span-2">Beschreibung <span className="text-stone-500 dark:text-stone-400">(optional)</span><textarea ref=${descRef} rows=${1} className=${inp + " resize-none overflow-hidden"} value=${desc} onChange=${(e) => setDesc(e.target.value)} placeholder="Was ist zu tun? (optional)" /></label>
       ${html`<div className="min-w-0"><label className="block min-w-0 text-sm">Fällig am<input type="date" required className=${inp} value=${due} onChange=${(e) => setDue(e.target.value)} /></label>
-        ${!task && html`<div role="group" aria-label="Erste Fälligkeit" className="mt-1.5 flex flex-wrap gap-1.5">${(() => { const dow = parse(today()).getDay() || 7, we = dow >= 6 ? 0 : 6 - dow; return [["Heute", 0], ["Morgen", 1], ...(we > 1 ? [["Dieses Wochenende", we]] : []), ...(we === 3 ? [] : [["In 3 Tagen", 3]]), ["Nächste Woche", 7]]; })().map(([l, n]) => { const v = inDays(n), on = due === v; return html`<button type="button" key=${l} aria-pressed=${on} onClick=${() => setDue(v)} className=${"min-h-[32px] rounded-full border px-2.5 py-1 text-xs font-medium " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${l}</button>`; })}</div>`}</div>`}
+        ${!task && html`<div role="group" aria-label="Erste Fälligkeit" className="mt-1.5 flex flex-wrap gap-1.5">${(() => { const dow = parse(today()).getDay() || 7, we = dow >= 6 ? 0 : 6 - dow, ns = 13 - dow, base = [["Heute", 0], ["Morgen", 1], ...(we > 1 ? [["Dieses Wochenende", we]] : []), ...(we === 3 ? [] : [["In 3 Tagen", 3]]), ["Nächste Woche", 7]]; return base.some((x) => x[1] === ns) ? base : [...base, ["Nächsten Samstag", ns]]; })().map(([l, n]) => { const v = inDays(n), on = due === v; return html`<button type="button" key=${l} aria-pressed=${on} onClick=${() => setDue(v)} className=${"min-h-[32px] rounded-full border px-2.5 py-1 text-xs font-medium " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${l}</button>`; })}</div>`}</div>`}
       <label className="block text-sm">Wiederholung<select className=${inp} value=${interval} onChange=${(e) => setInterval_(e.target.value)}>
         ${Object.entries(INTERVALS).map(([k, v]) => html`<option key=${k} value=${k}>${v.label}</option>`)}</select></label>
       ${interval === "custom" && html`<div className="flex items-center gap-2 text-sm sm:col-span-2">
@@ -6105,7 +6127,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
           <div className="bg-emerald-50 dark:bg-emerald-900/30"><div className="px-3 pt-2 text-xs font-semibold text-emerald-800 dark:text-emerald-200">${tf("Wird ersetzt ({n})", { n: replSel.length })}</div>
             ${replSel.length > 0 ? html`<ul className="max-h-48 divide-y divide-emerald-200/70 overflow-auto dark:divide-emerald-800">${replSel.map((c) => html`<li key=${c.id}><label className="flex min-h-[44px] w-full cursor-pointer items-center gap-3 px-3 text-sm active:bg-black/5 dark:active:bg-white/10"><input type="checkbox" checked=${repl.includes(c.id)} onChange=${() => setRepl((a) => (a.includes(c.id) ? a.filter((y) => y !== c.id) : [...a, c.id]))} style=${{ accentColor: "rgb(var(--ac-600))" }} className="h-5 w-5 shrink-0" /><span className="min-w-0 flex-1 break-words">${D(c.title)} <span className="text-stone-500 dark:text-stone-400">· ${D(c.room)}</span></span></label></li>`)}</ul>` : html`<p className="px-3 py-2 text-sm text-stone-500 dark:text-stone-400">Noch nichts ausgewählt.</p>`}</div>
           <div className="border-t-2 border-stone-300 dark:border-stone-600"><div className="bg-stone-100 px-3 py-1.5 text-xs font-semibold text-stone-600 dark:bg-stone-900 dark:text-stone-300">Folgende Aufgaben stehen zur Auswahl</div>
-            ${replRest.length > 0 ? html`<ul className="max-h-56 divide-y divide-stone-200 overflow-auto dark:divide-stone-700">${replRest.map((c) => html`<li key=${c.id}><label className="flex min-h-[44px] w-full cursor-pointer items-center gap-3 px-3 text-sm active:bg-black/5 dark:active:bg-white/10"><input type="checkbox" checked=${repl.includes(c.id)} onChange=${() => setRepl((a) => (a.includes(c.id) ? a.filter((y) => y !== c.id) : [...a, c.id]))} style=${{ accentColor: "rgb(var(--ac-600))" }} className="h-5 w-5 shrink-0" /><span className="min-w-0 flex-1 break-words">${D(c.title)} <span className="text-stone-500 dark:text-stone-400">· ${D(c.room)}</span></span></label></li>`)}</ul>` : html`<p className="px-3 py-2 text-sm text-stone-500 dark:text-stone-400">Keine weiteren Aufgaben zur Auswahl.</p>`}</div>
+            ${replRest.length > 0 ? html`<div className="max-h-56 overflow-auto">${replGroups.map((g) => html`<div key=${g.key}><div className=${"sticky top-0 border-y border-stone-200 px-3 py-1 text-xs font-semibold dark:border-stone-700 " + (g.cur ? "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-100" : "bg-stone-50 text-stone-600 dark:bg-stone-800 dark:text-stone-300")}>${g.cur ? tr("Aktueller Raum") + " · " : ""}${D(g.name)}</div><ul className="divide-y divide-stone-200 dark:divide-stone-700">${g.items.map((c) => html`<li key=${c.id}><label className="flex min-h-[44px] w-full cursor-pointer items-center gap-3 px-3 text-sm active:bg-black/5 dark:active:bg-white/10"><input type="checkbox" checked=${repl.includes(c.id)} onChange=${() => setRepl((a) => (a.includes(c.id) ? a.filter((y) => y !== c.id) : [...a, c.id]))} style=${{ accentColor: "rgb(var(--ac-600))" }} className="h-5 w-5 shrink-0" /><span className="min-w-0 flex-1 break-words">${D(c.title)}</span></label></li>`)}</ul></div>`)}</div>` : html`<p className="px-3 py-2 text-sm text-stone-500 dark:text-stone-400">Keine weiteren Aufgaben zur Auswahl.</p>`}</div>
         </div>` : html`<p className="text-sm text-stone-500 dark:text-stone-400">Noch keine anderen Aufgaben.</p>`)}
       </div>`}
       </div>
@@ -7330,7 +7352,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.37";
+const APP_VERSION = "0.199.38";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7348,6 +7370,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.38", "Gesammelte Änderungen: (1) „Neue Aufgabe“ → „Fällig am“ hat den Knopf „Nächsten Samstag“ (Samstag der kommenden Woche). (2) „Ersetzt andere Aufgaben“: In der Auswahl stehen zuerst die Aufgaben des aktuellen Raums, danach die übrigen Räume alphabetisch, jeweils mit Raumüberschrift und alphabetisch sortierten Aufgaben. (3) Zuhause: Die Raumkarten sind alphabetisch sortiert. (4) Mitglieder: Neue Option „Bei neuen Aufgaben vorschlagen“ im Profil (nur Besitzer, Admin und Vollzugriff). Wer nicht vorgeschlagen wird, ist bei „Neue Aufgabe“ nicht vorab angehakt und lässt sich dort trotzdem dazunehmen. Kinderprofile sind standardmäßig ausgeschaltet, alle anderen eingeschaltet."],
   ["0.199.37", "Tagesleiste in „Aufgaben“: Nur „Heute“ wird beim Öffnen in die Mitte gerückt. Ein angeklickter Tag bleibt jetzt an seiner Stelle, die Leiste springt nicht mehr."],
   ["0.199.36", "Tagesleiste in „Aufgaben“: Links sind jetzt 7 vergangene Tage sichtbar (vorher 3), damit du weiter zurückblicken kannst."],
   ["0.199.35", "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy."],
@@ -7701,6 +7724,7 @@ const KID_VIEWS = [["tiles", "▦ Kacheln"], ["list", "☰ Liste"]];
 const isChild = (m) => !!m && (m.child === true || m.ui_level === "pics" || m.ui_level === "school");
 const kidView = (m) => (m && (m.kid_view === "tiles" || m.kid_view === "list") ? m.kid_view : m && m.ui_level === "school" ? "list" : "tiles");
 const readAloudOf = (m) => (!isChild(m) ? "off" : m.read_aloud === "off" ? "off" : "tap");
+const suggestOf = (m) => (isChild(m) ? !!m && m.suggest === true : !m || m.suggest !== false);
 const confirmOf = (m) => (!isChild(m) ? "never" : m.confirm === "never" ? "never" : "always");
 
 /* Mitglieder: Liste mit Avatar und Rolle; Tippen klappt die Verwaltung (Rolle ändern, entfernen) direkt unter der Zeile auf. */
@@ -7731,7 +7755,8 @@ function MemberProfilePage({ h, m, me, mine, onBack }) {
   const groupsT = []; for (const t of shownT) { const g = groupsT[groupsT.length - 1]; if (g && g.room === t.room) g.items.push(t); else groupsT.push({ room: t.room, items: [t] }); }
   const canEditT = can(mine, "tasks.edit");
   const segN = (opts, val, set, label) => html`<div role="radiogroup" aria-label=${label} className=${"grid gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900 " + (opts.length === 3 ? "grid-cols-3" : "grid-cols-2")}>${opts.map(([k, l]) => html`<button key=${String(k)} type="button" role="radio" aria-checked=${val === k} onClick=${() => set(k)} className=${"min-h-[40px] rounded-lg px-1 py-1.5 text-sm font-medium transition-colors " + (val === k ? "bg-white text-emerald-700 shadow-sm dark:bg-stone-700 dark:text-emerald-300" : "text-stone-600 dark:text-stone-400")}>${l}</button>`)}</div>`;
-  const pickKid = (v) => setKid(v);
+  const canSug = ["owner", "admin", "full"].includes(mine), [sug, setSug] = useState(suggestOf(m));
+  const pickKid = (v) => { setKid(v); setSug(v === isChild(m) ? suggestOf(m) : !v); };
   const editable = canIdent || canKid || canRole || canInv;
   const save = async (e) => {
     e.preventDefault();
@@ -7740,6 +7765,7 @@ function MemberProfilePage({ h, m, me, mine, onBack }) {
     if (canIdent) { f.name = name; f.avatar = avatar; if (isMe && acc) auth.updateProfile({ name: name.trim(), avatar: avatar || null }); }
     if (canKid) { f.child = kid; if (kid) { f.kid_view = view; f.read_aloud = ra; f.confirm = cf; } }
     if (canInv) f.email = email;
+    if (canSug) f.suggest = sug;
     if (Object.keys(f).length) await api.setMemberProfile(h.id, m.id, f);
     if (canRole && role !== (m.role || "limited")) await api.setRole(h.id, m.id, role);
     if (canRole && !isChild(m) && (role === "limited" ? rev : false) !== (m.can_review === true)) await api.setCanReview(h.id, m.id, role === "limited" && rev);
@@ -7794,6 +7820,13 @@ function MemberProfilePage({ h, m, me, mine, onBack }) {
         <div><div className="mb-1 text-sm font-medium">Vorlesen</div>${segN([["off", "Aus"], ["tap", "An"]], ra, setRa, "Vorlesen")}</div>
         <div><div className="mb-1 text-sm font-medium">Bestätigung durch Erwachsene</div>${segN([["always", "Immer"], ["never", "Nie"]], cf, setCf, "Bestätigung")}
           <p className=${"mt-1 " + hint}>${cf === "always" ? "Erledigte Aufgaben warten, bis ein Erwachsener sie bestätigt." : "„Fertig“ zählt sofort."}</p></div>`}
+      </div>`}
+      ${canSug && html`<div className=${card + " space-y-2"}>
+        ${sect("➕", "Neue Aufgaben")}
+        <label className="flex items-start gap-3 rounded-xl bg-stone-50 p-3 text-sm dark:bg-stone-900">
+          <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked=${sug} onChange=${(e) => setSug(e.target.checked)} />
+          <span><span className="font-medium">Bei neuen Aufgaben vorschlagen</span><span className=${"mt-0.5 block " + hint}>Mit Haken ist diese Person in „Neue Aufgabe“ unter „Wer macht diese Aufgabe?“ vorab angehakt. Ohne Haken kannst du sie dort bei Bedarf selbst dazunehmen. Bestehende Aufgaben bleiben unverändert.</span></span>
+        </label>
       </div>`}
       ${isChild(m) && !isMe && html`<button type="button" className=${btn2 + " w-full"} onClick=${() => kidStart(m)}>▶ Kindermodus starten</button>`}
       <div className=${card + " space-y-2"}>
@@ -8310,7 +8343,7 @@ function QuickTask({ members, householdId, rooms, initialRoom, onClose }) {
   useTop();
   const [title, setTitle] = useState("");
   const [room, setRoom] = useState(initialRoom || "");
-  const adults0 = members.filter((m) => !isChild(m)).map((m) => m.id), adults = adults0.length ? adults0 : members.map((m) => m.id);
+  const adults = members.filter(suggestOf).map((m) => m.id);
   const [sel, setSel] = useState(adults);
   const [busy, setBusy] = useState(false);
   const useDur = featOnId(householdId, "duration");
@@ -8417,7 +8450,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   const look = (r) => roomLook(data, h.id, r);
   /* Erledigte einmalige Aufgaben (ohne Turnus) sind archiviert: nicht mehr in den Listen, aber im Verlauf (dort wieder öffnen). */
   const tasks = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && taskSeen(data, t, me)).sort((a, b) => a.due_date.localeCompare(b.due_date));
-  const roomsShown = rooms.filter((r) => roomSeen(data, h.id, r, me));
+  const roomsShown = rooms.filter((r) => roomSeen(data, h.id, r, me)).sort((x, y) => String(x).localeCompare(String(y), "de", { sensitivity: "base" }));
   const normZ = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), nz = normZ(zq.trim());
   const found = nz ? tasks.filter((t) => normZ([t.title, t.room, t.description, ...(t.subtasks || []).map((x) => x.text), ...(t.rotation || []).map(nameOf)].join(" ")).includes(nz)) : [];
   const pill = "inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700";
