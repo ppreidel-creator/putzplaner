@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy.": "Day strip in “Tasks”: the selected day (e.g. “Today”) is now reliably centered on wide screens (computer, tablet) too. Before, it was only centered correctly on phones.",
   "Neue Symbol-Gruppe „Pflege und Schminken“ für Raum-Symbole: Lippenstift, Spiegel, Spiegel mit Leuchte, Pinsel, Creme, Flakon, Schere, Gesicht und Edelstein – z. B. für Schminktisch, Ankleide oder Bad. Bereits gewählte Symbole bleiben unverändert.": "New icon group “Care and make-up” for room icons: lipstick, mirror, mirror with light, brush, lotion, perfume bottle, scissors, face and gem – e.g. for a vanity, dressing room or bathroom. Icons you already picked stay unchanged.",
   "Pflege und Schminken": "Care and make-up",
   "Raum-Symbole erweitert: neue Gruppe „Müll und Recycling“ (Mülleimer, Mülltonne, Mülleimer mit Besen, Recycling, Biomüll, Müllwagen, Pfandflasche, Altglas, Altpapier), dazu ein zweiter Saugroboter und ein Mähroboter. Bereits gewählte Symbole bleiben unverändert.": "More room icons: new group “Waste and recycling” (bin, trash can, bin with broom, recycling, organic waste, garbage truck, deposit bottle, glass, paper), plus a second robot vacuum and a robot mower. Icons you already picked stay unchanged.",
@@ -1462,6 +1463,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy.": "Barra de días en «Tareas»: el día elegido (p. ej. «Hoy») ahora se centra de forma fiable también en pantallas anchas (ordenador, tableta). Antes solo estaba bien centrado en el móvil.",
   "Neue Symbol-Gruppe „Pflege und Schminken“ für Raum-Symbole: Lippenstift, Spiegel, Spiegel mit Leuchte, Pinsel, Creme, Flakon, Schere, Gesicht und Edelstein – z. B. für Schminktisch, Ankleide oder Bad. Bereits gewählte Symbole bleiben unverändert.": "Nuevo grupo de iconos «Cuidado y maquillaje» para habitaciones: pintalabios, espejo, espejo con luz, pincel, crema, frasco, tijeras, rostro y gema, p. ej. para el tocador, el vestidor o el baño. Los iconos que ya elegiste no cambian.",
   "Pflege und Schminken": "Cuidado y maquillaje",
   "Raum-Symbole erweitert: neue Gruppe „Müll und Recycling“ (Mülleimer, Mülltonne, Mülleimer mit Besen, Recycling, Biomüll, Müllwagen, Pfandflasche, Altglas, Altpapier), dazu ein zweiter Saugroboter und ein Mähroboter. Bereits gewählte Symbole bleiben unverändert.": "Más iconos de habitación: nuevo grupo «Basura y reciclaje» (cubo, papelera, cubo con escoba, reciclaje, residuos orgánicos, camión de basura, botella retornable, vidrio, papel), además de un segundo robot aspirador y un robot cortacésped. Los iconos que ya elegiste no cambian.",
@@ -2826,6 +2828,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy.": "Barre des jours dans « Tâches » : le jour choisi (p. ex. « Aujourd’hui ») est désormais centré de façon fiable aussi sur les grands écrans (ordinateur, tablette). Avant, le centrage n’était correct que sur téléphone.",
   "Neue Symbol-Gruppe „Pflege und Schminken“ für Raum-Symbole: Lippenstift, Spiegel, Spiegel mit Leuchte, Pinsel, Creme, Flakon, Schere, Gesicht und Edelstein – z. B. für Schminktisch, Ankleide oder Bad. Bereits gewählte Symbole bleiben unverändert.": "Nouveau groupe d’icônes « Soins et maquillage » pour les pièces : rouge à lèvres, miroir, miroir lumineux, pinceau, crème, flacon, ciseaux, visage et gemme, p. ex. pour la coiffeuse, le dressing ou la salle de bain. Les icônes déjà choisies ne changent pas.",
   "Pflege und Schminken": "Soins et maquillage",
   "Raum-Symbole erweitert: neue Gruppe „Müll und Recycling“ (Mülleimer, Mülltonne, Mülleimer mit Besen, Recycling, Biomüll, Müllwagen, Pfandflasche, Altglas, Altpapier), dazu ein zweiter Saugroboter und ein Mähroboter. Bereits gewählte Symbole bleiben unverändert.": "Plus d’icônes de pièce : nouveau groupe « Déchets et recyclage » (poubelle, bac, poubelle avec balai, recyclage, biodéchets, camion-benne, bouteille consignée, verre, papier), ainsi qu’un deuxième robot aspirateur et un robot tondeuse. Les icônes déjà choisies ne changent pas.",
@@ -6628,8 +6631,8 @@ function DayStrip({ data, h, me, members, day, setDay }) {
   const o = occ(data, h, 14), L = cap ? capLoad(data, h, 14).load : null, doneN = {};
   data.completions.forEach((c) => { if (c.skipped || c.replaced_by) return; const k = iso(new Date(c.completed_at)); if (k >= days[0] && k < t0) { const t = data.tasks.find((x) => x.id === c.task_id); if (t && t.household_id === h.id && taskSeen(data, t, me)) doneN[k] = (doneN[k] || 0) + 1; } });
   const box = React.useRef(null);
-  React.useEffect(() => { const mid = () => { const c = box.current, el = c && c.querySelector("[aria-pressed=true]"); if (c && el) c.scrollLeft = el.offsetLeft - c.clientWidth / 2 + el.clientWidth / 2; }; mid(); const id = requestAnimationFrame(mid); return () => cancelAnimationFrame(id); }, [day]);
-  return html`<div ref=${box} className="no-sb -mx-4 overflow-x-auto px-4" style=${{ scrollbarWidth: "none" }} role="group" aria-label="Tag wählen"><div className="flex w-max gap-1.5">${days.map((dy) => {
+  React.useEffect(() => { const mid = () => { const c = box.current, el = c && c.querySelector("[aria-pressed=true]"); if (c && el) { const cr = c.getBoundingClientRect(), er = el.getBoundingClientRect(); c.scrollLeft += (er.left + er.width / 2) - (cr.left + cr.width / 2); } }; mid(); const id = requestAnimationFrame(mid); return () => cancelAnimationFrame(id); }, [day]);
+  return html`<div ref=${box} className="no-sb -mx-4 overflow-x-auto px-4" style=${{ scrollbarWidth: "none" }} role="group" aria-label="Tag wählen"><div className="flex w-max gap-1.5" style=${{ paddingLeft: "max(0px, calc(50% - 228px))", paddingRight: "max(0px, calc(50% - 228px))" }}>${days.map((dy) => {
     const past = dy < t0, on = dy === day, items = past ? [] : o.filter((x) => x.day === dy && taskSeen(data, x.t, me));
     const mins = items.reduce((a, x) => a + durS(x.t.duration_sec), 0) / 60;
     const cp = !past && L ? members.filter((m) => capOf(h, m.id, dy).min != null) : [], cs = cp.reduce((a, m) => a + capOf(h, m.id, dy).min, 0), lo = cp.reduce((a, m) => a + (((L || {})[dy] || {})[m.id] || 0), 0);
@@ -7319,7 +7322,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.34";
+const APP_VERSION = "0.199.35";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7337,6 +7340,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.35", "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy."],
   ["0.199.34", "Neue Symbol-Gruppe „Pflege und Schminken“ für Raum-Symbole: Lippenstift, Spiegel, Spiegel mit Leuchte, Pinsel, Creme, Flakon, Schere, Gesicht und Edelstein – z. B. für Schminktisch, Ankleide oder Bad. Bereits gewählte Symbole bleiben unverändert."],
   ["0.199.33", "Raum-Symbole erweitert: neue Gruppe „Müll und Recycling“ (Mülleimer, Mülltonne, Mülleimer mit Besen, Recycling, Biomüll, Müllwagen, Pfandflasche, Altglas, Altpapier), dazu ein zweiter Saugroboter und ein Mähroboter. Bereits gewählte Symbole bleiben unverändert."],
   ["0.199.32", "Neue Symbole statt Emojis bei den Räumen: Im Raum-Editor gibt es jetzt rund 140 Symbole in Gruppen (Wohnen, Küche, Bad und Wäsche, Kinder/Arbeit/Hobby, Technik und Keller, Draußen, Tiere), darunter Treppe, Waschmaschine, Kühlschrank, Garderobe und Saugroboter; die Emojis bleiben darunter wählbar. Symbole nehmen die Raumfarbe an (weiß auf Farbkachel) und sehen auf jedem Gerät gleich aus. Zuhause: Die Räume lassen sich als Raster oder als Liste anzeigen (Umschalter oben rechts, gilt für dein Profil). Die Menüleiste unten hat neue Symbole (Haus, Checkliste, Zahnrad). Neue Raumvorlage „Treppenhaus“, die Vorlagen nutzen jetzt Symbole. Einstellungen → Über → Open-Source-Lizenzen zeigt die Lizenz der Symbole (Material Design Icons, Pictogrammers, Apache 2.0)."],
