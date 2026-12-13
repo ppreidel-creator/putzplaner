@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Tagesleiste in „Aufgaben“: Nur „Heute“ wird beim Öffnen in die Mitte gerückt. Ein angeklickter Tag bleibt jetzt an seiner Stelle, die Leiste springt nicht mehr.": "Day strip in “Tasks”: only “Today” is centered when you open it. A day you tap now stays where it is, the strip no longer jumps.",
   "Tagesleiste in „Aufgaben“: Links sind jetzt 7 vergangene Tage sichtbar (vorher 3), damit du weiter zurückblicken kannst.": "Day strip in “Tasks”: 7 past days are now shown on the left (before: 3), so you can look back further.",
   "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy.": "Day strip in “Tasks”: the selected day (e.g. “Today”) is now reliably centered on wide screens (computer, tablet) too. Before, it was only centered correctly on phones.",
   "Neue Symbol-Gruppe „Pflege und Schminken“ für Raum-Symbole: Lippenstift, Spiegel, Spiegel mit Leuchte, Pinsel, Creme, Flakon, Schere, Gesicht und Edelstein – z. B. für Schminktisch, Ankleide oder Bad. Bereits gewählte Symbole bleiben unverändert.": "New icon group “Care and make-up” for room icons: lipstick, mirror, mirror with light, brush, lotion, perfume bottle, scissors, face and gem – e.g. for a vanity, dressing room or bathroom. Icons you already picked stay unchanged.",
@@ -1464,6 +1465,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Tagesleiste in „Aufgaben“: Nur „Heute“ wird beim Öffnen in die Mitte gerückt. Ein angeklickter Tag bleibt jetzt an seiner Stelle, die Leiste springt nicht mehr.": "Barra de días en «Tareas»: solo «Hoy» se centra al abrirla. Un día que toques se queda donde está, la barra ya no salta.",
   "Tagesleiste in „Aufgaben“: Links sind jetzt 7 vergangene Tage sichtbar (vorher 3), damit du weiter zurückblicken kannst.": "Barra de días en «Tareas»: ahora se muestran 7 días pasados a la izquierda (antes 3), para poder mirar más atrás.",
   "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy.": "Barra de días en «Tareas»: el día elegido (p. ej. «Hoy») ahora se centra de forma fiable también en pantallas anchas (ordenador, tableta). Antes solo estaba bien centrado en el móvil.",
   "Neue Symbol-Gruppe „Pflege und Schminken“ für Raum-Symbole: Lippenstift, Spiegel, Spiegel mit Leuchte, Pinsel, Creme, Flakon, Schere, Gesicht und Edelstein – z. B. für Schminktisch, Ankleide oder Bad. Bereits gewählte Symbole bleiben unverändert.": "Nuevo grupo de iconos «Cuidado y maquillaje» para habitaciones: pintalabios, espejo, espejo con luz, pincel, crema, frasco, tijeras, rostro y gema, p. ej. para el tocador, el vestidor o el baño. Los iconos que ya elegiste no cambian.",
@@ -2830,6 +2832,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Tagesleiste in „Aufgaben“: Nur „Heute“ wird beim Öffnen in die Mitte gerückt. Ein angeklickter Tag bleibt jetzt an seiner Stelle, die Leiste springt nicht mehr.": "Barre des jours dans « Tâches » : seul « Aujourd’hui » est centré à l’ouverture. Un jour touché reste à sa place, la barre ne saute plus.",
   "Tagesleiste in „Aufgaben“: Links sind jetzt 7 vergangene Tage sichtbar (vorher 3), damit du weiter zurückblicken kannst.": "Barre des jours dans « Tâches » : 7 jours passés sont désormais affichés à gauche (avant : 3), pour regarder plus loin en arrière.",
   "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy.": "Barre des jours dans « Tâches » : le jour choisi (p. ex. « Aujourd’hui ») est désormais centré de façon fiable aussi sur les grands écrans (ordinateur, tablette). Avant, le centrage n’était correct que sur téléphone.",
   "Neue Symbol-Gruppe „Pflege und Schminken“ für Raum-Symbole: Lippenstift, Spiegel, Spiegel mit Leuchte, Pinsel, Creme, Flakon, Schere, Gesicht und Edelstein – z. B. für Schminktisch, Ankleide oder Bad. Bereits gewählte Symbole bleiben unverändert.": "Nouveau groupe d’icônes « Soins et maquillage » pour les pièces : rouge à lèvres, miroir, miroir lumineux, pinceau, crème, flacon, ciseaux, visage et gemme, p. ex. pour la coiffeuse, le dressing ou la salle de bain. Les icônes déjà choisies ne changent pas.",
@@ -6628,19 +6631,21 @@ function ReviewCard({ data, h, members, me }) {
 /* ---- Tagesplan: Tagesleiste, Vorschau kommender Tage, Rückblick vergangener Tage ---- */
 const dayLong = (dy) => parse(dy).toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" });
 const fmtMinShort = (m) => (m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) : "") : m + " " + tr("Min"));
+let stripKeep = null;
 function DayStrip({ data, h, me, members, day, setDay }) {
   const t0 = today(), dur = featOn(h, "duration"), cap = capOn(h.id);
   const days = Array.from({ length: 21 }, (_, i) => inDays(i - 7));
   const o = occ(data, h, 14), L = cap ? capLoad(data, h, 14).load : null, doneN = {};
   data.completions.forEach((c) => { if (c.skipped || c.replaced_by) return; const k = iso(new Date(c.completed_at)); if (k >= days[0] && k < t0) { const t = data.tasks.find((x) => x.id === c.task_id); if (t && t.household_id === h.id && taskSeen(data, t, me)) doneN[k] = (doneN[k] || 0) + 1; } });
   const box = React.useRef(null);
-  React.useEffect(() => { const mid = () => { const c = box.current, el = c && c.querySelector("[aria-pressed=true]"); if (c && el) { const cr = c.getBoundingClientRect(), er = el.getBoundingClientRect(); c.scrollLeft += (er.left + er.width / 2) - (cr.left + cr.width / 2); } }; mid(); const id = requestAnimationFrame(mid); return () => cancelAnimationFrame(id); }, [day]);
+  /* Beim Öffnen wird „Heute“ in die Mitte gerückt. Ein angeklickter Tag verschiebt die Leiste nicht: Die Leiste wird beim Wechsel zwischen „Heute“ und anderen Tagen neu aufgebaut, darum merkt sich ein Klick die Position (stripKeep) und der Neuaufbau stellt sie wieder her. */
+  React.useLayoutEffect(() => { const c = box.current; if (!c) return; if (stripKeep != null) { c.scrollLeft = stripKeep; stripKeep = null; return; } const mid = () => { const el = c.querySelector("[data-today]"); if (el) { const cr = c.getBoundingClientRect(), er = el.getBoundingClientRect(); c.scrollLeft += (er.left + er.width / 2) - (cr.left + cr.width / 2); } }; mid(); const id = requestAnimationFrame(mid); return () => cancelAnimationFrame(id); }, []);
   return html`<div ref=${box} className="no-sb -mx-4 overflow-x-auto px-4" style=${{ scrollbarWidth: "none" }} role="group" aria-label="Tag wählen"><div className="flex w-max gap-1.5" style=${{ paddingLeft: "max(0px, calc(50% - 492px))", paddingRight: "max(0px, calc(50% - 492px))" }}>${days.map((dy) => {
     const past = dy < t0, on = dy === day, items = past ? [] : o.filter((x) => x.day === dy && taskSeen(data, x.t, me));
     const mins = items.reduce((a, x) => a + durS(x.t.duration_sec), 0) / 60;
     const cp = !past && L ? members.filter((m) => capOf(h, m.id, dy).min != null) : [], cs = cp.reduce((a, m) => a + capOf(h, m.id, dy).min, 0), lo = cp.reduce((a, m) => a + (((L || {})[dy] || {})[m.id] || 0), 0);
     const label = past ? (doneN[dy] ? "✓ " + doneN[dy] : "–") : dur ? (mins > 0 ? fmtMinShort(Math.round(mins)) : "–") : String(items.length);
-    return html`<button type="button" key=${dy} aria-pressed=${on} onClick=${() => setDay(dy)} className=${"flex min-h-[64px] w-[60px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : past ? "border-stone-200 bg-white text-stone-500 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-400" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>
+    return html`<button type="button" key=${dy} aria-pressed=${on} data-today=${dy === t0 ? "1" : undefined} onClick=${() => { stripKeep = box.current ? box.current.scrollLeft : null; setTimeout(() => { stripKeep = null; }, 80); setDay(dy); }} className=${"flex min-h-[64px] w-[60px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : past ? "border-stone-200 bg-white text-stone-500 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-400" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>
       <span className="font-semibold">${dy === t0 ? tr("Heute") : tr(DAYS[wdIdx(dy)])}</span>
       <span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span>
       <span className="text-[11px] leading-tight">${label}</span>
@@ -7325,7 +7330,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.36";
+const APP_VERSION = "0.199.37";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7343,6 +7348,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.37", "Tagesleiste in „Aufgaben“: Nur „Heute“ wird beim Öffnen in die Mitte gerückt. Ein angeklickter Tag bleibt jetzt an seiner Stelle, die Leiste springt nicht mehr."],
   ["0.199.36", "Tagesleiste in „Aufgaben“: Links sind jetzt 7 vergangene Tage sichtbar (vorher 3), damit du weiter zurückblicken kannst."],
   ["0.199.35", "Tagesleiste in „Aufgaben“: Der gewählte Tag (z. B. „Heute“) wird jetzt auch auf breiten Bildschirmen (Computer, Tablet) zuverlässig in die Mitte gerückt. Vorher stimmte die Mitte nur auf dem Handy."],
   ["0.199.34", "Neue Symbol-Gruppe „Pflege und Schminken“ für Raum-Symbole: Lippenstift, Spiegel, Spiegel mit Leuchte, Pinsel, Creme, Flakon, Schere, Gesicht und Edelstein – z. B. für Schminktisch, Ankleide oder Bad. Bereits gewählte Symbole bleiben unverändert."],
