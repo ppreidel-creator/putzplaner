@@ -305,6 +305,15 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Überfälligkeit zurücksetzen: Neuer Knopf „↺ Überfälligkeit zurücksetzen“ im Heute-Tab und im Wochenplaner (für Besitzer, Admins und Vollzugriff). Alle überfälligen Aufgaben bekommen nach Rückfrage ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln werden eingehalten, Hausputz kommt auf den nächsten Hausputz-Tag), ohne Verlaufseintrag und ohne dass die Rotation weiterrückt. Danach erscheint ein Hinweis mit „Rückgängig“. Im Wochenplaner gibt es zusätzlich den Schalter „Vorher Überfälligkeit zurücksetzen“: erst wird zurückgesetzt, dann geplant (die Vorschau zeigt das schon). Er schließt sich mit „Überfällige Aufgaben mit einplanen“ gegenseitig aus.": "Reset overdue: new button “↺ Reset overdue” on the Today tab and in the week planner (owners, admins and full access). After a confirmation, all overdue tasks get their regular next date by their interval (from today, weekday rules respected, house cleaning goes to the next house-cleaning day), with no history entry and without advancing the rotation. A notice with “Undo” follows. The week planner also has the switch “Reset overdue first”: reset first, then plan (the preview already shows it). It excludes “Include overdue tasks”.",
+  "Die überfälligen Aufgaben bekommen zuerst ihren regulären nächsten Termin nach dem Turnus, danach wird geplant.": "Overdue tasks first get their regular next date by their interval, then the plan is made.",
+  "Vorher Überfälligkeit zurücksetzen": "Reset overdue first",
+  "Überfälligkeit zurückgesetzt: {n} Aufgaben": "Overdue reset: {n} tasks",
+  "↺ Überfälligkeit zurückgesetzt: {n} Aufgaben": "↺ Overdue reset: {n} tasks",
+  "{n} Aufgaben verlieren ihre Überfälligkeit und bekommen ihren nächsten regulären Termin nach dem Turnus. Es gibt keinen Verlaufseintrag, die Rotation bleibt unverändert.": "{n} tasks lose their overdue status and get their next regular date by their interval. No history entry is made; the rotation stays unchanged.",
+  "Zurücksetzen": "Reset",
+  "Überfälligkeit zurücksetzen": "Reset overdue",
+  "{n} Aufgaben sind überfällig.": "{n} tasks are overdue.",
   "Verlauf und Aufgaben: „↩ Rückgängig“ im Verlauf (bei der jüngsten Erledigung oder dem jüngsten Überspringen einer Aufgabe, für die Person, die es getan hat, und für Besitzer, Admins und Vollzugriff). Direkt nach „Erledigt“ erscheint 8 Sekunden lang ein Hinweis mit „Rückgängig“. Ein Tipp auf einen Verlaufseintrag öffnet die Aufgabe zum Bearbeiten (für Besitzer, Admins und Vollzugriff). Beim Überspringen steht immer, WER übersprungen hat. Neu: „🤝 Übernehmen“ – jedes Mitglied außer Kindern kann die Aufgabe eines anderen einmalig übernehmen (sofort, ohne Rückfrage, die Rotation bleibt unverändert; die andere Person sieht „… hat übernommen“). Woche planen: optional „Überfällige Aufgaben mit einplanen“ – jede überfällige Aufgabe bekommt einen neuen Termin in der Planwoche, kurze Turnusse zuerst und möglichst früh, Wochentags-Regeln bleiben beachtet; sie bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht. Funktionen → Aufgabendauer: optionale Standard-Dauer (Keine oder 1 bis 10 Minuten) für neue Aufgaben.": "History and tasks: “↩ Undo” in the history (for the latest completion or skip of a task, for the person who did it and for owners, admins and full access). Right after “Done” a notice with “Undo” appears for 8 seconds. Tapping a history entry opens the task for editing (owners, admins, full access). When skipped, it always says WHO skipped. New: “🤝 Take over” – every member except children can take over someone else’s task once (immediately, no confirmation, the rotation stays unchanged; the other person sees “… has taken over”). Plan the week: optional “Include overdue tasks” – each overdue task gets a new date in the plan week, short intervals first and as early as possible, weekday rules stay respected; it stays with its person as long as their time that day suffices. Features → Task duration: optional default duration (none or 1 to 10 minutes) for new tasks.",
   "Neue Aufgaben bekommen diese Dauer vorbelegt, du kannst sie bei jeder Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.": "New tasks are prefilled with this duration; you can change it on any task. Existing tasks stay unchanged.",
   "Keine": "None",
@@ -1546,6 +1555,15 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Überfälligkeit zurücksetzen: Neuer Knopf „↺ Überfälligkeit zurücksetzen“ im Heute-Tab und im Wochenplaner (für Besitzer, Admins und Vollzugriff). Alle überfälligen Aufgaben bekommen nach Rückfrage ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln werden eingehalten, Hausputz kommt auf den nächsten Hausputz-Tag), ohne Verlaufseintrag und ohne dass die Rotation weiterrückt. Danach erscheint ein Hinweis mit „Rückgängig“. Im Wochenplaner gibt es zusätzlich den Schalter „Vorher Überfälligkeit zurücksetzen“: erst wird zurückgesetzt, dann geplant (die Vorschau zeigt das schon). Er schließt sich mit „Überfällige Aufgaben mit einplanen“ gegenseitig aus.": "Restablecer atrasos: nuevo botón «↺ Restablecer atrasos» en la pestaña Hoy y en el planificador semanal (propietarios, administradores y acceso completo). Tras una confirmación, todas las tareas atrasadas reciben su próxima fecha regular según su intervalo (desde hoy, respetando los días permitidos; la limpieza general pasa al próximo día de limpieza), sin entrada en el historial y sin avanzar la rotación. Después aparece un aviso con «Deshacer». El planificador semanal tiene además el interruptor «Restablecer atrasos antes»: primero se restablece, luego se planifica (la vista previa ya lo muestra). Se excluye con «Incluir tareas atrasadas».",
+  "Die überfälligen Aufgaben bekommen zuerst ihren regulären nächsten Termin nach dem Turnus, danach wird geplant.": "Las tareas atrasadas reciben primero su próxima fecha regular según su intervalo; después se planifica.",
+  "Vorher Überfälligkeit zurücksetzen": "Restablecer atrasos antes",
+  "Überfälligkeit zurückgesetzt: {n} Aufgaben": "Atrasos restablecidos: {n} tareas",
+  "↺ Überfälligkeit zurückgesetzt: {n} Aufgaben": "↺ Atrasos restablecidos: {n} tareas",
+  "{n} Aufgaben verlieren ihre Überfälligkeit und bekommen ihren nächsten regulären Termin nach dem Turnus. Es gibt keinen Verlaufseintrag, die Rotation bleibt unverändert.": "{n} tareas dejan de estar atrasadas y reciben su próxima fecha regular según su intervalo. No hay entrada en el historial; la rotación no cambia.",
+  "Zurücksetzen": "Restablecer",
+  "Überfälligkeit zurücksetzen": "Restablecer atrasos",
+  "{n} Aufgaben sind überfällig.": "{n} tareas están atrasadas.",
   "Verlauf und Aufgaben: „↩ Rückgängig“ im Verlauf (bei der jüngsten Erledigung oder dem jüngsten Überspringen einer Aufgabe, für die Person, die es getan hat, und für Besitzer, Admins und Vollzugriff). Direkt nach „Erledigt“ erscheint 8 Sekunden lang ein Hinweis mit „Rückgängig“. Ein Tipp auf einen Verlaufseintrag öffnet die Aufgabe zum Bearbeiten (für Besitzer, Admins und Vollzugriff). Beim Überspringen steht immer, WER übersprungen hat. Neu: „🤝 Übernehmen“ – jedes Mitglied außer Kindern kann die Aufgabe eines anderen einmalig übernehmen (sofort, ohne Rückfrage, die Rotation bleibt unverändert; die andere Person sieht „… hat übernommen“). Woche planen: optional „Überfällige Aufgaben mit einplanen“ – jede überfällige Aufgabe bekommt einen neuen Termin in der Planwoche, kurze Turnusse zuerst und möglichst früh, Wochentags-Regeln bleiben beachtet; sie bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht. Funktionen → Aufgabendauer: optionale Standard-Dauer (Keine oder 1 bis 10 Minuten) für neue Aufgaben.": "Historial y tareas: «↩ Deshacer» en el historial (para la última finalización u omisión de una tarea, para quien lo hizo y para propietarios, administradores y acceso completo). Justo después de «Hecho» aparece durante 8 segundos un aviso con «Deshacer». Al tocar una entrada del historial se abre la tarea para editarla (propietarios, administradores, acceso completo). Al omitir siempre consta QUIÉN omitió. Nuevo: «🤝 Asumir» – cualquier miembro salvo los niños puede asumir una vez la tarea de otra persona (de inmediato, sin confirmación, la rotación no cambia; la otra persona ve «… lo ha asumido»). Planificar la semana: opcionalmente «Incluir tareas atrasadas» – cada tarea atrasada recibe una nueva fecha en la semana planificada, primero los intervalos cortos y lo antes posible, se respetan las reglas de días; se queda con su persona mientras su tiempo ese día alcance. Funciones → Duración de tareas: duración predeterminada opcional (ninguna o de 1 a 10 minutos) para tareas nuevas.",
   "Neue Aufgaben bekommen diese Dauer vorbelegt, du kannst sie bei jeder Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.": "Las tareas nuevas se rellenan con esta duración; puedes cambiarla en cada tarea. Las tareas existentes no cambian.",
   "Keine": "Ninguna",
@@ -2994,6 +3012,15 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Überfälligkeit zurücksetzen: Neuer Knopf „↺ Überfälligkeit zurücksetzen“ im Heute-Tab und im Wochenplaner (für Besitzer, Admins und Vollzugriff). Alle überfälligen Aufgaben bekommen nach Rückfrage ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln werden eingehalten, Hausputz kommt auf den nächsten Hausputz-Tag), ohne Verlaufseintrag und ohne dass die Rotation weiterrückt. Danach erscheint ein Hinweis mit „Rückgängig“. Im Wochenplaner gibt es zusätzlich den Schalter „Vorher Überfälligkeit zurücksetzen“: erst wird zurückgesetzt, dann geplant (die Vorschau zeigt das schon). Er schließt sich mit „Überfällige Aufgaben mit einplanen“ gegenseitig aus.": "Réinitialiser les retards : nouveau bouton « ↺ Réinitialiser les retards » dans l’onglet Aujourd’hui et dans le planificateur de semaine (propriétaires, administrateurs et accès complet). Après confirmation, toutes les tâches en retard reçoivent leur prochaine date régulière selon leur intervalle (à partir d’aujourd’hui, jours autorisés respectés, le grand ménage passe au prochain jour de grand ménage), sans entrée dans l’historique et sans faire avancer la rotation. Un message avec « Annuler » suit. Le planificateur propose aussi l’option « Réinitialiser d’abord les retards » : on réinitialise, puis on planifie (l’aperçu le montre déjà). Elle exclut « Inclure les tâches en retard ».",
+  "Die überfälligen Aufgaben bekommen zuerst ihren regulären nächsten Termin nach dem Turnus, danach wird geplant.": "Les tâches en retard reçoivent d’abord leur prochaine date régulière selon leur intervalle, puis on planifie.",
+  "Vorher Überfälligkeit zurücksetzen": "Réinitialiser d’abord les retards",
+  "Überfälligkeit zurückgesetzt: {n} Aufgaben": "Retards réinitialisés : {n} tâches",
+  "↺ Überfälligkeit zurückgesetzt: {n} Aufgaben": "↺ Retards réinitialisés : {n} tâches",
+  "{n} Aufgaben verlieren ihre Überfälligkeit und bekommen ihren nächsten regulären Termin nach dem Turnus. Es gibt keinen Verlaufseintrag, die Rotation bleibt unverändert.": "{n} tâches ne sont plus en retard et reçoivent leur prochaine date régulière selon leur intervalle. Pas d’entrée dans l’historique ; la rotation reste inchangée.",
+  "Zurücksetzen": "Réinitialiser",
+  "Überfälligkeit zurücksetzen": "Réinitialiser les retards",
+  "{n} Aufgaben sind überfällig.": "{n} tâches sont en retard.",
   "Verlauf und Aufgaben: „↩ Rückgängig“ im Verlauf (bei der jüngsten Erledigung oder dem jüngsten Überspringen einer Aufgabe, für die Person, die es getan hat, und für Besitzer, Admins und Vollzugriff). Direkt nach „Erledigt“ erscheint 8 Sekunden lang ein Hinweis mit „Rückgängig“. Ein Tipp auf einen Verlaufseintrag öffnet die Aufgabe zum Bearbeiten (für Besitzer, Admins und Vollzugriff). Beim Überspringen steht immer, WER übersprungen hat. Neu: „🤝 Übernehmen“ – jedes Mitglied außer Kindern kann die Aufgabe eines anderen einmalig übernehmen (sofort, ohne Rückfrage, die Rotation bleibt unverändert; die andere Person sieht „… hat übernommen“). Woche planen: optional „Überfällige Aufgaben mit einplanen“ – jede überfällige Aufgabe bekommt einen neuen Termin in der Planwoche, kurze Turnusse zuerst und möglichst früh, Wochentags-Regeln bleiben beachtet; sie bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht. Funktionen → Aufgabendauer: optionale Standard-Dauer (Keine oder 1 bis 10 Minuten) für neue Aufgaben.": "Historique et tâches : « ↩ Annuler » dans l’historique (pour la dernière réalisation ou le dernier passage d’une tâche, pour la personne concernée et pour les propriétaires, administrateurs et accès complet). Juste après « Fait », un message avec « Annuler » s’affiche pendant 8 secondes. Toucher une entrée de l’historique ouvre la tâche pour la modifier (propriétaires, administrateurs, accès complet). Quand une tâche est passée, on voit toujours QUI l’a passée. Nouveau : « 🤝 Reprendre » – chaque membre sauf les enfants peut reprendre une fois la tâche d’une autre personne (aussitôt, sans confirmation, la rotation reste inchangée ; l’autre personne voit « … a repris »). Planifier la semaine : en option « Inclure les tâches en retard » – chaque tâche en retard reçoit une nouvelle date dans la semaine planifiée, les intervalles courts d’abord et le plus tôt possible, les règles de jours restent respectées ; elle reste chez sa personne tant que son temps ce jour-là suffit. Fonctions → Durée des tâches : durée par défaut facultative (aucune ou 1 à 10 minutes) pour les nouvelles tâches.",
   "Neue Aufgaben bekommen diese Dauer vorbelegt, du kannst sie bei jeder Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.": "Les nouvelles tâches sont préremplies avec cette durée ; vous pouvez la modifier pour chaque tâche. Les tâches existantes restent inchangées.",
   "Keine": "Aucune",
@@ -4786,6 +4813,19 @@ const skipOne = (d, t, memberId) => {
   t.due_date = dueSnap(t, nd, t.weekdays); delete t.timer; delete t.sub; delete t.sub_day; delete t.sub_to; delete t.pp; if (t.flex > 0) t.soll = t.due_date;
   (t.subtasks || []).forEach((u) => { u.done = false; });
 };
+/* Überfälligkeit zurücksetzen: Jede überfällige Aufgabe bekommt ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln beachtet, Hausputz auf den nächsten Hausputz-Tag).
+   Kein Verlaufseintrag, die Rotation rückt nicht weiter. Gibt die alten Zustände zurück (für „Rückgängig“). */
+const overdueOf = (d, hid) => d.tasks.filter((t) => t.household_id === hid && !t.done_at && !t.pending && (t.rotation || []).length && t.due_date < today());
+const resetOverdueIn = (d, hid) => {
+  const t0 = today(), saved = [];
+  overdueOf(d, hid).forEach((t) => {
+    saved.push({ id: t.id, due_date: t.due_date, soll: t.soll || null, pp: t.pp || 0, sub: t.sub || null, sub_day: t.sub_day || null, sub_to: t.sub_to || null, took: t.took || null });
+    let nd = isWc(t) ? wcNext(t, t0) : nextDue(t0, t); if (!nd) nd = t0;
+    t.due_date = dueSnap(t, nd, t.weekdays); delete t.pp; delete t.sub; delete t.sub_day; delete t.sub_to; delete t.took;
+    if (t.flex > 0) t.soll = t.due_date; else delete t.soll;
+  });
+  return saved;
+};
 const ppMove = (t) => {
   const who = curWho(t), nd = snapDay(isoAdd(today(), 1), t.weekdays);
   t.due_date = nd; t.pp = (t.pp || 0) + 1;
@@ -4993,7 +5033,8 @@ const undoToast = {
   get: () => undoToastV,
   set: (v) => { undoToastV = v; undoToastSubs.forEach((f) => f()); },
   subscribe: (f) => { undoToastSubs.add(f); return () => undoToastSubs.delete(f); },
-  show: (cid, title) => { clearTimeout(undoToastTimer); undoToast.set({ cid, title }); undoToastTimer = setTimeout(() => undoToast.set(null), 8000); },
+  show: (cid, title) => undoToast.say(tf("✓ „{n}“ erledigt", { n: D(title) }), () => api.undoComplete(cid)),
+  say: (text, fn) => { clearTimeout(undoToastTimer); undoToast.set({ text, fn }); undoToastTimer = setTimeout(() => undoToast.set(null), 8000); },
 };
 const timerFocusSubs = new Set();
 const timerFocus = {
@@ -5241,6 +5282,25 @@ const api = {
   },
   async skipTask(taskId, memberId) {
     mutate((d) => { const t = d.tasks.find((x) => x.id === taskId); if (t) skipOne(d, t, memberId); return d; });
+  },
+  async resetOverdue(hid, quiet) {
+    mutate((d) => {
+      const h = d.households.find((x) => x.id === hid); if (!h) return d;
+      const saved = resetOverdueIn(d, hid); h.reset_undo = saved.length ? { at: new Date().toISOString(), items: saved } : null;
+      return d;
+    });
+  },
+  async undoResetOverdue(hid) {
+    mutate((d) => {
+      const h = d.households.find((x) => x.id === hid); if (!h || !h.reset_undo) return d;
+      h.reset_undo.items.forEach((s) => {
+        const t = d.tasks.find((x) => x.id === s.id); if (!t || t.done_at) return;
+        t.due_date = s.due_date; if (s.soll) t.soll = s.soll; else delete t.soll; if (s.pp) t.pp = s.pp; else delete t.pp;
+        if (s.sub) { t.sub = s.sub; t.sub_day = s.sub_day; } if (s.sub_to) t.sub_to = s.sub_to; if (s.took) t.took = s.took;
+      });
+      h.reset_undo = null;
+      return d;
+    });
   },
   /* Einmalige Vertretung: Wer gerade dabei ist, übernimmt die Aufgabe eines anderen. Rotation und Minutenkonto bleiben unberührt. */
   async takeOverTask(taskId, memberId) {
@@ -5637,6 +5697,7 @@ function permit(name, a) {
     case "toggleSubtask": case "reopenTask": case "requestDone": case "startTimer": case "stopTimer": case "pauseTimer": case "resumeTimer": hid = t && t.household_id; need = "tasks.other"; own = true; break;
     case "undoComplete": { const c = d.completions.find((x) => x.id === a[0]); const ct = c && taskOf(c.task_id); hid = ct && ct.household_id; need = "tasks.other"; own = true; break; }
     case "takeOverTask": hid = t && t.household_id; need = "tasks.other"; own = true; break;
+    case "resetOverdue": case "undoResetOverdue": hid = a[0]; need = "tasks.edit"; break;
     default: return true;
   }
   if (!hid) return true;
@@ -5693,6 +5754,7 @@ const clone = (x) => JSON.parse(JSON.stringify(x));
 function logPre(name, a) {
   const d = db, hh = (id) => d.households.find((x) => x.id === id);
   switch (name) {
+    case "resetOverdue": return { n: overdueOf(d, a[0]).length };
     case "updateTask": case "deleteTask": { const t = d.tasks.find((x) => x.id === a[0]); return t ? { t: clone(t) } : null; }
     case "setAbsent": { const h = hh(a[0]); return { m: Object.fromEntries(d.tasks.filter((t) => t.household_id === a[0]).map((t) => [t.id, t.due_date])), o: h && h.off ? h.off[a[1]] || null : null }; }
     case "deleteRoom": return { cnt: d.tasks.filter((t) => t.household_id === a[0] && t.room.toLowerCase() === String(a[1]).toLowerCase()).length };
@@ -5728,6 +5790,7 @@ function logPost(name, a, pre, r) {
     case "setCapacity": { const m = d.members.find((x) => x.id === a[1]); pushLog(a[0], { k: "cap.edit", n: m ? m.name : "" }); break; }
     case "setAbsent": { const h = d.households.find((x) => x.id === a[0]), c = pre ? d.tasks.filter((t) => t.household_id === a[0] && pre.m[t.id] && pre.m[t.id] !== t.due_date).length : 0, m = d.members.find((x) => x.id === a[1]); if (h && h.off && h.off[a[1]] === today() && (!pre || pre.o !== today())) pushLog(a[0], { k: "task.absent", n: m ? m.name : "", c, md: a[2] }); break; }
     case "applyPlan": pushLog(a[0], { k: "plan.apply", n: String((a[1] || []).length) }); break;
+    case "resetOverdue": if (pre && pre.n) pushLog(a[0], { k: "task.reset", n: String(pre.n) }); break;
     case "takeOverTask": { const t = d.tasks.find((x) => x.id === a[0]); if (t && t.took) { const fm = d.members.find((x) => x.id === t.took.from); pushLog(t.household_id, { k: "task.take", n: t.title, r: t.room, fn: fm ? fm.name : "" }); } break; }
     case "moveHouseClean": pushLog(a[0], { k: "hc.move", d: a[1] }); break;
     case "clearPlan": pushLog(a[0], { k: "plan.clear" }); break;
@@ -5778,6 +5841,7 @@ function logLine(e) {
     case "task.absent": return { icon: "🌙", title: tf("Heute nicht da: {n}", { n }), detail: (e.md === "move" ? tr("Aufgaben auf morgen verschoben") : tr("Aufgaben entfallen")) + (e.c ? " · " + e.c + " " + cnt(e.c, "Aufgabe") : "") };
     case "task.ppall": return { icon: "⏩", title: tf("Alles auf morgen verschoben: {n}", { n }), detail: e.c ? e.c + " " + cnt(e.c, "Aufgabe") : "" };
     case "hc.move": return { icon: "🧹", title: tf("Hausputz-Tag verschoben: {d}", { d: fmtDate(e.d) }), detail: "" };
+    case "task.reset": return { icon: "↺", title: tf("Überfälligkeit zurückgesetzt: {n} Aufgaben", { n: e.n }), detail: "" };
     case "task.take": return { icon: "🤝", title: tf("Aufgabe übernommen: „{n}“", { n }), detail: e.fn ? tf("von {n}", { n: D(e.fn) }) : "" };
     case "plan.apply": return { icon: "📅", title: tf("Woche geplant: {n} Änderungen", { n: e.n }), detail: "" };
     case "plan.clear": return { icon: "📅", title: tr("Plan zurückgesetzt"), detail: "" };
@@ -5813,7 +5877,7 @@ function logLine(e) {
               Erledigt zwei Personen dieselbe Aufgabe, bleiben beide Verlaufseinträge, die Rotation rückt nur einmal weiter.
            Später mit Supabase: nur remote.push(entry) ersetzen (RPC oder Insert in eine Tabelle "ops"), plus Realtime-Abo für Änderungen anderer.
            Hier ist remote ein Simulator, der nur die verarbeiteten Eintrags-IDs merkt. */
-const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "moveHouseClean", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "takeOverTask", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
+const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "moveHouseClean", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "takeOverTask", "resetOverdue", "undoResetOverdue", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
 const OUTBOX_KEY = "putzplan:outbox", SERVER_KEY = "putzplan:server";
 const sync = (() => {
   let box = [], forced = false, flushing = false, last = null, fails = 0, status = {}, cp = 0, cerr = false;
@@ -6219,6 +6283,7 @@ SYNC_OPS.forEach((name) => {
     if (!permit(name, args)) return; const pre = logPre(name, args); const n0 = name === "completeTask" ? db.completions.length : 0;
     const r = await orig.apply(api, args); logPost(name, args, pre, r); sync.add(name, args);
     if (name === "completeTask") { try { const nc = db.completions.slice(n0).find((x) => x.task_id === args[0] && !x.skipped && x.undo && !x.replaced_by), tk = nc && db.tasks.find((x) => x.id === args[0]); if (nc && tk) undoToast.show(nc.id, tk.title); } catch (e) { /* kein Hinweis */ } }
+    if (name === "resetOverdue" && !args[1]) { try { const hh = db.households.find((x) => x.id === args[0]); if (hh && hh.reset_undo) undoToast.say(tf("↺ Überfälligkeit zurückgesetzt: {n} Aufgaben", { n: hh.reset_undo.items.length }), () => api.undoResetOverdue(args[0])); } catch (e) { /* kein Hinweis */ } }
     return r;
   };
 });
@@ -7198,6 +7263,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     <${WhoPills} members=${members} me=${me} who=${who} setWho=${setWho} />
     ${stat(who)}
     </div>`}
+    <${ResetOverdueBox} data=${data} h=${h} me=${me} />
     ${!nq && wcAll.length > 0 && html`<${WcCard} data=${data} h=${h} tasks=${wcAll.filter((t) => who === "all" || mineT(t, who))} nameOf=${nameOf} me=${me} slim=${slim} personOf=${slim && who !== "all" ? null : personOf} memberCount=${members.length} />`}
     <div className="flex items-center gap-3"><span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span>
       <button type="button" aria-expanded=${head} onClick=${toggleHead} className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-600 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"><span aria-hidden="true">${head ? "▴" : "▾"}</span>${head ? tr("Übersicht ausblenden") : tf("Übersicht · {n} offen", { n: due.length })}</button>
@@ -7742,7 +7808,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.42";
+const APP_VERSION = "0.199.43";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7760,6 +7826,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.43", "Überfälligkeit zurücksetzen: Neuer Knopf „↺ Überfälligkeit zurücksetzen“ im Heute-Tab und im Wochenplaner (für Besitzer, Admins und Vollzugriff). Alle überfälligen Aufgaben bekommen nach Rückfrage ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln werden eingehalten, Hausputz kommt auf den nächsten Hausputz-Tag), ohne Verlaufseintrag und ohne dass die Rotation weiterrückt. Danach erscheint ein Hinweis mit „Rückgängig“. Im Wochenplaner gibt es zusätzlich den Schalter „Vorher Überfälligkeit zurücksetzen“: erst wird zurückgesetzt, dann geplant (die Vorschau zeigt das schon). Er schließt sich mit „Überfällige Aufgaben mit einplanen“ gegenseitig aus."],
   ["0.199.42", "Verlauf und Aufgaben: „↩ Rückgängig“ im Verlauf (bei der jüngsten Erledigung oder dem jüngsten Überspringen einer Aufgabe, für die Person, die es getan hat, und für Besitzer, Admins und Vollzugriff). Direkt nach „Erledigt“ erscheint 8 Sekunden lang ein Hinweis mit „Rückgängig“. Ein Tipp auf einen Verlaufseintrag öffnet die Aufgabe zum Bearbeiten (für Besitzer, Admins und Vollzugriff). Beim Überspringen steht immer, WER übersprungen hat. Neu: „🤝 Übernehmen“ – jedes Mitglied außer Kindern kann die Aufgabe eines anderen einmalig übernehmen (sofort, ohne Rückfrage, die Rotation bleibt unverändert; die andere Person sieht „… hat übernommen“). Woche planen: optional „Überfällige Aufgaben mit einplanen“ – jede überfällige Aufgabe bekommt einen neuen Termin in der Planwoche, kurze Turnusse zuerst und möglichst früh, Wochentags-Regeln bleiben beachtet; sie bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht. Funktionen → Aufgabendauer: optionale Standard-Dauer (Keine oder 1 bis 10 Minuten) für neue Aufgaben."],
   ["0.199.41", "Woche planen, Teil 2: Im Planer wählst du den „Hausputz am:“-Tag (nur Tage ab heute, vorbelegt mit dem üblichen Tag). Alle Hausputz-Aufgaben der Woche liegen dann an diesem einen Tag, auch wenn sie sonst nur an anderen Wochentagen dran wären, und werden fair auf die Personen verteilt. Reihenfolge der Kriterien: erst reicht die Zeit, dann möglichst wenige Personen im selben Raum, dann Abwechslung (nicht immer dieselbe Person bei derselben Aufgabe oder im selben Raum), dann gleichmäßige Auslastung; die Rotation entscheidet bei Gleichstand. Zu jeder Änderung steht der Grund. Schon erledigte Minuten der laufenden Woche zählen mit („Schon erledigt diese Woche“). Neue Einstellung „Zuteilung bei der Planung“ (Funktionen → Automatische Planung): „Flexibel, so fair wie möglich“ (Standard) oder „Nach Rotation“ (keine Personentausche). Aufgaben ohne Dauer bleiben bei ihrer Rotation, ihre Zahl steht im Planer. Hinweisschild auf „Zuhause“ für Organisatoren: ab dem Abend vor Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist, oder wenn seit der letzten Planung mindestens 3 neue Aufgaben mit Dauer dazugekommen sind; ein Klick öffnet die Vorschau, geplant wird nie automatisch. Der Kindermodus ist jetzt ein Chip in der Zeile unter dem Haushalt. Restliche Texte „Wochenputz“ heißen „Hausputz“."],
   ["0.199.40", "Zuhause aufgeräumt: „Mein Zuhause“ und die Suche sind weg. Oben steht der Haushalt mit Dropdown, darunter eine Chip-Zeile (Verlauf, Kapazität bzw. Auslastung, Planen, Protokoll), dann direkt die Räume und Aufgaben. Die Auslastungskarte liegt jetzt unter „Kapazität“ (ohne Kapazität gibt es den Chip „Auslastung“). Haushalt-Dropdown: zeigt pro Haushalt die Mitglieder und bietet neben „+ Neuer Haushalt“ auch „🔑 Einem Haushalt beitreten“ mit Code. Verlauf: Filter für Zeitraum (Heute, Gestern, 7/14/30 Tage, 6/12 Monate) und Person. Seitliche Leisten (Kalendertage, Personenwahl, Chip-Zeile) lassen sich am PC mit Mausrad, Ziehen und Pfeilen ‹ › bedienen."],
@@ -8589,7 +8656,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   useTop();
   const t0 = today(), s = planStartOf(h), canCfg = canDo(data, h.id, me, "settings.edit");
   const [off, setOff] = useState(() => (startOff != null ? startOff : ((parse(t0).getDay() || 7) - s + 7) % 7 >= 5 ? 1 : 0)), [hcSel, setHcSel] = useState(null);
-  const [done, setDone] = useState(null), [note, setNote] = useState(""), [ovOn, setOvOn] = useState(false);
+  const [done, setDone] = useState(null), [note, setNote] = useState(""), [ovOn, setOvOn] = useState(false), [rsOn, setRsOn] = useState(false);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const [from, to] = planBounds(h, off);
   /* Hausputz-Tag der Planwoche: nur Tage ab heute; Vorgabe = üblicher Hausputz-Tag (liegt er schon hinter uns, dann heute) */
@@ -8598,12 +8665,15 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   const wcStd = hcDays.find((dy) => (parse(dy).getDay() || 7) === wcDayOf(h.id)) || hcDays[0];
   const hcDay = hcTasks.length && hcDays.length ? (hcSel && hcDays.includes(hcSel) ? hcSel : wcStd) : null;
   const ovCnt = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && t.due_date < t0 && !isOwnTask(data, t)).length;
-  const res = planWeek(data, h, from, to, { hcDay, overdue: ovOn && ovCnt > 0 });
+  /* „Vorher zurücksetzen“: Vorschau auf einer Kopie der Daten, in der die Überfälligkeit schon zurückgesetzt ist */
+  const sim = rsOn && ovCnt > 0 ? (() => { const c = JSON.parse(JSON.stringify(data)); resetOverdueIn(c, h.id); return c; })() : data;
+  const hS = sim === data ? h : sim.households.find((x) => x.id === h.id);
+  const res = planWeek(sim, hS, from, to, { hcDay, overdue: ovOn && ovCnt > 0 && !rsOn });
   const fmtD = (x) => parse(x).toLocaleDateString(loc(), { weekday: "short", day: "2-digit", month: "2-digit" });
   const fm = (n) => tr(fmtTotal(Math.round(n) * 60));
   const person = (id) => { const m = members.find((x) => x.id === id) || {}, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name || nameOf(id) }; };
   const anyPlan = data.tasks.some((t) => t.household_id === h.id && t.sub) || ((h.plan && h.plan.items) || []).length > 0;
-  const apply = async () => { const n = res.changes.length; await api.applyPlan(h.id, res.changes.map((p) => ({ t: p.o.t.id, k: p.o.k, day0: p.o.day, day1: p.to.day, who: p.to.who, hc: !!p.hc, ov: !!p.ov })), planWkStart(h, from)); setDone(n); };
+  const apply = async () => { const n = res.changes.length + (rsOn && ovCnt > 0 ? ovCnt : 0); if (rsOn && ovCnt > 0) await api.resetOverdue(h.id, true); await api.applyPlan(h.id, res.changes.map((p) => ({ t: p.o.t.id, k: p.o.k, day0: p.o.day, day1: p.to.day, who: p.to.who, hc: !!p.hc, ov: !!p.ov })), planWkStart(h, from)); setDone(n); };
   const reset = async () => { await api.clearPlan(h.id); setNote("Plan zurückgesetzt. Alles läuft wieder nach der normalen Rotation."); };
   const head = html`<div className="flex items-center gap-3"><${BackButton} onClick=${onBack} /><h2 className="text-2xl font-bold"><span aria-hidden="true">📅</span> Woche planen</h2></div>`;
   if (done !== null) return html`<section className="space-y-4">${head}
@@ -8611,12 +8681,14 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
       <div className="flex justify-end"><button type="button" className=${btn} onClick=${onBack}>Fertig</button></div></div></section>`;
   const dayNames = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, i + 1).toLocaleDateString(loc(), { weekday: "long" }));
   return html`<section className="space-y-4">${head}
+    <${ResetOverdueBox} data=${data} h=${h} me=${me} />
     <div className=${card + " space-y-3"}>
       <div role="group" aria-label="Woche wählen" className="grid grid-cols-2 gap-2">${[0, 1].map((o) => { const [a, z] = planBounds(h, o); return html`<button type="button" key=${o} aria-pressed=${off === o} onClick=${() => { setOff(o); setHcSel(null); setNote(""); }} className=${"rounded-xl border px-3 py-2 text-left text-sm " + (off === o ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-300 dark:border-stone-600")}><span className="block font-medium">${o === 0 ? "Diese Woche" : "Nächste Woche"}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${fmtD(a) + " – " + fmtD(z)}</span></button>`; })}</div>
       ${hcDay && html`<div className="space-y-1.5"><div className="text-sm font-medium">Hausputz am:</div>
         <div role="group" aria-label=${tr("Hausputz-Tag wählen")} className="flex flex-wrap gap-1.5">${hcDays.map((dy) => { const on = dy === hcDay; return html`<button type="button" key=${dy} aria-pressed=${on} onClick=${() => { setHcSel(dy); setNote(""); }} className=${"flex min-h-[48px] min-w-[56px] flex-col items-center justify-center rounded-xl border px-2 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><span className="font-semibold">${dy === t0 ? tr("Heute") : parse(dy).toLocaleDateString(loc(), { weekday: "short" })}</span><span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span></button>`; })}</div>
         ${res.hc.restricted > 0 && html`<p className="text-xs text-stone-600 dark:text-stone-300">${tf("{n} Aufgaben sind sonst nur an anderen Wochentagen dran. Sie wandern auf {d}.", { n: res.hc.restricted, d: parse(hcDay).toLocaleDateString(loc(), { weekday: "long" }) })}</p>`}</div>`}
-      ${ovCnt > 0 && html`<label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked=${ovOn} onChange=${(e) => { setOvOn(e.target.checked); setNote(""); }} /><span className="min-w-0"><span className="block font-medium">${tr("Überfällige Aufgaben mit einplanen")} (${ovCnt})</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Jede überfällige Aufgabe bekommt einen neuen Termin in dieser Woche, kurze Turnusse zuerst und möglichst früh. Danach ist sie nicht mehr überfällig.")}</span></span></label>`}
+      ${ovCnt > 0 && html`<label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked=${ovOn && !rsOn} onChange=${(e) => { setOvOn(e.target.checked); if (e.target.checked) setRsOn(false); setNote(""); }} /><span className="min-w-0"><span className="block font-medium">${tr("Überfällige Aufgaben mit einplanen")} (${ovCnt})</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Jede überfällige Aufgabe bekommt einen neuen Termin in dieser Woche, kurze Turnusse zuerst und möglichst früh. Danach ist sie nicht mehr überfällig.")}</span></span></label>`}
+      ${ovCnt > 0 && html`<label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked=${rsOn} onChange=${(e) => { setRsOn(e.target.checked); if (e.target.checked) setOvOn(false); setNote(""); }} /><span className="min-w-0"><span className="block font-medium">${tr("Vorher Überfälligkeit zurücksetzen")} (${ovCnt})</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Die überfälligen Aufgaben bekommen zuerst ihren regulären nächsten Termin nach dem Turnus, danach wird geplant.")}</span></span></label>`}
       ${res.pastDone.length > 0 && html`<p className="text-xs text-stone-600 dark:text-stone-300">${tr("Schon erledigt diese Woche:")} ${D(res.pastDone.map((x) => nameOf(x.id) + " " + fm(x.min)).join(" · "))}</p>`}
       ${note && html`<p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">${tr(note)}</p>`}
       ${res.total === 0 ? html`<p className="text-sm text-stone-600 dark:text-stone-300">Für diese Woche gibt es nichts zu verteilen. Es braucht Aufgaben mit Dauer, die reihum von mehreren Erwachsenen gemacht werden, und Kapazitäten.</p>`
@@ -8637,7 +8709,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
       ${res.noDur > 0 && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tf("{n} Aufgaben haben keine Dauer und bleiben bei ihrer Rotation.", { n: res.noDur })}</p>`}
       ${anyPlan && html`<div><button type="button" className=${btn2} onClick=${reset}>Plan zurücksetzen</button></div>`}
     </div>
-    <div className="flex flex-nowrap items-center justify-end gap-1.5"><button type="button" className=${btn2} onClick=${onBack}>Abbrechen</button><button type="button" className=${btn} disabled=${res.changes.length === 0} onClick=${apply}>Plan übernehmen</button></div>
+    <div className="flex flex-nowrap items-center justify-end gap-1.5"><button type="button" className=${btn2} onClick=${onBack}>Abbrechen</button><button type="button" className=${btn} disabled=${res.changes.length === 0 && !(rsOn && ovCnt > 0)} onClick=${apply}>Plan übernehmen</button></div>
   </section>`;
 }
 
@@ -9135,13 +9207,23 @@ function HhMembers({ data, hid }) {
   const ms = data.members.filter((x) => x.household_id === hid).sort((a, c) => memberRank(a) - memberRank(c));
   return html`<ul aria-label=${tr("Mitglieder")} className="flex flex-wrap gap-1.5 px-3 pb-2.5">${ms.map((x) => { const acc = x.user_id ? users.find((u) => u.id === x.user_id) || {} : {}; return html`<li key=${x.id} className="inline-flex items-center gap-1 rounded-full bg-white/80 py-0.5 pl-0.5 pr-2 text-xs dark:bg-stone-800/80"><${Avatar} avatar=${acc.avatar || x.avatar} name=${x.name} size=${20} /><span>${D(x.name)}</span></li>`; })}</ul>`;
 }
+function ResetOverdueBox({ data, h, me, after }) {
+  const [ask, setAsk] = useState(false);
+  const n = overdueOf(data, h.id).length;
+  if (n === 0 || !canDo(data, h.id, me, "tasks.edit")) return null;
+  return html`<div className=${card + " space-y-2"}>
+    ${!ask ? html`<div className="flex items-center justify-between gap-3"><span className="min-w-0 text-sm">${tf("{n} Aufgaben sind überfällig.", { n })}</span><button type="button" className=${btn2 + " shrink-0 !px-3 !py-1.5 text-sm"} onClick=${() => setAsk(true)}>↺ ${tr("Überfälligkeit zurücksetzen")}</button></div>`
+    : html`<div className="space-y-2 text-sm"><p>${tf("{n} Aufgaben verlieren ihre Überfälligkeit und bekommen ihren nächsten regulären Termin nach dem Turnus. Es gibt keinen Verlaufseintrag, die Rotation bleibt unverändert.", { n })}</p>
+      <div className="flex justify-end gap-2"><button type="button" className=${btn2} onClick=${() => setAsk(false)}>Abbrechen</button><button type="button" className=${btn} onClick=${async () => { setAsk(false); await api.resetOverdue(h.id); if (after) after(); }}>${tr("Zurücksetzen")}</button></div></div>`}
+  </div>`;
+}
 function UndoToast() {
   const v = useSyncExternalStore(undoToast.subscribe, undoToast.get);
   if (!v) return null;
   return html`<div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 z-50 flex justify-center px-4" style=${{ bottom: "calc(4.75rem + var(--nav-pad, 0px))" }}>
     <div className="pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl bg-stone-900 px-4 py-2.5 text-sm text-white shadow-lg dark:bg-stone-100 dark:text-stone-900">
-      <span className="min-w-0 truncate">${tf("✓ „{n}“ erledigt", { n: D(v.title) })}</span>
-      <button type="button" className="shrink-0 rounded-lg px-2 py-1 font-semibold text-emerald-300 dark:text-emerald-700" onClick=${() => { api.undoComplete(v.cid); undoToast.set(null); }}>${tr("↩ Rückgängig")}</button>
+      <span className="min-w-0 truncate">${v.text}</span>
+      <button type="button" className="shrink-0 rounded-lg px-2 py-1 font-semibold text-emerald-300 dark:text-emerald-700" onClick=${() => { v.fn(); undoToast.set(null); }}>${tr("↩ Rückgängig")}</button>
     </div>
   </div>`;
 }
