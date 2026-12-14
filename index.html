@@ -305,6 +305,8 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Es gibt noch keine Hausputz-Aufgaben.": "There are no house cleaning tasks yet.",
+  "Aufgaben-Tab aufgeräumt: Das Suchfeld ist weg. In der Tagesleiste stehen nur noch Tag und Datum, ohne Minuten und Balken (die stehen weiter unter Zuhause › Auslastung). Die Hausputz-Karte wohnt jetzt unter „Zuhause“ als Knopf „🧹 Hausputz“ (Fortschritt, Hausputz-Tag, „Tag verschieben“, enthaltene Aufgaben). Der Überfällig-Kasten ist ein kleiner Link „↺ Überfälligkeit zurücksetzen (n)“ unter der Kennzahlen-Kachel, der Knopf „Übersicht ausblenden“ entfällt, der Kopf ist immer sichtbar.": "Tasks tab tidied up: the search box is gone. The day strip shows only day and date, without minutes and bars (they remain under Home › Workload). The house cleaning card now lives under “Home” as a “🧹 House cleaning” button (progress, house cleaning day, “Move day”, included tasks). The overdue box is a small link “↺ Reset overdue (n)” below the figures tile, the “Hide overview” button is gone, the header is always visible.",
   "Übernahme rückgängig machen: Direkt nach „🤝 Übernehmen“ erscheint 8 Sekunden lang ein Hinweis mit „↩ Rückgängig“. Außerdem steht unter einer übernommenen Aufgabe dauerhaft der Knopf „↩ Zurückgeben“ (für die Person, die übernommen hat, und für Besitzer, Admins und Vollzugriff). Die Aufgabe geht dann an die vorherige Person zurück, eine Vertretung aus dem Plan bleibt erhalten. Ältere Übernahmen gehen an die Rotation zurück. Im Änderungsprotokoll steht „Übernahme rückgängig“.": "Undo a takeover: right after “🤝 Take over” a notice with “↩ Undo” appears for 8 seconds. A taken-over task also keeps a “↩ Give back” button (for the person who took it, and for owners, admins and full access). The task then goes back to the previous person; a substitution from the plan is kept. Older takeovers go back to the rotation. The change log shows “Takeover undone”.",
   "zurück an {n}": "back to {n}",
   "Übernahme rückgängig: „{n}“": "Takeover undone: “{n}”",
@@ -1592,6 +1594,8 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Es gibt noch keine Hausputz-Aufgaben.": "Aún no hay tareas de limpieza general.",
+  "Aufgaben-Tab aufgeräumt: Das Suchfeld ist weg. In der Tagesleiste stehen nur noch Tag und Datum, ohne Minuten und Balken (die stehen weiter unter Zuhause › Auslastung). Die Hausputz-Karte wohnt jetzt unter „Zuhause“ als Knopf „🧹 Hausputz“ (Fortschritt, Hausputz-Tag, „Tag verschieben“, enthaltene Aufgaben). Der Überfällig-Kasten ist ein kleiner Link „↺ Überfälligkeit zurücksetzen (n)“ unter der Kennzahlen-Kachel, der Knopf „Übersicht ausblenden“ entfällt, der Kopf ist immer sichtbar.": "Pestaña Tareas ordenada: ya no hay buscador. La tira de días muestra solo día y fecha, sin minutos ni barras (siguen en Inicio › Carga). La tarjeta de limpieza general ahora está en «Inicio» como botón «🧹 Limpieza general» (progreso, día de limpieza, «Mover día», tareas incluidas). El cuadro de atrasadas es un enlace pequeño «↺ Restablecer atrasos (n)» bajo la tarjeta de cifras, el botón «Ocultar resumen» desaparece y la cabecera siempre se ve.",
   "Übernahme rückgängig machen: Direkt nach „🤝 Übernehmen“ erscheint 8 Sekunden lang ein Hinweis mit „↩ Rückgängig“. Außerdem steht unter einer übernommenen Aufgabe dauerhaft der Knopf „↩ Zurückgeben“ (für die Person, die übernommen hat, und für Besitzer, Admins und Vollzugriff). Die Aufgabe geht dann an die vorherige Person zurück, eine Vertretung aus dem Plan bleibt erhalten. Ältere Übernahmen gehen an die Rotation zurück. Im Änderungsprotokoll steht „Übernahme rückgängig“.": "Deshacer una asunción: justo después de «🤝 Asumir» aparece durante 8 segundos un aviso con «↩ Deshacer». Una tarea asumida conserva además el botón «↩ Devolver» (para quien la asumió y para propietarios, administradores y acceso total). La tarea vuelve a la persona anterior; una sustitución del plan se mantiene. Las asunciones antiguas vuelven a la rotación. El registro de cambios muestra «Asunción deshecha».",
   "zurück an {n}": "de vuelta a {n}",
   "Übernahme rückgängig: „{n}“": "Asunción deshecha: «{n}»",
@@ -3086,6 +3090,8 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Es gibt noch keine Hausputz-Aufgaben.": "Il n’y a pas encore de tâches de grand ménage.",
+  "Aufgaben-Tab aufgeräumt: Das Suchfeld ist weg. In der Tagesleiste stehen nur noch Tag und Datum, ohne Minuten und Balken (die stehen weiter unter Zuhause › Auslastung). Die Hausputz-Karte wohnt jetzt unter „Zuhause“ als Knopf „🧹 Hausputz“ (Fortschritt, Hausputz-Tag, „Tag verschieben“, enthaltene Aufgaben). Der Überfällig-Kasten ist ein kleiner Link „↺ Überfälligkeit zurücksetzen (n)“ unter der Kennzahlen-Kachel, der Knopf „Übersicht ausblenden“ entfällt, der Kopf ist immer sichtbar.": "Onglet Tâches allégé : plus de champ de recherche. La bande des jours n’affiche plus que le jour et la date, sans minutes ni barres (elles restent sous Accueil › Charge). La carte du grand ménage se trouve maintenant sous « Accueil » avec le bouton « 🧹 Grand ménage » (progression, jour du grand ménage, « Déplacer le jour », tâches incluses). L’encadré des retards devient un petit lien « ↺ Réinitialiser les retards (n) » sous la carte des chiffres, le bouton « Masquer l’aperçu » disparaît et l’en-tête est toujours visible.",
   "Übernahme rückgängig machen: Direkt nach „🤝 Übernehmen“ erscheint 8 Sekunden lang ein Hinweis mit „↩ Rückgängig“. Außerdem steht unter einer übernommenen Aufgabe dauerhaft der Knopf „↩ Zurückgeben“ (für die Person, die übernommen hat, und für Besitzer, Admins und Vollzugriff). Die Aufgabe geht dann an die vorherige Person zurück, eine Vertretung aus dem Plan bleibt erhalten. Ältere Übernahmen gehen an die Rotation zurück. Im Änderungsprotokoll steht „Übernahme rückgängig“.": "Annuler une reprise : juste après « 🤝 Reprendre », un message avec « ↩ Annuler » s’affiche pendant 8 secondes. Une tâche reprise garde aussi un bouton « ↩ Rendre » (pour la personne qui l’a reprise, ainsi que pour propriétaires, admins et accès complet). La tâche revient à la personne précédente ; un remplacement du plan est conservé. Les anciennes reprises retournent à la rotation. Le journal des modifications affiche « Reprise annulée ».",
   "zurück an {n}": "retour à {n}",
   "Übernahme rückgängig: „{n}“": "Reprise annulée : « {n} »",
@@ -7269,7 +7275,7 @@ function HScroll({ boxRef, className, style, role, label, children }) {
   const arrow = (side, d, lab, ch) => html`<button type="button" aria-label=${tr(lab)} onClick=${() => go(d)} className=${"absolute top-1/2 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-stone-300 bg-white/95 text-xl leading-none text-stone-700 shadow hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800/95 dark:text-stone-200 dark:hover:bg-stone-700 " + side}>${ch}</button>`;
   return html`<div className="relative"><div ref=${ref} className=${"no-sb overflow-x-auto " + (fine ? "select-none " : "") + (className || "")} style=${{ scrollbarWidth: "none", ...(style || {}) }} role=${role} aria-label=${label}>${children}</div>${fine && st.l && arrow("left-1", -1, "Nach links scrollen", "‹")}${fine && st.r && arrow("right-1", 1, "Nach rechts scrollen", "›")}</div>`;
 }
-function DayStrip({ data, h, me, members, day, setDay }) {
+function DayStrip({ data, h, me, members, day, setDay, plain }) {
   const t0 = today(), dur = featOn(h, "duration"), cap = capOn(h.id);
   const days = Array.from({ length: 21 }, (_, i) => inDays(i - 7));
   const o = occ(data, h, 14), L = cap ? capLoad(data, h, 14).load : null, doneN = {};
@@ -7282,11 +7288,11 @@ function DayStrip({ data, h, me, members, day, setDay }) {
     const mins = items.reduce((a, x) => a + durS(x.t.duration_sec), 0) / 60;
     const cp = !past && L ? members.filter((m) => capOf(h, m.id, dy).min != null) : [], cs = cp.reduce((a, m) => a + capOf(h, m.id, dy).min, 0), lo = cp.reduce((a, m) => a + (((L || {})[dy] || {})[m.id] || 0), 0);
     const label = past ? (doneN[dy] ? "✓ " + doneN[dy] : "–") : dur ? (mins > 0 ? fmtMinShort(Math.round(mins)) : "–") : String(items.length);
-    return html`<button type="button" key=${dy} aria-pressed=${on} data-today=${dy === t0 ? "1" : undefined} onClick=${() => { stripKeep = box.current ? box.current.scrollLeft : null; setTimeout(() => { stripKeep = null; }, 80); setDay(dy); }} className=${"flex min-h-[64px] w-[60px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : past ? "border-stone-200 bg-white text-stone-500 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-400" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>
+    return html`<button type="button" key=${dy} aria-pressed=${on} data-today=${dy === t0 ? "1" : undefined} onClick=${() => { stripKeep = box.current ? box.current.scrollLeft : null; setTimeout(() => { stripKeep = null; }, 80); setDay(dy); }} className=${(plain ? "min-h-[48px] " : "min-h-[64px] ") + "flex w-[60px] shrink-0 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : past ? "border-stone-200 bg-white text-stone-500 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-400" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>
       <span className="font-semibold">${dy === t0 ? tr("Heute") : tr(DAYS[wdIdx(dy)])}</span>
       <span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span>
-      <span className="text-[11px] leading-tight">${label}</span>
-      ${cp.length > 0 && cs > 0 ? html`<span className=${"block h-1 w-full overflow-hidden rounded-full " + (on ? "bg-white/40" : "bg-stone-200 dark:bg-stone-700")}><span className=${"block h-full " + (lo > cs ? "bg-red-500" : on ? "bg-white" : "bg-emerald-600")} style=${{ width: Math.min(100, (lo / cs) * 100) + "%" }}></span></span>` : html`<span className="block h-1"></span>`}
+      ${!plain && html`<span className="text-[11px] leading-tight">${label}</span>`}
+      ${!plain && (cp.length > 0 && cs > 0 ? html`<span className=${"block h-1 w-full overflow-hidden rounded-full " + (on ? "bg-white/40" : "bg-stone-200 dark:bg-stone-700")}><span className=${"block h-full " + (lo > cs ? "bg-red-500" : on ? "bg-white" : "bg-emerald-600")} style=${{ width: Math.min(100, (lo / cs) * 100) + "%" }}></span></span>` : html`<span className="block h-1"></span>`)}
     </button>`;
   })}</div><//>`;
 }
@@ -7333,8 +7339,7 @@ function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, s
       <div><h2 className="text-2xl font-bold">Aufgaben</h2><p className="text-sm text-stone-500 dark:text-stone-400">${parse(day).toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" })}</p></div>
       <div className="flex shrink-0 flex-wrap justify-end gap-2"><button type="button" className=${btn2} onClick=${() => setDay(t0)}>Zurück zu Heute</button></div>
     </div>
-    <${TaskSearch} q=${q} setQ=${setQ} />
-    <${DayStrip} data=${data} h=${h} me=${me} members=${members} day=${day} setDay=${setDay} />
+    <${DayStrip} data=${data} h=${h} me=${me} members=${members} day=${day} setDay=${setDay} plain=${true} />
     <${WhoPills} members=${members} me=${me} who=${who} setWho=${setWho} />
     <div className=${"grid items-center gap-2 rounded-2xl border border-emerald-600 bg-emerald-50 px-3 py-2 dark:bg-emerald-900/30 " + (dur ? "grid-cols-2 divide-x divide-emerald-200 dark:divide-emerald-800" : "grid-cols-1")}>
       <div className="text-center"><div className="text-base font-bold">${itemsAll.length}</div><div className="text-xs text-stone-500 dark:text-stone-400">${past ? tr("erledigt") : tr("geplant")}</div></div>
@@ -7360,7 +7365,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
   const [, setBackTick] = useState(0);
   const nextBack = tasks.reduce((m, t) => { const a = multiBackAt(data, t); return a && (!m || a < m) ? a : m; }, 0);
   React.useEffect(() => { if (!nextBack) return; const id = setTimeout(() => setBackTick((x) => x + 1), Math.max(500, nextBack - Date.now() + 500)); return () => clearTimeout(id); }, [nextBack]);
-  const [q, setQ] = useState("");
+  const [q, setQ] = useState(""), [resetOpen, setResetOpen] = useState(false);
   const [absAsk, setAbsAsk] = useState(false), [absMode, setAbsMode] = useState("skip");
   /* Kopfbereich (Kennzahlen und Personenwahl) einklappbar, im Profil gemerkt. */
   const head = usePref("todayHead") !== false;
@@ -7394,6 +7399,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
   const fmtSum = fmtTotal;
   const personOf = (id) => { const m = members.find((x) => x.id === id) || {}, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name || nameOf(id) }; };
   /* Kennzahlen-Karte: offene Aufgaben, Zeit und überfällige Zeit (für alle oder eine Person). */
+  const ovN = overdueOf(data, h.id).length, canReset = canDo(data, h.id, me, "tasks.edit");
   const stat = (id) => {
     const m = id === "all" ? null : members.find((x) => x.id === id) || {};
     const acc = m && m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {};
@@ -7423,18 +7429,12 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
       <div><h2 className="text-2xl font-bold">Aufgaben</h2>
         <p className="text-sm text-stone-500 dark:text-stone-400">${date}</p></div>
     </div>
-    <${TaskSearch} q=${q} setQ=${setQ} />
-    <${DayStrip} data=${data} h=${h} me=${me} members=${members} day=${day} setDay=${setDay} />
+    <${DayStrip} data=${data} h=${h} me=${me} members=${members} day=${day} setDay=${setDay} plain=${true} />
     <${ReviewCard} data=${data} h=${h} members=${members} me=${me} />
-    ${head && html`<div className="space-y-4">
     <${WhoPills} members=${members} me=${me} who=${who} setWho=${setWho} />
     ${stat(who)}
-    </div>`}
-    <${ResetOverdueBox} data=${data} h=${h} me=${me} />
-    ${!nq && wcAll.length > 0 && html`<${WcCard} data=${data} h=${h} tasks=${wcAll.filter((t) => who === "all" || mineT(t, who))} nameOf=${nameOf} me=${me} slim=${slim} personOf=${slim && who !== "all" ? null : personOf} memberCount=${members.length} />`}
-    <div className="flex items-center gap-3"><span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span>
-      <button type="button" aria-expanded=${head} onClick=${toggleHead} className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-600 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"><span aria-hidden="true">${head ? "▴" : "▾"}</span>${head ? tr("Übersicht ausblenden") : tf("Übersicht · {n} offen", { n: due.length })}</button>
-      <span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span></div>
+    ${ovN > 0 && canReset && html`<div className="-mt-2 flex justify-end"><button type="button" aria-expanded=${resetOpen} onClick=${() => setResetOpen(!resetOpen)} className="min-h-[36px] px-1 text-xs font-medium text-stone-600 underline hover:text-stone-800 dark:text-stone-300 dark:hover:text-stone-100">↺ ${tr("Überfälligkeit zurücksetzen")} (${ovN})</button></div>`}
+    ${resetOpen && html`<${ResetOverdueBox} data=${data} h=${h} me=${me} after=${() => setResetOpen(false)} />`}
     ${due.length === 0
       ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${paused ? "Urlaubsmodus: Alle Aufgaben sind pausiert. 🌴" : who !== "all" && offToday(h, who) ? tf("🌙 {n} ist heute nicht da. Die Liste ist leer.", { n: D(nameOf(who)) }) : who !== "all" ? "Für diese Person ist heute nichts offen. 🎉" : "Für heute ist alles erledigt. 🎉"}</p>`
       : dueShown.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: q.trim() })}</p>`
@@ -7991,7 +7991,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.49";
+const APP_VERSION = "0.199.50";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8009,6 +8009,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.50", "Aufgaben-Tab aufgeräumt: Das Suchfeld ist weg. In der Tagesleiste stehen nur noch Tag und Datum, ohne Minuten und Balken (die stehen weiter unter Zuhause › Auslastung). Die Hausputz-Karte wohnt jetzt unter „Zuhause“ als Knopf „🧹 Hausputz“ (Fortschritt, Hausputz-Tag, „Tag verschieben“, enthaltene Aufgaben). Der Überfällig-Kasten ist ein kleiner Link „↺ Überfälligkeit zurücksetzen (n)“ unter der Kennzahlen-Kachel, der Knopf „Übersicht ausblenden“ entfällt, der Kopf ist immer sichtbar."],
   ["0.199.49", "Übernahme rückgängig machen: Direkt nach „🤝 Übernehmen“ erscheint 8 Sekunden lang ein Hinweis mit „↩ Rückgängig“. Außerdem steht unter einer übernommenen Aufgabe dauerhaft der Knopf „↩ Zurückgeben“ (für die Person, die übernommen hat, und für Besitzer, Admins und Vollzugriff). Die Aufgabe geht dann an die vorherige Person zurück, eine Vertretung aus dem Plan bleibt erhalten. Ältere Übernahmen gehen an die Rotation zurück. Im Änderungsprotokoll steht „Übernahme rückgängig“."],
   ["0.199.48", "Schnellaufgabe: Neues optionales Feld „Beschreibung“ unter dem Titel; sie erscheint auf der Aufgabenkarte wie bei jeder anderen Aufgabe. Planer, Überfälliges: Der Planer legt überfällige Aufgaben zuerst auf einen erlaubten Wochentag mit freier Zeit. Passt dort nichts mehr (oder gibt es in der Woche keinen erlaubten Tag), nimmt er jeden anderen Tag mit freier Zeit; der Grund steht dabei. Planer, Hausputz: Reicht am Hausputz-Tag die Zeit nicht, geht die Aufgabe auf einen anderen Tag derselben Woche mit freier Zeit (erlaubte Wochentage zuerst, danach jeder Tag), mit Begründung."],
   ["0.199.47", "Tagesaufgabe: Sie steht wieder in ihrem Raum (kein eigener Abschnitt mehr in Heute). Unter dem Schalter „Mehrmals am Tag“ gibt es die Einstellung „Nach dem Erledigen wieder anzeigen nach“ (Keine Pause, 15 Min, 30 Min, 1, 2, 3, 4, 6, 8, 12 Std; neue Aufgaben starten mit 2 Std). Nach dem Abhaken verschwindet die Aufgabe für alle für diese Zeit aus Heute und erscheint danach von selbst wieder; um Mitternacht ist sie am neuen Tag immer sofort da. In „Heute erledigt“ geht „Rückgängig“ wie sonst. Schon angelegte Tagesaufgaben starten mit „Keine Pause“."],
@@ -9123,7 +9124,17 @@ function LoadCard({ data, h, members, nameOf, me, bare }) {
     ${editT && html`<${TaskForm} key=${editT.id} task=${editT} members=${members} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => setEditT(null)} />`}
   </div>`;
 }
+function HausputzPage({ data, h, members, nameOf, me, tasks, onBack }) {
+  useTop();
+  const users = useSyncExternalStore(auth.subscribe, auth.get).users, slim = useSyncExternalStore(slimStore.subscribe, slimStore.get);
+  const personOf = (id) => { const m = members.find((x) => x.id === id) || {}, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name || nameOf(id) }; };
+  const wc = tasks.filter((t) => t.weekly_clean);
+  return html`<section className="space-y-4"><div className="flex items-center gap-3"><${BackButton} onClick=${onBack} /><h2 className="text-2xl font-bold"><span aria-hidden="true">🧹</span> Hausputz</h2></div>
+    ${wc.length ? html`<${WcCard} data=${data} h=${h} tasks=${wc} nameOf=${nameOf} me=${me} slim=${slim} personOf=${personOf} memberCount=${members.length} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Es gibt noch keine Hausputz-Aufgaben.</p>`}
+  </section>`;
+}
 function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
+  const [wcOpen, setWcOpen] = useState(false);
   const [history, setHistory] = useState(false);
   const [logOpen, setLogOpen] = useState(false), [capOpen, setCapOpen] = useState(false), [loadOpen, setLoadOpen] = useState(false), [planOpen, setPlanOpen] = useState(false), [planOff, setPlanOff] = useState(null), [kidOpen, setKidOpen] = useState(false), [hintGone, setHintGone] = useState(false), [zq, setZq] = useState("");
   const canPlan = planOn(h.id) && canDo(data, h.id, me, "plan");
@@ -9165,6 +9176,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     </div></div>`;
   if (quick && canQuick) return html`<section className="space-y-4"><${BackButton} onClick=${() => setQuick(false)} /><${QuickTask} members=${members} householdId=${h.id} rooms=${rooms} initialRoom=${sel || ""} onClose=${() => setQuick(false)} /></section>`;
   if (planOpen && canPlan) return html`<${PlanPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} startOff=${planOff} onBack=${() => { setPlanOpen(false); setPlanOff(null); }} />`;
+  if (wcOpen) return html`<${HausputzPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} tasks=${tasks} onBack=${() => setWcOpen(false)} />`;
   if (loadOpen) return html`<${LoadPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setLoadOpen(false)} />`;
   if (capOpen) return html`<${CapacityPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${() => setCapOpen(false)} />`;
   if (logOpen) return html`<${LogPage} data=${data} h=${h} me=${me} onBack=${() => setLogOpen(false)} />`;
@@ -9209,6 +9221,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
       ${capOn(h.id) && html`<button type="button" onClick=${() => { setCapOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📊</span> Kapazität</button>`}
       ${featOn(h, "duration") && !capOn(h.id) && html`<button type="button" onClick=${() => { setLoadOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📊</span> Auslastung</button>`}
       ${canPlan && html`<button type="button" onClick=${() => { setPlanOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📅</span> Planen</button>`}
+      ${featOn(h, "weeklyclean") && tasks.some((t) => t.weekly_clean) && html`<button type="button" onClick=${() => { setWcOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">🧹</span> Hausputz</button>`}
       ${can(myRole, "log.view") && html`<button type="button" onClick=${() => { setLogOpen(true); window.scrollTo({ top: 0 }); }} className=${pill + " shrink-0"}><span aria-hidden="true">📝</span> Protokoll</button>`}
       <${KidChip} members=${members} me=${me} open=${kidOpen} setOpen=${setKidOpen} className=${pill + " shrink-0"} />
       ${quickBtn}
