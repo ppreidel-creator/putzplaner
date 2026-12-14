@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Mitglieder sind jetzt überall so sortiert wie in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzt, Kinderprofile (bei gleicher Rolle bleibt die bisherige Reihenfolge). Das gilt für die Personenwahl oben in Aufgaben, die Auslastung und Kapazität, Planen, „Heute nicht da“, Eigentümer-Auswahl im Raum und alle Personenlisten. In der Personenwahl stehen „Ich“ und „Alle“ weiterhin zuerst.": "Members are now sorted the same way everywhere as in the members list: owner, admin, full access, limited, child profiles (within a role the existing order stays). This applies to the person picker at the top of Tasks, Workload and Capacity, Plan, “Away today”, the owner picker for a room and all person lists. In the person picker “Me” and “All” still come first.",
   "Räume (Zuhause): Die Aufgaben im Raum und in „Alle Aufgaben“ sehen jetzt aus wie im Tab Aufgaben: schmalere Karten mit Avatar der zuständigen Person, Menü ⋮ und den Knöpfen Überspringen, Start und Erledigt in derselben Reihenfolge. Im Raum selbst fehlt der Raumname auf der Karte, und es gilt deine Einstellung „Heute-Ansicht“ (Normal oder Schmal).": "Rooms (Home): Tasks inside a room and in “All tasks” now look like in the Tasks tab: slimmer cards with the avatar of the person in charge, the ⋮ menu and the buttons Skip, Start and Done in the same order. Inside a room the room name is left off the card, and your “Today view” setting (Normal or Narrow) applies.",
   "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten.": "Bottom bar: the labels are slightly smaller and now fit on narrow phones, “Settings” is no longer cut off.",
   "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons).": "New “Functions” tab in the bottom bar: Plan, House cleaning, History, Workload, Away today, Log, Kids mode and Quick task are now a clear list with line icons. Home only shows search and your rooms. The icons are the start of a consistent line-icon look (Material Design Icons).",
@@ -1613,6 +1614,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Mitglieder sind jetzt überall so sortiert wie in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzt, Kinderprofile (bei gleicher Rolle bleibt die bisherige Reihenfolge). Das gilt für die Personenwahl oben in Aufgaben, die Auslastung und Kapazität, Planen, „Heute nicht da“, Eigentümer-Auswahl im Raum und alle Personenlisten. In der Personenwahl stehen „Ich“ und „Alle“ weiterhin zuerst.": "Los miembros ahora se ordenan en todas partes como en la lista de miembros: propietario, admin, acceso completo, limitado, perfiles infantiles (dentro de un rol se mantiene el orden actual). Esto vale para el selector de personas de Tareas, Carga y Capacidad, Planificar, «Hoy no estoy», el selector de propietarios de una estancia y todas las listas de personas. En el selector «Yo» y «Todos» siguen primero.",
   "Räume (Zuhause): Die Aufgaben im Raum und in „Alle Aufgaben“ sehen jetzt aus wie im Tab Aufgaben: schmalere Karten mit Avatar der zuständigen Person, Menü ⋮ und den Knöpfen Überspringen, Start und Erledigt in derselben Reihenfolge. Im Raum selbst fehlt der Raumname auf der Karte, und es gilt deine Einstellung „Heute-Ansicht“ (Normal oder Schmal).": "Estancias (Inicio): las tareas dentro de una estancia y en «Todas las tareas» ahora se ven como en la pestaña Tareas: tarjetas más estrechas con el avatar de la persona responsable, el menú ⋮ y los botones Omitir, Iniciar y Hecho en el mismo orden. Dentro de una estancia se omite su nombre en la tarjeta y se aplica tu ajuste «Vista de hoy» (Normal o Estrecha).",
   "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten.": "Barra inferior: las etiquetas son algo más pequeñas y ahora caben en móviles estrechos, «Ajustes» ya no se corta.",
   "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons).": "Nueva pestaña «Funciones» en la barra inferior: Planificar, Limpieza general, Historial, Carga, Hoy no estoy, Registro, Modo infantil y Tarea rápida aparecen como lista clara con iconos de línea. Inicio solo muestra la búsqueda y tus estancias. Los iconos son el comienzo de un aspecto uniforme de líneas (Material Design Icons).",
@@ -3128,6 +3130,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Mitglieder sind jetzt überall so sortiert wie in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzt, Kinderprofile (bei gleicher Rolle bleibt die bisherige Reihenfolge). Das gilt für die Personenwahl oben in Aufgaben, die Auslastung und Kapazität, Planen, „Heute nicht da“, Eigentümer-Auswahl im Raum und alle Personenlisten. In der Personenwahl stehen „Ich“ und „Alle“ weiterhin zuerst.": "Les membres sont maintenant triés partout comme dans la liste des membres : propriétaire, admin, accès complet, limité, profils enfants (au sein d'un rôle, l'ordre actuel est conservé). Cela vaut pour le sélecteur de personnes de Tâches, Charge et Capacité, Planifier, « Absent aujourd'hui », le choix des propriétaires d'une pièce et toutes les listes de personnes. Dans le sélecteur, « Moi » et « Tous » restent en premier.",
   "Räume (Zuhause): Die Aufgaben im Raum und in „Alle Aufgaben“ sehen jetzt aus wie im Tab Aufgaben: schmalere Karten mit Avatar der zuständigen Person, Menü ⋮ und den Knöpfen Überspringen, Start und Erledigt in derselben Reihenfolge. Im Raum selbst fehlt der Raumname auf der Karte, und es gilt deine Einstellung „Heute-Ansicht“ (Normal oder Schmal).": "Pièces (Accueil) : les tâches d'une pièce et dans « Toutes les tâches » ressemblent maintenant à l'onglet Tâches : cartes plus étroites avec l'avatar de la personne responsable, le menu ⋮ et les boutons Passer, Démarrer et Terminé dans le même ordre. Dans une pièce, son nom n'apparaît plus sur la carte et ton réglage « Vue du jour » (Normale ou Étroite) s'applique.",
   "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten.": "Barre du bas : les libellés sont un peu plus petits et tiennent maintenant sur les téléphones étroits, « Réglages » n'est plus coupé.",
   "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons).": "Nouvel onglet « Fonctions » dans la barre du bas : Planifier, Grand ménage, Historique, Charge, Absent aujourd'hui, Journal, Mode enfant et Tâche rapide forment une liste claire avec icônes en traits. Accueil n'affiche plus que la recherche et vos pièces. Les icônes sont le début d'un aspect uniforme en traits (Material Design Icons).",
@@ -7157,7 +7160,7 @@ function RoomEditor({ data, h, name, rooms, onClose, onDelete }) {
   /* Vorlagen (nur beim Anlegen): Name, Symbol und Farbe übernehmen, dazu optional typische Aufgaben. */
   const isNew = !name, mid0 = ACTOR.map && ACTOR.map[h.id], canTasks = isNew && (!mid0 || can(effRole(data, h.id, mid0), "tasks.edit"));
   const [tpl, setTpl] = useState(null), [pick, setPick] = useState([]), [first, setFirst] = useState(1), [tplOpen, setTplOpen] = useState(false);
-  const ownOn = featOn(h, "own"), mem = data.members.filter((m) => m.household_id === h.id);
+  const ownOn = featOn(h, "own"), mem = hhMembers(data, h.id);
   const [own, setOwn] = useState(() => { const r = (data.rooms || []).find((x) => x.household_id === h.id && x.name.toLowerCase() === name.toLowerCase()); return r && r.owners ? r.owners.filter((id) => mem.some((m) => m.id === id)) : []; });
   const TP = tpl ? ROOM_TEMPLATES.find((x) => x.key === tpl) : null, durOn = featOn(h, "duration");
   const chooseTpl = (x) => { setTplOpen(false); if (tpl === x.key) { setTpl(null); setPick([]); return; } setTpl(x.key); setN(tr(x.name)); setIcon(x.icon); setColor(x.color); setPick(x.tasks.map((_, i) => i)); };
@@ -7370,11 +7373,11 @@ function TaskSearch({ q, setQ }) {
   return html`<div className="relative"><span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-500">${ri("mdi:magnify", "1.25rem")}</span><input type="text" inputMode="search" autoComplete="off" aria-label="Aufgaben suchen …" placeholder="Aufgaben suchen …" className=${inp + " !pl-9 !pr-9"} value=${q} onChange=${(e) => setQ(e.target.value)} />${q && html`<button type="button" aria-label="Suche leeren" title="Suche leeren" onClick=${() => setQ("")} className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-stone-400 hover:text-stone-600">${ri("mdi:close", "1.2rem")}</button>`}</div>`;
 }
 
-/* Personenwahl (Ich, Alle, dann die anderen nach Name) – gleich auf „Heute“ und auf anderen Tagen. */
+/* Personenwahl (Ich, Alle, dann die anderen wie in der Mitgliederliste) – gleich auf „Heute“ und auf anderen Tagen. */
 function WhoPills({ members, me, who, setWho }) {
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   return html`<${HScroll} className="-mx-4 px-4"><div className="flex w-max min-w-full justify-center gap-2" role="group" aria-label="Mitglied wählen">
-      ${[...members.filter((x) => x.id === me), { id: "all" }, ...members.filter((x) => x.id !== me).sort((a, b) => a.name.localeCompare(b.name, loc()))].map((m) => { const on = who === m.id, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return html`<button key=${m.id} type="button" aria-pressed=${on} onClick=${() => setWho(m.id)} className=${"flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-sm " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${m.id === "all" ? html`<span className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-200 text-lg dark:bg-stone-700">👥</span><span>Alle</span>` : html`<${Avatar} avatar=${acc.avatar || m.avatar} name=${m.name} size=${32} /><span className="max-w-[9rem] truncate">${D(m.name)}${m.id === me ? " (Du)" : ""}</span>`}</button>`; })}
+      ${[...members.filter((x) => x.id === me), { id: "all" }, ...members.filter((x) => x.id !== me).sort((a, c) => memberRank(a) - memberRank(c))].map((m) => { const on = who === m.id, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return html`<button key=${m.id} type="button" aria-pressed=${on} onClick=${() => setWho(m.id)} className=${"flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-sm " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${m.id === "all" ? html`<span className="flex h-8 w-8 items-center justify-center rounded-full bg-stone-200 text-lg dark:bg-stone-700">👥</span><span>Alle</span>` : html`<${Avatar} avatar=${acc.avatar || m.avatar} name=${m.name} size=${32} /><span className="max-w-[9rem] truncate">${D(m.name)}${m.id === me ? " (Du)" : ""}</span>`}</button>`; })}
     </div><//>`;
 }
 
@@ -7553,6 +7556,8 @@ const ROLE_OPTS3 = [["admin", "🛡️ Admin"], ["full", "Vollzugriff"], ["limit
 const roleHint = (r) => r === "admin" ? "Admin: darf fast alles wie du, auch Mitglieder und Rollen verwalten. Nur den Haushalt löschen und dich entfernen darf er nicht. Gedacht als Vertretung für den Fall der Fälle." : r === "full" ? "Vollständiger Zugriff: verwaltet Aufgaben, Räume und Einstellungen." : "Begrenzter Zugriff: sieht die Aufgaben und erledigt sie, ändert aber nichts am Haushalt.";
 /* Reihenfolge in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzt, Kinderprofile (innerhalb einer Gruppe bleibt die bisherige Reihenfolge). */
 const memberRank = (m) => (isChild(m) ? 4 : { owner: 0, admin: 1, full: 2 }[m.role] ?? 3);
+/* Mitglieder eines Haushalts in der Reihenfolge der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzt, Kinder (bei gleicher Rolle bleibt die bisherige Reihenfolge). */
+const hhMembers = (d, hid) => d.members.filter((m) => m.household_id === hid).sort((a, c) => memberRank(a) - memberRank(c));
 const ROLE_RANK = { owner: 4, admin: 3, full: 2, limited: 1 };
 function accountType(data, memberships) {
   let best = null;
@@ -7867,7 +7872,7 @@ function AccountPage({ account, data, memberships, onSignOut, onLeave, onEdit, o
 /* Einstellungen: drei Gruppen mit gleichen Kacheln. */
 function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm, nHomes }) {
   const cur = LANGS.find((l) => l.code === LANG) || LANGS[0];
-  const ms = h ? data.members.filter((m) => m.household_id === h.id) : [];
+  const ms = h ? hhMembers(data, h.id) : [];
   const reqs = isAdm ? ms.filter((m) => m.leave_req && m.id !== me).length : 0;
   const v = h && h.vacation;
   const th = PPTheme.get();
@@ -8039,7 +8044,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.200.2";
+const APP_VERSION = "0.200.3";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8057,6 +8062,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.200.3", "Mitglieder sind jetzt überall so sortiert wie in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzt, Kinderprofile (bei gleicher Rolle bleibt die bisherige Reihenfolge). Das gilt für die Personenwahl oben in Aufgaben, die Auslastung und Kapazität, Planen, „Heute nicht da“, Eigentümer-Auswahl im Raum und alle Personenlisten. In der Personenwahl stehen „Ich“ und „Alle“ weiterhin zuerst."],
   ["0.200.2", "Räume (Zuhause): Die Aufgaben im Raum und in „Alle Aufgaben“ sehen jetzt aus wie im Tab Aufgaben: schmalere Karten mit Avatar der zuständigen Person, Menü ⋮ und den Knöpfen Überspringen, Start und Erledigt in derselben Reihenfolge. Im Raum selbst fehlt der Raumname auf der Karte, und es gilt deine Einstellung „Heute-Ansicht“ (Normal oder Schmal)."],
   ["0.200.1", "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten."],
   ["0.200.0", "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons)."],
@@ -8549,7 +8555,7 @@ function MemberProfilePage({ h, m, me, mine, onBack }) {
       <div className="flex justify-end gap-2"><button type="button" className=${btn2} onClick=${onBack}>${editable ? "Abbrechen" : "Schließen"}</button>${editable && html`<button className=${btn}>Speichern</button>`}</div>
     </form>
     ${kidDialog}
-    ${editT && html`<${TaskForm} key=${editT.id} task=${editT} members=${data.members.filter((x) => x.household_id === h.id)} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => setEditT(null)} />`}
+    ${editT && html`<${TaskForm} key=${editT.id} task=${editT} members=${hhMembers(data, h.id)} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => setEditT(null)} />`}
   </section>`;
 }
 
@@ -8594,7 +8600,7 @@ function NewMemberPage({ h, mine, onBack, onCreated }) {
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState(() => pickAvatar(store.get(), auth.get().users, h.id));
   const [amode, setAmode] = useState("none"), [arooms, setArooms] = useState([]), [alike, setAlike] = useState("");
-  const hmembers = data.members.filter((m) => m.household_id === h.id);
+  const hmembers = hhMembers(data, h.id);
   const likeId = alike || (hmembers[0] && hmembers[0].id) || "";
   const assign = { mode: amode, rooms: arooms, like: likeId };
   const targets = assignTargets(data, h.id, assign);
@@ -8736,7 +8742,7 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack, part
   const closeProf = () => { setProfId(null); const y = listPos.current; setTimeout(() => window.scrollTo({ top: y }), 30); };
   const openAdd = () => { listPos.current = window.scrollY; setAdding(true); };
   const closeAdd = () => { setAdding(false); const y = listPos.current; setTimeout(() => window.scrollTo({ top: y }), 30); };
-  const members = data.members.filter((m) => m.household_id === h.id);
+  const members = hhMembers(data, h.id);
   const mine = members.find((m) => m.id === memberId) || {};
   const myEff = isChild(mine) ? "limited" : mine.role || "limited";
   const canSet = can(myEff, "settings.edit"), canAdd = can(myEff, "members.add");
@@ -9135,7 +9141,7 @@ function LoadCard({ data, h, members, nameOf, me, bare }) {
   const items = [...done, ...plan], shared = (e) => e.t.rotate === false && e.who.length > 1;
   const mins = (l) => l.filter((e) => !isOwnTask(data, e.t)).reduce((a, e) => a + durS(e.t.duration_sec), 0) / 60;
   const cmp = (x, y) => String(x || "").localeCompare(String(y || ""), "de", { sensitivity: "base" });
-  const rows = [...members].sort((a, c) => memberRank(a) - memberRank(c) || cmp(a.name, c.name)).map((m) => { const l = items.filter((e) => !shared(e) && e.who.includes(m.id)); return { id: m.id, m, l, min: mins(l), c: cap && !past ? capOf(h, m.id, day) : { min: null } }; });
+  const rows = [...members].sort((a, c) => memberRank(a) - memberRank(c)).map((m) => { const l = items.filter((e) => !shared(e) && e.who.includes(m.id)); return { id: m.id, m, l, min: mins(l), c: cap && !past ? capOf(h, m.id, day) : { min: null } }; });
   const sh = items.filter(shared), shMin = mins(sh), maxMin = Math.max(1, ...rows.map((r) => r.min));
   const noD = items.filter((e) => !(e.t.duration_sec > 0)).filter((e, i, a) => a.findIndex((x) => x.t.id === e.t.id) === i);
   const person = (m) => { const acc = m.user_id ? users.find((u) => u.id === m.user_id) || {} : {}; return { avatar: acc.avatar || m.avatar, name: m.name }; };
@@ -9527,7 +9533,7 @@ function UndoToast() {
 function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account, onSignOut, onAsMember }) {
   const data = useSyncExternalStore(store.subscribe, store.get);
   const h = data.households.find((x) => x.id === session.householdId);
-  const members = data.members.filter((m) => m.household_id === h.id);
+  const members = hhMembers(data, h.id);
   const myRole = effRole(data, h.id, session.memberId);
   const realMe = data.members.find((m) => m.id === (memberships.find((x) => x.householdId === h.id) || {}).memberId);
   const testOk = !!realMe && realMe.role === "owner"; /* Testmodus nur für den Besitzer (das echte Konto, nicht die gewählte „Ansicht als“) */
