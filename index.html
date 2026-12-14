@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Aufgaben-Tab: Die Räume sind beim Öffnen aufgeklappt, ein Tipp auf die Raumzeile klappt einen Raum zu. Die Raumzeile ist schmaler und einzeilig: Symbol, Name, Anzahl und Zeit, rechts der Chip „überfällig“ und ein Pfeil. In Zuhause bleibt „Alle Aufgaben“ eingeklappt.": "Tasks tab: rooms are expanded when you open it, tapping a room line collapses a room. The room line is slimmer and on one line: icon, name, count and time, with the “overdue” chip and an arrow on the right. In Home, “All tasks” stays collapsed.",
   "Aufgabenkarten neu geordnet und schmaler: Oben stehen Titel und Menü, darunter in einer grauen Zeile Raum (jetzt voll lesbar), Dauer und Status (Heute, Überfällig). Danach folgt die zuständige Person mit den nächsten in der Rotation, rechts daneben ein kleiner Knopf „Übernehmen“. Unten stehen wie bisher Überspringen, Start und Erledigt. In den Räumen zeigt die Karte zusätzlich kleine Symbole für die Einstellungen der Aufgabe: Wiederholung, Reihum oder Gemeinsam, bestimmte Wochentage, Hausputz, Ersetzt, Mehrmals am Tag, Teilaufgaben und Eigenbereich. Die Knöpfe nutzen jetzt Linien-Symbole.": "Task cards reorganised and slimmer: title and menu on top, below a grey line with room (now fully readable), duration and status (Today, Overdue). Then the person in charge with the next ones in the rotation and a small “Take over” button beside it. At the bottom Skip, Start and Done as before. In rooms the card also shows small symbols for the task settings: repeat, in turn or together, certain weekdays, house cleaning, replaces, several times a day, subtasks and private area. The buttons now use line icons.",
   "Erledigt am {d}": "Done on {d}",
   "Pausiert bis {d}": "Paused until {d}",
@@ -1618,6 +1619,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Aufgaben-Tab: Die Räume sind beim Öffnen aufgeklappt, ein Tipp auf die Raumzeile klappt einen Raum zu. Die Raumzeile ist schmaler und einzeilig: Symbol, Name, Anzahl und Zeit, rechts der Chip „überfällig“ und ein Pfeil. In Zuhause bleibt „Alle Aufgaben“ eingeklappt.": "Pestaña Tareas: las estancias aparecen desplegadas al abrirla, tocar la línea de una estancia la pliega. La línea de la estancia es más estrecha y de una sola línea: icono, nombre, número y tiempo, a la derecha la etiqueta «atrasadas» y una flecha. En Inicio, «Todas las tareas» sigue plegada.",
   "Aufgabenkarten neu geordnet und schmaler: Oben stehen Titel und Menü, darunter in einer grauen Zeile Raum (jetzt voll lesbar), Dauer und Status (Heute, Überfällig). Danach folgt die zuständige Person mit den nächsten in der Rotation, rechts daneben ein kleiner Knopf „Übernehmen“. Unten stehen wie bisher Überspringen, Start und Erledigt. In den Räumen zeigt die Karte zusätzlich kleine Symbole für die Einstellungen der Aufgabe: Wiederholung, Reihum oder Gemeinsam, bestimmte Wochentage, Hausputz, Ersetzt, Mehrmals am Tag, Teilaufgaben und Eigenbereich. Die Knöpfe nutzen jetzt Linien-Symbole.": "Tarjetas de tareas reordenadas y más estrechas: arriba título y menú, debajo una línea gris con estancia (ahora legible), duración y estado (Hoy, Atrasada). Después la persona responsable con los siguientes del turno y un pequeño botón «Asumir». Abajo Omitir, Iniciar y Hecho como antes. En las estancias la tarjeta muestra además símbolos de los ajustes de la tarea: repetición, por turnos o juntos, ciertos días, limpieza general, sustituye, varias veces al día, subtareas y área propia. Los botones usan iconos de línea.",
   "Erledigt am {d}": "Hecho el {d}",
   "Pausiert bis {d}": "En pausa hasta {d}",
@@ -3138,6 +3140,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Aufgaben-Tab: Die Räume sind beim Öffnen aufgeklappt, ein Tipp auf die Raumzeile klappt einen Raum zu. Die Raumzeile ist schmaler und einzeilig: Symbol, Name, Anzahl und Zeit, rechts der Chip „überfällig“ und ein Pfeil. In Zuhause bleibt „Alle Aufgaben“ eingeklappt.": "Onglet Tâches : les pièces sont dépliées à l'ouverture, un appui sur la ligne d'une pièce la replie. La ligne de la pièce est plus étroite et sur une seule ligne : icône, nom, nombre et durée, à droite la pastille « en retard » et une flèche. Dans Accueil, « Toutes les tâches » reste repliée.",
   "Aufgabenkarten neu geordnet und schmaler: Oben stehen Titel und Menü, darunter in einer grauen Zeile Raum (jetzt voll lesbar), Dauer und Status (Heute, Überfällig). Danach folgt die zuständige Person mit den nächsten in der Rotation, rechts daneben ein kleiner Knopf „Übernehmen“. Unten stehen wie bisher Überspringen, Start und Erledigt. In den Räumen zeigt die Karte zusätzlich kleine Symbole für die Einstellungen der Aufgabe: Wiederholung, Reihum oder Gemeinsam, bestimmte Wochentage, Hausputz, Ersetzt, Mehrmals am Tag, Teilaufgaben und Eigenbereich. Die Knöpfe nutzen jetzt Linien-Symbole.": "Cartes de tâches réorganisées et plus étroites : en haut titre et menu, dessous une ligne grise avec la pièce (enfin lisible), la durée et l'état (Aujourd'hui, En retard). Puis la personne responsable avec les suivants du tour et un petit bouton « Reprendre ». En bas Passer, Démarrer et Terminé comme avant. Dans les pièces, la carte montre en plus de petits symboles pour les réglages de la tâche : répétition, chacun son tour ou ensemble, certains jours, grand ménage, remplace, plusieurs fois par jour, sous-tâches et espace perso. Les boutons utilisent des icônes en traits.",
   "Erledigt am {d}": "Fait le {d}",
   "Pausiert bis {d}": "En pause jusqu'au {d}",
@@ -7204,26 +7207,22 @@ function RoomEditor({ data, h, name, rooms, onClose, onDelete }) {
   </form>`;
 }
 
-function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, compact, slim, personOf, memberCount }) {
+function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, startOpen, compact, slim, personOf, memberCount }) {
   /* Beim Betreten (Heute und Aufgaben) sind alle Räume zugeklappt; aufgeklappte Räume werden nicht gemerkt. */
   const [opened, setOpened] = useState([]);
   const toggle = (k) => setOpened((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k]));
+  /* startOpen: im Aufgaben-Tab sind alle Räume aufgeklappt, „opened“ merkt dann die zugeklappten. */
   const showT = showTime && featOn(h, "duration");
   const rooms = roomNames(data, h.id).filter((r) => shown.some((t) => t.room.toLowerCase() === r.toLowerCase()));
   return html`<div className="space-y-4">${rooms.map((r) => {
     const k = r.toLowerCase(), list = shown.filter((t) => t.room.toLowerCase() === k).sort((a, b) => (a.done_at ? 1 : 0) - (b.done_at ? 1 : 0)), look = roomLook(data, h.id, r);
-    const late = isPaused(h.id) ? 0 : list.filter((t) => !t.done_at && t.due_date < today() && !replacedBy(data, t, today())).length, open = openAll || opened.includes(h.id + ":" + k);
+    const late = isPaused(h.id) ? 0 : list.filter((t) => !t.done_at && t.due_date < today() && !replacedBy(data, t, today())).length, open = openAll || (startOpen ? !opened.includes(h.id + ":" + k) : opened.includes(h.id + ":" + k));
     return html`<section key=${k}>
-      <button onClick=${() => toggle(h.id + ":" + k)} aria-expanded=${open} className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left" style=${{ background: look.color + "22", border: "1px solid " + look.color + "88" }}>
-        <span className="text-xl">${ri(look.icon, "1.4rem", look.color)}</span>
-        <span className="min-w-0 flex-1">
-          <span className="flex items-center gap-2"><span className="font-semibold">${D(r)}</span>${ownersOfRoom(data, h.id, r) && html`<span aria-hidden="true" title=${tr("Eigenbereich")}>🔒</span>`}<span className="text-sm text-stone-500 dark:text-stone-400">- ${list.length} ${cnt(list.length, "Aufgabe")}</span></span>
-          ${(showT || late > 0) && html`<span className="mt-0.5 flex flex-wrap items-center gap-2 text-sm">
-            ${showT && html`<span className="text-stone-500 dark:text-stone-400">⏱ ${fmtTotal(list.reduce((a, t) => a + durS(t.duration_sec), 0))}</span>`}
-            ${late > 0 && html`<span className="rounded-full bg-red-100 px-2 text-xs font-medium text-red-700 dark:bg-red-900/40 dark:text-red-300">${late} überfällig</span>`}
-          </span>`}
-        </span>
-        <span className="text-stone-500 dark:text-stone-400">${open ? "▾" : "▸"}</span>
+      <button onClick=${() => toggle(h.id + ":" + k)} aria-expanded=${open} className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left" style=${{ background: look.color + "22", border: "1px solid " + look.color + "88" }}>
+        <span aria-hidden="true">${ri(look.icon, "1.25rem", look.color)}</span>
+        <span className="min-w-0 flex-1 truncate"><span className="font-semibold">${D(r)}</span>${ownersOfRoom(data, h.id, r) && html` <span aria-hidden="true" title=${tr("Eigenbereich")}>${ri("mdi:lock-outline", "0.95em")}</span>`}<span className="text-sm text-stone-500 dark:text-stone-400"> · ${list.length} ${cnt(list.length, "Aufgabe")}${showT ? " · " + fmtTotal(list.reduce((a, t) => a + durS(t.duration_sec), 0)) : ""}</span></span>
+        ${late > 0 && html`<span role="img" aria-label=${late + " " + tr("überfällig")} title=${late + " " + tr("überfällig")} className="inline-flex h-5 shrink-0 items-center justify-center gap-0.5 rounded-full bg-red-600 px-1.5 text-xs font-bold text-white"><span aria-hidden="true">!</span>${late}</span>`}
+        <span aria-hidden="true" className=${"shrink-0 text-stone-500 transition-transform dark:text-stone-400 " + (open ? "" : "-rotate-90")}>${ri("mdi:chevron-down", "1.3rem")}</span>
       </button>
       ${open && html`<ul className=${"mt-3 " + (slim || compact ? "space-y-2" : "space-y-3")}>${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look} compact=${compact} slim=${slim} personOf=${personOf} memberCount=${memberCount} />`)}</ul>`}
     </section>`;
@@ -7411,7 +7410,7 @@ function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, s
     ${items.length === 0 ? (itemsAll.length > 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: q.trim() })}</p>` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${past ? "An diesem Tag wurde nichts erledigt." : "An diesem Tag ist nichts geplant."}</p>`)
       : html`<div className="space-y-4">${rooms.map((r) => { const list = items.filter((e) => e.t.room.toLowerCase() === r.toLowerCase()), look = roomLook(data, h.id, r), rm = Math.round(list.reduce((a, e) => a + durS(e.t.duration_sec), 0) / 60);
         return html`<section key=${r}>
-          <div className="flex items-center gap-3 rounded-xl px-3 py-2" style=${{ background: look.color + "22", border: "1px solid " + look.color + "88" }}><span className="text-xl">${ri(look.icon, "1.4rem", look.color)}</span><span className="min-w-0 flex-1"><span className="font-semibold">${D(r)}</span> <span className="text-sm text-stone-500 dark:text-stone-400">- ${list.length} ${cnt(list.length, "Aufgabe")}</span></span>${dur && rm > 0 && html`<span className="text-sm text-stone-500 dark:text-stone-400">⏱ ${tr(fmtTotal(rm * 60))}</span>`}</div>
+          <div className="flex items-center gap-2 rounded-xl px-3 py-1.5" style=${{ background: look.color + "22", border: "1px solid " + look.color + "88" }}><span aria-hidden="true">${ri(look.icon, "1.25rem", look.color)}</span><span className="min-w-0 flex-1 truncate"><span className="font-semibold">${D(r)}</span><span className="text-sm text-stone-500 dark:text-stone-400"> · ${list.length} ${cnt(list.length, "Aufgabe")}${dur && rm > 0 ? " · " + tr(fmtTotal(rm * 60)) : ""}</span></span></div>
           <ul className="mt-2 divide-y divide-stone-200 rounded-xl border border-stone-200 dark:divide-stone-700 dark:border-stone-700">${list.map((e, i) => html`<li key=${e.id + ":" + i} className="flex items-center gap-3 px-3 py-2 text-sm">
             <span className="min-w-0 flex-1"><span className="block break-words font-medium">${D(e.t.title)}${isOwnTask(data, e.t) ? " 🔒" : ""}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${past ? new Date(e.at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" }) + " · " : ""}${D(names(e))}</span></span>
             ${dur && e.t.duration_sec > 0 && html`<span className="shrink-0 whitespace-nowrap text-xs text-stone-500 dark:text-stone-400">⏱ ${fmtDur(e.t.duration_sec)}</span>`}</li>`)}</ul>
@@ -7491,7 +7490,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     ${due.length === 0
       ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${paused ? "Urlaubsmodus: Alle Aufgaben sind pausiert. 🌴" : who !== "all" && offToday(h, who) ? tf("🌙 {n} ist heute nicht da. Die Liste ist leer.", { n: D(nameOf(who)) }) : who !== "all" ? "Für diese Person ist heute nichts offen. 🎉" : "Für heute ist alles erledigt. 🎉"}</p>`
       : dueShown.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: q.trim() })}</p>`
-      : html`${tookBox}<${TaskGroups} data=${data} h=${h} shown=${dueShown} openAll=${!!nq} nameOf=${nameOf} me=${me} showTime=${true} compact=${true} slim=${slim} personOf=${slim && who !== "all" ? null : personOf} memberCount=${members.length} />`}
+      : html`${tookBox}<${TaskGroups} data=${data} h=${h} shown=${dueShown} openAll=${!!nq} startOpen=${true} nameOf=${nameOf} me=${me} showTime=${true} compact=${true} slim=${slim} personOf=${slim && who !== "all" ? null : personOf} memberCount=${members.length} />`}
     ${doneToday.length > 0 && html`<div className="space-y-3 pt-1">
       <div className="flex items-center gap-3"><span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span>
         <button type="button" aria-expanded=${doneOpen} onClick=${toggleDone} className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-600 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"><span aria-hidden="true">${doneOpen ? "▴" : "▾"}</span>${tf("✓ Heute erledigt ({n})", { n: doneToday.length })}</button>
@@ -8046,7 +8045,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.200.4";
+const APP_VERSION = "0.200.5";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8064,6 +8063,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.200.5", "Aufgaben-Tab: Die Räume sind beim Öffnen aufgeklappt, ein Tipp auf die Raumzeile klappt einen Raum zu. Die Raumzeile ist schmaler und einzeilig: Symbol, Name, Anzahl und Zeit, rechts der Chip „überfällig“ und ein Pfeil. In Zuhause bleibt „Alle Aufgaben“ eingeklappt."],
   ["0.200.4", "Aufgabenkarten neu geordnet und schmaler: Oben stehen Titel und Menü, darunter in einer grauen Zeile Raum (jetzt voll lesbar), Dauer und Status (Heute, Überfällig). Danach folgt die zuständige Person mit den nächsten in der Rotation, rechts daneben ein kleiner Knopf „Übernehmen“. Unten stehen wie bisher Überspringen, Start und Erledigt. In den Räumen zeigt die Karte zusätzlich kleine Symbole für die Einstellungen der Aufgabe: Wiederholung, Reihum oder Gemeinsam, bestimmte Wochentage, Hausputz, Ersetzt, Mehrmals am Tag, Teilaufgaben und Eigenbereich. Die Knöpfe nutzen jetzt Linien-Symbole."],
   ["0.200.3", "Mitglieder sind jetzt überall so sortiert wie in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzt, Kinderprofile (bei gleicher Rolle bleibt die bisherige Reihenfolge). Das gilt für die Personenwahl oben in Aufgaben, die Auslastung und Kapazität, Planen, „Heute nicht da“, Eigentümer-Auswahl im Raum und alle Personenlisten. In der Personenwahl stehen „Ich“ und „Alle“ weiterhin zuerst."],
   ["0.200.2", "Räume (Zuhause): Die Aufgaben im Raum und in „Alle Aufgaben“ sehen jetzt aus wie im Tab Aufgaben: schmalere Karten mit Avatar der zuständigen Person, Menü ⋮ und den Knöpfen Überspringen, Start und Erledigt in derselben Reihenfolge. Im Raum selbst fehlt der Raumname auf der Karte, und es gilt deine Einstellung „Heute-Ansicht“ (Normal oder Schmal)."],
