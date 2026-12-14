@@ -305,6 +305,10 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Schnellaufgabe: Neues optionales Feld „Beschreibung“ unter dem Titel; sie erscheint auf der Aufgabenkarte wie bei jeder anderen Aufgabe. Planer, Überfälliges: Der Planer legt überfällige Aufgaben zuerst auf einen erlaubten Wochentag mit freier Zeit. Passt dort nichts mehr (oder gibt es in der Woche keinen erlaubten Tag), nimmt er jeden anderen Tag mit freier Zeit; der Grund steht dabei. Planer, Hausputz: Reicht am Hausputz-Tag die Zeit nicht, geht die Aufgabe auf einen anderen Tag derselben Woche mit freier Zeit (erlaubte Wochentage zuerst, danach jeder Tag), mit Begründung.": "Quick task: new optional field “Description” below the title; it appears on the task card like on any other task. Planner, overdue tasks: the planner first puts overdue tasks on an allowed weekday with free time. If nothing fits there (or the week has no allowed day), it uses any other day with free time; the reason is shown. Planner, house cleaning: if there is not enough time on the house cleaning day, the task goes to another day of the same week with free time (allowed weekdays first, then any day), with a reason.",
+  "Am Hausputz-Tag reicht die Zeit nicht": "Not enough time on the house cleaning day",
+  "Kein erlaubter Wochentag in dieser Woche": "No allowed weekday left this week",
+  "Erlaubte Wochentage sind voll, deshalb ein anderer Tag": "Allowed weekdays are full, so another day",
   "Tagesaufgabe: Sie steht wieder in ihrem Raum (kein eigener Abschnitt mehr in Heute). Unter dem Schalter „Mehrmals am Tag“ gibt es die Einstellung „Nach dem Erledigen wieder anzeigen nach“ (Keine Pause, 15 Min, 30 Min, 1, 2, 3, 4, 6, 8, 12 Std; neue Aufgaben starten mit 2 Std). Nach dem Abhaken verschwindet die Aufgabe für alle für diese Zeit aus Heute und erscheint danach von selbst wieder; um Mitternacht ist sie am neuen Tag immer sofort da. In „Heute erledigt“ geht „Rückgängig“ wie sonst. Schon angelegte Tagesaufgaben starten mit „Keine Pause“.": "Daily task: it is back in its room (no separate section in Today). Below the “Several times a day” switch there is the setting “Show again after completing, after” (no pause, 15 min, 30 min, 1, 2, 3, 4, 6, 8, 12 h; new tasks start with 2 h). After ticking it off the task disappears from Today for everyone for that time and comes back by itself; at midnight it is always there again immediately on the new day. In “Done today” “Undo” works as usual. Existing daily tasks start with “No pause”.",
   "Nach dem Abhaken ist die Aufgabe für alle so lange ausgeblendet. Etwa so lang, wie es sinnvoll dauert, bis sie wieder anfällt.": "After ticking it off, the task is hidden for everyone for this long. About as long as it sensibly takes until it is due again.",
   "12 Std": "12 h",
@@ -1583,6 +1587,10 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Schnellaufgabe: Neues optionales Feld „Beschreibung“ unter dem Titel; sie erscheint auf der Aufgabenkarte wie bei jeder anderen Aufgabe. Planer, Überfälliges: Der Planer legt überfällige Aufgaben zuerst auf einen erlaubten Wochentag mit freier Zeit. Passt dort nichts mehr (oder gibt es in der Woche keinen erlaubten Tag), nimmt er jeden anderen Tag mit freier Zeit; der Grund steht dabei. Planer, Hausputz: Reicht am Hausputz-Tag die Zeit nicht, geht die Aufgabe auf einen anderen Tag derselben Woche mit freier Zeit (erlaubte Wochentage zuerst, danach jeder Tag), mit Begründung.": "Tarea rápida: nuevo campo opcional «Descripción» bajo el título; aparece en la tarjeta como en cualquier otra tarea. Planificador, tareas atrasadas: primero las pone en un día permitido con tiempo libre. Si no cabe (o la semana no tiene día permitido), usa cualquier otro día con tiempo libre; se indica el motivo. Planificador, limpieza general: si el día de limpieza no alcanza el tiempo, la tarea pasa a otro día de la misma semana con tiempo libre (primero los días permitidos, luego cualquiera), con motivo.",
+  "Am Hausputz-Tag reicht die Zeit nicht": "En el día de limpieza general no alcanza el tiempo",
+  "Kein erlaubter Wochentag in dieser Woche": "No queda ningún día permitido esta semana",
+  "Erlaubte Wochentage sind voll, deshalb ein anderer Tag": "Los días permitidos están llenos, por eso otro día",
   "Tagesaufgabe: Sie steht wieder in ihrem Raum (kein eigener Abschnitt mehr in Heute). Unter dem Schalter „Mehrmals am Tag“ gibt es die Einstellung „Nach dem Erledigen wieder anzeigen nach“ (Keine Pause, 15 Min, 30 Min, 1, 2, 3, 4, 6, 8, 12 Std; neue Aufgaben starten mit 2 Std). Nach dem Abhaken verschwindet die Aufgabe für alle für diese Zeit aus Heute und erscheint danach von selbst wieder; um Mitternacht ist sie am neuen Tag immer sofort da. In „Heute erledigt“ geht „Rückgängig“ wie sonst. Schon angelegte Tagesaufgaben starten mit „Keine Pause“.": "Tarea diaria: vuelve a estar en su habitación (ya no hay sección propia en Hoy). Bajo el interruptor «Varias veces al día» hay el ajuste «Volver a mostrar tras completarla, después de» (sin pausa, 15 min, 30 min, 1, 2, 3, 4, 6, 8, 12 h; las tareas nuevas empiezan con 2 h). Tras marcarla, la tarea desaparece de Hoy para todos durante ese tiempo y vuelve sola; a medianoche siempre está de nuevo al instante en el nuevo día. En «Hecho hoy», «Deshacer» funciona como siempre. Las tareas diarias ya creadas empiezan con «Sin pausa».",
   "Nach dem Abhaken ist die Aufgabe für alle so lange ausgeblendet. Etwa so lang, wie es sinnvoll dauert, bis sie wieder anfällt.": "Tras marcarla, la tarea queda oculta para todos durante este tiempo. Más o menos lo que tarda razonablemente en volver a hacer falta.",
   "12 Std": "12 h",
@@ -3068,6 +3076,10 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Schnellaufgabe: Neues optionales Feld „Beschreibung“ unter dem Titel; sie erscheint auf der Aufgabenkarte wie bei jeder anderen Aufgabe. Planer, Überfälliges: Der Planer legt überfällige Aufgaben zuerst auf einen erlaubten Wochentag mit freier Zeit. Passt dort nichts mehr (oder gibt es in der Woche keinen erlaubten Tag), nimmt er jeden anderen Tag mit freier Zeit; der Grund steht dabei. Planer, Hausputz: Reicht am Hausputz-Tag die Zeit nicht, geht die Aufgabe auf einen anderen Tag derselben Woche mit freier Zeit (erlaubte Wochentage zuerst, danach jeder Tag), mit Begründung.": "Tâche rapide : nouveau champ facultatif « Description » sous le titre ; il apparaît sur la carte comme pour toute autre tâche. Planificateur, tâches en retard : il les place d’abord un jour autorisé avec du temps libre. Si rien n’y tient (ou si la semaine n’a aucun jour autorisé), il prend n’importe quel autre jour avec du temps libre ; le motif est indiqué. Planificateur, grand ménage : si le temps manque le jour du grand ménage, la tâche passe à un autre jour de la même semaine avec du temps libre (jours autorisés d’abord, puis n’importe lequel), avec motif.",
+  "Am Hausputz-Tag reicht die Zeit nicht": "Pas assez de temps le jour du grand ménage",
+  "Kein erlaubter Wochentag in dieser Woche": "Plus aucun jour autorisé cette semaine",
+  "Erlaubte Wochentage sind voll, deshalb ein anderer Tag": "Les jours autorisés sont complets, donc un autre jour",
   "Tagesaufgabe: Sie steht wieder in ihrem Raum (kein eigener Abschnitt mehr in Heute). Unter dem Schalter „Mehrmals am Tag“ gibt es die Einstellung „Nach dem Erledigen wieder anzeigen nach“ (Keine Pause, 15 Min, 30 Min, 1, 2, 3, 4, 6, 8, 12 Std; neue Aufgaben starten mit 2 Std). Nach dem Abhaken verschwindet die Aufgabe für alle für diese Zeit aus Heute und erscheint danach von selbst wieder; um Mitternacht ist sie am neuen Tag immer sofort da. In „Heute erledigt“ geht „Rückgängig“ wie sonst. Schon angelegte Tagesaufgaben starten mit „Keine Pause“.": "Tâche quotidienne : elle est de nouveau dans sa pièce (plus de section à part dans Aujourd’hui). Sous l’interrupteur « Plusieurs fois par jour », le réglage « Réafficher après l’avoir faite, au bout de » (pas de pause, 15 min, 30 min, 1, 2, 3, 4, 6, 8, 12 h ; les nouvelles tâches commencent à 2 h). Une fois cochée, la tâche disparaît d’Aujourd’hui pour tout le monde pendant ce temps et revient d’elle-même ; à minuit, elle est toujours de nouveau là immédiatement le nouveau jour. Dans « Fait aujourd’hui », « Annuler » fonctionne comme d’habitude. Les tâches quotidiennes existantes commencent à « Pas de pause ».",
   "Nach dem Abhaken ist die Aufgabe für alle so lange ausgeblendet. Etwa so lang, wie es sinnvoll dauert, bis sie wieder anfällt.": "Après l’avoir cochée, la tâche est masquée pour tout le monde pendant ce temps. À peu près le temps qu’il faut raisonnablement avant qu’elle soit de nouveau due.",
   "12 Std": "12 h",
@@ -4975,13 +4987,14 @@ function planWeek(d, h, from, to, opt) {
   const wdOk = (t, dy) => !(t.weekdays && t.weekdays.length && t.weekdays.length < 7) || t.weekdays.includes(parse(dy).getDay() || 7);
   /* Überfällige Aufgaben (optional): jede bekommt genau einen neuen Termin in der Planwoche; danach ist sie nicht mehr überfällig. */
   const ovOn = !!opt.overdue, isOv = (o) => o.k === 0 && o.t.due_date < t0;
-  const okDaysOf = (t) => days.filter((dy) => dy >= t0 && wdOk(t, dy) && !(vac && vac.from <= dy && dy <= vac.to));
+  const anyDaysOf = () => days.filter((dy) => dy >= t0 && !(vac && vac.from <= dy && dy <= vac.to));
+  const okDaysOf = (t) => anyDaysOf().filter((dy) => wdOk(t, dy));
   const occs = allOccs.filter((o) => durS(o.t.duration_sec) > 0 || (ovOn && isOv(o)));
   const isHc = (o) => !!hcDay && isWc(o.t) && o.k === 0;
   const plan = [];
   occs.forEach((o) => {
     const dur = durS(o.t.duration_sec) / 60, w0 = o.who[0], t = o.t, hcO = isHc(o);
-    if (ovOn && isOv(o) && !hcO && okDaysOf(t).length) { plan.push({ o, dur, w0, ov: true, ovp: true }); add(A, o.day, w0, dur); return; }
+    if (ovOn && isOv(o) && !hcO && anyDaysOf().length) { plan.push({ o, dur, w0, ov: true, ovp: true }); add(A, o.day, w0, dur); return; }
     const cands = t.rotate !== false ? (t.rotation || []).filter((id) => !kid(id) && WC[id] > 0) : [];
     const baseOk = t.rotate !== false && o.who.length === 1 && !kid(w0) && WC[w0] > 0 && cap(w0, o.day) != null;
     const fresh = hcO || !(o.k === 0 && (t.pp || t.due_date < t0));
@@ -5004,14 +5017,14 @@ function planWeek(d, h, from, to, opt) {
     const t = p.o.t;
     if (p.ovp) {
       /* Möglichst früh; die Aufgabe bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht, sonst darf jemand anderes (außer bei „Nach Rotation“). */
-      const okD = okDaysOf(t), adult = t.rotate !== false && !kid(p.w0) && WC[p.w0] > 0;
+      const okD = okDaysOf(t), restD = anyDaysOf().filter((dy) => !okD.includes(dy)), adult = t.rotate !== false && !kid(p.w0) && WC[p.w0] > 0;
       const cands = adult ? [p.w0, ...(mode === "flex" ? t.rotation.filter((id) => id !== p.w0 && !kid(id) && WC[id] > 0) : [])] : [p.w0];
       const fits = (dy, id) => { const c = cap(id, dy); return c != null && !(dy === t0 && offToday(h, id)) && (B.L[dy][id] || 0) + p.dur <= c; };
       let best = null;
-      if (adult) for (const dy of okD) { const id = cands.find((x) => fits(dy, x)); if (id) { best = { dy, id }; break; } }
-      if (!best) best = { dy: okD.find((dy) => !(dy === t0 && offToday(h, p.w0))) || okD[0], id: p.w0 };
+      if (adult) for (const dy of [...okD, ...restD]) { const id = cands.find((x) => fits(dy, x)); if (id) { best = { dy, id }; break; } }
+      if (!best) { const pool = okD.length ? okD : restD; best = { dy: pool.find((dy) => !(dy === t0 && offToday(h, p.w0))) || pool[0], id: p.w0 }; }
       (p.o.who.length > 1 ? p.o.who : [best.id]).forEach((id) => { add(B, best.dy, id, p.dur); roomAdd(best.dy, t, id); });
-      p.to = { day: best.dy, who: best.id }; p.why = ["Überfällig, neuer Termin"]; if (best.id !== p.w0) p.why.push("Sonst reicht die Zeit nicht");
+      p.to = { day: best.dy, who: best.id }; p.why = ["Überfällig, neuer Termin"]; if (!okD.includes(best.dy)) p.why.push(okD.length ? "Erlaubte Wochentage sind voll, deshalb ein anderer Tag" : "Kein erlaubter Wochentag in dieser Woche"); if (best.id !== p.w0) p.why.push("Sonst reicht die Zeit nicht");
       return;
     }
     let dayOpts = [p.o.day];
@@ -5028,10 +5041,19 @@ function planWeek(d, h, from, to, opt) {
       if (!best || less(score, best.score)) best = { dy, id, score };
     }));
     if (!best) best = { dy: p.hc ? hcDay : p.o.day, id: p.w0 };
+    let hcMoved = false;
+    if (p.hc && best.score && best.score[0] === 1) {
+      /* Am Hausputz-Tag reicht die Zeit nicht: die Aufgabe geht auf einen anderen Tag derselben Woche (erlaubte Wochentage zuerst, danach jeder Tag), an dem noch Zeit ist. */
+      const w0d = iso(monday(hcDay)), w1d = weekEnd(hcDay);
+      const pool = anyDaysOf().filter((dy) => dy !== hcDay && dy >= w0d && dy <= w1d);
+      const ordered = [...pool.filter((dy) => dy > hcDay && wdOk(t, dy)), ...pool.filter((dy) => dy > hcDay && !wdOk(t, dy)), ...pool.filter((dy) => dy < hcDay && wdOk(t, dy)), ...pool.filter((dy) => dy < hcDay && !wdOk(t, dy))];
+      for (const dy of ordered) { let alt = null; cands.forEach((id) => { if (dy === t0 && offToday(h, id)) return; const s = scoreOf(p, dy, id); if (s && s[0] === 0 && (!alt || less(s, alt.score))) alt = { dy, id, score: s }; }); if (alt) { best = alt; hcMoved = true; break; } }
+    }
     add(B, best.dy, best.id, p.dur); roomAdd(best.dy, t, best.id); p.to = { day: best.dy, who: best.id };
     /* Begründung */
     p.why = [];
-    if (p.hc && best.dy !== p.o.day) p.why.push("Auf den Hausputz-Tag gelegt");
+    if (p.hc && hcMoved) p.why.push("Am Hausputz-Tag reicht die Zeit nicht");
+    else if (p.hc && best.dy !== p.o.day) p.why.push("Auf den Hausputz-Tag gelegt");
     if (best.id !== p.w0 || (!p.hc && best.dy !== p.o.day)) {
       const orig = scoreOf(p, p.o.day, p.w0);
       if (!orig || !best.score) p.why.push(WHY[0]);
@@ -5480,10 +5502,10 @@ const api = {
         if (it.k === 0) {
           if (it.ov && t.due_date < t0) { if (t.flex > 0) t.soll = it.day1; else delete t.soll; t.due_date = it.day1; delete t.pp; }
           else if (it.day1 !== it.day0 && (it.hc ? t.due_date <= weekEnd(it.day1) && t.due_date !== it.day1 : t.due_date === it.day0)) { if (!t.soll) t.soll = t.due_date; t.due_date = it.day1; }
-          if (t.rotate !== false) { if (it.who === t.rotation[t.current_index]) { delete t.sub; delete t.sub_day; } else { t.sub = it.who; t.sub_day = t.due_date; } }
+          if (t.rotate !== false && (t.rotation.includes(it.who) || it.who === t.sub)) { if (it.who === t.rotation[t.current_index]) { delete t.sub; delete t.sub_day; } else { t.sub = it.who; t.sub_day = t.due_date; } }
         } else {
           h.plan.items = h.plan.items.filter((x) => !(x.t === it.t && x.day === it.day1));
-          if (it.who !== t.rotation[(t.current_index + it.k) % t.rotation.length]) h.plan.items.push({ t: it.t, day: it.day1, who: it.who });
+          if (t.rotation.includes(it.who) && it.who !== t.rotation[(t.current_index + it.k) % t.rotation.length]) h.plan.items.push({ t: it.t, day: it.day1, who: it.who });
         }
       });
       h.plan_at = new Date().toISOString(); if (wk) h.plan_wk = wk;
@@ -7938,7 +7960,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.47";
+const APP_VERSION = "0.199.48";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7956,6 +7978,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.48", "Schnellaufgabe: Neues optionales Feld „Beschreibung“ unter dem Titel; sie erscheint auf der Aufgabenkarte wie bei jeder anderen Aufgabe. Planer, Überfälliges: Der Planer legt überfällige Aufgaben zuerst auf einen erlaubten Wochentag mit freier Zeit. Passt dort nichts mehr (oder gibt es in der Woche keinen erlaubten Tag), nimmt er jeden anderen Tag mit freier Zeit; der Grund steht dabei. Planer, Hausputz: Reicht am Hausputz-Tag die Zeit nicht, geht die Aufgabe auf einen anderen Tag derselben Woche mit freier Zeit (erlaubte Wochentage zuerst, danach jeder Tag), mit Begründung."],
   ["0.199.47", "Tagesaufgabe: Sie steht wieder in ihrem Raum (kein eigener Abschnitt mehr in Heute). Unter dem Schalter „Mehrmals am Tag“ gibt es die Einstellung „Nach dem Erledigen wieder anzeigen nach“ (Keine Pause, 15 Min, 30 Min, 1, 2, 3, 4, 6, 8, 12 Std; neue Aufgaben starten mit 2 Std). Nach dem Abhaken verschwindet die Aufgabe für alle für diese Zeit aus Heute und erscheint danach von selbst wieder; um Mitternacht ist sie am neuen Tag immer sofort da. In „Heute erledigt“ geht „Rückgängig“ wie sonst. Schon angelegte Tagesaufgaben starten mit „Keine Pause“."],
   ["0.199.46", "Tagesaufgabe: „Mehrmals am Tag“ steht nicht mehr bei „Wiederholung“, sondern ist ein eigener Schalter direkt darunter. Ist er an, steht die Wiederholung fest auf „Täglich“. Bereits angelegte Tagesaufgaben funktionieren weiter."],
   ["0.199.45", "Tagesaufgabe: Neuer Turnus „🔁 Mehrmals am Tag“ (z. B. Spülmaschine ausräumen). Die Aufgabe steht den ganzen Tag bei allen angehakten Personen, lässt sich beliebig oft abhaken und bleibt dabei sichtbar („Heute 2× erledigt · zuletzt Patrick 08:10“). Jede Erledigung steht mit Namen im Verlauf, „Rückgängig“ geht wie sonst. Sie wird nie überfällig, hat keine Rotation und wird nicht in den Wochenplan einbezogen. In Heute steht sie in einem eigenen Abschnitt „🔁 Mehrmals am Tag“ über der übrigen Liste. Einstellungen: Die Funktionen haben jetzt einen eigenen Bereich „🧩 Funktionen“ auf der Hauptseite, jede Funktion direkt als Kachel mit An/Aus. Aufgabenformular: „Mehr Optionen“ ist kein Aufklapper mehr, alle Felder (Teilaufgaben, Dauer, Wochentage, Spielraum, Hausputz, Ersetzen usw.) stehen direkt sichtbar unter „Weitere Angaben“."],
@@ -8969,6 +8992,7 @@ const QUICK_MINS = [1, 2, 3, 4, 5];
 function QuickTask({ members, householdId, rooms, initialRoom, onClose }) {
   useTop();
   const [title, setTitle] = useState("");
+  const [desc, setDesc] = useState("");
   const [room, setRoom] = useState(initialRoom || "");
   const adults = members.filter(suggestOf).map((m) => m.id);
   const [sel, setSel] = useState(adults);
@@ -8989,13 +9013,14 @@ function QuickTask({ members, householdId, rooms, initialRoom, onClose }) {
     e.preventDefault();
     if (!ready) return;
     setBusy(true);
-    await api.addTask({ household_id: householdId, title: title.trim(), room, quick: true, interval: "never", rotation: members.filter((m) => sel.includes(m.id)).map((m) => m.id), current_index: 0, rotate: false, replaces: [], subtasks: [], weekdays: [], duration_sec: useDur ? mins * 60 : 0, description: "", interval_count: null, interval_unit: null, due_date: today() });
+    await api.addTask({ household_id: householdId, title: title.trim(), room, quick: true, interval: "never", rotation: members.filter((m) => sel.includes(m.id)).map((m) => m.id), current_index: 0, rotate: false, replaces: [], subtasks: [], weekdays: [], duration_sec: useDur ? mins * 60 : 0, description: desc.trim(), interval_count: null, interval_unit: null, due_date: today() });
     onClose();
   };
   const chip = (on) => "min-h-[40px] rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white text-stone-700 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700");
   return html`<form onSubmit=${submit} aria-label="Schnellaufgabe" className=${card + " space-y-3"}>
       <h2 className="text-lg font-semibold">⚡ Schnellaufgabe</h2>
       <label className="block text-sm">Was ist zu tun?<input required autoFocus className=${inp} value=${title} onChange=${(e) => setTitle(e.target.value)} placeholder="z. B. Spinnenweben entfernen" /></label>
+      <label className="block text-sm">Beschreibung <span className="text-stone-500 dark:text-stone-400">(optional)</span><textarea rows=${2} className=${inp + " resize-y"} value=${desc} onChange=${(e) => setDesc(e.target.value)} placeholder="Was ist zu tun? (optional)" /></label>
       <label className="block text-sm">Raum<select required className=${inp} value=${rooms.find((r) => r.toLowerCase() === room.toLowerCase()) || ""} onChange=${(e) => setRoom(e.target.value)}><option value="" disabled>${rooms.length ? "Raum wählen …" : "Noch kein Raum – zuerst unter „Mein Zuhause“ anlegen"}</option>${rooms.map((r) => html`<option key=${r} value=${r}>${D(r)}</option>`)}</select></label>
       <div><div className="mb-1 text-sm">Wer macht es?</div>
         <div className="flex flex-wrap gap-2">${members.map((m) => { const on = sel.includes(m.id), pp = pOf(m); return html`<button type="button" key=${m.id} role="checkbox" aria-checked=${on} onClick=${() => toggle(m.id)} className=${"flex min-h-[44px] items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-sm transition-colors " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><${Avatar} avatar=${pp.avatar} name=${pp.name} size=${28} /><span className="max-w-[9rem] truncate">${D(m.name)}</span>${on && html`<span aria-hidden="true">✓</span>`}</button>`; })}</div>
