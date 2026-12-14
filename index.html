@@ -305,6 +305,9 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Schnellaufgabe jetzt direkt in Zuhause: In der Reihe oben stehen „+ Raum“, „+ Aufgabe“ und „Schnell“ (mit Blitz-Symbol). Aus der Funktionen-Liste ist sie entfallen. Im Formular erklärt ein Satz, wofür sie da ist („Etwas ist dir aufgefallen? Einmalig eintragen …“). Der Kindermodus steht in Funktionen ganz oben als eigene Gruppe. Die Hausputz-Seite öffnet sich komplett ausgeklappt.": "Quick task is now right on Home: the row at the top shows “+ Room”, “+ Task” and “Quick” (with a lightning symbol). It no longer appears in the Functions list. The form explains in one sentence what it is for (“Noticed something? Add it once …”). Kids mode is at the very top of Functions as its own group. The house-clean page opens fully expanded.",
+  "Etwas ist dir aufgefallen? Einmalig eintragen, z. B. Fenster putzen.": "Noticed something? Add it once, e.g. clean the windows.",
+  "+ Raum": "+ Room",
   "Aufgaben-Tab: Die Räume sind beim Öffnen aufgeklappt, ein Tipp auf die Raumzeile klappt einen Raum zu. Die Raumzeile ist schmaler und einzeilig: Symbol, Name, Anzahl und Zeit, rechts der Chip „überfällig“ und ein Pfeil. In Zuhause bleibt „Alle Aufgaben“ eingeklappt.": "Tasks tab: rooms are expanded when you open it, tapping a room line collapses a room. The room line is slimmer and on one line: icon, name, count and time, with the “overdue” chip and an arrow on the right. In Home, “All tasks” stays collapsed.",
   "Aufgabenkarten neu geordnet und schmaler: Oben stehen Titel und Menü, darunter in einer grauen Zeile Raum (jetzt voll lesbar), Dauer und Status (Heute, Überfällig). Danach folgt die zuständige Person mit den nächsten in der Rotation, rechts daneben ein kleiner Knopf „Übernehmen“. Unten stehen wie bisher Überspringen, Start und Erledigt. In den Räumen zeigt die Karte zusätzlich kleine Symbole für die Einstellungen der Aufgabe: Wiederholung, Reihum oder Gemeinsam, bestimmte Wochentage, Hausputz, Ersetzt, Mehrmals am Tag, Teilaufgaben und Eigenbereich. Die Knöpfe nutzen jetzt Linien-Symbole.": "Task cards reorganised and slimmer: title and menu on top, below a grey line with room (now fully readable), duration and status (Today, Overdue). Then the person in charge with the next ones in the rotation and a small “Take over” button beside it. At the bottom Skip, Start and Done as before. In rooms the card also shows small symbols for the task settings: repeat, in turn or together, certain weekdays, house cleaning, replaces, several times a day, subtasks and private area. The buttons now use line icons.",
   "Erledigt am {d}": "Done on {d}",
@@ -1113,7 +1116,7 @@ const EN = {
   "Automatisch ({n})": "Automatic ({n})",
   "Tempo": "Speed",
   "Langsam": "Slow",
-  "Schnell": "Fast",
+  "Schnell": "Quick",
   "Gilt nur für dieses Gerät. Welche Stimmen es gibt, bestimmt das Gerät.": "Applies to this device only. The device decides which voices are available.",
   "🔊 Testen": "🔊 Test",
   "Hallo! Das ist die Stimme für den Kindermodus.": "Hello! This is the voice for kid mode.",
@@ -1619,6 +1622,9 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Schnellaufgabe jetzt direkt in Zuhause: In der Reihe oben stehen „+ Raum“, „+ Aufgabe“ und „Schnell“ (mit Blitz-Symbol). Aus der Funktionen-Liste ist sie entfallen. Im Formular erklärt ein Satz, wofür sie da ist („Etwas ist dir aufgefallen? Einmalig eintragen …“). Der Kindermodus steht in Funktionen ganz oben als eigene Gruppe. Die Hausputz-Seite öffnet sich komplett ausgeklappt.": "La tarea rápida ahora está directamente en Inicio: la fila superior muestra «+ Sala», «+ Tarea» y «Rápida» (con un rayo). Ya no aparece en la lista de Funciones. El formulario explica en una frase para qué sirve («¿Has notado algo? Añádelo una sola vez …»). El modo infantil está arriba del todo en Funciones como grupo propio. La página de limpieza general se abre totalmente desplegada.",
+  "Etwas ist dir aufgefallen? Einmalig eintragen, z. B. Fenster putzen.": "¿Has notado algo? Añádelo una sola vez, p. ej. limpiar las ventanas.",
+  "+ Raum": "+ Sala",
   "Aufgaben-Tab: Die Räume sind beim Öffnen aufgeklappt, ein Tipp auf die Raumzeile klappt einen Raum zu. Die Raumzeile ist schmaler und einzeilig: Symbol, Name, Anzahl und Zeit, rechts der Chip „überfällig“ und ein Pfeil. In Zuhause bleibt „Alle Aufgaben“ eingeklappt.": "Pestaña Tareas: las estancias aparecen desplegadas al abrirla, tocar la línea de una estancia la pliega. La línea de la estancia es más estrecha y de una sola línea: icono, nombre, número y tiempo, a la derecha la etiqueta «atrasadas» y una flecha. En Inicio, «Todas las tareas» sigue plegada.",
   "Aufgabenkarten neu geordnet und schmaler: Oben stehen Titel und Menü, darunter in einer grauen Zeile Raum (jetzt voll lesbar), Dauer und Status (Heute, Überfällig). Danach folgt die zuständige Person mit den nächsten in der Rotation, rechts daneben ein kleiner Knopf „Übernehmen“. Unten stehen wie bisher Überspringen, Start und Erledigt. In den Räumen zeigt die Karte zusätzlich kleine Symbole für die Einstellungen der Aufgabe: Wiederholung, Reihum oder Gemeinsam, bestimmte Wochentage, Hausputz, Ersetzt, Mehrmals am Tag, Teilaufgaben und Eigenbereich. Die Knöpfe nutzen jetzt Linien-Symbole.": "Tarjetas de tareas reordenadas y más estrechas: arriba título y menú, debajo una línea gris con estancia (ahora legible), duración y estado (Hoy, Atrasada). Después la persona responsable con los siguientes del turno y un pequeño botón «Asumir». Abajo Omitir, Iniciar y Hecho como antes. En las estancias la tarjeta muestra además símbolos de los ajustes de la tarea: repetición, por turnos o juntos, ciertos días, limpieza general, sustituye, varias veces al día, subtareas y área propia. Los botones usan iconos de línea.",
   "Erledigt am {d}": "Hecho el {d}",
@@ -3140,6 +3146,9 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Schnellaufgabe jetzt direkt in Zuhause: In der Reihe oben stehen „+ Raum“, „+ Aufgabe“ und „Schnell“ (mit Blitz-Symbol). Aus der Funktionen-Liste ist sie entfallen. Im Formular erklärt ein Satz, wofür sie da ist („Etwas ist dir aufgefallen? Einmalig eintragen …“). Der Kindermodus steht in Funktionen ganz oben als eigene Gruppe. Die Hausputz-Seite öffnet sich komplett ausgeklappt.": "La tâche rapide se trouve maintenant directement sur l’accueil : la rangée du haut affiche « + Pièce », « + Tâche » et « Rapide » (avec un éclair). Elle n’est plus dans la liste des fonctions. Le formulaire explique en une phrase à quoi elle sert (« Tu as remarqué quelque chose ? Ajoute-le une seule fois … »). Le mode enfant est tout en haut des fonctions, dans son propre groupe. La page du grand ménage s’ouvre entièrement dépliée.",
+  "Etwas ist dir aufgefallen? Einmalig eintragen, z. B. Fenster putzen.": "Tu as remarqué quelque chose ? Ajoute-le une seule fois, p. ex. nettoyer les fenêtres.",
+  "+ Raum": "+ Pièce",
   "Aufgaben-Tab: Die Räume sind beim Öffnen aufgeklappt, ein Tipp auf die Raumzeile klappt einen Raum zu. Die Raumzeile ist schmaler und einzeilig: Symbol, Name, Anzahl und Zeit, rechts der Chip „überfällig“ und ein Pfeil. In Zuhause bleibt „Alle Aufgaben“ eingeklappt.": "Onglet Tâches : les pièces sont dépliées à l'ouverture, un appui sur la ligne d'une pièce la replie. La ligne de la pièce est plus étroite et sur une seule ligne : icône, nom, nombre et durée, à droite la pastille « en retard » et une flèche. Dans Accueil, « Toutes les tâches » reste repliée.",
   "Aufgabenkarten neu geordnet und schmaler: Oben stehen Titel und Menü, darunter in einer grauen Zeile Raum (jetzt voll lesbar), Dauer und Status (Heute, Überfällig). Danach folgt die zuständige Person mit den nächsten in der Rotation, rechts daneben ein kleiner Knopf „Übernehmen“. Unten stehen wie bisher Überspringen, Start und Erledigt. In den Räumen zeigt die Karte zusätzlich kleine Symbole für die Einstellungen der Aufgabe: Wiederholung, Reihum oder Gemeinsam, bestimmte Wochentage, Hausputz, Ersetzt, Mehrmals am Tag, Teilaufgaben und Eigenbereich. Die Knöpfe nutzen jetzt Linien-Symbole.": "Cartes de tâches réorganisées et plus étroites : en haut titre et menu, dessous une ligne grise avec la pièce (enfin lisible), la durée et l'état (Aujourd'hui, En retard). Puis la personne responsable avec les suivants du tour et un petit bouton « Reprendre ». En bas Passer, Démarrer et Terminé comme avant. Dans les pièces, la carte montre en plus de petits symboles pour les réglages de la tâche : répétition, chacun son tour ou ensemble, certains jours, grand ménage, remplace, plusieurs fois par jour, sous-tâches et espace perso. Les boutons utilisent des icônes en traits.",
   "Erledigt am {d}": "Fait le {d}",
@@ -7229,12 +7238,12 @@ function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, startOpen, 
   })}</div>`;
 }
 
-function WcCard({ data, h, tasks, nameOf, me, slim, personOf, memberCount }) {
+function WcCard({ data, h, tasks, nameOf, me, slim, personOf, memberCount, startOpen }) {
   const t0 = today(), wk = weekEnd(t0), mon = iso(monday(t0));
   const canWc = canDo(data, h.id, me, "wc.start");
   /* Zwei Stufen: Kopfzeile (immer) → Fortschritt, Hausputz-Tag und „Tag verschieben“ (1. Klick) → enthaltene Aufgaben (2. Klick) */
-  const [open, setOpen] = useState(false);
-  const [list, setList] = useState(false);
+  const [open, setOpen] = useState(!!startOpen);
+  const [list, setList] = useState(!!startOpen);
   const [mv, setMv] = useState(false), [pick, setPick] = useState(null);
   if (!tasks.length) return null;
   const openT = tasks.filter((t) => !t.done_at && t.due_date <= wk);
@@ -8045,7 +8054,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.200.5";
+const APP_VERSION = "0.200.6";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8063,6 +8072,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.200.6", "Schnellaufgabe jetzt direkt in Zuhause: In der Reihe oben stehen „+ Raum“, „+ Aufgabe“ und „Schnell“ (mit Blitz-Symbol). Aus der Funktionen-Liste ist sie entfallen. Im Formular erklärt ein Satz, wofür sie da ist („Etwas ist dir aufgefallen? Einmalig eintragen …“). Der Kindermodus steht in Funktionen ganz oben als eigene Gruppe. Die Hausputz-Seite öffnet sich komplett ausgeklappt."],
   ["0.200.5", "Aufgaben-Tab: Die Räume sind beim Öffnen aufgeklappt, ein Tipp auf die Raumzeile klappt einen Raum zu. Die Raumzeile ist schmaler und einzeilig: Symbol, Name, Anzahl und Zeit, rechts der Chip „überfällig“ und ein Pfeil. In Zuhause bleibt „Alle Aufgaben“ eingeklappt."],
   ["0.200.4", "Aufgabenkarten neu geordnet und schmaler: Oben stehen Titel und Menü, darunter in einer grauen Zeile Raum (jetzt voll lesbar), Dauer und Status (Heute, Überfällig). Danach folgt die zuständige Person mit den nächsten in der Rotation, rechts daneben ein kleiner Knopf „Übernehmen“. Unten stehen wie bisher Überspringen, Start und Erledigt. In den Räumen zeigt die Karte zusätzlich kleine Symbole für die Einstellungen der Aufgabe: Wiederholung, Reihum oder Gemeinsam, bestimmte Wochentage, Hausputz, Ersetzt, Mehrmals am Tag, Teilaufgaben und Eigenbereich. Die Knöpfe nutzen jetzt Linien-Symbole."],
   ["0.200.3", "Mitglieder sind jetzt überall so sortiert wie in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzt, Kinderprofile (bei gleicher Rolle bleibt die bisherige Reihenfolge). Das gilt für die Personenwahl oben in Aufgaben, die Auslastung und Kapazität, Planen, „Heute nicht da“, Eigentümer-Auswahl im Raum und alle Personenlisten. In der Personenwahl stehen „Ich“ und „Alle“ weiterhin zuerst."],
@@ -9112,7 +9122,7 @@ function QuickTask({ members, householdId, rooms, initialRoom, onClose }) {
   };
   const chip = (on) => "min-h-[40px] rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white text-stone-700 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700");
   return html`<form onSubmit=${submit} aria-label="Schnellaufgabe" className=${card + " space-y-3"}>
-      <h2 className="text-lg font-semibold">⚡ Schnellaufgabe</h2>
+      <div><h2 className="flex items-center gap-1.5 text-lg font-semibold">${ri("mdi:flash-outline", "1.2em")}<span>Schnellaufgabe</span></h2><p className="text-sm text-stone-500 dark:text-stone-400">Etwas ist dir aufgefallen? Einmalig eintragen, z. B. Fenster putzen.</p></div>
       <label className="block text-sm">Was ist zu tun?<input required autoFocus className=${inp} value=${title} onChange=${(e) => setTitle(e.target.value)} placeholder="z. B. Spinnenweben entfernen" /></label>
       <label className="block text-sm">Beschreibung <span className="text-stone-500 dark:text-stone-400">(optional)</span><textarea rows=${2} className=${inp + " resize-y"} value=${desc} onChange=${(e) => setDesc(e.target.value)} placeholder="Was ist zu tun? (optional)" /></label>
       <label className="block text-sm">Raum<select required className=${inp} value=${rooms.find((r) => r.toLowerCase() === room.toLowerCase()) || ""} onChange=${(e) => setRoom(e.target.value)}><option value="" disabled>${rooms.length ? "Raum wählen …" : "Noch kein Raum – zuerst unter „Mein Zuhause“ anlegen"}</option>${rooms.map((r) => html`<option key=${r} value=${r}>${D(r)}</option>`)}</select></label>
@@ -9208,16 +9218,15 @@ function HausputzPage({ data, h, members, nameOf, me, tasks, onBack }) {
   const personOf = (id) => { const m = members.find((x) => x.id === id) || {}, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name || nameOf(id) }; };
   const wc = tasks.filter((t) => t.weekly_clean);
   return html`<section className="space-y-4"><div className="flex items-center gap-3"><${BackButton} onClick=${onBack} /><h2 className="text-2xl font-bold"><span aria-hidden="true">🧹</span> Hausputz</h2></div>
-    ${wc.length ? html`<${WcCard} data=${data} h=${h} tasks=${wc} nameOf=${nameOf} me=${me} slim=${slim} personOf=${personOf} memberCount=${members.length} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Es gibt noch keine Hausputz-Aufgaben.</p>`}
+    ${wc.length ? html`<${WcCard} data=${data} h=${h} tasks=${wc} nameOf=${nameOf} me=${me} slim=${slim} personOf=${personOf} memberCount=${members.length} startOpen=${true} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Es gibt noch keine Hausputz-Aufgaben.</p>`}
   </section>`;
 }
 let funcStart = null;
 function FunktionenView({ data, h, members, nameOf, me }) {
   const [init] = useState(() => { const s = funcStart; funcStart = null; return s || {}; });
   const [page, setPage] = useState(init.k || null), [planOff, setPlanOff] = useState(init.off === undefined ? null : init.off), [kidOpen, setKidOpen] = useState(false);
-  const myRole = effRole(data, h.id, me), canTasks = can(myRole, "tasks.edit"), canQuick = canTasks && quickOn(h.id);
+  const myRole = effRole(data, h.id, me), canTasks = can(myRole, "tasks.edit");
   const canPlan = planOn(h.id) && canDo(data, h.id, me, "plan");
-  const rooms = roomNames(data, h.id);
   const tasks = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && taskSeen(data, t, me)).sort((a, b) => a.due_date.localeCompare(b.due_date));
   const back = () => { setPage(null); setPlanOff(null); };
   if (page === "plan" && canPlan) return html`<${PlanPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} startOff=${planOff} onBack=${back} />`;
@@ -9227,7 +9236,6 @@ function FunktionenView({ data, h, members, nameOf, me }) {
   if (page === "cap") return html`<${CapacityPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${back} />`;
   if (page === "log") return html`<${LogPage} data=${data} h=${h} me=${me} onBack=${back} />`;
   if (page === "hist") return html`<${HistoryPage} data=${data} h=${h} nameOf=${nameOf} me=${me} onBack=${back} />`;
-  if (page === "quick" && canQuick) return html`<section className="space-y-4"><${BackButton} onClick=${back} /><${QuickTask} members=${members} householdId=${h.id} rooms=${rooms} initialRoom="" onClose=${back} /></section>`;
   const hcOk = featOn(h, "weeklyclean") && tasks.some((t) => t.weekly_clean), hcN = hcOk ? tasks.filter((t) => t.weekly_clean && !t.done_at && t.due_date <= weekEnd(today())).length : 0;
   const awayOk = featOn(h, "postpone") && canTasks, kidOk = members.some(isChild) && !isChild(members.find((x) => x.id === me));
   const go = (k) => () => { setPage(k); window.scrollTo({ top: 0 }); };
@@ -9239,15 +9247,13 @@ function FunktionenView({ data, h, members, nameOf, me }) {
     featOn(h, "duration") && !capOn(h.id) && { k: "load", g: 1, i: "chart-box-outline", l: "Auslastung", s: "Minuten pro Person und Tag", f: go("load") },
     awayOk && { k: "away", g: 2, i: "moon-waning-crescent", l: "Heute nicht da", s: "Aufgaben einer Person für heute freigeben", f: go("away") },
     can(myRole, "log.view") && { k: "log", g: 2, i: "text-box-outline", l: "Protokoll", s: "Wer hat was geändert", f: go("log") },
-    kidOk && { k: "kid", g: 2, i: "human-child", l: "Kindermodus", s: "Einfache Ansicht für Kinder starten", f: () => setKidOpen(!kidOpen) },
-    canQuick && { k: "quick", g: 2, i: "flash-outline", l: "Schnellaufgabe", s: "Eine Aufgabe in wenigen Sekunden anlegen", f: go("quick") },
+    kidOk && { k: "kid", g: -1, i: "human-child", l: "Kindermodus", s: "Einfache Ansicht für Kinder starten", f: () => setKidOpen(!kidOpen) },
   ].filter(Boolean);
-  const groups = [[0, "Planen"], [1, "Auswerten"], [2, "Alltag"]];
+  const groups = [[-1, ""], [0, "Planen"], [1, "Auswerten"], [2, "Alltag"]];
   return html`<section className="space-y-5">
     <h1 className="px-1 text-2xl font-bold">Funktionen</h1>
-    ${groups.map(([g, label]) => { const l = rows.filter((x) => x.g === g); return l.length ? html`<div key=${g}><h2 className="px-1 pb-1.5 text-sm font-medium text-stone-500 dark:text-stone-400">${tr(label)}</h2>
-      <ul className="divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:divide-stone-700 dark:border-stone-700 dark:bg-stone-800">${l.map((x) => html`<li key=${x.k}><button type="button" onClick=${x.f} className="flex min-h-[64px] w-full items-center gap-3 px-3 py-2 text-left hover:bg-stone-50 dark:hover:bg-stone-700"><span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">${ri("mdi:" + x.i, "1.4rem")}</span><span className="min-w-0 flex-1"><span className="block font-semibold leading-tight">${tr(x.l)}</span><span className="block text-sm text-stone-500 dark:text-stone-400">${tr(x.s)}</span></span>${x.b ? html`<span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">${x.b}</span>` : null}<span aria-hidden="true" className="shrink-0 text-stone-400">${ri("mdi:chevron-right", "1.4rem")}</span></button></li>`)}</ul></div>` : null; })}
-    <${KidStarter} h=${h} members=${members} me=${me} open=${kidOpen} setOpen=${setKidOpen} />
+    ${groups.map(([g, label]) => { const l = rows.filter((x) => x.g === g); return l.length ? html`<div key=${g}>${label && html`<h2 className="px-1 pb-1.5 text-sm font-medium text-stone-500 dark:text-stone-400">${tr(label)}</h2>`}
+      <ul className="divide-y divide-stone-200 overflow-hidden rounded-2xl border border-stone-200 bg-white dark:divide-stone-700 dark:border-stone-700 dark:bg-stone-800">${l.map((x) => html`<li key=${x.k}><button type="button" onClick=${x.f} className="flex min-h-[64px] w-full items-center gap-3 px-3 py-2 text-left hover:bg-stone-50 dark:hover:bg-stone-700"><span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">${ri("mdi:" + x.i, "1.4rem")}</span><span className="min-w-0 flex-1"><span className="block font-semibold leading-tight">${tr(x.l)}</span><span className="block text-sm text-stone-500 dark:text-stone-400">${tr(x.s)}</span></span>${x.b ? html`<span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">${x.b}</span>` : null}<span aria-hidden="true" className="shrink-0 text-stone-400">${ri("mdi:chevron-right", "1.4rem")}</span></button></li>`)}</ul>${g === -1 && html`<${KidStarter} h=${h} members=${members} me=${me} open=${kidOpen} setOpen=${setKidOpen} />`}</div>` : null; })}
   </section>`;
 }
 function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
@@ -9264,7 +9270,6 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   const [name, setName] = useState("");
   const rooms = roomNames(data, h.id);
   const myRole = effRole(data, h.id, me), canRooms = can(myRole, "rooms.edit"), canTasks = can(myRole, "tasks.edit"), canQuick = canTasks && quickOn(h.id);
-  const quickBtn = canQuick && html`<button type="button" onClick=${() => setQuick(true)} className=${"inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"}><span aria-hidden="true">⚡</span> Schnell</button>`;
   const look = (r) => roomLook(data, h.id, r);
   /* Erledigte einmalige Aufgaben (ohne Turnus) sind archiviert: nicht mehr in den Listen, aber im Verlauf (dort wieder öffnen). */
   const tasks = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && taskSeen(data, t, me)).sort((a, b) => a.due_date.localeCompare(b.due_date));
@@ -9305,7 +9310,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     const backRoom = () => { setSel(null); setAdding(false); setEditing(null); };
     return html`<section className="space-y-4">
       ${!adding && !editing && canTasks && html`<div className="pointer-events-none fixed inset-x-0 z-30" style=${{ bottom: "calc(var(--nav-pad) + 80px)" }}><div className="mx-auto flex w-full max-w-2xl items-center justify-end gap-2 px-4">
-        ${canQuick && html`<button type="button" onClick=${() => setQuick(true)} className="pointer-events-auto inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-3 text-base font-semibold text-stone-700 shadow-lg hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700"><span aria-hidden="true">⚡</span> Schnell</button>`}
+        ${canQuick && html`<button type="button" onClick=${() => setQuick(true)} className="pointer-events-auto inline-flex min-h-[48px] items-center gap-1.5 rounded-full border border-stone-300 bg-white px-4 py-3 text-base font-semibold text-stone-700 shadow-lg hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700">${ri("mdi:flash-outline", "1.2em")}<span>Schnell</span></button>`}
         <button className="pointer-events-auto rounded-full border border-emerald-700 bg-emerald-600 px-5 py-3 text-base font-semibold text-white shadow-lg hover:bg-emerald-700" onClick=${() => setAdding(true)}>+ Aufgabe</button>
       </div></div>`}
       ${editing === sel ? html`<div><${BackButton} onClick=${backRoom} /></div><${RoomEditor} key=${sel} data=${data} h=${h} name=${sel} rooms=${rooms} onClose=${(n) => { setEditing(null); if (n) setSel(n); }} onDelete=${() => { setEditing(null); setDel(sel); }} />` : html`<div><${BackButton} onClick=${backRoom} /></div><div className="flex items-center gap-2 rounded-2xl p-3" style=${{ background: look(sel).color + "22", border: "1px solid " + look(sel).color + "88" }}>
@@ -9331,7 +9336,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     ${adding && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${rooms} onClose=${() => setAdding(false)} />`}
     <div className="flex flex-wrap items-center justify-between gap-2">
       ${!nz && html`<div role="radiogroup" aria-label="Ansicht" className="inline-flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rooms", "Räume", roomsShown.length], ["tasks", "Alle Aufgaben", tasks.length]].map(([k, label, n]) => html`<button key=${k} type="button" role="radio" aria-checked=${zv === k} onClick=${() => PPPrefs.set("homeView", k)} className=${"min-h-[40px] rounded-lg px-3 py-1.5 text-sm font-semibold " + (zv === k ? "bg-white text-stone-900 shadow dark:bg-stone-700 dark:text-white" : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white")}>${label} <span className="font-normal opacity-70">· ${n}</span></button>`)}</div>`}
-      <div className="flex w-full flex-nowrap items-center justify-end gap-2">${zv === "rooms" && canRooms && html`<button className=${canTasks && !adding ? btn2 : btn} onClick=${() => setEditing("")}>+ Neuer Raum</button>`}${canTasks && !adding && html`<button className=${btn} onClick=${() => { setAdding(true); window.scrollTo({ top: 0 }); }}>+ Aufgabe</button>`}</div>
+      <div className="flex w-full flex-nowrap items-center justify-end gap-2">${zv === "rooms" && canRooms && html`<button className=${canTasks && !adding ? btn2 : btn} onClick=${() => setEditing("")}>+ Raum</button>`}${canTasks && !adding && html`<button className=${btn} onClick=${() => { setAdding(true); window.scrollTo({ top: 0 }); }}>+ Aufgabe</button>`}${canQuick && !adding && html`<button type="button" className=${btn2 + " inline-flex items-center gap-1"} onClick=${() => setQuick(true)}>${ri("mdi:flash-outline", "1.1em")}<span>Schnell</span></button>`}</div>
     </div>
     ${editing !== null && html`<${RoomEditor} key=${editing || "neu"} data=${data} h=${h} name=${editing} rooms=${rooms} onClose=${() => setEditing(null)} onDelete=${() => { const n = editing; setEditing(null); setDel(n); }} />`}
     ${modal}
