@@ -305,6 +305,20 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Tagesaufgabe: Sie steht wieder in ihrem Raum (kein eigener Abschnitt mehr in Heute). Unter dem Schalter „Mehrmals am Tag“ gibt es die Einstellung „Nach dem Erledigen wieder anzeigen nach“ (Keine Pause, 15 Min, 30 Min, 1, 2, 3, 4, 6, 8, 12 Std; neue Aufgaben starten mit 2 Std). Nach dem Abhaken verschwindet die Aufgabe für alle für diese Zeit aus Heute und erscheint danach von selbst wieder; um Mitternacht ist sie am neuen Tag immer sofort da. In „Heute erledigt“ geht „Rückgängig“ wie sonst. Schon angelegte Tagesaufgaben starten mit „Keine Pause“.": "Daily task: it is back in its room (no separate section in Today). Below the “Several times a day” switch there is the setting “Show again after completing, after” (no pause, 15 min, 30 min, 1, 2, 3, 4, 6, 8, 12 h; new tasks start with 2 h). After ticking it off the task disappears from Today for everyone for that time and comes back by itself; at midnight it is always there again immediately on the new day. In “Done today” “Undo” works as usual. Existing daily tasks start with “No pause”.",
+  "Nach dem Abhaken ist die Aufgabe für alle so lange ausgeblendet. Etwa so lang, wie es sinnvoll dauert, bis sie wieder anfällt.": "After ticking it off, the task is hidden for everyone for this long. About as long as it sensibly takes until it is due again.",
+  "12 Std": "12 h",
+  "8 Std": "8 h",
+  "6 Std": "6 h",
+  "4 Std": "4 h",
+  "3 Std": "3 h",
+  "2 Std": "2 h",
+  "1 Std": "1 h",
+  "30 Min": "30 min",
+  "15 Min": "15 min",
+  "Keine Pause": "No pause",
+  "Pause nach dem Erledigen": "Pause after completing",
+  "Nach dem Erledigen wieder anzeigen nach": "Show again after completing, after",
   "Tagesaufgabe: „Mehrmals am Tag“ steht nicht mehr bei „Wiederholung“, sondern ist ein eigener Schalter direkt darunter. Ist er an, steht die Wiederholung fest auf „Täglich“. Bereits angelegte Tagesaufgaben funktionieren weiter.": "Daily task: “Several times a day” is no longer under “Repeat” but a separate switch right below it. When on, the repeat is fixed to “Daily”. Existing daily tasks keep working.",
   "Bleibt den ganzen Tag aktiv und lässt sich beliebig oft abhaken, z. B. Spülmaschine ausräumen.": "Stays active all day and can be ticked off as often as needed, e.g. emptying the dishwasher.",
   "Mehrmals am Tag": "Several times a day",
@@ -1569,6 +1583,20 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Tagesaufgabe: Sie steht wieder in ihrem Raum (kein eigener Abschnitt mehr in Heute). Unter dem Schalter „Mehrmals am Tag“ gibt es die Einstellung „Nach dem Erledigen wieder anzeigen nach“ (Keine Pause, 15 Min, 30 Min, 1, 2, 3, 4, 6, 8, 12 Std; neue Aufgaben starten mit 2 Std). Nach dem Abhaken verschwindet die Aufgabe für alle für diese Zeit aus Heute und erscheint danach von selbst wieder; um Mitternacht ist sie am neuen Tag immer sofort da. In „Heute erledigt“ geht „Rückgängig“ wie sonst. Schon angelegte Tagesaufgaben starten mit „Keine Pause“.": "Tarea diaria: vuelve a estar en su habitación (ya no hay sección propia en Hoy). Bajo el interruptor «Varias veces al día» hay el ajuste «Volver a mostrar tras completarla, después de» (sin pausa, 15 min, 30 min, 1, 2, 3, 4, 6, 8, 12 h; las tareas nuevas empiezan con 2 h). Tras marcarla, la tarea desaparece de Hoy para todos durante ese tiempo y vuelve sola; a medianoche siempre está de nuevo al instante en el nuevo día. En «Hecho hoy», «Deshacer» funciona como siempre. Las tareas diarias ya creadas empiezan con «Sin pausa».",
+  "Nach dem Abhaken ist die Aufgabe für alle so lange ausgeblendet. Etwa so lang, wie es sinnvoll dauert, bis sie wieder anfällt.": "Tras marcarla, la tarea queda oculta para todos durante este tiempo. Más o menos lo que tarda razonablemente en volver a hacer falta.",
+  "12 Std": "12 h",
+  "8 Std": "8 h",
+  "6 Std": "6 h",
+  "4 Std": "4 h",
+  "3 Std": "3 h",
+  "2 Std": "2 h",
+  "1 Std": "1 h",
+  "30 Min": "30 min",
+  "15 Min": "15 min",
+  "Keine Pause": "Sin pausa",
+  "Pause nach dem Erledigen": "Pausa tras completarla",
+  "Nach dem Erledigen wieder anzeigen nach": "Volver a mostrar tras completarla, después de",
   "Tagesaufgabe: „Mehrmals am Tag“ steht nicht mehr bei „Wiederholung“, sondern ist ein eigener Schalter direkt darunter. Ist er an, steht die Wiederholung fest auf „Täglich“. Bereits angelegte Tagesaufgaben funktionieren weiter.": "Tarea diaria: «Varias veces al día» ya no está en «Repetición», sino en un interruptor propio justo debajo. Con él activado, la repetición queda fija en «Diaria». Las tareas diarias ya creadas siguen funcionando.",
   "Bleibt den ganzen Tag aktiv und lässt sich beliebig oft abhaken, z. B. Spülmaschine ausräumen.": "Permanece activa todo el día y se puede marcar tantas veces como haga falta, p. ej. vaciar el lavavajillas.",
   "Mehrmals am Tag": "Varias veces al día",
@@ -3040,6 +3068,20 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Tagesaufgabe: Sie steht wieder in ihrem Raum (kein eigener Abschnitt mehr in Heute). Unter dem Schalter „Mehrmals am Tag“ gibt es die Einstellung „Nach dem Erledigen wieder anzeigen nach“ (Keine Pause, 15 Min, 30 Min, 1, 2, 3, 4, 6, 8, 12 Std; neue Aufgaben starten mit 2 Std). Nach dem Abhaken verschwindet die Aufgabe für alle für diese Zeit aus Heute und erscheint danach von selbst wieder; um Mitternacht ist sie am neuen Tag immer sofort da. In „Heute erledigt“ geht „Rückgängig“ wie sonst. Schon angelegte Tagesaufgaben starten mit „Keine Pause“.": "Tâche quotidienne : elle est de nouveau dans sa pièce (plus de section à part dans Aujourd’hui). Sous l’interrupteur « Plusieurs fois par jour », le réglage « Réafficher après l’avoir faite, au bout de » (pas de pause, 15 min, 30 min, 1, 2, 3, 4, 6, 8, 12 h ; les nouvelles tâches commencent à 2 h). Une fois cochée, la tâche disparaît d’Aujourd’hui pour tout le monde pendant ce temps et revient d’elle-même ; à minuit, elle est toujours de nouveau là immédiatement le nouveau jour. Dans « Fait aujourd’hui », « Annuler » fonctionne comme d’habitude. Les tâches quotidiennes existantes commencent à « Pas de pause ».",
+  "Nach dem Abhaken ist die Aufgabe für alle so lange ausgeblendet. Etwa so lang, wie es sinnvoll dauert, bis sie wieder anfällt.": "Après l’avoir cochée, la tâche est masquée pour tout le monde pendant ce temps. À peu près le temps qu’il faut raisonnablement avant qu’elle soit de nouveau due.",
+  "12 Std": "12 h",
+  "8 Std": "8 h",
+  "6 Std": "6 h",
+  "4 Std": "4 h",
+  "3 Std": "3 h",
+  "2 Std": "2 h",
+  "1 Std": "1 h",
+  "30 Min": "30 min",
+  "15 Min": "15 min",
+  "Keine Pause": "Pas de pause",
+  "Pause nach dem Erledigen": "Pause après réalisation",
+  "Nach dem Erledigen wieder anzeigen nach": "Réafficher après l’avoir faite, au bout de",
   "Tagesaufgabe: „Mehrmals am Tag“ steht nicht mehr bei „Wiederholung“, sondern ist ein eigener Schalter direkt darunter. Ist er an, steht die Wiederholung fest auf „Täglich“. Bereits angelegte Tagesaufgaben funktionieren weiter.": "Tâche quotidienne : « Plusieurs fois par jour » n’est plus sous « Répétition » mais un interrupteur à part juste en dessous. Activé, la répétition est fixée sur « Quotidienne ». Les tâches déjà créées continuent de fonctionner.",
   "Bleibt den ganzen Tag aktiv und lässt sich beliebig oft abhaken, z. B. Spülmaschine ausräumen.": "Reste active toute la journée et peut être cochée aussi souvent que nécessaire, p. ex. vider le lave-vaisselle.",
   "Mehrmals am Tag": "Plusieurs fois par jour",
@@ -4680,6 +4722,13 @@ function nextDue(fromIso, t) {
 }
 /* Tagesaufgabe (interval „multi“): steht den ganzen Tag bei allen eingetragenen Personen, lässt sich beliebig oft abhaken und wird nie überfällig. */
 const isMulti = (t) => !!t.multi || t.interval === "multi";
+/* Tagesaufgabe: Nach dem Abhaken ist sie für die eingestellte Pause (t.multi_gap Minuten, 0 = keine) versteckt. Gibt den Zeitpunkt (ms) zurück, ab dem sie wieder erscheint, sonst 0. */
+const multiBackAt = (d, t) => {
+  const g = Number(t.multi_gap) || 0; if (!isMulti(t) || g <= 0) return 0;
+  const t0 = today(); let last = 0;
+  d.completions.forEach((c) => { if (c.task_id === t.id && !c.skipped && iso(new Date(c.completed_at)) === t0) last = Math.max(last, Date.parse(c.completed_at)); });
+  const back = last + g * 60000; return last && back > Date.now() ? back : 0;
+};
 const diffDays = (a, b) => Math.round((parse(a) - parse(b)) / 86400000);
 /* Ton beim Erledigen: kleiner aufsteigender Dreiklang per Web Audio (keine Datei nötig). Pro Gerät ein-/ausschaltbar. */
 const soundOn = () => PPPrefs.get("sound") !== false;
@@ -4789,6 +4838,7 @@ const replacedBy = (d, t, day) => {
 /* Steht die Aufgabe heute auf der normalen Heute-Liste? Fällige und überfällige Aufgaben (auch Hausputz); ersetzte Aufgaben nie. */
 const onTodayList = (d, t, t0) => {
   if (t.done_at || t.pending || replacedBy(d, t, t0)) return false;
+  if (isMulti(t) && multiBackAt(d, t)) return false;
   return t.due_date <= t0;
 };
 /* ---- Kapazität: Minuten pro Person und Wochentag für Gemeinschaftsaufgaben (Eigenbereiche zählen nicht) ----
@@ -6435,7 +6485,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
   const members = React.useMemo(() => [...membersIn].sort((a, b) => memberRank(a) - memberRank(b)), [membersIn]);
   const [title, setTitle] = useState(task ? task.title : "");
   const [room, setRoom] = useState(task ? task.room : initialRoom || rooms[0] || "");
-  const [interval, setInterval_] = useState(task ? (task.interval === "multi" ? "daily" : task.interval) : "weekly"), [multi, setMulti] = useState(task ? isMulti(task) : false);
+  const [interval, setInterval_] = useState(task ? (task.interval === "multi" ? "daily" : task.interval) : "weekly"), [multi, setMulti] = useState(task ? isMulti(task) : false), [gap, setGap] = useState(task && isMulti(task) ? Number(task.multi_gap) || 0 : 120);
   const [sel, setSel] = useState(task ? task.rotation : members.filter(suggestOf).map((m) => m.id));
   const [start, setStart] = useState(task ? task.rotation[task.current_index] : (members.find(suggestOf) || members[0]).id);
   const [due, setDue] = useState(task ? task.due_date : today());
@@ -6492,7 +6542,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
     e.preventDefault();
     const rotation = ordered.map((m) => m.id);
     const idx = Math.max(0, rotation.indexOf(start));
-    const fields = { title: title.trim(), room: room.trim(), interval: multi ? "daily" : interval, multi, rotation, current_index: idx, rotate: multi ? false : rot, ...(useWc ? { weekly_clean: wc } : {}), replaces: !replBlocked && replOn ? repl.filter((id) => cands.some((c) => c.id === id)) : [], subtasks: subs.map((x) => ({ ...x, text: x.text.trim() })).filter((x) => x.text), weekdays: wd.length < 7 ? [...wd].sort() : [], duration_sec: useDur ? mins * 60 : (task && task.duration_sec) || 0, ...(planU ? { flex: flexMax > 0 ? Math.min(flex, flexMax) : 0 } : {}), ...(task ? { sub: undefined, sub_day: undefined, soll: undefined } : {}), description: desc.trim(), interval_count: interval === "custom" ? Number(cnt) : null, interval_unit: interval === "custom" ? unit : null, ...(useTim ? { auto_dur: autoDur } : {}), ...(resetM ? { measures: [], dur_auto: false } : task && task.dur_auto && useDur && mins * 60 !== task.duration_sec ? { dur_auto: false } : {}) };
+    const fields = { title: title.trim(), room: room.trim(), interval: multi ? "daily" : interval, multi, ...(multi ? { multi_gap: gap } : {}), rotation, current_index: idx, rotate: multi ? false : rot, ...(useWc ? { weekly_clean: wc } : {}), replaces: !replBlocked && replOn ? repl.filter((id) => cands.some((c) => c.id === id)) : [], subtasks: subs.map((x) => ({ ...x, text: x.text.trim() })).filter((x) => x.text), weekdays: wd.length < 7 ? [...wd].sort() : [], duration_sec: useDur ? mins * 60 : (task && task.duration_sec) || 0, ...(planU ? { flex: flexMax > 0 ? Math.min(flex, flexMax) : 0 } : {}), ...(task ? { sub: undefined, sub_day: undefined, soll: undefined } : {}), description: desc.trim(), interval_count: interval === "custom" ? Number(cnt) : null, interval_unit: interval === "custom" ? unit : null, ...(useTim ? { auto_dur: autoDur } : {}), ...(resetM ? { measures: [], dur_auto: false } : task && task.dur_auto && useDur && mins * 60 !== task.duration_sec ? { dur_auto: false } : {}) };
     const dueS = multi ? today() : useWc && wc ? wcSnapWeek(due, fields.weekdays) : snapDay(due, fields.weekdays);
     if (task) await api.updateTask(task.id, { ...fields, due_date: dueS });
     else await api.addTask({ household_id: householdId, ...fields, due_date: dueS });
@@ -6521,6 +6571,8 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
         <span className="min-w-0 flex-1"><span className="block text-sm font-medium">${tr("Mehrmals am Tag")}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Bleibt den ganzen Tag aktiv und lässt sich beliebig oft abhaken, z. B. Spülmaschine ausräumen.")}</span></span>
         <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (multi ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (multi ? "left-[22px]" : "left-0.5")}></span></span>
       </button>
+      ${multi && html`<label className="block px-1 text-sm">${tr("Nach dem Erledigen wieder anzeigen nach")}<select aria-label=${tr("Pause nach dem Erledigen")} className=${inp} value=${gap} onChange=${(e) => setGap(Number(e.target.value))}>${[[0, "Keine Pause"], [15, "15 Min"], [30, "30 Min"], [60, "1 Std"], [120, "2 Std"], [180, "3 Std"], [240, "4 Std"], [360, "6 Std"], [480, "8 Std"], [720, "12 Std"]].map(([v, l]) => html`<option key=${v} value=${v}>${tr(l)}</option>`)}</select>
+        <span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">${tr("Nach dem Abhaken ist die Aufgabe für alle so lange ausgeblendet. Etwa so lang, wie es sinnvoll dauert, bis sie wieder anfällt.")}</span></label>`}
     </div>
     <div className="space-y-3">
       <div className="text-sm font-medium">Wer macht diese Aufgabe?</div>
@@ -7252,6 +7304,9 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
   const slim = useSyncExternalStore(slimStore.subscribe, slimStore.get);
   const [who, setWho] = useState(() => (members.some((x) => x.id === me) ? me : "all"));
   const [day, setDay] = useState(today());
+  const [, setBackTick] = useState(0);
+  const nextBack = tasks.reduce((m, t) => { const a = multiBackAt(data, t); return a && (!m || a < m) ? a : m; }, 0);
+  React.useEffect(() => { if (!nextBack) return; const id = setTimeout(() => setBackTick((x) => x + 1), Math.max(500, nextBack - Date.now() + 500)); return () => clearTimeout(id); }, [nextBack]);
   const [q, setQ] = useState("");
   const [absAsk, setAbsAsk] = useState(false), [absMode, setAbsMode] = useState("skip");
   /* Kopfbereich (Kennzahlen und Personenwahl) einklappbar, im Profil gemerkt. */
@@ -7264,8 +7319,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
   const t0 = today();
   const paused = isPaused(h.id);
   const wcAll = !paused && featOn(h, "weeklyclean") ? tasks.filter((t) => t.weekly_clean) : [];
-  const dueAll = paused ? [] : tasks.filter((t) => onTodayList(data, t, t0) && !isMulti(t));
-  const multiList = paused ? [] : tasks.filter((t) => isMulti(t) && !t.done_at && !t.pending && (who === "all" || (isMine(t, who) && !offToday(h, who))));
+  const dueAll = paused ? [] : tasks.filter((t) => onTodayList(data, t, t0));
   const mineT = (t, id) => isMine(t, id) && !offToday(h, id);
   const due = dueAll.filter((t) => who === "all" || mineT(t, who));
   const nq = normQ(q.trim());
@@ -7328,8 +7382,6 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     <div className="flex items-center gap-3"><span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span>
       <button type="button" aria-expanded=${head} onClick=${toggleHead} className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-600 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"><span aria-hidden="true">${head ? "▴" : "▾"}</span>${head ? tr("Übersicht ausblenden") : tf("Übersicht · {n} offen", { n: due.length })}</button>
       <span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span></div>
-    ${multiList.length > 0 && html`<div className="space-y-2"><h3 className="px-1 text-sm font-semibold text-stone-600 dark:text-stone-300">${tr("🔁 Mehrmals am Tag")}</h3>
-      <ul className="space-y-2">${multiList.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${roomLook(data, h.id, t.room)} compact=${true} slim=${slim} personOf=${slim && who !== "all" ? null : personOf} memberCount=${members.length} />`)}</ul></div>`}
     ${due.length === 0
       ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${paused ? "Urlaubsmodus: Alle Aufgaben sind pausiert. 🌴" : who !== "all" && offToday(h, who) ? tf("🌙 {n} ist heute nicht da. Die Liste ist leer.", { n: D(nameOf(who)) }) : who !== "all" ? "Für diese Person ist heute nichts offen. 🎉" : "Für heute ist alles erledigt. 🎉"}</p>`
       : dueShown.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: q.trim() })}</p>`
@@ -7886,7 +7938,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.46";
+const APP_VERSION = "0.199.47";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7904,6 +7956,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.47", "Tagesaufgabe: Sie steht wieder in ihrem Raum (kein eigener Abschnitt mehr in Heute). Unter dem Schalter „Mehrmals am Tag“ gibt es die Einstellung „Nach dem Erledigen wieder anzeigen nach“ (Keine Pause, 15 Min, 30 Min, 1, 2, 3, 4, 6, 8, 12 Std; neue Aufgaben starten mit 2 Std). Nach dem Abhaken verschwindet die Aufgabe für alle für diese Zeit aus Heute und erscheint danach von selbst wieder; um Mitternacht ist sie am neuen Tag immer sofort da. In „Heute erledigt“ geht „Rückgängig“ wie sonst. Schon angelegte Tagesaufgaben starten mit „Keine Pause“."],
   ["0.199.46", "Tagesaufgabe: „Mehrmals am Tag“ steht nicht mehr bei „Wiederholung“, sondern ist ein eigener Schalter direkt darunter. Ist er an, steht die Wiederholung fest auf „Täglich“. Bereits angelegte Tagesaufgaben funktionieren weiter."],
   ["0.199.45", "Tagesaufgabe: Neuer Turnus „🔁 Mehrmals am Tag“ (z. B. Spülmaschine ausräumen). Die Aufgabe steht den ganzen Tag bei allen angehakten Personen, lässt sich beliebig oft abhaken und bleibt dabei sichtbar („Heute 2× erledigt · zuletzt Patrick 08:10“). Jede Erledigung steht mit Namen im Verlauf, „Rückgängig“ geht wie sonst. Sie wird nie überfällig, hat keine Rotation und wird nicht in den Wochenplan einbezogen. In Heute steht sie in einem eigenen Abschnitt „🔁 Mehrmals am Tag“ über der übrigen Liste. Einstellungen: Die Funktionen haben jetzt einen eigenen Bereich „🧩 Funktionen“ auf der Hauptseite, jede Funktion direkt als Kachel mit An/Aus. Aufgabenformular: „Mehr Optionen“ ist kein Aufklapper mehr, alle Felder (Teilaufgaben, Dauer, Wochentage, Spielraum, Hausputz, Ersetzen usw.) stehen direkt sichtbar unter „Weitere Angaben“."],
   ["0.199.44", "Zuhause: Die Wahl zwischen Liste und Kacheln ist aus der Zuhause-Ansicht in die persönlichen Einstellungen gewandert (Einstellungen › „🗂️ Raumansicht“, wird in deinem Profil gespeichert). „+ Neuer Raum“ und „+ Aufgabe“ stehen jetzt in einer Zeile, rechtsbündig."],
