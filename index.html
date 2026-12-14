@@ -305,6 +305,11 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Übernahme rückgängig machen: Direkt nach „🤝 Übernehmen“ erscheint 8 Sekunden lang ein Hinweis mit „↩ Rückgängig“. Außerdem steht unter einer übernommenen Aufgabe dauerhaft der Knopf „↩ Zurückgeben“ (für die Person, die übernommen hat, und für Besitzer, Admins und Vollzugriff). Die Aufgabe geht dann an die vorherige Person zurück, eine Vertretung aus dem Plan bleibt erhalten. Ältere Übernahmen gehen an die Rotation zurück. Im Änderungsprotokoll steht „Übernahme rückgängig“.": "Undo a takeover: right after “🤝 Take over” a notice with “↩ Undo” appears for 8 seconds. A taken-over task also keeps a “↩ Give back” button (for the person who took it, and for owners, admins and full access). The task then goes back to the previous person; a substitution from the plan is kept. Older takeovers go back to the rotation. The change log shows “Takeover undone”.",
+  "zurück an {n}": "back to {n}",
+  "Übernahme rückgängig: „{n}“": "Takeover undone: “{n}”",
+  "🤝 „{n}“ übernommen": "🤝 “{n}” taken over",
+  "↩ Zurückgeben": "↩ Give back",
   "Schnellaufgabe: Neues optionales Feld „Beschreibung“ unter dem Titel; sie erscheint auf der Aufgabenkarte wie bei jeder anderen Aufgabe. Planer, Überfälliges: Der Planer legt überfällige Aufgaben zuerst auf einen erlaubten Wochentag mit freier Zeit. Passt dort nichts mehr (oder gibt es in der Woche keinen erlaubten Tag), nimmt er jeden anderen Tag mit freier Zeit; der Grund steht dabei. Planer, Hausputz: Reicht am Hausputz-Tag die Zeit nicht, geht die Aufgabe auf einen anderen Tag derselben Woche mit freier Zeit (erlaubte Wochentage zuerst, danach jeder Tag), mit Begründung.": "Quick task: new optional field “Description” below the title; it appears on the task card like on any other task. Planner, overdue tasks: the planner first puts overdue tasks on an allowed weekday with free time. If nothing fits there (or the week has no allowed day), it uses any other day with free time; the reason is shown. Planner, house cleaning: if there is not enough time on the house cleaning day, the task goes to another day of the same week with free time (allowed weekdays first, then any day), with a reason.",
   "Am Hausputz-Tag reicht die Zeit nicht": "Not enough time on the house cleaning day",
   "Kein erlaubter Wochentag in dieser Woche": "No allowed weekday left this week",
@@ -1587,6 +1592,11 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Übernahme rückgängig machen: Direkt nach „🤝 Übernehmen“ erscheint 8 Sekunden lang ein Hinweis mit „↩ Rückgängig“. Außerdem steht unter einer übernommenen Aufgabe dauerhaft der Knopf „↩ Zurückgeben“ (für die Person, die übernommen hat, und für Besitzer, Admins und Vollzugriff). Die Aufgabe geht dann an die vorherige Person zurück, eine Vertretung aus dem Plan bleibt erhalten. Ältere Übernahmen gehen an die Rotation zurück. Im Änderungsprotokoll steht „Übernahme rückgängig“.": "Deshacer una asunción: justo después de «🤝 Asumir» aparece durante 8 segundos un aviso con «↩ Deshacer». Una tarea asumida conserva además el botón «↩ Devolver» (para quien la asumió y para propietarios, administradores y acceso total). La tarea vuelve a la persona anterior; una sustitución del plan se mantiene. Las asunciones antiguas vuelven a la rotación. El registro de cambios muestra «Asunción deshecha».",
+  "zurück an {n}": "de vuelta a {n}",
+  "Übernahme rückgängig: „{n}“": "Asunción deshecha: «{n}»",
+  "🤝 „{n}“ übernommen": "🤝 «{n}» asumida",
+  "↩ Zurückgeben": "↩ Devolver",
   "Schnellaufgabe: Neues optionales Feld „Beschreibung“ unter dem Titel; sie erscheint auf der Aufgabenkarte wie bei jeder anderen Aufgabe. Planer, Überfälliges: Der Planer legt überfällige Aufgaben zuerst auf einen erlaubten Wochentag mit freier Zeit. Passt dort nichts mehr (oder gibt es in der Woche keinen erlaubten Tag), nimmt er jeden anderen Tag mit freier Zeit; der Grund steht dabei. Planer, Hausputz: Reicht am Hausputz-Tag die Zeit nicht, geht die Aufgabe auf einen anderen Tag derselben Woche mit freier Zeit (erlaubte Wochentage zuerst, danach jeder Tag), mit Begründung.": "Tarea rápida: nuevo campo opcional «Descripción» bajo el título; aparece en la tarjeta como en cualquier otra tarea. Planificador, tareas atrasadas: primero las pone en un día permitido con tiempo libre. Si no cabe (o la semana no tiene día permitido), usa cualquier otro día con tiempo libre; se indica el motivo. Planificador, limpieza general: si el día de limpieza no alcanza el tiempo, la tarea pasa a otro día de la misma semana con tiempo libre (primero los días permitidos, luego cualquiera), con motivo.",
   "Am Hausputz-Tag reicht die Zeit nicht": "En el día de limpieza general no alcanza el tiempo",
   "Kein erlaubter Wochentag in dieser Woche": "No queda ningún día permitido esta semana",
@@ -3076,6 +3086,11 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Übernahme rückgängig machen: Direkt nach „🤝 Übernehmen“ erscheint 8 Sekunden lang ein Hinweis mit „↩ Rückgängig“. Außerdem steht unter einer übernommenen Aufgabe dauerhaft der Knopf „↩ Zurückgeben“ (für die Person, die übernommen hat, und für Besitzer, Admins und Vollzugriff). Die Aufgabe geht dann an die vorherige Person zurück, eine Vertretung aus dem Plan bleibt erhalten. Ältere Übernahmen gehen an die Rotation zurück. Im Änderungsprotokoll steht „Übernahme rückgängig“.": "Annuler une reprise : juste après « 🤝 Reprendre », un message avec « ↩ Annuler » s’affiche pendant 8 secondes. Une tâche reprise garde aussi un bouton « ↩ Rendre » (pour la personne qui l’a reprise, ainsi que pour propriétaires, admins et accès complet). La tâche revient à la personne précédente ; un remplacement du plan est conservé. Les anciennes reprises retournent à la rotation. Le journal des modifications affiche « Reprise annulée ».",
+  "zurück an {n}": "retour à {n}",
+  "Übernahme rückgängig: „{n}“": "Reprise annulée : « {n} »",
+  "🤝 „{n}“ übernommen": "🤝 « {n} » reprise",
+  "↩ Zurückgeben": "↩ Rendre",
   "Schnellaufgabe: Neues optionales Feld „Beschreibung“ unter dem Titel; sie erscheint auf der Aufgabenkarte wie bei jeder anderen Aufgabe. Planer, Überfälliges: Der Planer legt überfällige Aufgaben zuerst auf einen erlaubten Wochentag mit freier Zeit. Passt dort nichts mehr (oder gibt es in der Woche keinen erlaubten Tag), nimmt er jeden anderen Tag mit freier Zeit; der Grund steht dabei. Planer, Hausputz: Reicht am Hausputz-Tag die Zeit nicht, geht die Aufgabe auf einen anderen Tag derselben Woche mit freier Zeit (erlaubte Wochentage zuerst, danach jeder Tag), mit Begründung.": "Tâche rapide : nouveau champ facultatif « Description » sous le titre ; il apparaît sur la carte comme pour toute autre tâche. Planificateur, tâches en retard : il les place d’abord un jour autorisé avec du temps libre. Si rien n’y tient (ou si la semaine n’a aucun jour autorisé), il prend n’importe quel autre jour avec du temps libre ; le motif est indiqué. Planificateur, grand ménage : si le temps manque le jour du grand ménage, la tâche passe à un autre jour de la même semaine avec du temps libre (jours autorisés d’abord, puis n’importe lequel), avec motif.",
   "Am Hausputz-Tag reicht die Zeit nicht": "Pas assez de temps le jour du grand ménage",
   "Kein erlaubter Wochentag in dieser Woche": "Plus aucun jour autorisé cette semaine",
@@ -5428,8 +5443,19 @@ const api = {
     mutate((d) => {
       const t = d.tasks.find((x) => x.id === taskId); if (!t || t.done_at || t.pending || t.rotate === false || !(t.rotation || []).length) return d;
       const from = curWho(t); if (from === memberId) return d;
+      const prev = {}; ["sub", "sub_day", "sub_to"].forEach((k) => { if (t[k] !== undefined && t[k] !== null) prev[k] = t[k]; });
       if ((t.rotation || []).includes(memberId)) delete t.sub_to; else t.sub_to = 1;
-      t.sub = memberId; t.sub_day = t.due_date; t.took = { from, by: memberId };
+      t.sub = memberId; t.sub_day = t.due_date; t.took = { from, by: memberId, prev };
+      return d;
+    });
+  },
+  /* Übernahme zurücknehmen: der Zustand vor dem Übernehmen (Vertretung aus dem Plan o. Ä.) kommt zurück; bei älteren Übernahmen ohne Merkzettel geht die Aufgabe an die Rotation zurück. */
+  async undoTake(taskId, memberId) {
+    mutate((d) => {
+      const t = d.tasks.find((x) => x.id === taskId); if (!t || !t.took || t.done_at) return d;
+      const pv = t.took.prev || {};
+      ["sub", "sub_day", "sub_to"].forEach((k) => { if (pv[k] === undefined || pv[k] === null) delete t[k]; else t[k] = pv[k]; });
+      delete t.took;
       return d;
     });
   },
@@ -5795,7 +5821,7 @@ function permit(name, a) {
   const hidMap = ACTOR.map; if (!hidMap || ACTOR.bypass) return true;
   const d = db, taskOf = (id) => d.tasks.find((x) => x.id === id);
   let hid = null, need = null, own = false;
-  const t = ["updateTask", "deleteTask", "completeTask", "skipTask", "takeOverTask", "toggleSubtask", "reopenTask", "requestDone", "redoTask", "startTimer", "stopTimer", "pauseTimer", "resumeTimer"].includes(name) ? taskOf(a[0]) : null;
+  const t = ["updateTask", "deleteTask", "completeTask", "skipTask", "takeOverTask", "undoTake", "toggleSubtask", "reopenTask", "requestDone", "redoTask", "startTimer", "stopTimer", "pauseTimer", "resumeTimer"].includes(name) ? taskOf(a[0]) : null;
   if (name === "requestLeave" || name === "cancelLeave") { const m0 = hidMap[a[0]]; return !!m0 && a[1] === m0; }
   switch (name) {
     case "deleteHousehold": hid = a[0]; need = "household.delete"; break;
@@ -5819,7 +5845,7 @@ function permit(name, a) {
     case "completeTask": case "skipTask": hid = t && t.household_id; if (t && t.pending) need = "review"; else { need = "tasks.other"; own = true; } break;
     case "toggleSubtask": case "reopenTask": case "requestDone": case "startTimer": case "stopTimer": case "pauseTimer": case "resumeTimer": hid = t && t.household_id; need = "tasks.other"; own = true; break;
     case "undoComplete": { const c = d.completions.find((x) => x.id === a[0]); const ct = c && taskOf(c.task_id); hid = ct && ct.household_id; need = "tasks.other"; own = true; break; }
-    case "takeOverTask": hid = t && t.household_id; need = "tasks.other"; own = true; break;
+    case "takeOverTask": case "undoTake": hid = t && t.household_id; need = "tasks.other"; own = true; break;
     case "resetOverdue": case "undoResetOverdue": hid = a[0]; need = "tasks.edit"; break;
     default: return true;
   }
@@ -5827,6 +5853,7 @@ function permit(name, a) {
   const mid = hidMap[hid]; if (!mid) return true;
   if (name === "rollMulti") return true;
   /* Übernehmen darf jedes Mitglied außer Kindern, auch ohne Recht auf fremde Aufgaben. */
+  if (name === "undoTake") return !!t && !!t.took && !t.done_at && (t.took.by === mid || can(effRole(d, hid, mid), "tasks.edit"));
   if (name === "takeOverTask") { const m = d.members.find((x) => x.id === mid && x.household_id === hid); return !!m && !isChild(m) && a[1] === mid && !!t && !t.done_at; }
   /* Läuft bei jemand anderem eine Stoppuhr, ist die Aufgabe für alle anderen gesperrt (auch für Organisatoren: erst „Uhr beenden“). */
   if ((name === "completeTask" || name === "skipTask" || name === "requestDone") && t && t.timer && !timerStale(t.timer) && t.timer.by !== a[1]) return false;
@@ -5879,6 +5906,7 @@ function logPre(name, a) {
   const d = db, hh = (id) => d.households.find((x) => x.id === id);
   switch (name) {
     case "resetOverdue": return { n: overdueOf(d, a[0]).length };
+    case "undoTake": { const t = d.tasks.find((x) => x.id === a[0]), fm = t && t.took && d.members.find((x) => x.id === t.took.from); return t && t.took ? { n: t.title, r: t.room, fn: fm ? fm.name : "" } : null; }
     case "updateTask": case "deleteTask": { const t = d.tasks.find((x) => x.id === a[0]); return t ? { t: clone(t) } : null; }
     case "setAbsent": { const h = hh(a[0]); return { m: Object.fromEntries(d.tasks.filter((t) => t.household_id === a[0]).map((t) => [t.id, t.due_date])), o: h && h.off ? h.off[a[1]] || null : null }; }
     case "deleteRoom": return { cnt: d.tasks.filter((t) => t.household_id === a[0] && t.room.toLowerCase() === String(a[1]).toLowerCase()).length };
@@ -5915,6 +5943,7 @@ function logPost(name, a, pre, r) {
     case "setAbsent": { const h = d.households.find((x) => x.id === a[0]), c = pre ? d.tasks.filter((t) => t.household_id === a[0] && pre.m[t.id] && pre.m[t.id] !== t.due_date).length : 0, m = d.members.find((x) => x.id === a[1]); if (h && h.off && h.off[a[1]] === today() && (!pre || pre.o !== today())) pushLog(a[0], { k: "task.absent", n: m ? m.name : "", c, md: a[2] }); break; }
     case "applyPlan": pushLog(a[0], { k: "plan.apply", n: String((a[1] || []).length) }); break;
     case "resetOverdue": if (pre && pre.n) pushLog(a[0], { k: "task.reset", n: String(pre.n) }); break;
+    case "undoTake": if (pre) pushLog(d.tasks.find((x) => x.id === a[0]).household_id, { k: "task.untake", n: pre.n, r: pre.r, fn: pre.fn }); break;
     case "takeOverTask": { const t = d.tasks.find((x) => x.id === a[0]); if (t && t.took) { const fm = d.members.find((x) => x.id === t.took.from); pushLog(t.household_id, { k: "task.take", n: t.title, r: t.room, fn: fm ? fm.name : "" }); } break; }
     case "moveHouseClean": pushLog(a[0], { k: "hc.move", d: a[1] }); break;
     case "clearPlan": pushLog(a[0], { k: "plan.clear" }); break;
@@ -5966,6 +5995,7 @@ function logLine(e) {
     case "task.ppall": return { icon: "⏩", title: tf("Alles auf morgen verschoben: {n}", { n }), detail: e.c ? e.c + " " + cnt(e.c, "Aufgabe") : "" };
     case "hc.move": return { icon: "🧹", title: tf("Hausputz-Tag verschoben: {d}", { d: fmtDate(e.d) }), detail: "" };
     case "task.reset": return { icon: "↺", title: tf("Überfälligkeit zurückgesetzt: {n} Aufgaben", { n: e.n }), detail: "" };
+    case "task.untake": return { icon: "↩", title: tf("Übernahme rückgängig: „{n}“", { n }), detail: e.fn ? tf("zurück an {n}", { n: D(e.fn) }) : "" };
     case "task.take": return { icon: "🤝", title: tf("Aufgabe übernommen: „{n}“", { n }), detail: e.fn ? tf("von {n}", { n: D(e.fn) }) : "" };
     case "plan.apply": return { icon: "📅", title: tf("Woche geplant: {n} Änderungen", { n: e.n }), detail: "" };
     case "plan.clear": return { icon: "📅", title: tr("Plan zurückgesetzt"), detail: "" };
@@ -6001,7 +6031,7 @@ function logLine(e) {
               Erledigt zwei Personen dieselbe Aufgabe, bleiben beide Verlaufseinträge, die Rotation rückt nur einmal weiter.
            Später mit Supabase: nur remote.push(entry) ersetzen (RPC oder Insert in eine Tabelle "ops"), plus Realtime-Abo für Änderungen anderer.
            Hier ist remote ein Simulator, der nur die verarbeiteten Eintrags-IDs merkt. */
-const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "moveHouseClean", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "takeOverTask", "resetOverdue", "undoResetOverdue", "rollMulti", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
+const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "moveHouseClean", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "takeOverTask", "undoTake", "resetOverdue", "undoResetOverdue", "rollMulti", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
 const OUTBOX_KEY = "putzplan:outbox", SERVER_KEY = "putzplan:server";
 const sync = (() => {
   let box = [], forced = false, flushing = false, last = null, fails = 0, status = {}, cp = 0, cerr = false;
@@ -6407,6 +6437,7 @@ SYNC_OPS.forEach((name) => {
     if (!permit(name, args)) return; const pre = logPre(name, args); const n0 = name === "completeTask" ? db.completions.length : 0;
     const r = await orig.apply(api, args); logPost(name, args, pre, r); sync.add(name, args);
     if (name === "completeTask") { try { const nc = db.completions.slice(n0).find((x) => x.task_id === args[0] && !x.skipped && x.undo && !x.replaced_by), tk = nc && db.tasks.find((x) => x.id === args[0]); if (nc && tk) undoToast.show(nc.id, tk.title); } catch (e) { /* kein Hinweis */ } }
+    if (name === "takeOverTask") { try { const tk = db.tasks.find((x) => x.id === args[0]); if (tk && tk.took && tk.took.by === args[1]) undoToast.say(tf("🤝 „{n}“ übernommen", { n: D(tk.title) }), () => api.undoTake(args[0], args[1])); } catch (e) { /* kein Hinweis */ } }
     if (name === "resetOverdue" && !args[1]) { try { const hh = db.households.find((x) => x.id === args[0]); if (hh && hh.reset_undo) undoToast.say(tf("↺ Überfälligkeit zurückgesetzt: {n} Aufgaben", { n: hh.reset_undo.items.length }), () => api.undoResetOverdue(args[0])); } catch (e) { /* kein Hinweis */ } }
     return r;
   };
@@ -6818,7 +6849,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
   const canTake = !mine && canAct && !paused && !t.done_at && !t.pending && t.rotate !== false && (t.rotation || []).length > 0 && !!meM && !isChild(meM) && !isOwnTask(dnow, t);
   const takeEl = canTake ? html`<span className="order-first basis-full text-right"><button type="button" className=${btn2 + " !px-3 !py-1.5 text-sm"} onClick=${() => api.takeOverTask(t.id, me)}>🤝 Übernehmen</button></span>` : null;
   const tookNote = t.took && t.sub && t.took.by === t.sub && t.sub_day === t.due_date && !t.done_at
-    ? html`<div className="text-xs font-medium text-sky-700 dark:text-sky-300">${t.took.by === me ? tf("🤝 Von {n} übernommen", { n: D(nameOf(t.took.from)) }) : tf("🤝 {n} hat übernommen", { n: D(nameOf(t.took.by)) })}</div>` : null;
+    ? html`<div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-sky-700 dark:text-sky-300"><span>${t.took.by === me ? tf("🤝 Von {n} übernommen", { n: D(nameOf(t.took.from)) }) : tf("🤝 {n} hat übernommen", { n: D(nameOf(t.took.by)) })}</span>${canAct && (t.took.by === me || can(effRole(dnow, t.household_id, me), "tasks.edit")) && html`<button type="button" className="min-h-[32px] rounded-lg px-1.5 font-semibold underline" onClick=${() => api.undoTake(t.id, me)}>${tr("↩ Zurückgeben")}</button>`}</div>` : null;
   const mDone = isMulti(t) ? dnow.completions.filter((c) => c.task_id === t.id && !c.skipped && iso(new Date(c.completed_at)) === today()).sort((a, b) => (a.completed_at < b.completed_at ? -1 : 1)) : null;
   const mLast = mDone && mDone[mDone.length - 1];
   const multiNote = mDone ? html`<div className="text-xs font-medium text-emerald-700 dark:text-emerald-300">${mLast ? tf("🔁 Heute {n}× erledigt · zuletzt {a} {t}", { n: mDone.length, a: D(nameOf(mLast.done_by)), t: new Date(mLast.completed_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) }) : tr("🔁 Heute noch nicht erledigt")}</div>` : null;
@@ -7960,7 +7991,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.48";
+const APP_VERSION = "0.199.49";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7978,6 +8009,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.49", "Übernahme rückgängig machen: Direkt nach „🤝 Übernehmen“ erscheint 8 Sekunden lang ein Hinweis mit „↩ Rückgängig“. Außerdem steht unter einer übernommenen Aufgabe dauerhaft der Knopf „↩ Zurückgeben“ (für die Person, die übernommen hat, und für Besitzer, Admins und Vollzugriff). Die Aufgabe geht dann an die vorherige Person zurück, eine Vertretung aus dem Plan bleibt erhalten. Ältere Übernahmen gehen an die Rotation zurück. Im Änderungsprotokoll steht „Übernahme rückgängig“."],
   ["0.199.48", "Schnellaufgabe: Neues optionales Feld „Beschreibung“ unter dem Titel; sie erscheint auf der Aufgabenkarte wie bei jeder anderen Aufgabe. Planer, Überfälliges: Der Planer legt überfällige Aufgaben zuerst auf einen erlaubten Wochentag mit freier Zeit. Passt dort nichts mehr (oder gibt es in der Woche keinen erlaubten Tag), nimmt er jeden anderen Tag mit freier Zeit; der Grund steht dabei. Planer, Hausputz: Reicht am Hausputz-Tag die Zeit nicht, geht die Aufgabe auf einen anderen Tag derselben Woche mit freier Zeit (erlaubte Wochentage zuerst, danach jeder Tag), mit Begründung."],
   ["0.199.47", "Tagesaufgabe: Sie steht wieder in ihrem Raum (kein eigener Abschnitt mehr in Heute). Unter dem Schalter „Mehrmals am Tag“ gibt es die Einstellung „Nach dem Erledigen wieder anzeigen nach“ (Keine Pause, 15 Min, 30 Min, 1, 2, 3, 4, 6, 8, 12 Std; neue Aufgaben starten mit 2 Std). Nach dem Abhaken verschwindet die Aufgabe für alle für diese Zeit aus Heute und erscheint danach von selbst wieder; um Mitternacht ist sie am neuen Tag immer sofort da. In „Heute erledigt“ geht „Rückgängig“ wie sonst. Schon angelegte Tagesaufgaben starten mit „Keine Pause“."],
   ["0.199.46", "Tagesaufgabe: „Mehrmals am Tag“ steht nicht mehr bei „Wiederholung“, sondern ist ein eigener Schalter direkt darunter. Ist er an, steht die Wiederholung fest auf „Täglich“. Bereits angelegte Tagesaufgaben funktionieren weiter."],
