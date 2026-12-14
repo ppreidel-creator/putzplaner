@@ -305,6 +305,10 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Zuhause: Die Wahl zwischen Liste und Kacheln ist aus der Zuhause-Ansicht in die persönlichen Einstellungen gewandert (Einstellungen › „🗂️ Raumansicht“, wird in deinem Profil gespeichert). „+ Neuer Raum“ und „+ Aufgabe“ stehen jetzt in einer Zeile, rechtsbündig.": "Home: the choice between list and tiles moved from the Home view to your personal settings (Settings › “🗂️ Room view”, saved in your profile). “+ New room” and “+ Task” now sit in one row, right-aligned.",
+  "🗂️ Raumansicht": "🗂️ Room view",
+  "So werden die Räume in „Zuhause“ angezeigt.": "This is how rooms are shown in “Home”.",
+  "Kacheln": "Tiles",
   "Überfälligkeit zurücksetzen: Neuer Knopf „↺ Überfälligkeit zurücksetzen“ im Heute-Tab und im Wochenplaner (für Besitzer, Admins und Vollzugriff). Alle überfälligen Aufgaben bekommen nach Rückfrage ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln werden eingehalten, Hausputz kommt auf den nächsten Hausputz-Tag), ohne Verlaufseintrag und ohne dass die Rotation weiterrückt. Danach erscheint ein Hinweis mit „Rückgängig“. Im Wochenplaner gibt es zusätzlich den Schalter „Vorher Überfälligkeit zurücksetzen“: erst wird zurückgesetzt, dann geplant (die Vorschau zeigt das schon). Er schließt sich mit „Überfällige Aufgaben mit einplanen“ gegenseitig aus.": "Reset overdue: new button “↺ Reset overdue” on the Today tab and in the week planner (owners, admins and full access). After a confirmation, all overdue tasks get their regular next date by their interval (from today, weekday rules respected, house cleaning goes to the next house-cleaning day), with no history entry and without advancing the rotation. A notice with “Undo” follows. The week planner also has the switch “Reset overdue first”: reset first, then plan (the preview already shows it). It excludes “Include overdue tasks”.",
   "Die überfälligen Aufgaben bekommen zuerst ihren regulären nächsten Termin nach dem Turnus, danach wird geplant.": "Overdue tasks first get their regular next date by their interval, then the plan is made.",
   "Vorher Überfälligkeit zurücksetzen": "Reset overdue first",
@@ -1555,6 +1559,10 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Zuhause: Die Wahl zwischen Liste und Kacheln ist aus der Zuhause-Ansicht in die persönlichen Einstellungen gewandert (Einstellungen › „🗂️ Raumansicht“, wird in deinem Profil gespeichert). „+ Neuer Raum“ und „+ Aufgabe“ stehen jetzt in einer Zeile, rechtsbündig.": "Inicio: la elección entre lista y mosaico pasó de la vista Inicio a tus ajustes personales (Ajustes › «🗂️ Vista de habitaciones», se guarda en tu perfil). «+ Nueva habitación» y «+ Tarea» están ahora en una fila, alineados a la derecha.",
+  "🗂️ Raumansicht": "🗂️ Vista de habitaciones",
+  "So werden die Räume in „Zuhause“ angezeigt.": "Así se muestran las habitaciones en «Inicio».",
+  "Kacheln": "Mosaico",
   "Überfälligkeit zurücksetzen: Neuer Knopf „↺ Überfälligkeit zurücksetzen“ im Heute-Tab und im Wochenplaner (für Besitzer, Admins und Vollzugriff). Alle überfälligen Aufgaben bekommen nach Rückfrage ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln werden eingehalten, Hausputz kommt auf den nächsten Hausputz-Tag), ohne Verlaufseintrag und ohne dass die Rotation weiterrückt. Danach erscheint ein Hinweis mit „Rückgängig“. Im Wochenplaner gibt es zusätzlich den Schalter „Vorher Überfälligkeit zurücksetzen“: erst wird zurückgesetzt, dann geplant (die Vorschau zeigt das schon). Er schließt sich mit „Überfällige Aufgaben mit einplanen“ gegenseitig aus.": "Restablecer atrasos: nuevo botón «↺ Restablecer atrasos» en la pestaña Hoy y en el planificador semanal (propietarios, administradores y acceso completo). Tras una confirmación, todas las tareas atrasadas reciben su próxima fecha regular según su intervalo (desde hoy, respetando los días permitidos; la limpieza general pasa al próximo día de limpieza), sin entrada en el historial y sin avanzar la rotación. Después aparece un aviso con «Deshacer». El planificador semanal tiene además el interruptor «Restablecer atrasos antes»: primero se restablece, luego se planifica (la vista previa ya lo muestra). Se excluye con «Incluir tareas atrasadas».",
   "Die überfälligen Aufgaben bekommen zuerst ihren regulären nächsten Termin nach dem Turnus, danach wird geplant.": "Las tareas atrasadas reciben primero su próxima fecha regular según su intervalo; después se planifica.",
   "Vorher Überfälligkeit zurücksetzen": "Restablecer atrasos antes",
@@ -3012,6 +3020,10 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Zuhause: Die Wahl zwischen Liste und Kacheln ist aus der Zuhause-Ansicht in die persönlichen Einstellungen gewandert (Einstellungen › „🗂️ Raumansicht“, wird in deinem Profil gespeichert). „+ Neuer Raum“ und „+ Aufgabe“ stehen jetzt in einer Zeile, rechtsbündig.": "Accueil : le choix entre liste et tuiles est passé de la vue Accueil à vos réglages personnels (Réglages › « 🗂️ Affichage des pièces », enregistré dans votre profil). « + Nouvelle pièce » et « + Tâche » sont maintenant sur une seule ligne, alignés à droite.",
+  "🗂️ Raumansicht": "🗂️ Affichage des pièces",
+  "So werden die Räume in „Zuhause“ angezeigt.": "Ainsi s’affichent les pièces dans « Accueil ».",
+  "Kacheln": "Tuiles",
   "Überfälligkeit zurücksetzen: Neuer Knopf „↺ Überfälligkeit zurücksetzen“ im Heute-Tab und im Wochenplaner (für Besitzer, Admins und Vollzugriff). Alle überfälligen Aufgaben bekommen nach Rückfrage ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln werden eingehalten, Hausputz kommt auf den nächsten Hausputz-Tag), ohne Verlaufseintrag und ohne dass die Rotation weiterrückt. Danach erscheint ein Hinweis mit „Rückgängig“. Im Wochenplaner gibt es zusätzlich den Schalter „Vorher Überfälligkeit zurücksetzen“: erst wird zurückgesetzt, dann geplant (die Vorschau zeigt das schon). Er schließt sich mit „Überfällige Aufgaben mit einplanen“ gegenseitig aus.": "Réinitialiser les retards : nouveau bouton « ↺ Réinitialiser les retards » dans l’onglet Aujourd’hui et dans le planificateur de semaine (propriétaires, administrateurs et accès complet). Après confirmation, toutes les tâches en retard reçoivent leur prochaine date régulière selon leur intervalle (à partir d’aujourd’hui, jours autorisés respectés, le grand ménage passe au prochain jour de grand ménage), sans entrée dans l’historique et sans faire avancer la rotation. Un message avec « Annuler » suit. Le planificateur propose aussi l’option « Réinitialiser d’abord les retards » : on réinitialise, puis on planifie (l’aperçu le montre déjà). Elle exclut « Inclure les tâches en retard ».",
   "Die überfälligen Aufgaben bekommen zuerst ihren regulären nächsten Termin nach dem Turnus, danach wird geplant.": "Les tâches en retard reçoivent d’abord leur prochaine date régulière selon leur intervalle, puis on planifie.",
   "Vorher Überfälligkeit zurücksetzen": "Réinitialiser d’abord les retards",
@@ -7552,6 +7564,21 @@ function FeaturesPage({ h, fkey, onBack }) {
   </section>`;
 }
 
+function RoomViewPage({ onBack }) {
+  useTop();
+  const [v, setV] = useState(() => (PPPrefs.get("roomView") === "list" ? "list" : "grid"));
+  const save = () => { PPPrefs.set("roomView", v); onBack(); };
+  return html`<section className="space-y-4">
+    <div><${BackButton} onClick=${onBack} /></div>
+    <h2 className="text-2xl font-bold">🗂️ ${tr("Raumansicht")}</h2>
+    <div className=${card + " space-y-3"}>
+      <p className="text-sm text-stone-500 dark:text-stone-400">Wird in deinem Profil gespeichert.</p>
+      <div role="radiogroup" aria-label=${tr("Raumansicht")} className="grid grid-cols-2 gap-2">${[["grid", "Kacheln", "mdi:view-grid"], ["list", "Liste", "mdi:view-list"]].map(([k, lab, ic]) => html`<button key=${k} type="button" role="radio" aria-checked=${v === k} onClick=${() => setV(k)} className=${"flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-xl border px-3 py-2 text-sm font-medium " + (v === k ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-200 hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700")}>${ri(ic, "1.6rem")}${tr(lab)}</button>`)}</div>
+      <p className="text-xs text-stone-500 dark:text-stone-400">${tr("So werden die Räume in „Zuhause“ angezeigt.")}</p>
+    </div>
+    <div className="flex justify-end gap-2"><button className=${btn2} onClick=${onBack}>Abbrechen</button><button className=${btn} onClick=${save}>Speichern</button></div>
+  </section>`;
+}
 function TodayPage({ onBack }) {
   useTop();
   const [on, setOn] = useState(() => slimStore.get());
@@ -7650,6 +7677,7 @@ function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm,
       <${Tile} icon="🌐" title="Sprache" value=${cur.flag + " " + cur.name} onClick=${() => open("language")} />
       <${Tile} icon="🔔" title="Töne" value=${soundOn() ? "An" : "Aus"} onClick=${() => open("sound")} />
       <${Tile} icon="📏" title="Heute-Ansicht" value=${slimStore.get() ? "Schmal" : "Normal"} onClick=${() => open("today")} />
+      <${Tile} icon="🗂️" title="Raumansicht" value=${PPPrefs.get("roomView") === "list" ? "Liste" : "Kacheln"} onClick=${() => open("roomview")} />
     `)}
     ${h && grp(tf("🏠 Haushalt · {n}", { n: D(h.name) }), html`
       <${Tile} icon=${h.icon || "🏠"} title="Haushalte" value=${nHomes > 1 ? tf("{n} Haushalte · aktiv: {a}", { n: nHomes, a: D(h.name) }) : tr("1 Haushalt")} onClick=${() => open("hh")} />
@@ -7808,7 +7836,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.43";
+const APP_VERSION = "0.199.44";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7826,6 +7854,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.44", "Zuhause: Die Wahl zwischen Liste und Kacheln ist aus der Zuhause-Ansicht in die persönlichen Einstellungen gewandert (Einstellungen › „🗂️ Raumansicht“, wird in deinem Profil gespeichert). „+ Neuer Raum“ und „+ Aufgabe“ stehen jetzt in einer Zeile, rechtsbündig."],
   ["0.199.43", "Überfälligkeit zurücksetzen: Neuer Knopf „↺ Überfälligkeit zurücksetzen“ im Heute-Tab und im Wochenplaner (für Besitzer, Admins und Vollzugriff). Alle überfälligen Aufgaben bekommen nach Rückfrage ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln werden eingehalten, Hausputz kommt auf den nächsten Hausputz-Tag), ohne Verlaufseintrag und ohne dass die Rotation weiterrückt. Danach erscheint ein Hinweis mit „Rückgängig“. Im Wochenplaner gibt es zusätzlich den Schalter „Vorher Überfälligkeit zurücksetzen“: erst wird zurückgesetzt, dann geplant (die Vorschau zeigt das schon). Er schließt sich mit „Überfällige Aufgaben mit einplanen“ gegenseitig aus."],
   ["0.199.42", "Verlauf und Aufgaben: „↩ Rückgängig“ im Verlauf (bei der jüngsten Erledigung oder dem jüngsten Überspringen einer Aufgabe, für die Person, die es getan hat, und für Besitzer, Admins und Vollzugriff). Direkt nach „Erledigt“ erscheint 8 Sekunden lang ein Hinweis mit „Rückgängig“. Ein Tipp auf einen Verlaufseintrag öffnet die Aufgabe zum Bearbeiten (für Besitzer, Admins und Vollzugriff). Beim Überspringen steht immer, WER übersprungen hat. Neu: „🤝 Übernehmen“ – jedes Mitglied außer Kindern kann die Aufgabe eines anderen einmalig übernehmen (sofort, ohne Rückfrage, die Rotation bleibt unverändert; die andere Person sieht „… hat übernommen“). Woche planen: optional „Überfällige Aufgaben mit einplanen“ – jede überfällige Aufgabe bekommt einen neuen Termin in der Planwoche, kurze Turnusse zuerst und möglichst früh, Wochentags-Regeln bleiben beachtet; sie bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht. Funktionen → Aufgabendauer: optionale Standard-Dauer (Keine oder 1 bis 10 Minuten) für neue Aufgaben."],
   ["0.199.41", "Woche planen, Teil 2: Im Planer wählst du den „Hausputz am:“-Tag (nur Tage ab heute, vorbelegt mit dem üblichen Tag). Alle Hausputz-Aufgaben der Woche liegen dann an diesem einen Tag, auch wenn sie sonst nur an anderen Wochentagen dran wären, und werden fair auf die Personen verteilt. Reihenfolge der Kriterien: erst reicht die Zeit, dann möglichst wenige Personen im selben Raum, dann Abwechslung (nicht immer dieselbe Person bei derselben Aufgabe oder im selben Raum), dann gleichmäßige Auslastung; die Rotation entscheidet bei Gleichstand. Zu jeder Änderung steht der Grund. Schon erledigte Minuten der laufenden Woche zählen mit („Schon erledigt diese Woche“). Neue Einstellung „Zuteilung bei der Planung“ (Funktionen → Automatische Planung): „Flexibel, so fair wie möglich“ (Standard) oder „Nach Rotation“ (keine Personentausche). Aufgaben ohne Dauer bleiben bei ihrer Rotation, ihre Zahl steht im Planer. Hinweisschild auf „Zuhause“ für Organisatoren: ab dem Abend vor Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist, oder wenn seit der letzten Planung mindestens 3 neue Aufgaben mit Dauer dazugekommen sind; ein Klick öffnet die Vorschau, geplant wird nie automatisch. Der Kindermodus ist jetzt ein Chip in der Zeile unter dem Haushalt. Restliche Texte „Wochenputz“ heißen „Hausputz“."],
@@ -8162,6 +8191,7 @@ function SettingsView({ data, memberships, activeId, account, onSwitch, onAddHou
   if (typeof page === "string" && page.startsWith("features:") && hAct) return html`<${FeaturesPage} key=${page} fkey=${page.slice(9)} h=${hAct} onBack=${() => setPage("features")} />`;
   if (page === "backup" && canBackup && data.households.find((x) => x.id === activeId)) return html`<${BackupPage} h=${data.households.find((x) => x.id === activeId)} data=${data} onBack=${() => setPage(null)} />`;
   if (page === "today") return html`<${TodayPage} onBack=${() => setPage(null)} />`;
+  if (page === "roomview") return html`<${RoomViewPage} onBack=${() => setPage(null)} />`;
   if (page === "sound") return html`<${SoundPage} onBack=${() => setPage(null)} />`;
   if (page === "theme") return html`<${ThemePage} onBack=${() => setPage(null)} />`;
   if (page === "language") return html`<${LanguagePage} account=${account} onBack=${() => setPage(null)} />`;
@@ -9025,7 +9055,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     <${KidStarter} h=${h} members=${members} me=${me} open=${kidOpen} setOpen=${setKidOpen} />
     <div className="flex flex-wrap items-center justify-between gap-2">
       ${!nz && html`<div role="radiogroup" aria-label="Ansicht" className="inline-flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rooms", "Räume", roomsShown.length], ["tasks", "Alle Aufgaben", tasks.length]].map(([k, label, n]) => html`<button key=${k} type="button" role="radio" aria-checked=${zv === k} onClick=${() => PPPrefs.set("homeView", k)} className=${"min-h-[40px] rounded-lg px-3 py-1.5 text-sm font-semibold " + (zv === k ? "bg-white text-stone-900 shadow dark:bg-stone-700 dark:text-white" : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white")}>${label} <span className="font-normal opacity-70">· ${n}</span></button>`)}</div>`}
-      <div className="ml-auto flex flex-wrap items-center justify-end gap-1.5">${!nz && zv === "rooms" && html`<div role="radiogroup" aria-label=${tr("Raumansicht")} className="inline-flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["grid", "Raster", "mdi:view-grid"], ["list", "Liste", "mdi:view-list"]].map(([k, lab, ic]) => html`<button key=${k} type="button" role="radio" aria-checked=${rv === k} aria-label=${tr(lab)} title=${tr(lab)} onClick=${() => PPPrefs.set("roomView", k)} className=${"flex h-10 w-10 items-center justify-center rounded-lg text-xl " + (rv === k ? "bg-white text-stone-900 shadow dark:bg-stone-700 dark:text-white" : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white")}>${ri(ic, "1.35rem")}</button>`)}</div>`}${canTasks && !adding && html`<button className=${btn} onClick=${() => { setAdding(true); window.scrollTo({ top: 0 }); }}>+ Aufgabe</button>`}${zv === "rooms" && canRooms && html`<button className=${canTasks && !adding ? btn2 : btn} onClick=${() => setEditing("")}>+ Neuer Raum</button>`}</div>
+      <div className="flex w-full flex-nowrap items-center justify-end gap-2">${zv === "rooms" && canRooms && html`<button className=${canTasks && !adding ? btn2 : btn} onClick=${() => setEditing("")}>+ Neuer Raum</button>`}${canTasks && !adding && html`<button className=${btn} onClick=${() => { setAdding(true); window.scrollTo({ top: 0 }); }}>+ Aufgabe</button>`}</div>
     </div>
     ${editing !== null && html`<${RoomEditor} key=${editing || "neu"} data=${data} h=${h} name=${editing} rooms=${rooms} onClose=${() => setEditing(null)} onDelete=${() => { const n = editing; setEditing(null); setDel(n); }} />`}
     ${modal}
