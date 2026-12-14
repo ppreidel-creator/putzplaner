@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten.": "Bottom bar: the labels are slightly smaller and now fit on narrow phones, “Settings” is no longer cut off.",
   "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons).": "New “Functions” tab in the bottom bar: Plan, House cleaning, History, Workload, Away today, Log, Kids mode and Quick task are now a clear list with line icons. Home only shows search and your rooms. The icons are the start of a consistent line-icon look (Material Design Icons).",
   "Eine Aufgabe in wenigen Sekunden anlegen": "Add a task in a few seconds",
   "Einfache Ansicht für Kinder starten": "Start the simple view for children",
@@ -1611,6 +1612,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten.": "Barra inferior: las etiquetas son algo más pequeñas y ahora caben en móviles estrechos, «Ajustes» ya no se corta.",
   "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons).": "Nueva pestaña «Funciones» en la barra inferior: Planificar, Limpieza general, Historial, Carga, Hoy no estoy, Registro, Modo infantil y Tarea rápida aparecen como lista clara con iconos de línea. Inicio solo muestra la búsqueda y tus estancias. Los iconos son el comienzo de un aspecto uniforme de líneas (Material Design Icons).",
   "Eine Aufgabe in wenigen Sekunden anlegen": "Crear una tarea en pocos segundos",
   "Einfache Ansicht für Kinder starten": "Iniciar la vista sencilla para niños",
@@ -3124,6 +3126,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten.": "Barre du bas : les libellés sont un peu plus petits et tiennent maintenant sur les téléphones étroits, « Réglages » n'est plus coupé.",
   "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons).": "Nouvel onglet « Fonctions » dans la barre du bas : Planifier, Grand ménage, Historique, Charge, Absent aujourd'hui, Journal, Mode enfant et Tâche rapide forment une liste claire avec icônes en traits. Accueil n'affiche plus que la recherche et vos pièces. Les icônes sont le début d'un aspect uniforme en traits (Material Design Icons).",
   "Eine Aufgabe in wenigen Sekunden anlegen": "Créer une tâche en quelques secondes",
   "Einfache Ansicht für Kinder starten": "Démarrer la vue simple pour enfants",
@@ -8033,7 +8036,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.200.0";
+const APP_VERSION = "0.200.1";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8051,6 +8054,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.200.1", "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten."],
   ["0.200.0", "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons)."],
   ["0.199.51", "Zuhause neu geordnet: Oben steht die Suche über alle Aufgaben, darunter eine Reihe mit bis zu vier großen Symbolen (Planen, Hausputz, Verlauf, Auslastung bzw. Kapazität; „Mehr“ als viertes, wenn es mehr Werkzeuge gibt). „Mehr“ öffnet ein Blatt von unten mit allen Werkzeugen in Gruppen (Planen, Auswerten, Weiteres: Kindermodus, Schnellaufgabe, Protokoll). Der Scrollbalken mit den Knöpfen entfällt. „🌙 Heute nicht da“ ist aus dem Aufgaben-Tab nach Zuhause gezogen und hat eine eigene Seite mit Personenwahl."],
   ["0.199.50", "Aufgaben-Tab aufgeräumt: Das Suchfeld ist weg. In der Tagesleiste stehen nur noch Tag und Datum, ohne Minuten und Balken (die stehen weiter unter Zuhause › Auslastung). Die Hausputz-Karte wohnt jetzt unter „Zuhause“ als Knopf „🧹 Hausputz“ (Fortschritt, Hausputz-Tag, „Tag verschieben“, enthaltene Aufgaben). Der Überfällig-Kasten ist ein kleiner Link „↺ Überfälligkeit zurücksetzen (n)“ unter der Kennzahlen-Kachel, der Knopf „Übersicht ausblenden“ entfällt, der Kopf ist immer sichtbar."],
@@ -8852,7 +8856,7 @@ function DebugBar({ hid, members, me, onSwitch, onHide }) {
 }
 
 function NavTab({ active, onClick, icon, iconOn, badge, children }) {
-  return html`<button onClick=${onClick} aria-current=${active ? "page" : undefined} className=${"flex flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-xs font-medium " + (active ? "text-emerald-700 dark:text-emerald-400" : "text-stone-500 dark:text-stone-400")}><span className=${"flex h-8 w-14 items-center justify-center rounded-full text-xl " + (active ? "bg-emerald-100 dark:bg-emerald-900/50" : "") + " relative"}>${ri(active && iconOn ? iconOn : icon, "1.5rem")}${badge > 0 && html`<span aria-label=${badge + " ⏳"} className="absolute right-0.5 top-0 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-amber-500 px-1 text-[11px] font-bold leading-none text-white">${badge}</span>`}</span><span>${children}</span></button>`;
+  return html`<button onClick=${onClick} aria-current=${active ? "page" : undefined} className=${"flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-1.5 text-[11px] font-medium leading-tight " + (active ? "text-emerald-700 dark:text-emerald-400" : "text-stone-500 dark:text-stone-400")}><span className=${"flex h-8 w-14 items-center justify-center rounded-full text-xl " + (active ? "bg-emerald-100 dark:bg-emerald-900/50" : "") + " relative"}>${ri(active && iconOn ? iconOn : icon, "1.5rem")}${badge > 0 && html`<span aria-label=${badge + " ⏳"} className="absolute right-0.5 top-0 flex h-5 min-w-[1.25rem] items-center justify-center rounded-full bg-amber-500 px-1 text-[11px] font-bold leading-none text-white">${badge}</span>`}</span><span className="max-w-full whitespace-nowrap tracking-tight">${children}</span></button>`;
 }
 
 function HistoryPage({ data, h, nameOf, me, onBack }) {
