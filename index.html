@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Räume (Zuhause): Die Aufgaben im Raum und in „Alle Aufgaben“ sehen jetzt aus wie im Tab Aufgaben: schmalere Karten mit Avatar der zuständigen Person, Menü ⋮ und den Knöpfen Überspringen, Start und Erledigt in derselben Reihenfolge. Im Raum selbst fehlt der Raumname auf der Karte, und es gilt deine Einstellung „Heute-Ansicht“ (Normal oder Schmal).": "Rooms (Home): Tasks inside a room and in “All tasks” now look like in the Tasks tab: slimmer cards with the avatar of the person in charge, the ⋮ menu and the buttons Skip, Start and Done in the same order. Inside a room the room name is left off the card, and your “Today view” setting (Normal or Narrow) applies.",
   "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten.": "Bottom bar: the labels are slightly smaller and now fit on narrow phones, “Settings” is no longer cut off.",
   "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons).": "New “Functions” tab in the bottom bar: Plan, House cleaning, History, Workload, Away today, Log, Kids mode and Quick task are now a clear list with line icons. Home only shows search and your rooms. The icons are the start of a consistent line-icon look (Material Design Icons).",
   "Eine Aufgabe in wenigen Sekunden anlegen": "Add a task in a few seconds",
@@ -1612,6 +1613,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Räume (Zuhause): Die Aufgaben im Raum und in „Alle Aufgaben“ sehen jetzt aus wie im Tab Aufgaben: schmalere Karten mit Avatar der zuständigen Person, Menü ⋮ und den Knöpfen Überspringen, Start und Erledigt in derselben Reihenfolge. Im Raum selbst fehlt der Raumname auf der Karte, und es gilt deine Einstellung „Heute-Ansicht“ (Normal oder Schmal).": "Estancias (Inicio): las tareas dentro de una estancia y en «Todas las tareas» ahora se ven como en la pestaña Tareas: tarjetas más estrechas con el avatar de la persona responsable, el menú ⋮ y los botones Omitir, Iniciar y Hecho en el mismo orden. Dentro de una estancia se omite su nombre en la tarjeta y se aplica tu ajuste «Vista de hoy» (Normal o Estrecha).",
   "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten.": "Barra inferior: las etiquetas son algo más pequeñas y ahora caben en móviles estrechos, «Ajustes» ya no se corta.",
   "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons).": "Nueva pestaña «Funciones» en la barra inferior: Planificar, Limpieza general, Historial, Carga, Hoy no estoy, Registro, Modo infantil y Tarea rápida aparecen como lista clara con iconos de línea. Inicio solo muestra la búsqueda y tus estancias. Los iconos son el comienzo de un aspecto uniforme de líneas (Material Design Icons).",
   "Eine Aufgabe in wenigen Sekunden anlegen": "Crear una tarea en pocos segundos",
@@ -3126,6 +3128,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Räume (Zuhause): Die Aufgaben im Raum und in „Alle Aufgaben“ sehen jetzt aus wie im Tab Aufgaben: schmalere Karten mit Avatar der zuständigen Person, Menü ⋮ und den Knöpfen Überspringen, Start und Erledigt in derselben Reihenfolge. Im Raum selbst fehlt der Raumname auf der Karte, und es gilt deine Einstellung „Heute-Ansicht“ (Normal oder Schmal).": "Pièces (Accueil) : les tâches d'une pièce et dans « Toutes les tâches » ressemblent maintenant à l'onglet Tâches : cartes plus étroites avec l'avatar de la personne responsable, le menu ⋮ et les boutons Passer, Démarrer et Terminé dans le même ordre. Dans une pièce, son nom n'apparaît plus sur la carte et ton réglage « Vue du jour » (Normale ou Étroite) s'applique.",
   "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten.": "Barre du bas : les libellés sont un peu plus petits et tiennent maintenant sur les téléphones étroits, « Réglages » n'est plus coupé.",
   "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons).": "Nouvel onglet « Fonctions » dans la barre du bas : Planifier, Grand ménage, Historique, Charge, Absent aujourd'hui, Journal, Mode enfant et Tâche rapide forment une liste claire avec icônes en traits. Accueil n'affiche plus que la recherche et vos pièces. Les icônes sont le début d'un aspect uniforme en traits (Material Design Icons).",
   "Eine Aufgabe in wenigen Sekunden anlegen": "Créer une tâche en quelques secondes",
@@ -6870,7 +6873,7 @@ function TimerBar({ data, hid, me, onOpen }) {
   return html`<div className="fixed inset-x-0 z-40 px-4" style=${{ bottom: "calc(var(--nav-pad) + 64px)" }}><button type="button" onClick=${() => onOpen(t.id)} className="mx-auto flex min-h-[44px] w-full max-w-2xl items-center gap-2 rounded-full bg-amber-500 px-4 py-2 text-left text-sm font-semibold text-white shadow-lg active:scale-[0.99]"><span aria-hidden="true">${t.timer.paused_at ? "⏸" : "⏱"}</span><${TimerClock} tm=${t.timer} /><span className="min-w-0 flex-1 truncate font-medium">${D(t.title)}</span><span className="shrink-0">Zur Uhr</span><span aria-hidden="true">›</span></button></div>`;
 }
 
-function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount }) {
+function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount, hideRoom }) {
   const setEditing = () => edit.set(t.id);
   const [skipAsk, setSkipAsk] = useState(false);
   const [nudge, setNudge] = useState(0), [hint, setHint] = useState(false);
@@ -6945,10 +6948,10 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
     const late = d < 0 && !t.done_at && !paused;
     return html`<li className=${"rounded-xl border px-3 py-2 " + (t.done_at ? "opacity-60 " : "") + "border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-800"} style=${look ? { background: look.color + "18", borderColor: look.color + "88", borderLeftColor: look.color, borderLeftWidth: "5px" } : undefined}>
       <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-stone-500 dark:text-stone-400">
-        <span className="min-w-0 truncate">${look ? html`${ri(look.icon)} ` : ""}${D(t.room)}</span>
-        ${durOn && html`<span className="shrink-0 whitespace-nowrap font-normal normal-case tracking-normal">· ⏱ ${fmtTotal(Math.max(60, t.duration_sec))}</span>`}
+        ${hideRoom ? html`<span className="min-w-0 normal-case tracking-normal">${personOf && personArea()}</span>` : html`<span className="min-w-0 truncate">${look ? html`${ri(look.icon)} ` : ""}${D(t.room)}</span>`}
+        ${durOn && html`<span className="shrink-0 whitespace-nowrap font-normal normal-case tracking-normal">${hideRoom ? "" : "· "}${ri("mdi:timer-outline", "1.05em")} ${fmtTotal(Math.max(60, t.duration_sec))}</span>`}
         <div className="ml-auto flex shrink-0 items-center gap-2 normal-case tracking-normal">
-          ${personOf && personArea()}${menuBtn()}
+          ${hideRoom ? null : personOf && personArea()}${menuBtn()}
         </div>
       </div>
       <h3 className="text-lg font-semibold leading-snug">${wcIco}${D(t.title)}</h3>
@@ -6969,8 +6972,8 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount })
     const late = d < 0 && !t.done_at && !paused;
     return html`<li className=${"rounded-2xl border px-3.5 py-3 shadow-sm " + (t.done_at ? "opacity-60 " : "") + "border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-800"} style=${look ? { background: look.color + "18", borderColor: look.color + "88", borderLeftColor: look.color, borderLeftWidth: "6px" } : undefined}>
       <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-wide text-stone-500 dark:text-stone-400">
-        <span className="min-w-0 truncate">${look ? html`${ri(look.icon)} ` : ""}${D(t.room)}</span>
-        <div className="ml-auto flex shrink-0 items-center gap-2 normal-case tracking-normal">${personOf && personArea()}${menuBtn()}</div>
+        ${hideRoom ? html`<span className="min-w-0 normal-case tracking-normal">${personOf && personArea()}</span>` : html`<span className="min-w-0 truncate">${look ? html`${ri(look.icon)} ` : ""}${D(t.room)}</span>`}
+        <div className="ml-auto flex shrink-0 items-center gap-2 normal-case tracking-normal">${hideRoom ? null : personOf && personArea()}${menuBtn()}</div>
       </div>
       <h3 className="mt-0.5 text-xl font-semibold leading-snug">${wcIco}${D(t.title)}</h3>
       ${t.description && html`<p className="whitespace-pre-line text-sm text-stone-600 dark:text-stone-300">${D(t.description)}</p>`}
@@ -8036,7 +8039,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.200.1";
+const APP_VERSION = "0.200.2";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8054,6 +8057,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.200.2", "Räume (Zuhause): Die Aufgaben im Raum und in „Alle Aufgaben“ sehen jetzt aus wie im Tab Aufgaben: schmalere Karten mit Avatar der zuständigen Person, Menü ⋮ und den Knöpfen Überspringen, Start und Erledigt in derselben Reihenfolge. Im Raum selbst fehlt der Raumname auf der Karte, und es gilt deine Einstellung „Heute-Ansicht“ (Normal oder Schmal)."],
   ["0.200.1", "Untere Leiste: Die Beschriftungen sind etwas kleiner und passen jetzt auch auf schmalen Handys, „Einstellungen“ wird nicht mehr abgeschnitten."],
   ["0.200.0", "Neuer Tab „Funktionen“ in der unteren Leiste: Planen, Hausputz, Verlauf, Auslastung, Heute nicht da, Protokoll, Kindermodus und Schnellaufgabe stehen dort als übersichtliche Liste mit Linien-Symbolen. Zuhause zeigt nur noch die Suche und deine Räume. Die Symbole sind der Anfang einer einheitlichen Linien-Optik (Material Design Icons)."],
   ["0.199.51", "Zuhause neu geordnet: Oben steht die Suche über alle Aufgaben, darunter eine Reihe mit bis zu vier großen Symbolen (Planen, Hausputz, Verlauf, Auslastung bzw. Kapazität; „Mehr“ als viertes, wenn es mehr Werkzeuge gibt). „Mehr“ öffnet ein Blatt von unten mit allen Werkzeugen in Gruppen (Planen, Auswerten, Weiteres: Kindermodus, Schnellaufgabe, Protokoll). Der Scrollbalken mit den Knöpfen entfällt. „🌙 Heute nicht da“ ist aus dem Aufgaben-Tab nach Zuhause gezogen und hat eine eigene Seite mit Personenwahl."],
@@ -9239,6 +9243,8 @@ function FunktionenView({ data, h, members, nameOf, me }) {
 }
 function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   const [hintGone, setHintGone] = useState(false), [zq, setZq] = useState("");
+  const users = useSyncExternalStore(auth.subscribe, auth.get).users, slim = useSyncExternalStore(slimStore.subscribe, slimStore.get);
+  const personOf = (id) => { const m = members.find((x) => x.id === id) || {}, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name || nameOf(id) }; };
   const canPlan = planOn(h.id) && canDo(data, h.id, me, "plan");
   const zv = usePref("homeView") === "tasks" ? "tasks" : "rooms", rv = usePref("roomView") === "list" ? "list" : "grid";
   const [sel, setSel] = useState(null);
@@ -9299,7 +9305,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
       ${modal}
       ${adding && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${rooms} initialRoom=${sel} onClose=${() => setAdding(false)} />`}
       ${list.length
-        ? html`<ul className="space-y-3">${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look(t.room)} />`)}</ul>`
+        ? html`<ul className="space-y-2">${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look(t.room)} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} hideRoom=${true} />`)}</ul>`
         : html`<p className="py-8 text-center text-stone-500 dark:text-stone-400">In diesem Raum gibt es noch keine Aufgaben.</p>`}
     </section>`;
   }
@@ -9320,7 +9326,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     </div>
     ${editing !== null && html`<${RoomEditor} key=${editing || "neu"} data=${data} h=${h} name=${editing} rooms=${rooms} onClose=${() => setEditing(null)} onDelete=${() => { const n = editing; setEditing(null); setDel(n); }} />`}
     ${modal}
-    ${nz ? (found.length ? html`<${TaskGroups} data=${data} h=${h} shown=${found} nameOf=${nameOf} me=${me} openAll=${true} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: zq.trim() })}</p>`) : (zv === "tasks" ? (tasks.length ? html`<${TaskGroups} data=${data} h=${h} shown=${tasks} nameOf=${nameOf} me=${me} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Noch keine Aufgaben. Mit „+ Aufgabe“ legst du die erste an.</p>`) : html`<ul className=${rv === "list" ? "space-y-2" : "grid grid-cols-2 gap-3 sm:grid-cols-3"}>${roomsShown.map((r) => {
+    ${nz ? (found.length ? html`<${TaskGroups} data=${data} h=${h} shown=${found} nameOf=${nameOf} me=${me} openAll=${true} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: zq.trim() })}</p>`) : (zv === "tasks" ? (tasks.length ? html`<${TaskGroups} data=${data} h=${h} shown=${tasks} nameOf=${nameOf} me=${me} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Noch keine Aufgaben. Mit „+ Aufgabe“ legst du die erste an.</p>`) : html`<ul className=${rv === "list" ? "space-y-2" : "grid grid-cols-2 gap-3 sm:grid-cols-3"}>${roomsShown.map((r) => {
       const list = inRoom(r), lk = look(r), own = ownersOfRoom(data, h.id, r), mdi = isMdi(lk.icon), go = () => { setSel(r); window.scrollTo({ top: 0 }); };
       const tile = (sz, fs) => html`<span aria-hidden="true" className="flex shrink-0 items-center justify-center rounded-xl" style=${{ width: sz, height: sz, fontSize: fs, background: mdi ? lk.color : lk.color + "33" }}>${ri(lk.icon, fs, "#fff")}</span>`;
       const who = own && html`<span className="block text-xs text-stone-600 dark:text-stone-300">🔒 ${own.map((id) => nameOf(id)).join(", ")}</span>`;
