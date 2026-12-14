@@ -305,6 +305,9 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Tagesaufgabe: „Mehrmals am Tag“ steht nicht mehr bei „Wiederholung“, sondern ist ein eigener Schalter direkt darunter. Ist er an, steht die Wiederholung fest auf „Täglich“. Bereits angelegte Tagesaufgaben funktionieren weiter.": "Daily task: “Several times a day” is no longer under “Repeat” but a separate switch right below it. When on, the repeat is fixed to “Daily”. Existing daily tasks keep working.",
+  "Bleibt den ganzen Tag aktiv und lässt sich beliebig oft abhaken, z. B. Spülmaschine ausräumen.": "Stays active all day and can be ticked off as often as needed, e.g. emptying the dishwasher.",
+  "Mehrmals am Tag": "Several times a day",
   "Tagesaufgabe: Neuer Turnus „🔁 Mehrmals am Tag“ (z. B. Spülmaschine ausräumen). Die Aufgabe steht den ganzen Tag bei allen angehakten Personen, lässt sich beliebig oft abhaken und bleibt dabei sichtbar („Heute 2× erledigt · zuletzt Patrick 08:10“). Jede Erledigung steht mit Namen im Verlauf, „Rückgängig“ geht wie sonst. Sie wird nie überfällig, hat keine Rotation und wird nicht in den Wochenplan einbezogen. In Heute steht sie in einem eigenen Abschnitt „🔁 Mehrmals am Tag“ über der übrigen Liste. Einstellungen: Die Funktionen haben jetzt einen eigenen Bereich „🧩 Funktionen“ auf der Hauptseite, jede Funktion direkt als Kachel mit An/Aus. Aufgabenformular: „Mehr Optionen“ ist kein Aufklapper mehr, alle Felder (Teilaufgaben, Dauer, Wochentage, Spielraum, Hausputz, Ersetzen usw.) stehen direkt sichtbar unter „Weitere Angaben“.": "Daily task: new repeat “🔁 Several times a day” (e.g. emptying the dishwasher). The task stays on the list all day for everyone ticked, can be ticked off as often as needed and stays visible (“Done 2× today · last Patrick 08:10”). Each completion is shown with a name in the history; “Undo” works as usual. It is never overdue, has no rotation and is not part of the week plan. In Today it has its own section “🔁 Several times a day” above the rest of the list. Settings: features now have their own area “🧩 Features” on the main page, each as a tile with On/Off. Task form: “More options” is no longer a collapsible; all fields (subtasks, duration, weekdays, flexibility, house cleaning, replace etc.) are visible directly under “More details”.",
   "🧩 Funktionen · {n} von {m} aktiv": "🧩 Features · {n} of {m} active",
   "Weitere Angaben": "More details",
@@ -1566,6 +1569,9 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Tagesaufgabe: „Mehrmals am Tag“ steht nicht mehr bei „Wiederholung“, sondern ist ein eigener Schalter direkt darunter. Ist er an, steht die Wiederholung fest auf „Täglich“. Bereits angelegte Tagesaufgaben funktionieren weiter.": "Tarea diaria: «Varias veces al día» ya no está en «Repetición», sino en un interruptor propio justo debajo. Con él activado, la repetición queda fija en «Diaria». Las tareas diarias ya creadas siguen funcionando.",
+  "Bleibt den ganzen Tag aktiv und lässt sich beliebig oft abhaken, z. B. Spülmaschine ausräumen.": "Permanece activa todo el día y se puede marcar tantas veces como haga falta, p. ej. vaciar el lavavajillas.",
+  "Mehrmals am Tag": "Varias veces al día",
   "Tagesaufgabe: Neuer Turnus „🔁 Mehrmals am Tag“ (z. B. Spülmaschine ausräumen). Die Aufgabe steht den ganzen Tag bei allen angehakten Personen, lässt sich beliebig oft abhaken und bleibt dabei sichtbar („Heute 2× erledigt · zuletzt Patrick 08:10“). Jede Erledigung steht mit Namen im Verlauf, „Rückgängig“ geht wie sonst. Sie wird nie überfällig, hat keine Rotation und wird nicht in den Wochenplan einbezogen. In Heute steht sie in einem eigenen Abschnitt „🔁 Mehrmals am Tag“ über der übrigen Liste. Einstellungen: Die Funktionen haben jetzt einen eigenen Bereich „🧩 Funktionen“ auf der Hauptseite, jede Funktion direkt als Kachel mit An/Aus. Aufgabenformular: „Mehr Optionen“ ist kein Aufklapper mehr, alle Felder (Teilaufgaben, Dauer, Wochentage, Spielraum, Hausputz, Ersetzen usw.) stehen direkt sichtbar unter „Weitere Angaben“.": "Tarea diaria: nueva repetición «🔁 Varias veces al día» (p. ej. vaciar el lavavajillas). La tarea permanece todo el día en la lista de todos los marcados, se puede marcar tantas veces como haga falta y sigue visible («Hecho 2× hoy · última vez Patrick 08:10»). Cada realización aparece con nombre en el historial; «Deshacer» funciona como siempre. Nunca está atrasada, no tiene rotación y no entra en el plan semanal. En Hoy tiene su propia sección «🔁 Varias veces al día» sobre el resto de la lista. Ajustes: las funciones tienen ahora su propia área «🧩 Funciones» en la página principal, cada una como mosaico con Sí/No. Formulario de tarea: «Más opciones» ya no es un desplegable; todos los campos (subtareas, duración, días, margen, limpieza general, reemplazar, etc.) se ven directamente bajo «Más datos».",
   "🧩 Funktionen · {n} von {m} aktiv": "🧩 Funciones · {n} de {m} activas",
   "Weitere Angaben": "Más datos",
@@ -3034,6 +3040,9 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Tagesaufgabe: „Mehrmals am Tag“ steht nicht mehr bei „Wiederholung“, sondern ist ein eigener Schalter direkt darunter. Ist er an, steht die Wiederholung fest auf „Täglich“. Bereits angelegte Tagesaufgaben funktionieren weiter.": "Tâche quotidienne : « Plusieurs fois par jour » n’est plus sous « Répétition » mais un interrupteur à part juste en dessous. Activé, la répétition est fixée sur « Quotidienne ». Les tâches déjà créées continuent de fonctionner.",
+  "Bleibt den ganzen Tag aktiv und lässt sich beliebig oft abhaken, z. B. Spülmaschine ausräumen.": "Reste active toute la journée et peut être cochée aussi souvent que nécessaire, p. ex. vider le lave-vaisselle.",
+  "Mehrmals am Tag": "Plusieurs fois par jour",
   "Tagesaufgabe: Neuer Turnus „🔁 Mehrmals am Tag“ (z. B. Spülmaschine ausräumen). Die Aufgabe steht den ganzen Tag bei allen angehakten Personen, lässt sich beliebig oft abhaken und bleibt dabei sichtbar („Heute 2× erledigt · zuletzt Patrick 08:10“). Jede Erledigung steht mit Namen im Verlauf, „Rückgängig“ geht wie sonst. Sie wird nie überfällig, hat keine Rotation und wird nicht in den Wochenplan einbezogen. In Heute steht sie in einem eigenen Abschnitt „🔁 Mehrmals am Tag“ über der übrigen Liste. Einstellungen: Die Funktionen haben jetzt einen eigenen Bereich „🧩 Funktionen“ auf der Hauptseite, jede Funktion direkt als Kachel mit An/Aus. Aufgabenformular: „Mehr Optionen“ ist kein Aufklapper mehr, alle Felder (Teilaufgaben, Dauer, Wochentage, Spielraum, Hausputz, Ersetzen usw.) stehen direkt sichtbar unter „Weitere Angaben“.": "Tâche quotidienne : nouvelle répétition « 🔁 Plusieurs fois par jour » (p. ex. vider le lave-vaisselle). La tâche reste toute la journée dans la liste de toutes les personnes cochées, peut être cochée aussi souvent que nécessaire et reste visible (« Fait 2× aujourd’hui · dernière fois Patrick 08:10 »). Chaque réalisation apparaît avec un nom dans l’historique ; « Annuler » fonctionne comme d’habitude. Elle n’est jamais en retard, n’a pas de rotation et n’entre pas dans le plan de la semaine. Dans Aujourd’hui, elle a sa propre section « 🔁 Plusieurs fois par jour » au-dessus du reste de la liste. Réglages : les fonctions ont désormais leur propre zone « 🧩 Fonctions » sur la page principale, chacune sous forme de tuile avec Activé/Désactivé. Formulaire de tâche : « Plus d’options » n’est plus repliable ; tous les champs (sous-tâches, durée, jours, marge, grand ménage, remplacer, etc.) sont visibles directement sous « Autres informations ».",
   "🧩 Funktionen · {n} von {m} aktiv": "🧩 Fonctions · {n} sur {m} actives",
   "Weitere Angaben": "Autres informations",
@@ -4670,7 +4679,7 @@ function nextDue(fromIso, t) {
   d.setDate(Math.min(day, last)); return iso(d);
 }
 /* Tagesaufgabe (interval „multi“): steht den ganzen Tag bei allen eingetragenen Personen, lässt sich beliebig oft abhaken und wird nie überfällig. */
-const isMulti = (t) => t.interval === "multi";
+const isMulti = (t) => !!t.multi || t.interval === "multi";
 const diffDays = (a, b) => Math.round((parse(a) - parse(b)) / 86400000);
 /* Ton beim Erledigen: kleiner aufsteigender Dreiklang per Web Audio (keine Datei nötig). Pro Gerät ein-/ausschaltbar. */
 const soundOn = () => PPPrefs.get("sound") !== false;
@@ -6426,7 +6435,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
   const members = React.useMemo(() => [...membersIn].sort((a, b) => memberRank(a) - memberRank(b)), [membersIn]);
   const [title, setTitle] = useState(task ? task.title : "");
   const [room, setRoom] = useState(task ? task.room : initialRoom || rooms[0] || "");
-  const [interval, setInterval_] = useState(task ? task.interval : "weekly");
+  const [interval, setInterval_] = useState(task ? (task.interval === "multi" ? "daily" : task.interval) : "weekly"), [multi, setMulti] = useState(task ? isMulti(task) : false);
   const [sel, setSel] = useState(task ? task.rotation : members.filter(suggestOf).map((m) => m.id));
   const [start, setStart] = useState(task ? task.rotation[task.current_index] : (members.find(suggestOf) || members[0]).id);
   const [due, setDue] = useState(task ? task.due_date : today());
@@ -6483,8 +6492,8 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
     e.preventDefault();
     const rotation = ordered.map((m) => m.id);
     const idx = Math.max(0, rotation.indexOf(start));
-    const fields = { title: title.trim(), room: room.trim(), interval, rotation, current_index: idx, rotate: interval === "multi" ? false : rot, ...(useWc ? { weekly_clean: wc } : {}), replaces: !replBlocked && replOn ? repl.filter((id) => cands.some((c) => c.id === id)) : [], subtasks: subs.map((x) => ({ ...x, text: x.text.trim() })).filter((x) => x.text), weekdays: wd.length < 7 ? [...wd].sort() : [], duration_sec: useDur ? mins * 60 : (task && task.duration_sec) || 0, ...(planU ? { flex: flexMax > 0 ? Math.min(flex, flexMax) : 0 } : {}), ...(task ? { sub: undefined, sub_day: undefined, soll: undefined } : {}), description: desc.trim(), interval_count: interval === "custom" ? Number(cnt) : null, interval_unit: interval === "custom" ? unit : null, ...(useTim ? { auto_dur: autoDur } : {}), ...(resetM ? { measures: [], dur_auto: false } : task && task.dur_auto && useDur && mins * 60 !== task.duration_sec ? { dur_auto: false } : {}) };
-    const dueS = interval === "multi" ? today() : useWc && wc ? wcSnapWeek(due, fields.weekdays) : snapDay(due, fields.weekdays);
+    const fields = { title: title.trim(), room: room.trim(), interval: multi ? "daily" : interval, multi, rotation, current_index: idx, rotate: multi ? false : rot, ...(useWc ? { weekly_clean: wc } : {}), replaces: !replBlocked && replOn ? repl.filter((id) => cands.some((c) => c.id === id)) : [], subtasks: subs.map((x) => ({ ...x, text: x.text.trim() })).filter((x) => x.text), weekdays: wd.length < 7 ? [...wd].sort() : [], duration_sec: useDur ? mins * 60 : (task && task.duration_sec) || 0, ...(planU ? { flex: flexMax > 0 ? Math.min(flex, flexMax) : 0 } : {}), ...(task ? { sub: undefined, sub_day: undefined, soll: undefined } : {}), description: desc.trim(), interval_count: interval === "custom" ? Number(cnt) : null, interval_unit: interval === "custom" ? unit : null, ...(useTim ? { auto_dur: autoDur } : {}), ...(resetM ? { measures: [], dur_auto: false } : task && task.dur_auto && useDur && mins * 60 !== task.duration_sec ? { dur_auto: false } : {}) };
+    const dueS = multi ? today() : useWc && wc ? wcSnapWeek(due, fields.weekdays) : snapDay(due, fields.weekdays);
     if (task) await api.updateTask(task.id, { ...fields, due_date: dueS });
     else await api.addTask({ household_id: householdId, ...fields, due_date: dueS });
     onClose();
@@ -6498,19 +6507,26 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
       <label className="block text-sm sm:col-span-2">Beschreibung <span className="text-stone-500 dark:text-stone-400">(optional)</span><textarea ref=${descRef} rows=${1} className=${inp + " resize-none overflow-hidden"} value=${desc} onChange=${(e) => setDesc(e.target.value)} placeholder="Was ist zu tun? (optional)" /></label>
       ${html`<div className="min-w-0"><label className="block min-w-0 text-sm">Fällig am<input type="date" required className=${inp} value=${due} onChange=${(e) => setDue(e.target.value)} /></label>
         ${!task && html`<div role="group" aria-label="Erste Fälligkeit" className="mt-1.5 flex flex-wrap gap-1.5">${(() => { const dow = parse(today()).getDay() || 7, we = dow >= 6 ? 0 : 6 - dow, ns = 13 - dow, base = [["Heute", 0], ["Morgen", 1], ...(we > 1 ? [["Dieses Wochenende", we]] : []), ...(we === 3 ? [] : [["In 3 Tagen", 3]]), ["Nächste Woche", 7]]; return base.some((x) => x[1] === ns) ? base : [...base, ["Nächsten Samstag", ns]]; })().map(([l, n]) => { const v = inDays(n), on = due === v; return html`<button type="button" key=${l} aria-pressed=${on} onClick=${() => setDue(v)} className=${"min-h-[32px] rounded-full border px-2.5 py-1 text-xs font-medium " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${l}</button>`; })}</div>`}</div>`}
-      <label className="block text-sm">Wiederholung<select className=${inp} value=${interval} onChange=${(e) => { setInterval_(e.target.value); if (e.target.value === "multi") setDue(today()); }}>
-        ${Object.entries(INTERVALS).map(([k, v]) => html`<option key=${k} value=${k}>${v.label}</option>`)}</select></label>
+      <label className="block text-sm">Wiederholung<select className=${inp} value=${multi ? "daily" : interval} disabled=${multi} onChange=${(e) => setInterval_(e.target.value)}>
+        ${Object.entries(INTERVALS).filter(([k]) => k !== "multi").map(([k, v]) => html`<option key=${k} value=${k}>${v.label}</option>`)}</select></label>
       ${interval === "custom" && html`<div className="flex items-center gap-2 text-sm sm:col-span-2">
         <span>${tf("Alle#every")}</span>
         <select aria-label="Anzahl" className=${inp + " !w-20"} value=${cnt} onChange=${(e) => setCnt(Number(e.target.value))}>${Array.from({ length: 30 }, (_, i) => i + 1).map((n) => html`<option key=${n} value=${n}>${n}</option>`)}</select>
         <select aria-label="Einheit" className=${inp} value=${unit} onChange=${(e) => setUnit(e.target.value)}>${Object.entries(UNITS).map(([k, v]) => html`<option key=${k} value=${k}>${Number(cnt) === 1 ? v[0] : v[1]}</option>`)}</select>
       </div>`}
     </div>
+    <div className="space-y-1">
+      <button type="button" role="switch" aria-checked=${multi} onClick=${() => { const v = !multi; setMulti(v); if (v) { setDue(today()); setInterval_("daily"); } }} className="flex w-full items-center gap-3 rounded-xl border border-stone-200 px-3 py-2 text-left dark:border-stone-700">
+        <span className="text-xl" aria-hidden="true">🔁</span>
+        <span className="min-w-0 flex-1"><span className="block text-sm font-medium">${tr("Mehrmals am Tag")}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Bleibt den ganzen Tag aktiv und lässt sich beliebig oft abhaken, z. B. Spülmaschine ausräumen.")}</span></span>
+        <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (multi ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (multi ? "left-[22px]" : "left-0.5")}></span></span>
+      </button>
+    </div>
     <div className="space-y-3">
       <div className="text-sm font-medium">Wer macht diese Aufgabe?</div>
       <div className="flex flex-wrap gap-2">${members.map((m) => { const on = sel.includes(m.id), pp = pOf(m); return html`<button type="button" key=${m.id} role="checkbox" aria-checked=${on} onClick=${() => toggle(m.id)} className=${"flex min-h-[44px] items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-sm transition-colors " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><${Avatar} avatar=${pp.avatar} name=${pp.name} size=${28} /><span className="max-w-[9rem] truncate">${D(m.name)}</span>${on && html`<span aria-hidden="true">✓</span>`}</button>`; })}</div>
-      ${interval === "multi" && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tr("Die Aufgabe steht den ganzen Tag bei allen Ausgewählten in der Liste und lässt sich beliebig oft abhaken. Jede Erledigung steht mit Namen im Verlauf.")}</p>`}
-      ${ordered.length > 1 && interval !== "multi" && html`<div className="space-y-2">
+      ${multi && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tr("Die Aufgabe steht den ganzen Tag bei allen Ausgewählten in der Liste und lässt sich beliebig oft abhaken. Jede Erledigung steht mit Namen im Verlauf.")}</p>`}
+      ${ordered.length > 1 && !multi && html`<div className="space-y-2">
         <div role="radiogroup" aria-label="Zuständigkeit" className="grid grid-cols-2 gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[[true, "🔁 Reihum"], [false, "👥 Gemeinsam"]].map(([v, l]) => html`<button type="button" key=${l} role="radio" aria-checked=${rot === v} onClick=${() => setRot(v)} className=${"min-h-[40px] rounded-lg px-2 py-1.5 text-sm font-medium transition-colors " + (rot === v ? "bg-white shadow-sm dark:bg-stone-700" : "text-stone-600 dark:text-stone-400")}>${l}</button>`)}</div>
         <p className="text-xs text-stone-500 dark:text-stone-400">${rot ? "Nach dem Erledigen ist die nächste Person dran." : "Alle ausgewählten Personen sind zuständig. Es wird nicht gewechselt."}</p>
         ${rot && html`<div>
@@ -6552,7 +6568,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
       <p className="text-xs text-stone-500 dark:text-stone-400">${mCnt === 0 || resetM ? tr("Noch keine Messungen.") : tf("Gespeicherte Messungen: {n} · Median {m}", { n: mCnt, m: tr(fmtDur(Math.round(median(task.measures.slice(-10).map((x) => x.sec))))) })}</p>
       ${mCnt > 0 && !resetM && html`<div className="flex justify-end"><button type="button" className=${btn2 + " !text-red-600 dark:!text-red-400"} onClick=${() => setResetM(true)}>Messungen löschen</button></div>`}
     </div>`}
-    <div className=${interval === "multi" ? "hidden" : "space-y-3"}>
+    <div className=${multi ? "hidden" : "space-y-3"}>
     <div><div className="mb-1 text-sm">Nur an diesen Wochentagen <span className="text-stone-500 dark:text-stone-400">(optional, ohne Auswahl jeden Tag)</span></div>
       <div className="flex flex-wrap gap-2">${[1, 2, 3, 4, 5, 6, 7].map((n) => html`<button type="button" key=${n} aria-pressed=${wd.includes(n)} onClick=${() => setWd((w) => (w.includes(n) ? w.filter((x) => x !== n) : [...w, n]))} className=${"h-10 w-10 rounded-full border text-sm " + (wd.includes(n) ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 dark:border-stone-600")}>${DAYS[n - 1]}</button>`)}</div>
       ${wd.length > 0 && wd.length < 7 && html`<p className="mt-1 text-xs text-stone-500 dark:text-stone-400">${useWc && wc ? tr("Beim Hausputz bleibt der Termin in derselben Woche: Ist der übliche Hausputz-Tag nicht gewählt, rückt er auf den nächsten gewählten Tag.") : tr("Fällt ein Termin auf einen anderen Tag, rückt er auf den nächsten gewählten Wochentag vor.")}</p>`}</div>
@@ -7870,7 +7886,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.199.45";
+const APP_VERSION = "0.199.46";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -7888,6 +7904,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.199.46", "Tagesaufgabe: „Mehrmals am Tag“ steht nicht mehr bei „Wiederholung“, sondern ist ein eigener Schalter direkt darunter. Ist er an, steht die Wiederholung fest auf „Täglich“. Bereits angelegte Tagesaufgaben funktionieren weiter."],
   ["0.199.45", "Tagesaufgabe: Neuer Turnus „🔁 Mehrmals am Tag“ (z. B. Spülmaschine ausräumen). Die Aufgabe steht den ganzen Tag bei allen angehakten Personen, lässt sich beliebig oft abhaken und bleibt dabei sichtbar („Heute 2× erledigt · zuletzt Patrick 08:10“). Jede Erledigung steht mit Namen im Verlauf, „Rückgängig“ geht wie sonst. Sie wird nie überfällig, hat keine Rotation und wird nicht in den Wochenplan einbezogen. In Heute steht sie in einem eigenen Abschnitt „🔁 Mehrmals am Tag“ über der übrigen Liste. Einstellungen: Die Funktionen haben jetzt einen eigenen Bereich „🧩 Funktionen“ auf der Hauptseite, jede Funktion direkt als Kachel mit An/Aus. Aufgabenformular: „Mehr Optionen“ ist kein Aufklapper mehr, alle Felder (Teilaufgaben, Dauer, Wochentage, Spielraum, Hausputz, Ersetzen usw.) stehen direkt sichtbar unter „Weitere Angaben“."],
   ["0.199.44", "Zuhause: Die Wahl zwischen Liste und Kacheln ist aus der Zuhause-Ansicht in die persönlichen Einstellungen gewandert (Einstellungen › „🗂️ Raumansicht“, wird in deinem Profil gespeichert). „+ Neuer Raum“ und „+ Aufgabe“ stehen jetzt in einer Zeile, rechtsbündig."],
   ["0.199.43", "Überfälligkeit zurücksetzen: Neuer Knopf „↺ Überfälligkeit zurücksetzen“ im Heute-Tab und im Wochenplaner (für Besitzer, Admins und Vollzugriff). Alle überfälligen Aufgaben bekommen nach Rückfrage ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln werden eingehalten, Hausputz kommt auf den nächsten Hausputz-Tag), ohne Verlaufseintrag und ohne dass die Rotation weiterrückt. Danach erscheint ein Hinweis mit „Rückgängig“. Im Wochenplaner gibt es zusätzlich den Schalter „Vorher Überfälligkeit zurücksetzen“: erst wird zurückgesetzt, dann geplant (die Vorschau zeigt das schon). Er schließt sich mit „Überfällige Aufgaben mit einplanen“ gegenseitig aus."],
