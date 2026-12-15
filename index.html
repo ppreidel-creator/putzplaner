@@ -305,6 +305,9 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Suche: Mehrere Wörter funktionieren jetzt – „Spiegel Rebecca“ findet die Spiegel-Aufgaben von Rebecca (Reihenfolge egal, jedes Wort muss irgendwo in Titel, Beschreibung, Raum, Teilaufgaben oder bei den Zuständigen vorkommen). Unter dem Suchfeld in Zuhause steht außerdem die Zahl der Treffer, bei eingeschalteter Aufgabendauer mit Gesamtzeit.": "Search: several words now work – “mirror Rebecca” finds Rebecca’s mirror tasks (order doesn’t matter; every word must appear somewhere in title, description, room, subtasks or assignees). Below the search field in Home, the number of results is shown, with the total time when task duration is on.",
+  "{n} Treffer für „{q}“": "{n} results for “{q}”",
+  "1 Treffer für „{q}“": "1 result for “{q}”",
   "Smartphone: Hakst du in der schmalen Ansicht eine Aufgabe mit dem Kreis ab, zeigt die nächste Aufgabe darunter nicht mehr fälschlich einen Haken. Der Haken beim Darüberfahren erscheint jetzt nur noch mit der Maus.": "Smartphone: when you tick off a task with the circle in the slim view, the next task below no longer wrongly shows a tick. The tick on hover now only appears with a mouse.",
   "„Übernehmen“ ist kein eigener Knopf mehr auf der Karte, sondern steht im Menü ⋯ (für alle, die für andere einspringen dürfen). Die Karte zeigt nur noch Überspringen, Start und Erledigt.": "“Take over” is no longer a separate button on the card; it is now in the ⋯ menu (for everyone allowed to step in for others). The card only shows Skip, Start and Done.",
   "Schmale Aufgabenansicht: Beim Aufklappen stehen Dauer, Überfällig-Hinweis und Reihum nicht mehr doppelt. Die Zeile zeigt dann nur noch den Titel, alles Weitere steht in der Karte darunter.": "Slim task view: when expanded, duration, overdue notice and rotation are no longer shown twice. The row then shows only the title; everything else is in the card below.",
@@ -1688,6 +1691,9 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Suche: Mehrere Wörter funktionieren jetzt – „Spiegel Rebecca“ findet die Spiegel-Aufgaben von Rebecca (Reihenfolge egal, jedes Wort muss irgendwo in Titel, Beschreibung, Raum, Teilaufgaben oder bei den Zuständigen vorkommen). Unter dem Suchfeld in Zuhause steht außerdem die Zahl der Treffer, bei eingeschalteter Aufgabendauer mit Gesamtzeit.": "Búsqueda: ahora funcionan varias palabras – «espejo Rebecca» encuentra las tareas de espejo de Rebecca (el orden da igual; cada palabra debe aparecer en título, descripción, habitación, subtareas o responsables). Debajo del campo de búsqueda en Hogar se muestra el número de resultados, con el tiempo total si la duración está activada.",
+  "{n} Treffer für „{q}“": "{n} resultados para «{q}»",
+  "1 Treffer für „{q}“": "1 resultado para «{q}»",
   "Smartphone: Hakst du in der schmalen Ansicht eine Aufgabe mit dem Kreis ab, zeigt die nächste Aufgabe darunter nicht mehr fälschlich einen Haken. Der Haken beim Darüberfahren erscheint jetzt nur noch mit der Maus.": "Smartphone: al marcar una tarea con el círculo en la vista compacta, la siguiente tarea de abajo ya no muestra un check por error. El check al pasar por encima ahora solo aparece con el ratón.",
   "„Übernehmen“ ist kein eigener Knopf mehr auf der Karte, sondern steht im Menü ⋯ (für alle, die für andere einspringen dürfen). Die Karte zeigt nur noch Überspringen, Start und Erledigt.": "«Asumir» ya no es un botón propio en la tarjeta, sino que está en el menú ⋯ (para quien puede sustituir a otros). La tarjeta solo muestra Omitir, Iniciar y Hecho.",
   "Schmale Aufgabenansicht: Beim Aufklappen stehen Dauer, Überfällig-Hinweis und Reihum nicht mehr doppelt. Die Zeile zeigt dann nur noch den Titel, alles Weitere steht in der Karte darunter.": "Vista compacta de tareas: al desplegar, la duración, el aviso de retraso y la rotación ya no aparecen dos veces. La fila solo muestra el título; el resto está en la tarjeta de debajo.",
@@ -3278,6 +3284,9 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Suche: Mehrere Wörter funktionieren jetzt – „Spiegel Rebecca“ findet die Spiegel-Aufgaben von Rebecca (Reihenfolge egal, jedes Wort muss irgendwo in Titel, Beschreibung, Raum, Teilaufgaben oder bei den Zuständigen vorkommen). Unter dem Suchfeld in Zuhause steht außerdem die Zahl der Treffer, bei eingeschalteter Aufgabendauer mit Gesamtzeit.": "Recherche : plusieurs mots fonctionnent désormais – « miroir Rebecca » trouve les tâches de miroir de Rebecca (l’ordre importe peu ; chaque mot doit apparaître dans le titre, la description, la pièce, les sous-tâches ou les responsables). Sous le champ de recherche dans Maison s’affiche le nombre de résultats, avec la durée totale si la durée des tâches est activée.",
+  "{n} Treffer für „{q}“": "{n} résultats pour « {q} »",
+  "1 Treffer für „{q}“": "1 résultat pour « {q} »",
   "Smartphone: Hakst du in der schmalen Ansicht eine Aufgabe mit dem Kreis ab, zeigt die nächste Aufgabe darunter nicht mehr fälschlich einen Haken. Der Haken beim Darüberfahren erscheint jetzt nur noch mit der Maus.": "Smartphone : en cochant une tâche avec le cercle dans la vue compacte, la tâche suivante en dessous n’affiche plus une coche à tort. La coche au survol n’apparaît plus qu’avec la souris.",
   "„Übernehmen“ ist kein eigener Knopf mehr auf der Karte, sondern steht im Menü ⋯ (für alle, die für andere einspringen dürfen). Die Karte zeigt nur noch Überspringen, Start und Erledigt.": "« Reprendre » n’est plus un bouton distinct sur la carte, mais figure dans le menu ⋯ (pour toute personne pouvant remplacer les autres). La carte n’affiche plus que Passer, Démarrer et Terminé.",
   "Schmale Aufgabenansicht: Beim Aufklappen stehen Dauer, Überfällig-Hinweis und Reihum nicht mehr doppelt. Die Zeile zeigt dann nur noch den Titel, alles Weitere steht in der Karte darunter.": "Vue compacte des tâches : en dépliant, la durée, l’avis de retard et la rotation ne sont plus affichés deux fois. La ligne n’affiche alors que le titre ; le reste figure dans la carte en dessous.",
@@ -7640,8 +7649,9 @@ function CapDay({ data, h, members, day }) {
 }
 /* Suche: steht auf allen Tagen ganz oben (über den Tagen) und gilt für den gewählten Tag. */
 const normQ = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-function TaskSearch({ q, setQ, extra }) {
-  return html`<div className="flex items-center gap-2"><div className="relative min-w-0 flex-1"><span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-500">${ri("mdi:magnify", "1.25rem")}</span><input type="text" inputMode="search" autoComplete="off" aria-label="Aufgaben suchen …" placeholder="Aufgaben suchen …" className=${inp + " !pl-9 !pr-9"} value=${q} onChange=${(e) => setQ(e.target.value)} />${q && html`<button type="button" aria-label="Suche leeren" title="Suche leeren" onClick=${() => setQ("")} className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-stone-400 hover:text-stone-600">${ri("mdi:close", "1.2rem")}</button>`}</div>${extra || null}</div>`;
+const qHit = (nq, text) => nq.split(/\s+/).every((w) => !w || text.includes(w));
+function TaskSearch({ q, setQ, extra, info }) {
+  return html`<div><div className="flex items-center gap-2"><div className="relative min-w-0 flex-1"><span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-stone-500">${ri("mdi:magnify", "1.25rem")}</span><input type="text" inputMode="search" autoComplete="off" aria-label="Aufgaben suchen …" placeholder="Aufgaben suchen …" className=${inp + " !pl-9 !pr-9"} value=${q} onChange=${(e) => setQ(e.target.value)} />${q && html`<button type="button" aria-label="Suche leeren" title="Suche leeren" onClick=${() => setQ("")} className="absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-stone-400 hover:text-stone-600">${ri("mdi:close", "1.2rem")}</button>`}</div>${extra || null}</div>${info ? html`<p role="status" data-hits="1" className="mt-1.5 px-1 text-sm text-stone-600 dark:text-stone-300">${info}</p>` : null}</div>`;
 }
 
 /* Personenwahl (Ich, Alle, dann die anderen wie in der Mitgliederliste) – gleich auf „Heute“ und auf anderen Tagen. */
@@ -7661,7 +7671,7 @@ function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, s
     : occ(data, h, 14).filter((x) => x.day === day && seen(x.t) && (who === "all" || x.who.includes(who))).map((x) => ({ id: x.t.id, t: x.t, who: x.who }));
   const mins = Math.round(itemsAll.reduce((a, e) => a + durS(e.t.duration_sec), 0) / 60);
   const nq = normQ((q || "").trim());
-  const items = nq ? itemsAll.filter((e) => normQ([e.t.title, e.t.room, e.t.description, ...(e.t.subtasks || []).map((x) => x.text), ...e.who.map(nameOf)].join(" ")).includes(nq)) : itemsAll;
+  const items = nq ? itemsAll.filter((e) => qHit(nq, normQ([e.t.title, e.t.room, e.t.description, ...(e.t.subtasks || []).map((x) => x.text), ...e.who.map(nameOf)].join(" ")))) : itemsAll;
   const rooms = roomNames(data, h.id).filter((r) => items.some((e) => e.t.room.toLowerCase() === r.toLowerCase()));
   const person = (m) => { const acc = m.user_id ? users.find((u) => u.id === m.user_id) || {} : {}; return { avatar: acc.avatar || m.avatar, name: m.name }; };
   const names = (e) => (e.t.rotate === false && e.who.length > 1 ? tr("Alle") : e.who.map((id) => nameOf(id)).join(", "));
@@ -7748,7 +7758,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
   const mineT = (t, id) => isMine(t, id) && !offToday(h, id);
   const due = dueAll.filter((t) => who === "all" || mineT(t, who));
   const nq = normQ(q.trim());
-  const dueShown = nq ? due.filter((t) => normQ([t.title, t.room, t.description, ...(t.subtasks || []).map((x) => x.text), ...(t.rotation || []).map(nameOf)].join(" ")).includes(nq)) : due;
+  const dueShown = nq ? due.filter((t) => qHit(nq, normQ([t.title, t.room, t.description, ...(t.subtasks || []).map((x) => x.text), ...(t.rotation || []).map(nameOf)].join(" ")))) : due;
   const hTaskIds = new Set(data.tasks.filter((x) => x.household_id === h.id).map((x) => x.id));
   /* „Heute erledigt“ gilt für den ganzen Haushalt (nicht nur für die gewählte Person): Wer es war, steht in jeder Zeile.
      Dazu zählen auch Aufgaben, die ein Kind als „Fertig“ gemeldet hat und die noch auf die Bestätigung eines Erwachsenen warten (⏳). */
@@ -8360,7 +8370,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.202.5";
+const APP_VERSION = "0.202.6";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8378,6 +8388,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.202.6", "Suche: Mehrere Wörter funktionieren jetzt – „Spiegel Rebecca“ findet die Spiegel-Aufgaben von Rebecca (Reihenfolge egal, jedes Wort muss irgendwo in Titel, Beschreibung, Raum, Teilaufgaben oder bei den Zuständigen vorkommen). Unter dem Suchfeld in Zuhause steht außerdem die Zahl der Treffer, bei eingeschalteter Aufgabendauer mit Gesamtzeit."],
   ["0.202.5", "Smartphone: Hakst du in der schmalen Ansicht eine Aufgabe mit dem Kreis ab, zeigt die nächste Aufgabe darunter nicht mehr fälschlich einen Haken. Der Haken beim Darüberfahren erscheint jetzt nur noch mit der Maus."],
   ["0.202.4", "„Übernehmen“ ist kein eigener Knopf mehr auf der Karte, sondern steht im Menü ⋯ (für alle, die für andere einspringen dürfen). Die Karte zeigt nur noch Überspringen, Start und Erledigt."],
   ["0.202.3", "Schmale Aufgabenansicht: Beim Aufklappen stehen Dauer, Überfällig-Hinweis und Reihum nicht mehr doppelt. Die Zeile zeigt dann nur noch den Titel, alles Weitere steht in der Karte darunter."],
@@ -9820,7 +9831,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   const tasks = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && taskSeen(data, t, me)).sort((a, b) => a.due_date.localeCompare(b.due_date));
   const roomsShown = rooms.filter((r) => roomSeen(data, h.id, r, me)).sort((x, y) => String(x).localeCompare(String(y), "de", { sensitivity: "base" }));
   const normZ = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), nz = normZ(zq.trim());
-  const found = nz ? tasks.filter((t) => normZ([t.title, t.room, t.description, ...(t.subtasks || []).map((x) => x.text), ...(t.rotation || []).map(nameOf)].join(" ")).includes(nz)) : [];
+  const found = nz ? tasks.filter((t) => qHit(nz, normZ([t.title, t.room, t.description, ...(t.subtasks || []).map((x) => x.text), ...(t.rotation || []).map(nameOf)].join(" ")))) : [];
   const pill = "inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700";
   const inRoom = (r) => tasks.filter((t) => t.room.toLowerCase() === r.toLowerCase());
   const selOn = canTasks && orgSel.on(), visible = sel ? inRoom(sel) : nz ? found : zv === "tasks" ? tasks : [];
@@ -9881,7 +9892,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
       <span aria-hidden="true" className="text-lg">📅</span>
       <button type="button" onClick=${() => { funcStart = { k: "plan", off: hint.off }; onGo("funcs"); }} className="min-w-0 flex-1 text-left"><span className="block font-medium">${hint.kind === "week" ? tr(hint.off === 1 ? "Die nächste Woche ist noch nicht geplant." : "Diese Woche ist noch nicht geplant.") : tf("Seit der letzten Planung sind {n} neue Aufgaben dazugekommen.", { n: hint.n })}</span><span className="block underline">${tr("Plan ansehen")}</span></button>
       <button type="button" aria-label=${tr("Für heute ausblenden")} onClick=${hideHint} className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-sky-100 dark:hover:bg-sky-800">✕</button></div>`}
-    <${TaskSearch} q=${zq} setQ=${setZq} extra=${selBtn || null} />
+    <${TaskSearch} q=${zq} setQ=${setZq} extra=${selBtn || null} info=${nz && found.length ? (found.length === 1 ? tf("1 Treffer für „{q}“", { q: zq.trim() }) : tf("{n} Treffer für „{q}“", { n: found.length, q: zq.trim() })) + (featOn(h, "duration") && found.some((t) => durS(t.duration_sec) > 0) ? " · " + tr(fmtTotal(found.reduce((a, t) => a + durS(t.duration_sec), 0))) : "") : null} />
     ${adding && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${rooms} onClose=${() => setAdding(false)} />`}
     <div className="flex flex-wrap items-center justify-between gap-2">
       ${!nz && html`<div role="radiogroup" aria-label="Ansicht" className="inline-flex gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${[["rooms", "Räume", roomsShown.length], ["tasks", "Alle Aufgaben", tasks.length]].map(([k, label, n]) => html`<button key=${k} type="button" role="radio" aria-checked=${zv === k} onClick=${() => PPPrefs.set("homeView", k)} className=${"min-h-[40px] rounded-lg px-3 py-1.5 text-sm font-semibold " + (zv === k ? "bg-white text-stone-900 shadow dark:bg-stone-700 dark:text-white" : "text-stone-600 hover:text-stone-900 dark:text-stone-300 dark:hover:text-white")}>${label} <span className="font-normal opacity-70">· ${n}</span></button>`)}</div>`}
@@ -10125,7 +10136,7 @@ function Home({ session, onLeave, memberships, onSwitch, onAddHousehold, account
   React.useEffect(() => () => edit.set(null), []);
   React.useEffect(() => { if (editingId) window.scrollTo({ top: 0 }); }, [editingId]);
   const nq = normQ(q.trim());
-  const shown = nq ? listTasks.filter((t) => normQ([t.title, t.room, t.description, ...(t.rotation || []).map(nameOf)].join(" ")).includes(nq)) : listTasks;
+  const shown = nq ? listTasks.filter((t) => qHit(nq, normQ([t.title, t.room, t.description, ...(t.rotation || []).map(nameOf)].join(" ")))) : listTasks;
   const copy = () => { try { navigator.clipboard.writeText(h.invite_code); } catch (e) {} setCopied(true); setTimeout(() => setCopied(false), 1500); };
   return html`<div className="mx-auto max-w-2xl space-y-4 p-4 pb-36">
     ${!testOk ? null : debug
