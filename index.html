@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Smartphone: Hakst du in der schmalen Ansicht eine Aufgabe mit dem Kreis ab, zeigt die nächste Aufgabe darunter nicht mehr fälschlich einen Haken. Der Haken beim Darüberfahren erscheint jetzt nur noch mit der Maus.": "Smartphone: when you tick off a task with the circle in the slim view, the next task below no longer wrongly shows a tick. The tick on hover now only appears with a mouse.",
   "„Übernehmen“ ist kein eigener Knopf mehr auf der Karte, sondern steht im Menü ⋯ (für alle, die für andere einspringen dürfen). Die Karte zeigt nur noch Überspringen, Start und Erledigt.": "“Take over” is no longer a separate button on the card; it is now in the ⋯ menu (for everyone allowed to step in for others). The card only shows Skip, Start and Done.",
   "Schmale Aufgabenansicht: Beim Aufklappen stehen Dauer, Überfällig-Hinweis und Reihum nicht mehr doppelt. Die Zeile zeigt dann nur noch den Titel, alles Weitere steht in der Karte darunter.": "Slim task view: when expanded, duration, overdue notice and rotation are no longer shown twice. The row then shows only the title; everything else is in the card below.",
   "Schmale Aufgabenansicht: Hat eine Aufgabe eine Beschreibung, steht sie jetzt unter dem Titel (bis zu zwei Zeilen). Aufgeklappt zeigt die Karte sie wie bisher vollständig.": "Slim task view: if a task has a description, it now appears below the title (up to two lines). When expanded, the card shows it in full as before.",
@@ -1687,6 +1688,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Smartphone: Hakst du in der schmalen Ansicht eine Aufgabe mit dem Kreis ab, zeigt die nächste Aufgabe darunter nicht mehr fälschlich einen Haken. Der Haken beim Darüberfahren erscheint jetzt nur noch mit der Maus.": "Smartphone: al marcar una tarea con el círculo en la vista compacta, la siguiente tarea de abajo ya no muestra un check por error. El check al pasar por encima ahora solo aparece con el ratón.",
   "„Übernehmen“ ist kein eigener Knopf mehr auf der Karte, sondern steht im Menü ⋯ (für alle, die für andere einspringen dürfen). Die Karte zeigt nur noch Überspringen, Start und Erledigt.": "«Asumir» ya no es un botón propio en la tarjeta, sino que está en el menú ⋯ (para quien puede sustituir a otros). La tarjeta solo muestra Omitir, Iniciar y Hecho.",
   "Schmale Aufgabenansicht: Beim Aufklappen stehen Dauer, Überfällig-Hinweis und Reihum nicht mehr doppelt. Die Zeile zeigt dann nur noch den Titel, alles Weitere steht in der Karte darunter.": "Vista compacta de tareas: al desplegar, la duración, el aviso de retraso y la rotación ya no aparecen dos veces. La fila solo muestra el título; el resto está en la tarjeta de debajo.",
   "Schmale Aufgabenansicht: Hat eine Aufgabe eine Beschreibung, steht sie jetzt unter dem Titel (bis zu zwei Zeilen). Aufgeklappt zeigt die Karte sie wie bisher vollständig.": "Vista compacta de tareas: si una tarea tiene descripción, ahora aparece debajo del título (hasta dos líneas). Al desplegarla, la tarjeta la muestra completa como antes.",
@@ -3276,6 +3278,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Smartphone: Hakst du in der schmalen Ansicht eine Aufgabe mit dem Kreis ab, zeigt die nächste Aufgabe darunter nicht mehr fälschlich einen Haken. Der Haken beim Darüberfahren erscheint jetzt nur noch mit der Maus.": "Smartphone : en cochant une tâche avec le cercle dans la vue compacte, la tâche suivante en dessous n’affiche plus une coche à tort. La coche au survol n’apparaît plus qu’avec la souris.",
   "„Übernehmen“ ist kein eigener Knopf mehr auf der Karte, sondern steht im Menü ⋯ (für alle, die für andere einspringen dürfen). Die Karte zeigt nur noch Überspringen, Start und Erledigt.": "« Reprendre » n’est plus un bouton distinct sur la carte, mais figure dans le menu ⋯ (pour toute personne pouvant remplacer les autres). La carte n’affiche plus que Passer, Démarrer et Terminé.",
   "Schmale Aufgabenansicht: Beim Aufklappen stehen Dauer, Überfällig-Hinweis und Reihum nicht mehr doppelt. Die Zeile zeigt dann nur noch den Titel, alles Weitere steht in der Karte darunter.": "Vue compacte des tâches : en dépliant, la durée, l’avis de retard et la rotation ne sont plus affichés deux fois. La ligne n’affiche alors que le titre ; le reste figure dans la carte en dessous.",
   "Schmale Aufgabenansicht: Hat eine Aufgabe eine Beschreibung, steht sie jetzt unter dem Titel (bis zu zwei Zeilen). Aufgeklappt zeigt die Karte sie wie bisher vollständig.": "Vue compacte des tâches : si une tâche a une description, elle apparaît maintenant sous le titre (jusqu’à deux lignes). Dépliée, la carte l’affiche en entier comme avant.",
@@ -7701,7 +7704,7 @@ function TaskRowA({ t, nameOf, me, personOf, look, durOn, memberCount, last, inR
     if (openSubs > 0 || t.pending || paused || !canAct) { setOpen(true); return; }
     api.completeTask(t.id, me);
   };
-  const ring = selMode ? (picked ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 text-transparent") : t.done_at ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 text-transparent hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-600 dark:border-stone-500";
+  const ring = selMode ? (picked ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 text-transparent") : t.done_at ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 text-transparent dark:border-stone-500 [@media(hover:hover)]:hover:border-emerald-600 [@media(hover:hover)]:hover:bg-emerald-50 [@media(hover:hover)]:hover:text-emerald-600";
   return html`<li className=${"relative " + (last && !open ? "" : "border-b border-stone-200 dark:border-stone-700")}>
     ${look && html`<span aria-hidden="true" data-roombar="1" className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full" style=${{ background: look.color }}></span>`}
     <div className=${"flex items-center gap-3 px-3 py-3 " + (picked ? "bg-emerald-50 dark:bg-emerald-900/20" : "") + (t.done_at ? " opacity-60" : "")} onClick=${selMode ? () => orgSel.toggle(t.id) : undefined}>
@@ -8357,7 +8360,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.202.4";
+const APP_VERSION = "0.202.5";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8375,6 +8378,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.202.5", "Smartphone: Hakst du in der schmalen Ansicht eine Aufgabe mit dem Kreis ab, zeigt die nächste Aufgabe darunter nicht mehr fälschlich einen Haken. Der Haken beim Darüberfahren erscheint jetzt nur noch mit der Maus."],
   ["0.202.4", "„Übernehmen“ ist kein eigener Knopf mehr auf der Karte, sondern steht im Menü ⋯ (für alle, die für andere einspringen dürfen). Die Karte zeigt nur noch Überspringen, Start und Erledigt."],
   ["0.202.3", "Schmale Aufgabenansicht: Beim Aufklappen stehen Dauer, Überfällig-Hinweis und Reihum nicht mehr doppelt. Die Zeile zeigt dann nur noch den Titel, alles Weitere steht in der Karte darunter."],
   ["0.202.2", "Schmale Aufgabenansicht: Hat eine Aufgabe eine Beschreibung, steht sie jetzt unter dem Titel (bis zu zwei Zeilen). Aufgeklappt zeigt die Karte sie wie bisher vollständig."],
