@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Aufgabenansicht: Die Raumköpfe sind zweizeilig (Raumname als Überschrift, darunter Anzahl und Dauer), nichts wird mehr abgeschnitten. Die Einstellung „Heute-Ansicht“ heißt jetzt „Aufgabenansicht“. In der schmalen Ansicht steht vor jeder Aufgabe ein kleiner farbiger Strich in der Farbe des Raums.": "Task view: room headers now have two lines (room name as title, count and duration below), nothing is cut off any more. The setting “Today view” is now called “Task view”. In the slim view each task has a small coloured bar in the room’s colour at the front.",
   "Einheitliche Symbole in der ganzen App: Alle Emojis in Menüs, Einstellungen, Überschriften, Buttons, Hinweisen, Protokoll und Kindermodus sind durch die Liniensymbole ersetzt. Räume und Haushalte können nur noch diese Symbole wählen (der Emoji-Reiter ist weg); bestehende Räume und Haushalte mit Emoji bekommen automatisch das passende Liniensymbol. Profilbilder (Tiere) und selbst eingegebene Texte bleiben unverändert. Vorlesen liest keine Emoji-Namen mehr.": "Consistent icons across the whole app: all emojis in menus, settings, headings, buttons, hints, log and kid mode are replaced by the line icons. Rooms and households can only pick these icons now (the emoji tab is gone); existing rooms and households that used an emoji automatically get the matching line icon. Profile pictures (animals) and text you typed yourself stay unchanged. Read-aloud no longer reads out emoji names.",
   "Korrektur Aufgabenliste (Schmal): Der rote Chip zeigte „&nbsp;“ im Text, jetzt steht dort „! 1 Tag“. Der „+“-Knopf hat in den Pastell-Farbthemen wieder gut lesbare Schrift.": "Fix for the task list (Slim): the red chip showed “&nbsp;” in its text, now it reads “! 1 day”. The “+” button is readable again in the pastel colour themes.",
   "Aufgaben-Tab: Neuer runder „+“-Knopf unten rechts (Aufgabe oder Schnellaufgabe anlegen), der Titel ist größer. Die Option „Schmal“ (Einstellungen → Heute-Ansicht) zeigt die Aufgaben jetzt als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken, rechts wer dran ist. Ein Tipp auf den Titel klappt die Karte mit Überspringen, Start, Menü und Teilaufgaben auf. Das gilt auch in Zuhause (Raumansicht, Suche, Alle Aufgaben) und bei der Mehrfachauswahl. „Normal“ bleibt unverändert.": "Tasks tab: new round “+” button at the bottom right (add a task or a quick task), larger title. The “Slim” option (Settings → Today view) now shows tasks as a slim list: one group per room, a round circle on the left to tick off, who is up on the right. Tapping the title opens the card with Skip, Start, menu and subtasks. This also applies in Home (room view, search, all tasks) and in multi-select. “Normal” is unchanged.",
@@ -1341,8 +1342,8 @@ const EN = {
   "👥 Alle": "👥 All",
   "Schmale Heute-Ansicht: Ist oben „Alle“ gewählt, steht bei jeder Aufgabe, wer dran ist (mit Avatar und Name).": "Slim Today view: when “All” is selected at the top, each task shows who is up (with avatar and name).",
   "Neue Option „Heute-Ansicht“ (Einstellungen → Allgemein): Mit „Schmale Aufgaben“ zeigt „Heute“ pro Aufgabe nur Zimmer, Titel, Beschreibung und die Buttons. Überfällige Aufgaben haben ein rotes Ausrufezeichen. Die Einstellung gilt pro Gerät.": "New option “Today view” (Settings → General): with “Slim tasks”, Today shows only room, title, description and the buttons for each task. Overdue tasks get a red exclamation mark. The setting applies per device.",
-  "Heute-Ansicht": "Today view",
-  "📏 Heute-Ansicht": "📏 Today view",
+  "Aufgabenansicht": "Task view",
+  "📏 Aufgabenansicht": "📏 Task view",
   "Schmal": "Slim",
   "Normal": "Normal",
   "Schmale Aufgaben": "Slim tasks",
@@ -1683,6 +1684,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Aufgabenansicht: Die Raumköpfe sind zweizeilig (Raumname als Überschrift, darunter Anzahl und Dauer), nichts wird mehr abgeschnitten. Die Einstellung „Heute-Ansicht“ heißt jetzt „Aufgabenansicht“. In der schmalen Ansicht steht vor jeder Aufgabe ein kleiner farbiger Strich in der Farbe des Raums.": "Vista de tareas: las cabeceras de habitación tienen dos líneas (nombre de la habitación como título, debajo el número y la duración), ya no se corta nada. El ajuste «Vista de hoy» ahora se llama «Vista de tareas». En la vista compacta cada tarea lleva delante una pequeña barra de color de la habitación.",
   "Einheitliche Symbole in der ganzen App: Alle Emojis in Menüs, Einstellungen, Überschriften, Buttons, Hinweisen, Protokoll und Kindermodus sind durch die Liniensymbole ersetzt. Räume und Haushalte können nur noch diese Symbole wählen (der Emoji-Reiter ist weg); bestehende Räume und Haushalte mit Emoji bekommen automatisch das passende Liniensymbol. Profilbilder (Tiere) und selbst eingegebene Texte bleiben unverändert. Vorlesen liest keine Emoji-Namen mehr.": "Iconos unificados en toda la app: todos los emojis de menús, ajustes, títulos, botones, avisos, historial y modo infantil se sustituyen por los iconos de línea. Las habitaciones y los hogares solo pueden elegir estos iconos (la pestaña de emojis desaparece); las habitaciones y hogares con emoji reciben automáticamente el icono de línea correspondiente. Las imágenes de perfil (animales) y los textos que escribes tú siguen igual. La lectura en voz alta ya no lee nombres de emojis.",
   "Korrektur Aufgabenliste (Schmal): Der rote Chip zeigte „&nbsp;“ im Text, jetzt steht dort „! 1 Tag“. Der „+“-Knopf hat in den Pastell-Farbthemen wieder gut lesbare Schrift.": "Corrección de la lista de tareas (Estrecha): el chip rojo mostraba «&nbsp;» en el texto, ahora dice «! 1 día». El botón «+» vuelve a leerse bien en los temas de color pastel.",
   "Aufgaben-Tab: Neuer runder „+“-Knopf unten rechts (Aufgabe oder Schnellaufgabe anlegen), der Titel ist größer. Die Option „Schmal“ (Einstellungen → Heute-Ansicht) zeigt die Aufgaben jetzt als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken, rechts wer dran ist. Ein Tipp auf den Titel klappt die Karte mit Überspringen, Start, Menü und Teilaufgaben auf. Das gilt auch in Zuhause (Raumansicht, Suche, Alle Aufgaben) und bei der Mehrfachauswahl. „Normal“ bleibt unverändert.": "Pestaña Tareas: nuevo botón redondo «+» abajo a la derecha (crear tarea o tarea rápida) y título más grande. La opción «Estrecha» (Ajustes → Vista de hoy) muestra ahora las tareas como lista fina: un grupo por habitación, a la izquierda un círculo para marcar y a la derecha a quién le toca. Al tocar el título se abre la tarjeta con Omitir, Iniciar, menú y subtareas. Vale también en Inicio (vista de habitación, búsqueda, todas las tareas) y en la selección múltiple. «Normal» no cambia.",
@@ -2657,8 +2659,8 @@ const ES = {
   "👥 Alle": "👥 Todos",
   "Schmale Heute-Ansicht: Ist oben „Alle“ gewählt, steht bei jeder Aufgabe, wer dran ist (mit Avatar und Name).": "Vista de hoy compacta: con «Todos» seleccionado arriba, cada tarea muestra a quién le toca (con avatar y nombre).",
   "Neue Option „Heute-Ansicht“ (Einstellungen → Allgemein): Mit „Schmale Aufgaben“ zeigt „Heute“ pro Aufgabe nur Zimmer, Titel, Beschreibung und die Buttons. Überfällige Aufgaben haben ein rotes Ausrufezeichen. Die Einstellung gilt pro Gerät.": "Nueva opción «Vista de hoy» (Ajustes → General): con «Tareas compactas», Hoy muestra por tarea solo habitación, título, descripción y los botones. Las tareas vencidas tienen un signo de exclamación rojo. El ajuste se aplica por dispositivo.",
-  "Heute-Ansicht": "Vista de hoy",
-  "📏 Heute-Ansicht": "📏 Vista de hoy",
+  "Aufgabenansicht": "Vista de tareas",
+  "📏 Aufgabenansicht": "📏 Vista de tareas",
   "Schmal": "Compacta",
   "Normal": "Normal",
   "Schmale Aufgaben": "Tareas compactas",
@@ -3268,6 +3270,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Aufgabenansicht: Die Raumköpfe sind zweizeilig (Raumname als Überschrift, darunter Anzahl und Dauer), nichts wird mehr abgeschnitten. Die Einstellung „Heute-Ansicht“ heißt jetzt „Aufgabenansicht“. In der schmalen Ansicht steht vor jeder Aufgabe ein kleiner farbiger Strich in der Farbe des Raums.": "Vue des tâches : les en-têtes de pièce sont sur deux lignes (nom de la pièce en titre, nombre et durée dessous), plus rien n’est coupé. Le réglage « Vue Aujourd’hui » s’appelle maintenant « Vue des tâches ». Dans la vue compacte, chaque tâche porte devant une petite barre de la couleur de la pièce.",
   "Einheitliche Symbole in der ganzen App: Alle Emojis in Menüs, Einstellungen, Überschriften, Buttons, Hinweisen, Protokoll und Kindermodus sind durch die Liniensymbole ersetzt. Räume und Haushalte können nur noch diese Symbole wählen (der Emoji-Reiter ist weg); bestehende Räume und Haushalte mit Emoji bekommen automatisch das passende Liniensymbol. Profilbilder (Tiere) und selbst eingegebene Texte bleiben unverändert. Vorlesen liest keine Emoji-Namen mehr.": "Icônes uniformes dans toute l’app : tous les emojis des menus, réglages, titres, boutons, messages, journal et mode enfant sont remplacés par les icônes en ligne. Les pièces et les foyers ne peuvent plus choisir que ces icônes (l’onglet des emojis disparaît) ; les pièces et foyers qui avaient un emoji reçoivent automatiquement l’icône correspondante. Les images de profil (animaux) et les textes saisis par toi restent inchangés. La lecture à voix haute ne lit plus les noms d’emojis.",
   "Korrektur Aufgabenliste (Schmal): Der rote Chip zeigte „&nbsp;“ im Text, jetzt steht dort „! 1 Tag“. Der „+“-Knopf hat in den Pastell-Farbthemen wieder gut lesbare Schrift.": "Correction de la liste de tâches (Étroite) : la pastille rouge affichait « &nbsp; » dans le texte, elle indique maintenant « ! 1 jour ». Le bouton « + » est de nouveau bien lisible dans les thèmes pastel.",
   "Aufgaben-Tab: Neuer runder „+“-Knopf unten rechts (Aufgabe oder Schnellaufgabe anlegen), der Titel ist größer. Die Option „Schmal“ (Einstellungen → Heute-Ansicht) zeigt die Aufgaben jetzt als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken, rechts wer dran ist. Ein Tipp auf den Titel klappt die Karte mit Überspringen, Start, Menü und Teilaufgaben auf. Das gilt auch in Zuhause (Raumansicht, Suche, Alle Aufgaben) und bei der Mehrfachauswahl. „Normal“ bleibt unverändert.": "Onglet Tâches : nouveau bouton rond « + » en bas à droite (ajouter une tâche ou une tâche rapide) et titre plus grand. L’option « Étroite » (Réglages → Vue Aujourd’hui) affiche désormais les tâches en liste fine : un groupe par pièce, à gauche un cercle pour cocher, à droite à qui c’est le tour. Un appui sur le titre ouvre la carte avec Passer, Démarrer, menu et sous-tâches. Cela vaut aussi dans Maison (vue pièce, recherche, toutes les tâches) et en sélection multiple. « Normal » reste inchangé.",
@@ -4242,8 +4245,8 @@ const FR = {
   "👥 Alle": "👥 Tous",
   "Schmale Heute-Ansicht: Ist oben „Alle“ gewählt, steht bei jeder Aufgabe, wer dran ist (mit Avatar und Name).": "Vue Aujourd’hui compacte : lorsque « Tous » est sélectionné en haut, chaque tâche indique à qui c’est le tour (avatar et nom).",
   "Neue Option „Heute-Ansicht“ (Einstellungen → Allgemein): Mit „Schmale Aufgaben“ zeigt „Heute“ pro Aufgabe nur Zimmer, Titel, Beschreibung und die Buttons. Überfällige Aufgaben haben ein rotes Ausrufezeichen. Die Einstellung gilt pro Gerät.": "Nouvelle option « Vue Aujourd’hui » (Réglages → Général) : avec « Tâches compactes », Aujourd’hui n’affiche par tâche que la pièce, le titre, la description et les boutons. Les tâches en retard ont un point d’exclamation rouge. Le réglage s’applique par appareil.",
-  "Heute-Ansicht": "Vue Aujourd’hui",
-  "📏 Heute-Ansicht": "📏 Vue Aujourd’hui",
+  "Aufgabenansicht": "Vue des tâches",
+  "📏 Aufgabenansicht": "📏 Vue des tâches",
   "Schmal": "Compacte",
   "Normal": "Normale",
   "Schmale Aufgaben": "Tâches compactes",
@@ -7473,7 +7476,7 @@ function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, startOpen, 
     return html`<section key=${k}>
       <button onClick=${() => toggle(h.id + ":" + k)} aria-expanded=${open} className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left" style=${{ background: look.color + "22", border: "1px solid " + look.color + "88" }}>
         <span aria-hidden="true">${ri(look.icon, "1.25rem", look.color)}</span>
-        <span className="min-w-0 flex-1 truncate"><span className="font-semibold">${D(r)}</span>${ownersOfRoom(data, h.id, r) && html` <span aria-hidden="true" title=${tr("Eigenbereich")}>${ri("mdi:lock-outline", "0.95em")}</span>`}<span className="text-sm text-stone-500 dark:text-stone-400"> · ${list.length} ${cnt(list.length, "Aufgabe")}${showT ? " · " + fmtTotal(list.reduce((a, t) => a + durS(t.duration_sec), 0)) : ""}</span></span>
+        <span className="min-w-0 flex-1"><span className="block break-words font-semibold leading-tight">${D(r)}${ownersOfRoom(data, h.id, r) && html` <span aria-hidden="true" title=${tr("Eigenbereich")}>${ri("mdi:lock-outline", "0.95em")}</span>`}</span><span className="block text-sm leading-tight text-stone-500 dark:text-stone-400">${list.length} ${cnt(list.length, "Aufgabe")}${showT ? " · " + fmtTotal(list.reduce((a, t) => a + durS(t.duration_sec), 0)) : ""}</span></span>
         ${late > 0 && html`<span role="img" aria-label=${late + " " + tr("überfällig")} title=${late + " " + tr("überfällig")} className="inline-flex h-5 shrink-0 items-center justify-center gap-0.5 rounded-full bg-red-600 px-1.5 text-xs font-bold text-white"><span aria-hidden="true">!</span>${late}</span>`}
         <span aria-hidden="true" className=${"shrink-0 text-stone-500 transition-transform dark:text-stone-400 " + (open ? "" : "-rotate-90")}>${ri("mdi:chevron-down", "1.3rem")}</span>
       </button>
@@ -7664,7 +7667,7 @@ function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, s
     ${items.length === 0 ? (itemsAll.length > 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: q.trim() })}</p>` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${past ? "An diesem Tag wurde nichts erledigt." : "An diesem Tag ist nichts geplant."}</p>`)
       : html`<div className="space-y-4">${rooms.map((r) => { const list = items.filter((e) => e.t.room.toLowerCase() === r.toLowerCase()), look = roomLook(data, h.id, r), rm = Math.round(list.reduce((a, e) => a + durS(e.t.duration_sec), 0) / 60);
         return html`<section key=${r}>
-          <div className="flex items-center gap-2 rounded-xl px-3 py-1.5" style=${{ background: look.color + "22", border: "1px solid " + look.color + "88" }}><span aria-hidden="true">${ri(look.icon, "1.25rem", look.color)}</span><span className="min-w-0 flex-1 truncate"><span className="font-semibold">${D(r)}</span><span className="text-sm text-stone-500 dark:text-stone-400"> · ${list.length} ${cnt(list.length, "Aufgabe")}${dur && rm > 0 ? " · " + tr(fmtTotal(rm * 60)) : ""}</span></span></div>
+          <div className="flex items-center gap-2 rounded-xl px-3 py-1.5" style=${{ background: look.color + "22", border: "1px solid " + look.color + "88" }}><span aria-hidden="true">${ri(look.icon, "1.25rem", look.color)}</span><span className="min-w-0 flex-1"><span className="block break-words font-semibold leading-tight">${D(r)}</span><span className="block text-sm leading-tight text-stone-500 dark:text-stone-400">${list.length} ${cnt(list.length, "Aufgabe")}${dur && rm > 0 ? " · " + tr(fmtTotal(rm * 60)) : ""}</span></span></div>
           <ul className="mt-2 divide-y divide-stone-200 rounded-xl border border-stone-200 dark:divide-stone-700 dark:border-stone-700">${list.map((e, i) => html`<li key=${e.id + ":" + i} className="flex items-center gap-3 px-3 py-2 text-sm">
             <span className="min-w-0 flex-1"><span className="block break-words font-medium">${D(e.t.title)}${isOwnTask(data, e.t) ? " 🔒" : ""}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${past ? new Date(e.at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" }) + " · " : ""}${D(names(e))}</span></span>
             ${dur && e.t.duration_sec > 0 && html`<span className="shrink-0 whitespace-nowrap text-xs text-stone-500 dark:text-stone-400">⏱ ${fmtDur(e.t.duration_sec)}</span>`}</li>`)}</ul>
@@ -7689,7 +7692,8 @@ function TaskRowA({ t, nameOf, me, personOf, look, durOn, memberCount, last, inR
     api.completeTask(t.id, me);
   };
   const ring = selMode ? (picked ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 text-transparent") : t.done_at ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 text-transparent hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-600 dark:border-stone-500";
-  return html`<li className=${last && !open ? "" : "border-b border-stone-200 dark:border-stone-700"}>
+  return html`<li className=${"relative " + (last && !open ? "" : "border-b border-stone-200 dark:border-stone-700")}>
+    ${look && html`<span aria-hidden="true" data-roombar="1" className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full" style=${{ background: look.color }}></span>`}
     <div className=${"flex items-center gap-3 px-3 py-3 " + (picked ? "bg-emerald-50 dark:bg-emerald-900/20" : "") + (t.done_at ? " opacity-60" : "")} onClick=${selMode ? () => orgSel.toggle(t.id) : undefined}>
       <button type="button" role=${selMode ? "checkbox" : undefined} aria-checked=${selMode ? picked : undefined} aria-label=${D((selMode ? tr("Auswählen") : t.done_at ? tr("Wieder öffnen") : tr("Erledigt")) + ": " + t.title)} onClick=${check} className=${"flex h-7 w-7 !min-h-0 !min-w-0 shrink-0 items-center justify-center rounded-full border-2 " + ring}>${ri("mdi:check", "1em")}</button>
       <button type="button" aria-expanded=${open} onClick=${selMode ? undefined : () => setOpen(!open)} className="min-w-0 flex-1 text-left">
@@ -8091,7 +8095,7 @@ function TodayPage({ onBack }) {
   const save = () => { slimStore.set(on); onBack(); };
   return html`<section className="space-y-4">
     <div><${BackButton} onClick=${onBack} /></div>
-    <h2 className="text-2xl font-bold">📏 Heute-Ansicht</h2>
+    <h2 className="text-2xl font-bold">📏 Aufgabenansicht</h2>
     <div className=${card + " space-y-3"}>
       <p className="text-sm text-stone-500 dark:text-stone-400">Wird in deinem Profil gespeichert.</p>
       <button type="button" role="switch" aria-checked=${on} onClick=${() => setOn(!on)} className="flex w-full items-center gap-3 rounded-xl border border-stone-200 px-3 py-3 text-left hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700">
@@ -8182,7 +8186,7 @@ function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm,
       <${Tile} icon="🎨" title="Themes" value=${th.kind === "special" ? "✨ " + PPTheme.SPECIAL[th.special].n : tr((THEME_MODES.find((m) => m.k === th.mode) || {}).n) + " · " + tr((PPTheme.ACCENTS[th.accent] || {}).n)} onClick=${() => open("theme")} />
       <${Tile} icon="🌐" title="Sprache" value=${cur.flag + " " + cur.name} onClick=${() => open("language")} />
       <${Tile} icon="🔔" title="Töne" value=${soundOn() ? "An" : "Aus"} onClick=${() => open("sound")} />
-      <${Tile} icon="📏" title="Heute-Ansicht" value=${slimStore.get() ? "Schmal" : "Normal"} onClick=${() => open("today")} />
+      <${Tile} icon="📏" title="Aufgabenansicht" value=${slimStore.get() ? "Schmal" : "Normal"} onClick=${() => open("today")} />
       <${Tile} icon="🗂️" title="Raumansicht" value=${PPPrefs.get("roomView") === "list" ? "Liste" : "Kacheln"} onClick=${() => open("roomview")} />
     `)}
     ${h && grp(tf("🏠 Haushalt · {n}", { n: D(h.name) }), html`
@@ -8342,7 +8346,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.202.0";
+const APP_VERSION = "0.202.1";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8360,6 +8364,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.202.1", "Aufgabenansicht: Die Raumköpfe sind zweizeilig (Raumname als Überschrift, darunter Anzahl und Dauer), nichts wird mehr abgeschnitten. Die Einstellung „Heute-Ansicht“ heißt jetzt „Aufgabenansicht“. In der schmalen Ansicht steht vor jeder Aufgabe ein kleiner farbiger Strich in der Farbe des Raums."],
   ["0.202.0", "Einheitliche Symbole in der ganzen App: Alle Emojis in Menüs, Einstellungen, Überschriften, Buttons, Hinweisen, Protokoll und Kindermodus sind durch die Liniensymbole ersetzt. Räume und Haushalte können nur noch diese Symbole wählen (der Emoji-Reiter ist weg); bestehende Räume und Haushalte mit Emoji bekommen automatisch das passende Liniensymbol. Profilbilder (Tiere) und selbst eingegebene Texte bleiben unverändert. Vorlesen liest keine Emoji-Namen mehr."],
   ["0.201.1", "Korrektur Aufgabenliste (Schmal): Der rote Chip zeigte „&nbsp;“ im Text, jetzt steht dort „! 1 Tag“. Der „+“-Knopf hat in den Pastell-Farbthemen wieder gut lesbare Schrift."],
   ["0.201.0", "Aufgaben-Tab: Neuer runder „+“-Knopf unten rechts (Aufgabe oder Schnellaufgabe anlegen), der Titel ist größer. Die Option „Schmal“ (Einstellungen → Heute-Ansicht) zeigt die Aufgaben jetzt als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken, rechts wer dran ist. Ein Tipp auf den Titel klappt die Karte mit Überspringen, Start, Menü und Teilaufgaben auf. Das gilt auch in Zuhause (Raumansicht, Suche, Alle Aufgaben) und bei der Mehrfachauswahl. „Normal“ bleibt unverändert."],
