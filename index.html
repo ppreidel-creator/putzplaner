@@ -305,6 +305,17 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“.": "New: “Currently away”. In a member’s profile (owner, admin, full access) there is a tick “This person is currently away”. The person is then no longer shown or planned anywhere: not in pick lists and person bars, not in the planner, not in load and capacity. For in-turn tasks the others take over; the person’s turn order stays saved and applies again once you remove the tick. Tasks only this person does can be handed to someone else when you set it. In the member list the person is greyed out at the end with a “Away” note.",
+  "Ist wieder dabei": "Is back",
+  "Wird nicht mehr angezeigt oder eingeplant": "No longer shown or planned",
+  "Aktuell nicht dabei: {n}": "Currently away: {n}",
+  "Ohne Person tauchen sie nur in Zuhause auf. Eine Übernahme bleibt auch bestehen, wenn die Person wieder dabei ist.": "Without a person they only appear under Home. A takeover also stays in place when the person is back.",
+  "Niemand (ohne Person lassen)": "Nobody (leave without a person)",
+  "Aufgaben, die nur {name} macht: {n}. Wer übernimmt sie?": "Tasks only {name} does: {n}. Who takes them over?",
+  "Wird nirgends mehr angezeigt oder eingeplant, bis du den Haken wieder entfernst. Bei Reihum-Aufgaben kommen die anderen dran; die Reihenfolge der Person bleibt gespeichert.": "No longer shown or planned anywhere until you remove the tick. For in-turn tasks the others take over; the person’s turn order stays saved.",
+  "Diese Person ist aktuell nicht dabei": "This person is currently away",
+  "🌴 Nicht dabei": "🌴 Away",
+  "Aktuell nicht dabei": "Currently away",
   "Kapazität: Die Zeilen von „Woche im Überblick“ laufen nicht mehr über den Rand. Tag und Zeiten stehen jetzt oben in einer Zeile (Tag links, Zeiten rechts), der Balken darunter über die ganze Breite.": "Capacity: the rows of “Week at a glance” no longer run past the edge. The day and times now sit on one line at the top (day left, times right) with the bar below across the full width.",
   "Woche planen: Die Box „n Aufgaben sind überfällig“ steht jetzt mit dem Text auf voller Breite und dem Knopf darunter rechts (vorher war der Text neben dem breiten Knopf eingequetscht; gilt auch im Aufgaben-Tab). Die beiden Überfällig-Optionen heißen jetzt „Rückstand auf die Woche verteilen“ (alles Überfällige wird nachgeholt) und „Rückstand streichen und neu starten“ (nichts wird nachgeholt) und erklären das darunter. Die Zahl beim Zurücksetzen entspricht jetzt der oben: sie enthält auch überfällige Aufgaben aus Eigenbereichen, die der Planer nicht anfasst.": "Plan week: the “n tasks are overdue” box now shows the text at full width with the button below on the right (before, the text was squeezed next to the wide button; also applies on the Tasks tab). The two overdue options are now called “Spread backlog over the week” (everything overdue is caught up) and “Drop backlog and start fresh” (nothing is caught up) and explain that below. The number for resetting now matches the one at the top: it also includes overdue tasks in private areas, which the planner does not touch.",
   "Nichts wird nachgeholt. Alle überfälligen Aufgaben bekommen ihren nächsten regulären Termin nach dem Turnus, danach wird geplant.": "Nothing is caught up. All overdue tasks get their next regular date after their repeat cycle, then planning happens.",
@@ -1666,6 +1677,17 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“.": "Nuevo: «Ausente por ahora». En el perfil de un miembro (propietario, admin, acceso completo) hay una marca «Esta persona está ausente por ahora». Entonces ya no se muestra ni se planifica en ningún sitio: ni en listas de selección y barras de personas, ni en el planificador, ni en carga y capacidad. En las tareas por turnos les toca a los demás; el orden de la persona se guarda y vuelve a valer al quitar la marca. Las tareas que solo hace esa persona se pueden pasar a otra al activarlo. En la lista de miembros aparece en gris al final con la nota «Ausente».",
+  "Ist wieder dabei": "Vuelve a estar",
+  "Wird nicht mehr angezeigt oder eingeplant": "Ya no se muestra ni se planifica",
+  "Aktuell nicht dabei: {n}": "Ausente por ahora: {n}",
+  "Ohne Person tauchen sie nur in Zuhause auf. Eine Übernahme bleibt auch bestehen, wenn die Person wieder dabei ist.": "Sin persona solo aparecen en Inicio. Una asunción también se mantiene cuando la persona vuelve.",
+  "Niemand (ohne Person lassen)": "Nadie (dejar sin persona)",
+  "Aufgaben, die nur {name} macht: {n}. Wer übernimmt sie?": "Tareas que solo hace {name}: {n}. ¿Quién las asume?",
+  "Wird nirgends mehr angezeigt oder eingeplant, bis du den Haken wieder entfernst. Bei Reihum-Aufgaben kommen die anderen dran; die Reihenfolge der Person bleibt gespeichert.": "Ya no se muestra ni se planifica en ningún sitio hasta que quites la marca. En las tareas por turnos les toca a los demás; el orden de la persona se guarda.",
+  "Diese Person ist aktuell nicht dabei": "Esta persona está ausente por ahora",
+  "🌴 Nicht dabei": "🌴 Ausente",
+  "Aktuell nicht dabei": "Ausente por ahora",
   "Kapazität: Die Zeilen von „Woche im Überblick“ laufen nicht mehr über den Rand. Tag und Zeiten stehen jetzt oben in einer Zeile (Tag links, Zeiten rechts), der Balken darunter über die ganze Breite.": "Capacidad: las filas de «Resumen de la semana» ya no se salen del borde. El día y los tiempos están ahora en una línea arriba (día a la izquierda, tiempos a la derecha) con la barra debajo a todo el ancho.",
   "Woche planen: Die Box „n Aufgaben sind überfällig“ steht jetzt mit dem Text auf voller Breite und dem Knopf darunter rechts (vorher war der Text neben dem breiten Knopf eingequetscht; gilt auch im Aufgaben-Tab). Die beiden Überfällig-Optionen heißen jetzt „Rückstand auf die Woche verteilen“ (alles Überfällige wird nachgeholt) und „Rückstand streichen und neu starten“ (nichts wird nachgeholt) und erklären das darunter. Die Zahl beim Zurücksetzen entspricht jetzt der oben: sie enthält auch überfällige Aufgaben aus Eigenbereichen, die der Planer nicht anfasst.": "Planificar semana: el aviso «n tareas atrasadas» muestra ahora el texto a todo el ancho y el botón debajo a la derecha (antes el texto quedaba apretado junto al botón ancho; también en la pestaña Tareas). Las dos opciones de atrasos se llaman ahora «Repartir lo atrasado en la semana» (se pone al día todo) y «Borrar lo atrasado y empezar de nuevo» (no se recupera nada) y lo explican debajo. El número de restablecer coincide ahora con el de arriba: incluye también tareas atrasadas de zonas propias, que el planificador no toca.",
   "Nichts wird nachgeholt. Alle überfälligen Aufgaben bekommen ihren nächsten regulären Termin nach dem Turnus, danach wird geplant.": "No se recupera nada. Todas las tareas atrasadas reciben su próxima fecha regular según su ciclo y después se planifica.",
@@ -3234,6 +3256,17 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“.": "Nouveau : « Absent pour l’instant ». Dans le profil d’un membre (propriétaire, admin, accès complet), il y a une coche « Cette personne est absente pour l’instant ». La personne n’est alors plus affichée ni planifiée nulle part : ni dans les listes de choix et barres de personnes, ni dans le planificateur, ni dans charge et capacité. Pour les tâches chacun son tour, les autres prennent le relais ; l’ordre de la personne reste enregistré et revaut dès que tu retires la coche. Les tâches que seule cette personne fait peuvent être confiées à quelqu’un d’autre lors de l’activation. Dans la liste des membres, elle apparaît en gris à la fin avec la note « Absent ».",
+  "Ist wieder dabei": "Est de retour",
+  "Wird nicht mehr angezeigt oder eingeplant": "N’est plus affichée ni planifiée",
+  "Aktuell nicht dabei: {n}": "Absent pour l’instant : {n}",
+  "Ohne Person tauchen sie nur in Zuhause auf. Eine Übernahme bleibt auch bestehen, wenn die Person wieder dabei ist.": "Sans personne, elles n’apparaissent que dans Maison. Une reprise reste aussi en place quand la personne revient.",
+  "Niemand (ohne Person lassen)": "Personne (laisser sans personne)",
+  "Aufgaben, die nur {name} macht: {n}. Wer übernimmt sie?": "Tâches que seul(e) {name} fait : {n}. Qui les reprend ?",
+  "Wird nirgends mehr angezeigt oder eingeplant, bis du den Haken wieder entfernst. Bei Reihum-Aufgaben kommen die anderen dran; die Reihenfolge der Person bleibt gespeichert.": "N’est plus affichée ni planifiée nulle part tant que tu ne retires pas la coche. Pour les tâches chacun son tour, les autres prennent le relais ; l’ordre de la personne reste enregistré.",
+  "Diese Person ist aktuell nicht dabei": "Cette personne est absente pour l’instant",
+  "🌴 Nicht dabei": "🌴 Absent",
+  "Aktuell nicht dabei": "Absent pour l’instant",
   "Kapazität: Die Zeilen von „Woche im Überblick“ laufen nicht mehr über den Rand. Tag und Zeiten stehen jetzt oben in einer Zeile (Tag links, Zeiten rechts), der Balken darunter über die ganze Breite.": "Capacité : les lignes de « Semaine en un coup d’œil » ne dépassent plus du bord. Le jour et les durées sont maintenant sur une ligne en haut (jour à gauche, durées à droite) avec la barre en dessous sur toute la largeur.",
   "Woche planen: Die Box „n Aufgaben sind überfällig“ steht jetzt mit dem Text auf voller Breite und dem Knopf darunter rechts (vorher war der Text neben dem breiten Knopf eingequetscht; gilt auch im Aufgaben-Tab). Die beiden Überfällig-Optionen heißen jetzt „Rückstand auf die Woche verteilen“ (alles Überfällige wird nachgeholt) und „Rückstand streichen und neu starten“ (nichts wird nachgeholt) und erklären das darunter. Die Zahl beim Zurücksetzen entspricht jetzt der oben: sie enthält auch überfällige Aufgaben aus Eigenbereichen, die der Planer nicht anfasst.": "Planifier la semaine : l’encadré « n tâches en retard » affiche maintenant le texte sur toute la largeur et le bouton en dessous à droite (avant, le texte était écrasé à côté du large bouton ; aussi dans l’onglet Tâches). Les deux options de retard s’appellent maintenant « Répartir le retard sur la semaine » (tout est rattrapé) et « Effacer le retard et repartir de zéro » (rien n’est rattrapé) et l’expliquent en dessous. Le nombre pour la réinitialisation correspond maintenant à celui du haut : il inclut aussi les tâches en retard des espaces privés, que le planificateur ne touche pas.",
   "Nichts wird nachgeholt. Alle überfälligen Aufgaben bekommen ihren nächsten regulären Termin nach dem Turnus, danach wird geplant.": "Rien n’est rattrapé. Toutes les tâches en retard reçoivent leur prochaine date régulière selon leur cycle, puis la planification a lieu.",
@@ -5017,7 +5050,11 @@ const assignTargets = (d, hid, as) => {
   return d.tasks.filter((t) => t.household_id === hid && !t.done_at && !ownersOfRoom(d, hid, t.room) && (as.mode === "all" || (as.mode === "rooms" && (as.rooms || []).some((r) => low(r) === low(t.room))) || (as.mode === "like" && (t.rotation || []).includes(as.like))));
 };
 /* Wer ist bei dieser Aufgabe gerade dran? Normalerweise der Zeiger der Rotation; hat die Planung für diesen Termin eine Vertretung eingetragen (t.sub, gilt nur für den Termin t.sub_day), diese Person. Die Rotation selbst bleibt unverändert. */
-const curWho = (t) => (t.rotate !== false && t.sub && t.sub_day === t.due_date && ((t.rotation || []).includes(t.sub) || t.sub_to) ? t.sub : t.rotation[t.current_index]);
+/* „Aktuell nicht dabei“ (m.away): Die Person wird in der Reihum-Rotation übersprungen (der Zeiger bleibt gespeichert), nicht geplant und nirgends angezeigt. */
+const awayIn = (d) => { const s = new Set(); ((d || store.get()).members || []).forEach((m) => { if (m.away) s.add(m.id); }); return s; };
+const liveIdx = (t, from, d) => { const r = t.rotation || [], n = r.length; if (!n) return 0; const f = (((from || 0) % n) + n) % n, A = awayIn(d); if (!A.size) return f; for (let k = 0; k < n; k++) { const i = (f + k) % n; if (!A.has(r[i])) return i; } return f; };
+const rotAt = (t, k, d) => { const A = awayIn(d), r = t.rotation || [], n = r.length; if (!n) return undefined; let i = liveIdx(t, t.current_index, d); for (let j = 0; j < k; j++) { let s = (i + 1) % n; for (let q = 0; q < n && A.has(r[s]); q++) s = (s + 1) % n; i = s; } return r[i]; };
+const curWho = (t) => (t.rotate !== false && t.sub && t.sub_day === t.due_date && ((t.rotation || []).includes(t.sub) || t.sub_to) ? t.sub : t.rotation[liveIdx(t, t.current_index)]);
 const isMine = (t, me) => (t.rotate === false ? t.rotation.includes(me) : curWho(t) === me);
 /* Wochentage: 1 = Mo … 7 = So. Leer = jeden Tag. Ein Termin, der auf einen nicht gewählten Tag fällt, rückt auf den nächsten gewählten Tag vor. */
 /* ---- FUNKTIONEN: ein-/ausschaltbare Bausteine je Haushalt (Einstellungen → Funktionen) ----
@@ -5118,7 +5155,7 @@ const capOf = (h, mid, day) => {
 const occWho = (h, t, day, k) => {
   if (k === 0) return curWho(t);
   const pi = h && h.plan && (h.plan.items || []).find((x) => x.t === t.id && x.day === day && t.rotation.includes(x.who));
-  return pi ? pi.who : t.rotation[(t.current_index + k) % t.rotation.length];
+  return pi ? pi.who : rotAt(t, k);
 };
 const occ = (d, h, n) => {
   const t0 = today(), last = inDays(n - 1), v = vacOf(h.id), out = [];
@@ -5194,7 +5231,7 @@ const planHintOf = (d, h) => {
 const planBounds = (h, off) => { const t0 = today(), back = ((parse(t0).getDay() || 7) - planStartOf(h) + 7) % 7; return [off === 0 ? t0 : inDays(-back + 7), inDays(-back + 7 * off + 6)]; };
 function planWeek(d, h, from, to, opt) {
   opt = opt || {};
-  const t0 = today(), mem = d.members.filter((m) => m.household_id === h.id), vac = vacOf(h.id);
+  const t0 = today(), mem = d.members.filter((m) => m.household_id === h.id && !m.away), vac = vacOf(h.id);
   const kid = (id) => { const m = mem.find((x) => x.id === id); return !m || isChild(m); };
   const days = []; for (let c = from; c <= to; c = isoAdd(c, 1)) days.push(c);
   const cap = (id, dy) => capOf(h, id, dy).min;
@@ -5540,6 +5577,17 @@ const api = {
       return d;
     });
   },
+  /* „Aktuell nicht dabei“: Aufgaben, die nur diese Person macht, gehen an takeId (Person) oder bleiben ohne Person (null). Reihum-Daten der anderen Aufgaben bleiben unverändert. */
+  async setMemberAway(householdId, memberId, away, takeId) {
+    mutate((d) => {
+      const m = d.members.find((x) => x.id === memberId && x.household_id === householdId); if (!m || m.role === "owner") return d;
+      if (away) {
+        m.away = true;
+        if (takeId !== undefined) d.tasks.filter((t) => t.household_id === householdId && !t.done_at && (t.rotation || []).length && t.rotation.every((id) => id === memberId)).forEach((t) => { t.rotation = takeId ? [takeId] : []; t.current_index = 0; delete t.sub; delete t.sub_day; });
+      } else delete m.away;
+      return d;
+    });
+  },
   async removeMember(householdId, memberId) {
     mutate((d) => {
       if (d.members.filter((x) => x.household_id === householdId).length < 2) return d;
@@ -5764,10 +5812,10 @@ const api = {
         if (it.k === 0) {
           if (it.ov && t.due_date < t0) { if (t.flex > 0) t.soll = it.day1; else delete t.soll; t.due_date = it.day1; delete t.pp; }
           else if (it.day1 !== it.day0 && (it.hc ? t.due_date <= weekEnd(it.day1) && t.due_date !== it.day1 : t.due_date === it.day0)) { if (!t.soll) t.soll = t.due_date; t.due_date = it.day1; }
-          if (t.rotate !== false && (t.rotation.includes(it.who) || it.who === t.sub)) { if (it.who === t.rotation[t.current_index]) { delete t.sub; delete t.sub_day; } else { t.sub = it.who; t.sub_day = t.due_date; } }
+          if (t.rotate !== false && (t.rotation.includes(it.who) || it.who === t.sub)) { if (it.who === t.rotation[liveIdx(t, t.current_index, d)]) { delete t.sub; delete t.sub_day; } else { t.sub = it.who; t.sub_day = t.due_date; } }
         } else {
           h.plan.items = h.plan.items.filter((x) => !(x.t === it.t && x.day === it.day1));
-          if (t.rotation.includes(it.who) && it.who !== t.rotation[(t.current_index + it.k) % t.rotation.length]) h.plan.items.push({ t: it.t, day: it.day1, who: it.who });
+          if (t.rotation.includes(it.who) && it.who !== rotAt(t, it.k, d)) h.plan.items.push({ t: it.t, day: it.day1, who: it.who });
         }
       });
       h.plan_at = new Date().toISOString(); if (wk) h.plan_wk = wk;
@@ -5842,8 +5890,8 @@ const api = {
     const sum = { rooms: 0, tasks: 0, wc: 0, wcRepl: 0 };
     mutate((d) => {
       d.rooms = d.rooms || [];
-      const members = d.members.filter((m) => m.household_id === hid && !isChild(m)).map((m) => m.id);
-      const kidIds = d.members.filter((m) => m.household_id === hid && isChild(m)).sort((a, b) => (a.kid_view === "list" ? -1 : 1) - (b.kid_view === "list" ? -1 : 1)).map((m) => m.id);
+      const members = d.members.filter((m) => m.household_id === hid && !isChild(m) && !m.away).map((m) => m.id);
+      const kidIds = d.members.filter((m) => m.household_id === hid && isChild(m) && !m.away).sort((a, b) => (a.kid_view === "list" ? -1 : 1) - (b.kid_view === "list" ? -1 : 1)).map((m) => m.id);
       if (!members.length) return d;
       const oldIds = d.tasks.filter((t) => t.household_id === hid).map((t) => t.id);
       d.tasks = d.tasks.filter((t) => t.household_id !== hid);
@@ -6013,13 +6061,13 @@ const api = {
         d.completions.push({ id: rcid, task_id: r.id, member_id: r.rotate === false ? by : curWho(r), done_by: by, replaced_by: t.id, completed_at: new Date().toISOString() });
         (r.subtasks || []).forEach((u) => { u.done = false; });
         const rn = isWc(r) ? wcNext(r, today()) : nextDue(today(), r);
-        if (rn) { if (r.rotate !== false) r.current_index = (r.current_index + 1) % r.rotation.length; r.due_date = dueSnap(r, rn, r.weekdays); delete r.sub; delete r.sub_day; } else r.done_at = new Date().toISOString();
+        if (rn) { if (r.rotate !== false) r.current_index = (liveIdx(r, r.current_index, d) + 1) % r.rotation.length; r.due_date = dueSnap(r, rn, r.weekdays); delete r.sub; delete r.sub_day; } else r.done_at = new Date().toISOString();
       });
       /* Aufgaben mit Spielraum: Wird sie innerhalb des Spielraums erledigt, zählt das nächste Intervall ab dem (geplanten) Soll-Termin statt ab heute. */
       const hhP = d.households.find((x) => x.id === t.household_id), anc = t.flex > 0 ? t.soll || t.due_date : null;
       const nd = isWc(t) ? wcNext(t, today()) : nextDue(anc && Math.abs(diffDays(today(), anc)) <= t.flex ? anc : today(), t);
       if (nd) {
-        if (t.rotate !== false) t.current_index = (t.current_index + 1) % t.rotation.length;
+        if (t.rotate !== false) t.current_index = (liveIdx(t, t.current_index, d) + 1) % t.rotation.length;
         t.due_date = dueSnap(t, nd, t.weekdays); delete t.pp;
         if (t.flex > 0) t.soll = t.due_date; else delete t.soll;
         const pi = hhP && hhP.plan && (hhP.plan.items || []).find((x) => x.t === t.id && x.day === t.due_date && t.rotation.includes(x.who));
@@ -6076,7 +6124,7 @@ function permit(name, a) {
     case "restoreBackup": hid = a[0]; need = "backup"; break;
     case "renewInvite": hid = a[0]; need = "members.add"; break;
     case "removeMember": hid = a[0]; need = "members.remove"; break;
-    case "setMemberProfile": hid = a[0]; need = "members.profile"; break;
+    case "setMemberProfile": case "setMemberAway": hid = a[0]; need = "members.profile"; break;
     case "redoTask": hid = t && t.household_id; need = "review"; break;
     case "completeTask": case "skipTask": hid = t && t.household_id; if (t && t.pending) need = "review"; else { need = "tasks.other"; own = true; } break;
     case "toggleSubtask": case "reopenTask": case "requestDone": case "startTimer": case "stopTimer": case "pauseTimer": case "resumeTimer": hid = t && t.household_id; need = "tasks.other"; own = true; break;
@@ -6095,9 +6143,10 @@ function permit(name, a) {
   if ((name === "completeTask" || name === "skipTask" || name === "requestDone") && t && t.timer && !timerStale(t.timer) && t.timer.by !== a[1]) return false;
   const role = effRole(d, hid, mid);
   /* Besitzer und Admins schützen: den Besitzer kann niemand ändern oder entfernen, einen Admin nur der Besitzer. Admin ernennen nur der Besitzer. */
-  const tm0 = ["setRole", "setCanReview", "removeMember", "declineLeave", "setMemberProfile", "renewInvite"].includes(name) ? d.members.find((x) => x.id === a[1] && x.household_id === hid) : null;
+  const tm0 = ["setRole", "setCanReview", "removeMember", "declineLeave", "setMemberProfile", "setMemberAway", "renewInvite"].includes(name) ? d.members.find((x) => x.id === a[1] && x.household_id === hid) : null;
   if (tm0 && tm0.id !== mid && (tm0.role === "owner" || (tm0.role === "admin" && role !== "owner"))) return false;
   if (name === "removeMember" && tm0 && tm0.id === mid) return false; /* sich selbst entfernt niemand: Austritt wird angefragt und von anderen bestätigt */
+  if (name === "setMemberAway" && tm0 && tm0.id === mid) return false; /* sich selbst blendet niemand aus */
   if (name === "setRole" && a[2] === "admin" && role !== "owner") return false;
   if (name === "addMember" && a[2] === "admin" && role !== "owner") a[2] = "full";
   if (can(role, need)) {
@@ -6151,7 +6200,7 @@ function logPre(name, a) {
     case "setFeatures": { const h = hh(a[0]); return { f: clone((h && h.features) || {}) }; }
     case "endVacation": case "setVacation": { const h = hh(a[0]); return { v: h && h.vacation ? clone(h.vacation) : null }; }
     case "setKidPin": { const h = hh(a[0]); return { p: h ? h.kid_pin : null }; }
-    case "removeMember": case "declineLeave": case "setRole": case "setCanReview": case "setMemberProfile": case "renewInvite": { const m = d.members.find((x) => x.id === a[1]); return m ? { m: clone(m) } : null; }
+    case "removeMember": case "declineLeave": case "setRole": case "setCanReview": case "setMemberProfile": case "setMemberAway": case "renewInvite": { const m = d.members.find((x) => x.id === a[1]); return m ? { m: clone(m) } : null; }
     default: return null;
   }
 }
@@ -6203,6 +6252,7 @@ function logPost(name, a, pre, r) {
     case "renewInvite": { const m = d.members.find((x) => x.id === a[1]); if (pre && m && m.invite && (!pre.m.invite || pre.m.invite.code !== m.invite.code)) pushLog(a[0], { k: "member.invite", n: m.name }); break; }
     case "setRole": { const m = d.members.find((x) => x.id === a[1]); if (pre && m && m.role !== pre.m.role) pushLog(a[0], { k: "member.role", n: m.name, o: pre.m.role, role: m.role }); break; }
     case "restoreBackup": if (r) pushLog(a[0], { k: "backup.restore", t: r.tasks, r: r.rooms }); break;
+    case "setMemberAway": { const m = d.members.find((x) => x.id === a[1]); if (pre && m && !!m.away !== !!pre.m.away) pushLog(a[0], { k: "member.away", n: m.name, on: !!m.away }); break; }
     case "setCanReview": { const m = d.members.find((x) => x.id === a[1]); if (pre && m && !!m.can_review !== !!pre.m.can_review) pushLog(a[0], { k: "member.review", n: m.name, on: !!m.can_review }); break; }
     case "setMemberProfile": {
       const m = d.members.find((x) => x.id === a[1]); if (!pre || !m) break;
@@ -6248,6 +6298,7 @@ function logLine(e) {
     case "member.edit": return { icon: "✎", title: tf("Profil geändert: {n}", { n }), detail: [fl(e.f), e.o ? tf("Vorher: „{o}“", { o: D(e.o) }) : ""].filter(Boolean).join(" · ") };
     case "member.role": return { icon: "🔑", title: tf("Rolle geändert: {n}", { n }), detail: tr(roleLabel(e.o)) + " → " + tr(roleLabel(e.role)) };
     case "backup.restore": return { icon: "♻️", title: tr("Sicherung wiederhergestellt"), detail: tf("{t} Aufgaben, {r} Räume", { t: e.t, r: e.r }) };
+    case "member.away": return { icon: "🌴", title: tf("Aktuell nicht dabei: {n}", { n }), detail: e.on ? tr("Wird nicht mehr angezeigt oder eingeplant") : tr("Ist wieder dabei") };
     case "member.review": return { icon: "✅", title: tf("Prüfen von Kinderaufgaben: {n}", { n }), detail: e.on ? tr("Darf Kinderaufgaben bestätigen") : tr("Darf Kinderaufgaben nicht bestätigen") };
     case "member.invite": return { icon: "🔗", title: tf("Einladungscode erneuert: {n}", { n }), detail: "" };
     case "member.del": return { icon: "🗑️", title: tf("Mitglied entfernt: {n}", { n }), detail: "" };
@@ -6267,7 +6318,7 @@ function logLine(e) {
               Erledigt zwei Personen dieselbe Aufgabe, bleiben beide Verlaufseinträge, die Rotation rückt nur einmal weiter.
            Später mit Supabase: nur remote.push(entry) ersetzen (RPC oder Insert in eine Tabelle "ops"), plus Realtime-Abo für Änderungen anderer.
            Hier ist remote ein Simulator, der nur die verarbeiteten Eintrags-IDs merkt. */
-const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "moveHouseClean", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setKidPin", "requestDone", "redoTask", "undoComplete", "takeOverTask", "undoTake", "resetOverdue", "undoResetOverdue", "rollMulti", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
+const SYNC_OPS = ["createHousehold", "joinHousehold", "addTask", "completeTask", "skipTask", "updateTask", "deleteTask", "reopenTask", "toggleSubtask", "setWcActive", "moveHouseClean", "saveRoom", "addRoom", "deleteRoom", "removeRoom", "setCapacity", "setPlanStart", "applyPlan", "clearPlan", "setAbsent", "saveHousehold", "addMember", "removeMember", "setRole", "setCanReview", "restoreBackup", "renewInvite", "setMemberProfile", "setMemberAway", "setKidPin", "requestDone", "redoTask", "undoComplete", "takeOverTask", "undoTake", "resetOverdue", "undoResetOverdue", "rollMulti", "setVacation", "endVacation", "setFeatures", "startTimer", "stopTimer", "pauseTimer", "resumeTimer", "deleteHousehold", "requestLeave", "cancelLeave", "declineLeave"];
 const OUTBOX_KEY = "putzplan:outbox", SERVER_KEY = "putzplan:server";
 const sync = (() => {
   let box = [], forced = false, flushing = false, last = null, fails = 0, status = {}, cp = 0, cerr = false;
@@ -6771,7 +6822,7 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
   const titleRef = React.useRef(null), descRef = React.useRef(null);
   React.useEffect(() => { if (task) return; const id = setTimeout(() => { try { titleRef.current && titleRef.current.focus({ preventScroll: true }); } catch (e) {} }, 60); return () => clearTimeout(id); }, []);
   /* Reihenfolge wie in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzter Zugriff, Kinder (bei gleicher Rolle bleibt die bisherige Reihenfolge). */
-  const members = React.useMemo(() => [...membersIn].sort((a, b) => memberRank(a) - memberRank(b)), [membersIn]);
+  const members = React.useMemo(() => { const extra = task ? store.get().members.filter((m) => m.away && m.household_id === householdId && (task.rotation || []).includes(m.id) && !membersIn.some((x) => x.id === m.id)) : []; return [...membersIn, ...extra].sort((a, b) => memberRank(a) - memberRank(b)); }, [membersIn]);
   const [title, setTitle] = useState(task ? task.title : "");
   const [room, setRoom] = useState(task ? task.room : initialRoom || rooms[0] || "");
   const [interval, setInterval_] = useState(task ? (task.interval === "multi" ? "daily" : task.interval) : "weekly"), [multi, setMulti] = useState(task ? isMulti(task) : false), [gap, setGap] = useState(task && isMulti(task) ? Number(task.multi_gap) || 0 : 120);
@@ -7064,7 +7115,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount, h
   const doneBtn = html`<${React.Fragment}><button type="button" aria-disabled=${openSubs > 0} title=${openSubs > 0 ? tr("Erst alle Teilaufgaben abhaken.") : undefined} className=${btn + " shrink-0" + (openSubs > 0 ? " !cursor-not-allowed opacity-50 hover:!bg-emerald-600" : "")} onClick=${tryDone}>${ri("mdi:check", "1.15em")} ${lbl("✓ Erledigt")}</button><//>`;
   const doneHint = hint && openSubs > 0 ? html`<p role="status" className="basis-full text-right text-xs font-medium text-red-600 dark:text-red-400">Erst alle Teilaufgaben abhaken.</p>` : null;
   
-  const cur = curWho(t), next = t.rotation[(t.current_index + 1) % t.rotation.length];
+  const cur = curWho(t), next = rotAt(t, 1);
   const d = diffDays(t.due_date, today());
   let status = d < 0 ? { txt: "Überfällig seit " + -d + (d === -1 ? " Tag" : " Tagen"), cls: "text-red-600 dark:text-red-400" }
     : d === 0 ? { txt: "Heute fällig", cls: "text-green-700 dark:text-green-400" }
@@ -7108,7 +7159,7 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount, h
             const chip = "inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-100 py-0.5 pl-0.5 pr-2 text-xs font-medium text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200";
             const rot = t.rotate !== false && t.rotation.length > 1;
             if (rot) {
-              const n = t.rotation.length, ids = (() => { const a = t.rotation.map((_, k) => t.rotation[(t.current_index + k) % n]), c = curWho(t); return c === a[0] ? a : [c, ...a.filter((x) => x !== c)]; })(), c0 = personOf(ids[0]), rest = ids.slice(1);
+              const n = t.rotation.length, ids = (() => { const li = liveIdx(t, t.current_index), A = awayIn(), a = t.rotation.map((_, k) => t.rotation[(li + k) % n]).filter((x) => !A.has(x)), c = curWho(t); return c === a[0] ? a : [c, ...a.filter((x) => x !== c)]; })(), c0 = personOf(ids[0]), rest = ids.slice(1);
               const order = D(ids.map((id) => personOf(id).name).join(" → "));
               return html`<span className="inline-flex items-center gap-1.5" title=${order}><span aria-hidden="true" className="text-sm leading-none text-stone-400 dark:text-stone-500">↻</span>
                 <span className="inline-flex items-center gap-1 text-sm font-semibold normal-case text-stone-800 dark:text-stone-100"><span className="rounded-full ring-2 ring-emerald-500"><${Avatar} avatar=${c0.avatar} name=${c0.name} size=${24} /></span>${D(c0.name)}${ids[0] === me ? " (Du)" : ""}</span>
@@ -7304,7 +7355,7 @@ const roomLook = (d, hid, n) => {
 /* Legt die gewählten Vorlagen-Aufgaben an: Zuständig sind alle Mitglieder reihum (ohne Kinderprofile), die Startperson wechselt von Aufgabe zu Aufgabe.
    Häufige Aufgaben (täglich, alle N Tage) starten am gewählten Tag, die übrigen werden über die folgende Woche verteilt. */
 async function addTemplateTasks(hid, roomName, tpl, pick, first, owners) {
-  const d = store.get(), h = d.households.find((x) => x.id === hid), ms = d.members.filter((m) => m.household_id === hid), adults = ms.filter((m) => !isChild(m)), who = owners && owners.length ? owners : (adults.length ? adults : ms).map((m) => m.id);
+  const d = store.get(), h = d.households.find((x) => x.id === hid), ms = d.members.filter((m) => m.household_id === hid), adults = ms.filter((m) => !isChild(m) && !m.away), who = owners && owners.length ? owners : (adults.length ? adults : ms).map((m) => m.id);
   if (!h || !who.length) return;
   const dur = featOn(h, "duration"), sel = [...pick].sort((a, b) => a - b); let j = 0;
   for (let k = 0; k < sel.length; k++) {
@@ -7323,7 +7374,7 @@ function RoomEditor({ data, h, name, rooms, onClose, onDelete }) {
   /* Vorlagen (nur beim Anlegen): Name, Symbol und Farbe übernehmen, dazu optional typische Aufgaben. */
   const isNew = !name, mid0 = ACTOR.map && ACTOR.map[h.id], canTasks = isNew && (!mid0 || can(effRole(data, h.id, mid0), "tasks.edit"));
   const [tpl, setTpl] = useState(null), [pick, setPick] = useState([]), [first, setFirst] = useState(1), [tplOpen, setTplOpen] = useState(false);
-  const ownOn = featOn(h, "own"), mem = hhMembers(data, h.id);
+  const ownOn = featOn(h, "own"), mem = hhMembers(data, h.id, true);
   const [own, setOwn] = useState(() => { const r = (data.rooms || []).find((x) => x.household_id === h.id && x.name.toLowerCase() === name.toLowerCase()); return r && r.owners ? r.owners.filter((id) => mem.some((m) => m.id === id)) : []; });
   const TP = tpl ? ROOM_TEMPLATES.find((x) => x.key === tpl) : null, durOn = featOn(h, "duration");
   const chooseTpl = (x) => { setTplOpen(false); if (tpl === x.key) { setTpl(null); setPick([]); return; } setTpl(x.key); setN(tr(x.name)); setIcon(x.icon); setColor(x.color); setPick(x.tasks.map((_, i) => i)); };
@@ -7716,7 +7767,7 @@ const roleHint = (r) => r === "admin" ? "Admin: darf fast alles wie du, auch Mit
 /* Reihenfolge in der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzt, Kinderprofile (innerhalb einer Gruppe bleibt die bisherige Reihenfolge). */
 const memberRank = (m) => (isChild(m) ? 4 : { owner: 0, admin: 1, full: 2 }[m.role] ?? 3);
 /* Mitglieder eines Haushalts in der Reihenfolge der Mitgliederliste: Besitzer, Admin, Vollzugriff, Begrenzt, Kinder (bei gleicher Rolle bleibt die bisherige Reihenfolge). */
-const hhMembers = (d, hid) => d.members.filter((m) => m.household_id === hid).sort((a, c) => memberRank(a) - memberRank(c));
+const hhMembers = (d, hid, all) => d.members.filter((m) => m.household_id === hid && (all || !m.away || m.id === (ACTOR.map && ACTOR.map[hid]))).sort((a, c) => memberRank(a) - memberRank(c));
 const ROLE_RANK = { owner: 4, admin: 3, full: 2, limited: 1 };
 function accountType(data, memberships) {
   let best = null;
@@ -8031,7 +8082,7 @@ function AccountPage({ account, data, memberships, onSignOut, onLeave, onEdit, o
 /* Einstellungen: drei Gruppen mit gleichen Kacheln. */
 function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm, nHomes }) {
   const cur = LANGS.find((l) => l.code === LANG) || LANGS[0];
-  const ms = h ? hhMembers(data, h.id) : [];
+  const ms = h ? hhMembers(data, h.id, true) : [];
   const reqs = isAdm ? ms.filter((m) => m.leave_req && m.id !== me).length : 0;
   const v = h && h.vacation;
   const th = PPTheme.get();
@@ -8203,7 +8254,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.200.9";
+const APP_VERSION = "0.200.10";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8221,6 +8272,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.200.10", "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“."],
   ["0.200.9", "Kapazität: Die Zeilen von „Woche im Überblick“ laufen nicht mehr über den Rand. Tag und Zeiten stehen jetzt oben in einer Zeile (Tag links, Zeiten rechts), der Balken darunter über die ganze Breite."],
   ["0.200.8", "Woche planen: Die Box „n Aufgaben sind überfällig“ steht jetzt mit dem Text auf voller Breite und dem Knopf darunter rechts (vorher war der Text neben dem breiten Knopf eingequetscht; gilt auch im Aufgaben-Tab). Die beiden Überfällig-Optionen heißen jetzt „Rückstand auf die Woche verteilen“ (alles Überfällige wird nachgeholt) und „Rückstand streichen und neu starten“ (nichts wird nachgeholt) und erklären das darunter. Die Zahl beim Zurücksetzen entspricht jetzt der oben: sie enthält auch überfällige Aufgaben aus Eigenbereichen, die der Planer nicht anfasst."],
   ["0.200.7", "Massenbearbeitung: In Zuhause (neben der Suche, bei „Alle Aufgaben“ und in jedem Raum) schaltet das Symbol „Auswählen“ runde Kreise an den Aufgaben ein. Die Auswahl bleibt über mehrere Suchbegriffe erhalten, „Alle“ wählt alle sichtbaren Aufgaben. Eine Leiste unten ändert für alle ausgewählten Aufgaben das Fälligkeitsdatum (festes Datum oder verschieben), die Person (zuweisen oder ersetzen), den Raum, unter „Mehr …“ Wiederholung, Reihum/Gemeinsam, Dauer und Hausputz sowie Duplizieren und Löschen. Änderungen lassen sich kurz rückgängig machen. Im ⋮-Menü einer Aufgabe gibt es in Zuhause und in den Räumen jetzt „Duplizieren“ (die Kopie öffnet zum Bearbeiten) und „Mehrere auswählen“."],
@@ -8630,9 +8682,13 @@ function MemberProfilePage({ h, m, me, mine, onBack }) {
   const groupsT = []; for (const t of shownT) { const g = groupsT[groupsT.length - 1]; if (g && g.room === t.room) g.items.push(t); else groupsT.push({ room: t.room, items: [t] }); }
   const canEditT = can(mine, "tasks.edit");
   const segN = (opts, val, set, label) => html`<div role="radiogroup" aria-label=${label} className=${"grid gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900 " + (opts.length === 3 ? "grid-cols-3" : "grid-cols-2")}>${opts.map(([k, l]) => html`<button key=${String(k)} type="button" role="radio" aria-checked=${val === k} onClick=${() => set(k)} className=${"min-h-[40px] rounded-lg px-1 py-1.5 text-sm font-medium transition-colors " + (val === k ? "bg-white text-emerald-700 shadow-sm dark:bg-stone-700 dark:text-emerald-300" : "text-stone-600 dark:text-stone-400")}>${l}</button>`)}</div>`;
+  const canAway = canKid && !isMe, [away, setAway] = useState(!!m.away), [takeId, setTakeId] = useState("");
+  const soloT = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && (t.rotation || []).length && t.rotation.every((id) => id === m.id));
+  const takers = data.members.filter((x) => x.household_id === h.id && x.id !== m.id && !x.away && !isChild(x));
+  const takeSel = takeId === "" ? (takers[0] ? takers[0].id : "none") : takeId;
   const canSug = ["owner", "admin", "full"].includes(mine), [sug, setSug] = useState(suggestOf(m));
   const pickKid = (v) => { setKid(v); setSug(v === isChild(m) ? suggestOf(m) : !v); };
-  const editable = canIdent || canKid || canRole || canInv;
+  const editable = canIdent || canKid || canRole || canInv || canAway;
   const save = async (e) => {
     e.preventDefault();
     if (canIdent && !name.trim()) return;
@@ -8642,6 +8698,7 @@ function MemberProfilePage({ h, m, me, mine, onBack }) {
     if (canInv) f.email = email;
     if (canSug) f.suggest = sug;
     if (Object.keys(f).length) await api.setMemberProfile(h.id, m.id, f);
+    if (canAway && away !== !!m.away) await api.setMemberAway(h.id, m.id, away, away && soloT.length ? (takeSel === "none" ? null : takeSel) : undefined);
     if (canRole && role !== (m.role || "limited")) await api.setRole(h.id, m.id, role);
     if (canRole && !isChild(m) && (role === "limited" ? rev : false) !== (m.can_review === true)) await api.setCanReview(h.id, m.id, role === "limited" && rev);
     onBack();
@@ -8659,6 +8716,7 @@ function MemberProfilePage({ h, m, me, mine, onBack }) {
           ${isChild(m) ? chip("bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-200", tr("🧒 Kinderprofil")) : chip(m.role === "owner" ? "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200" : "bg-stone-100 text-stone-700 dark:bg-stone-700 dark:text-stone-200", html`${m.role === "owner" ? "👑 " : m.role === "admin" ? "🛡️ " : ""}${roleLabel(m.role)}`)}
           ${canInv && invOk && chip("bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200", tr("⏳ Einladung offen"))}
           ${m.user_id && chip("bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200", tr("✓ Hat ein Konto"))}
+          ${m.away && chip("bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200", tr("🌴 Nicht dabei"))}
         </div>
       </div>
     </div>
@@ -8685,6 +8743,20 @@ function MemberProfilePage({ h, m, me, mine, onBack }) {
           <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked=${rev} onChange=${(e) => setRev(e.target.checked)} />
           <span><span className="font-medium">✅ Darf Aufgaben von Kindern bestätigen</span><span className=${"mt-0.5 block " + hint}>Sieht „Zu prüfen“ und kann erledigte Kinderaufgaben bestätigen oder zurückgeben. Sonst bleibt alles begrenzt.</span></span>
         </label>`}
+      </div>`}
+      ${canAway && html`<div className=${card + " space-y-3"}>
+        ${sect("🌴", "Aktuell nicht dabei")}
+        <label className="flex items-start gap-3 rounded-xl bg-stone-50 p-3 text-sm dark:bg-stone-900">
+          <input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked=${away} onChange=${(e) => setAway(e.target.checked)} />
+          <span><span className="font-medium">Diese Person ist aktuell nicht dabei</span><span className=${"mt-0.5 block " + hint}>Wird nirgends mehr angezeigt oder eingeplant, bis du den Haken wieder entfernst. Bei Reihum-Aufgaben kommen die anderen dran; die Reihenfolge der Person bleibt gespeichert.</span></span>
+        </label>
+        ${away && !m.away && soloT.length > 0 && html`<div className="space-y-2 rounded-xl bg-amber-50 p-3 text-sm text-amber-900 dark:bg-amber-900/30 dark:text-amber-100">
+          <p>${tf("Aufgaben, die nur {name} macht: {n}. Wer übernimmt sie?", { name: D(m.name), n: soloT.length })}</p>
+          <select aria-label="Wer übernimmt?" className=${inp} value=${takeSel} onChange=${(e) => setTakeId(e.target.value)}>
+            ${takers.map((x) => html`<option key=${x.id} value=${x.id}>${D(x.name)}</option>`)}
+            <option value="none">${tr("Niemand (ohne Person lassen)")}</option></select>
+          <p className=${hint}>Ohne Person tauchen sie nur in Zuhause auf. Eine Übernahme bleibt auch bestehen, wenn die Person wieder dabei ist.</p>
+        </div>`}
       </div>`}
       ${canKid && html`<div className=${card + " space-y-3"}>
         ${sect("🧒", "Profil-Art")}
@@ -8846,7 +8918,7 @@ function MembersCard({ h, members, me, mine, onProfile, onAdd }) {
   const chipC = "inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium ";
   return html`<div className=${card + " space-y-3"}>
     <div className="flex items-center justify-between gap-2"><h3 className="text-lg font-semibold">👥 Mitglieder</h3><span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-sm font-medium text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">${members.length}</span></div>
-    <ul className="space-y-1.5">${[...members].sort((x, y) => memberRank(x) - memberRank(y)).map((m) => {
+    <ul className="space-y-1.5">${[...members].sort((x, y) => (x.away ? 1 : 0) - (y.away ? 1 : 0) || memberRank(x) - memberRank(y)).map((m) => {
       const acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {};
       const canRemove = can(mine, "members.remove") && m.id !== me && m.role !== "owner" && (m.role !== "admin" || mine === "owner");
       const canRole = isOwner && m.role !== "owner" && (m.role !== "admin" || mine === "owner");
@@ -8854,11 +8926,12 @@ function MembersCard({ h, members, me, mine, onProfile, onAdd }) {
       const canProf = m.id === me || (canProfile && m.role !== "owner" && (m.role !== "admin" || mine === "owner"));
       const expandable = canRemove || canRole || canProf || canInv;
       const lr = !!m.leave_req && (isOwner || m.id === me), canLr = lr && isOwner && m.id !== me && m.role !== "owner" && (m.role !== "admin" || mine === "owner");
-      const inner = html`<${Avatar} avatar=${acc.avatar || m.avatar} name=${m.name} size=${44} />
-        <span className="min-w-0 flex-1"><span className="block truncate font-medium">${D(m.name)}${m.id === me ? html` <span className="text-sm font-normal text-stone-500 dark:text-stone-400">(Du)</span>` : ""}</span>
+      const inner = html`<span className=${m.away ? "opacity-50 grayscale" : ""}><${Avatar} avatar=${acc.avatar || m.avatar} name=${m.name} size=${44} /></span>
+        <span className=${"min-w-0 flex-1" + (m.away ? " opacity-70" : "")}><span className="block truncate font-medium">${D(m.name)}${m.id === me ? html` <span className="text-sm font-normal text-stone-500 dark:text-stone-400">(Du)</span>` : ""}</span>
           <span className="mt-0.5 flex flex-wrap gap-1">
             ${isChild(m) ? html`<span className=${chipC + "bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-200"}>${tr("🧒 Kinderprofil")} · ${tr(KID_VIEWS.find((x) => x[0] === kidView(m))[1])}</span>` : html`<span className=${chipC + (m.role === "owner" ? "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200" : "bg-stone-100 text-stone-700 dark:bg-stone-700 dark:text-stone-200")}>${m.role === "owner" ? "👑 " : m.role === "admin" ? "🛡️ " : ""}${roleLabel(m.role)}</span>`}
             ${canInv && inviteOpen(m) && html`<span className=${chipC + "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200"}>${tr("⏳ Einladung offen")}</span>`}
+            ${m.away && html`<span className=${chipC + "bg-sky-100 text-sky-800 dark:bg-sky-900/40 dark:text-sky-200"}>${tr("🌴 Nicht dabei")}</span>`}
           </span></span>
         ${expandable && html`<span aria-hidden="true" className="text-xl text-stone-400">›</span>`}`;
       return html`<li key=${m.id}>
@@ -8907,7 +8980,7 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack, part
   const closeProf = () => { setProfId(null); const y = listPos.current; setTimeout(() => window.scrollTo({ top: y }), 30); };
   const openAdd = () => { listPos.current = window.scrollY; setAdding(true); };
   const closeAdd = () => { setAdding(false); const y = listPos.current; setTimeout(() => window.scrollTo({ top: y }), 30); };
-  const members = hhMembers(data, h.id);
+  const members = hhMembers(data, h.id, true);
   const mine = members.find((m) => m.id === memberId) || {};
   const myEff = isChild(mine) ? "limited" : mine.role || "limited";
   const canSet = can(myEff, "settings.edit"), canAdd = can(myEff, "members.add");
@@ -9877,7 +9950,7 @@ function KidMode({ h, m, onExit }) {
 
 function HhMembers({ data, hid }) {
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
-  const ms = data.members.filter((x) => x.household_id === hid).sort((a, c) => memberRank(a) - memberRank(c));
+  const ms = data.members.filter((x) => x.household_id === hid && !x.away).sort((a, c) => memberRank(a) - memberRank(c));
   return html`<ul aria-label=${tr("Mitglieder")} className="flex flex-wrap gap-1.5 px-3 pb-2.5">${ms.map((x) => { const acc = x.user_id ? users.find((u) => u.id === x.user_id) || {} : {}; return html`<li key=${x.id} className="inline-flex items-center gap-1 rounded-full bg-white/80 py-0.5 pl-0.5 pr-2 text-xs dark:bg-stone-800/80"><${Avatar} avatar=${acc.avatar || x.avatar} name=${x.name} size=${20} /><span>${D(x.name)}</span></li>`; })}</ul>`;
 }
 function ResetOverdueBox({ data, h, me, after }) {
