@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Aufgaben-Tab aufgeräumt: Die Zeile „Eigenbereich: … (nicht in der Gemeinschaftszeit)“ und der Link „Überfälligkeit zurücksetzen“ sind weg. Das Zurücksetzen gibt es weiterhin im Planer („Woche planen“).": "Tasks tab tidied up: the line “Private room: … (not in the shared time)” and the “Reset overdue” link are gone. Resetting is still available in the planner (“Plan the week”).",
   "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“.": "New: “Currently away”. In a member’s profile (owner, admin, full access) there is a tick “This person is currently away”. The person is then no longer shown or planned anywhere: not in pick lists and person bars, not in the planner, not in load and capacity. For in-turn tasks the others take over; the person’s turn order stays saved and applies again once you remove the tick. Tasks only this person does can be handed to someone else when you set it. In the member list the person is greyed out at the end with a “Away” note.",
   "Ist wieder dabei": "Is back",
   "Wird nicht mehr angezeigt oder eingeplant": "No longer shown or planned",
@@ -1677,6 +1678,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Aufgaben-Tab aufgeräumt: Die Zeile „Eigenbereich: … (nicht in der Gemeinschaftszeit)“ und der Link „Überfälligkeit zurücksetzen“ sind weg. Das Zurücksetzen gibt es weiterhin im Planer („Woche planen“).": "Pestaña Tareas ordenada: desaparecen la línea «Espacio propio: … (no cuenta en el tiempo común)» y el enlace «Restablecer vencidas». Restablecer sigue disponible en el planificador («Planificar la semana»).",
   "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“.": "Nuevo: «Ausente por ahora». En el perfil de un miembro (propietario, admin, acceso completo) hay una marca «Esta persona está ausente por ahora». Entonces ya no se muestra ni se planifica en ningún sitio: ni en listas de selección y barras de personas, ni en el planificador, ni en carga y capacidad. En las tareas por turnos les toca a los demás; el orden de la persona se guarda y vuelve a valer al quitar la marca. Las tareas que solo hace esa persona se pueden pasar a otra al activarlo. En la lista de miembros aparece en gris al final con la nota «Ausente».",
   "Ist wieder dabei": "Vuelve a estar",
   "Wird nicht mehr angezeigt oder eingeplant": "Ya no se muestra ni se planifica",
@@ -3256,6 +3258,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Aufgaben-Tab aufgeräumt: Die Zeile „Eigenbereich: … (nicht in der Gemeinschaftszeit)“ und der Link „Überfälligkeit zurücksetzen“ sind weg. Das Zurücksetzen gibt es weiterhin im Planer („Woche planen“).": "Onglet Tâches allégé : la ligne « Espace privé : … (hors temps commun) » et le lien « Réinitialiser les retards » disparaissent. La réinitialisation reste disponible dans le planificateur (« Planifier la semaine »).",
   "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“.": "Nouveau : « Absent pour l’instant ». Dans le profil d’un membre (propriétaire, admin, accès complet), il y a une coche « Cette personne est absente pour l’instant ». La personne n’est alors plus affichée ni planifiée nulle part : ni dans les listes de choix et barres de personnes, ni dans le planificateur, ni dans charge et capacité. Pour les tâches chacun son tour, les autres prennent le relais ; l’ordre de la personne reste enregistré et revaut dès que tu retires la coche. Les tâches que seule cette personne fait peuvent être confiées à quelqu’un d’autre lors de l’activation. Dans la liste des membres, elle apparaît en gris à la fin avec la note « Absent ».",
   "Ist wieder dabei": "Est de retour",
   "Wird nicht mehr angezeigt oder eingeplant": "N’est plus affichée ni planifiée",
@@ -7681,7 +7684,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
       ${cell(n, "offen")}
       ${dur && cell(tot - late > 0 ? tr(fmtTotal(tot - late)) : "–", "Heute")}
       ${dur && cell(late > 0 ? tr(fmtTotal(late)) : "–", "überfällig", late > 0 ? "text-red-600 dark:text-red-400" : "")}
-    </div>${own > 0 && html`<p className="text-center text-xs text-stone-500 dark:text-stone-400">${tf("🔒 Eigenbereich: {t} (nicht in der Gemeinschaftszeit)", { t: tr(fmtTotal(own)) })}</p>`}</div>`;
+    </div></div>`;
   };
   const date = new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" });
   if (day !== t0) return html`<${DayOther} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} who=${who} setWho=${setWho} day=${day} setDay=${setDay} q=${q} setQ=${setQ} />`;
@@ -7694,8 +7697,6 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     <${ReviewCard} data=${data} h=${h} members=${members} me=${me} />
     <${WhoPills} members=${members} me=${me} who=${who} setWho=${setWho} />
     ${stat(who)}
-    ${ovN > 0 && canReset && html`<div className="-mt-2 flex justify-end"><button type="button" aria-expanded=${resetOpen} onClick=${() => setResetOpen(!resetOpen)} className="min-h-[36px] px-1 text-xs font-medium text-stone-600 underline hover:text-stone-800 dark:text-stone-300 dark:hover:text-stone-100">↺ ${tr("Überfälligkeit zurücksetzen")} (${ovN})</button></div>`}
-    ${resetOpen && html`<${ResetOverdueBox} data=${data} h=${h} me=${me} after=${() => setResetOpen(false)} />`}
     ${due.length === 0
       ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${paused ? "Urlaubsmodus: Alle Aufgaben sind pausiert. 🌴" : who !== "all" && offToday(h, who) ? tf("🌙 {n} ist heute nicht da. Die Liste ist leer.", { n: D(nameOf(who)) }) : who !== "all" ? "Für diese Person ist heute nichts offen. 🎉" : "Für heute ist alles erledigt. 🎉"}</p>`
       : dueShown.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: q.trim() })}</p>`
@@ -8254,7 +8255,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.200.10";
+const APP_VERSION = "0.200.11";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8272,6 +8273,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.200.11", "Aufgaben-Tab aufgeräumt: Die Zeile „Eigenbereich: … (nicht in der Gemeinschaftszeit)“ und der Link „Überfälligkeit zurücksetzen“ sind weg. Das Zurücksetzen gibt es weiterhin im Planer („Woche planen“)."],
   ["0.200.10", "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“."],
   ["0.200.9", "Kapazität: Die Zeilen von „Woche im Überblick“ laufen nicht mehr über den Rand. Tag und Zeiten stehen jetzt oben in einer Zeile (Tag links, Zeiten rechts), der Balken darunter über die ganze Breite."],
   ["0.200.8", "Woche planen: Die Box „n Aufgaben sind überfällig“ steht jetzt mit dem Text auf voller Breite und dem Knopf darunter rechts (vorher war der Text neben dem breiten Knopf eingequetscht; gilt auch im Aufgaben-Tab). Die beiden Überfällig-Optionen heißen jetzt „Rückstand auf die Woche verteilen“ (alles Überfällige wird nachgeholt) und „Rückstand streichen und neu starten“ (nichts wird nachgeholt) und erklären das darunter. Die Zahl beim Zurücksetzen entspricht jetzt der oben: sie enthält auch überfällige Aufgaben aus Eigenbereichen, die der Planer nicht anfasst."],
