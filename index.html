@@ -305,6 +305,8 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Wochenplanung: Kinder werden jetzt mitgeplant, sobald für sie eine Kapazität eingetragen ist (Kapazität → Kind → Minuten pro Tag). Sie bekommen dabei nur Aufgaben, bei denen sie in der Reihum-Liste angehakt sind, und zählen mit ihrer eigenen Zeit in der Auslastung. Kinder ohne Kapazität und Eigenbereiche bleiben wie bisher unberührt.": "Weekly planning: children are now included in planning as soon as a capacity is entered for them (Capacity → child → minutes per day). They only get tasks where they are ticked in the rotation list and count with their own time in the utilisation. Children without capacity and private areas stay untouched as before.",
+  "Auslastung der Woche: Zeit der zugeteilten Aufgaben im Verhältnis zur Kapazität. Kinder werden mitgeplant, sobald für sie eine Kapazität eingetragen ist, und nur bei Aufgaben, bei denen sie angehakt sind. Eigenbereiche bleiben unberührt.": "Weekly utilisation: time of the assigned tasks compared with capacity. Children are planned as soon as a capacity is entered for them, and only for tasks where they are ticked. Private areas stay untouched.",
   "Suche: Mehrere Wörter funktionieren jetzt – „Spiegel Rebecca“ findet die Spiegel-Aufgaben von Rebecca (Reihenfolge egal, jedes Wort muss irgendwo in Titel, Beschreibung, Raum, Teilaufgaben oder bei den Zuständigen vorkommen). Unter dem Suchfeld in Zuhause steht außerdem die Zahl der Treffer, bei eingeschalteter Aufgabendauer mit Gesamtzeit.": "Search: several words now work – “mirror Rebecca” finds Rebecca’s mirror tasks (order doesn’t matter; every word must appear somewhere in title, description, room, subtasks or assignees). Below the search field in Home, the number of results is shown, with the total time when task duration is on.",
   "{n} Treffer für „{q}“": "{n} results for “{q}”",
   "1 Treffer für „{q}“": "1 result for “{q}”",
@@ -1691,6 +1693,8 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Wochenplanung: Kinder werden jetzt mitgeplant, sobald für sie eine Kapazität eingetragen ist (Kapazität → Kind → Minuten pro Tag). Sie bekommen dabei nur Aufgaben, bei denen sie in der Reihum-Liste angehakt sind, und zählen mit ihrer eigenen Zeit in der Auslastung. Kinder ohne Kapazität und Eigenbereiche bleiben wie bisher unberührt.": "Planificación semanal: los niños ahora se incluyen en cuanto se les indica una capacidad (Capacidad → niño → minutos al día). Solo reciben tareas en las que están marcados en la lista de turnos y cuentan con su propio tiempo en la carga. Los niños sin capacidad y las zonas propias siguen sin tocarse.",
+  "Auslastung der Woche: Zeit der zugeteilten Aufgaben im Verhältnis zur Kapazität. Kinder werden mitgeplant, sobald für sie eine Kapazität eingetragen ist, und nur bei Aufgaben, bei denen sie angehakt sind. Eigenbereiche bleiben unberührt.": "Carga de la semana: tiempo de las tareas asignadas en relación con la capacidad. Los niños se planifican en cuanto se les indica una capacidad, y solo en tareas en las que están marcados. Las zonas propias no se tocan.",
   "Suche: Mehrere Wörter funktionieren jetzt – „Spiegel Rebecca“ findet die Spiegel-Aufgaben von Rebecca (Reihenfolge egal, jedes Wort muss irgendwo in Titel, Beschreibung, Raum, Teilaufgaben oder bei den Zuständigen vorkommen). Unter dem Suchfeld in Zuhause steht außerdem die Zahl der Treffer, bei eingeschalteter Aufgabendauer mit Gesamtzeit.": "Búsqueda: ahora funcionan varias palabras – «espejo Rebecca» encuentra las tareas de espejo de Rebecca (el orden da igual; cada palabra debe aparecer en título, descripción, habitación, subtareas o responsables). Debajo del campo de búsqueda en Hogar se muestra el número de resultados, con el tiempo total si la duración está activada.",
   "{n} Treffer für „{q}“": "{n} resultados para «{q}»",
   "1 Treffer für „{q}“": "1 resultado para «{q}»",
@@ -3284,6 +3288,8 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Wochenplanung: Kinder werden jetzt mitgeplant, sobald für sie eine Kapazität eingetragen ist (Kapazität → Kind → Minuten pro Tag). Sie bekommen dabei nur Aufgaben, bei denen sie in der Reihum-Liste angehakt sind, und zählen mit ihrer eigenen Zeit in der Auslastung. Kinder ohne Kapazität und Eigenbereiche bleiben wie bisher unberührt.": "Planification de la semaine : les enfants sont désormais inclus dès qu’une capacité est saisie pour eux (Capacité → enfant → minutes par jour). Ils ne reçoivent que les tâches où ils sont cochés dans la liste de rotation et comptent avec leur propre temps dans la charge. Les enfants sans capacité et les zones privées restent intacts comme avant.",
+  "Auslastung der Woche: Zeit der zugeteilten Aufgaben im Verhältnis zur Kapazität. Kinder werden mitgeplant, sobald für sie eine Kapazität eingetragen ist, und nur bei Aufgaben, bei denen sie angehakt sind. Eigenbereiche bleiben unberührt.": "Charge de la semaine : durée des tâches attribuées par rapport à la capacité. Les enfants sont planifiés dès qu’une capacité est saisie pour eux, et uniquement pour les tâches où ils sont cochés. Les zones privées restent intactes.",
   "Suche: Mehrere Wörter funktionieren jetzt – „Spiegel Rebecca“ findet die Spiegel-Aufgaben von Rebecca (Reihenfolge egal, jedes Wort muss irgendwo in Titel, Beschreibung, Raum, Teilaufgaben oder bei den Zuständigen vorkommen). Unter dem Suchfeld in Zuhause steht außerdem die Zahl der Treffer, bei eingeschalteter Aufgabendauer mit Gesamtzeit.": "Recherche : plusieurs mots fonctionnent désormais – « miroir Rebecca » trouve les tâches de miroir de Rebecca (l’ordre importe peu ; chaque mot doit apparaître dans le titre, la description, la pièce, les sous-tâches ou les responsables). Sous le champ de recherche dans Maison s’affiche le nombre de résultats, avec la durée totale si la durée des tâches est activée.",
   "{n} Treffer für „{q}“": "{n} résultats pour « {q} »",
   "1 Treffer für „{q}“": "1 résultat pour « {q} »",
@@ -5274,14 +5280,16 @@ const planBounds = (h, off) => { const t0 = today(), back = ((parse(t0).getDay()
 function planWeek(d, h, from, to, opt) {
   opt = opt || {};
   const t0 = today(), mem = d.members.filter((m) => m.household_id === h.id && !m.away), vac = vacOf(h.id);
-  const kid = (id) => { const m = mem.find((x) => x.id === id); return !m || isChild(m); };
+  /* „kid“ heißt hier: wird nicht mitgeplant (Kind ohne Kapazität, abwesend oder unbekannt). Kinder mit eingetragener Kapazität werden wie Erwachsene eingeplant, aber nur bei Aufgaben, bei denen sie in der Reihum-Liste stehen. */
+  const kid = (id) => !adults.includes(id);
   const days = []; for (let c = from; c <= to; c = isoAdd(c, 1)) days.push(c);
   const cap = (id, dy) => capOf(h, id, dy).min;
   const mode = h.features && h.features.planmode === "rot" ? "rot" : "flex";
   const hcDay = featOn(h, "weeklyclean") && opt.hcDay && days.includes(opt.hcDay) && opt.hcDay >= t0 ? opt.hcDay : null;
   /* Schon vergangene Tage der Planwoche: erledigte Minuten zählen für die Fairness mit (und deren Kapazität). */
   const wk0 = planWkStart(h, from), past = []; for (let c = wk0; c < from && c < t0; c = isoAdd(c, 1)) past.push(c);
-  const adults = mem.filter((m) => !isChild(m)).map((m) => m.id), WC = {}, pastDone = {};
+  const hasCap = (id) => days.concat(past).some((dy) => (cap(id, dy) || 0) > 0);
+  const adults = mem.filter((m) => !isChild(m) || hasCap(m.id)).map((m) => m.id), WC = {}, pastDone = {};
   adults.forEach((id) => { WC[id] = days.reduce((a, dy) => a + (cap(id, dy) || 0), 0) + past.reduce((a, dy) => a + (cap(id, dy) || 0), 0); pastDone[id] = 0; });
   if (past.length) d.completions.forEach((c) => { if (c.skipped || c.replaced_by) return; const dy = iso(new Date(c.completed_at)); if (dy < wk0 || dy >= from) return; const t = d.tasks.find((x) => x.id === c.task_id); if (t && t.household_id === h.id && durS(t.duration_sec) > 0 && !isOwnTask(d, t) && c.done_by in pastDone) pastDone[c.done_by] += durS(t.duration_sec) / 60; });
   const mkS = () => { const L = {}; days.forEach((dy) => { L[dy] = {}; }); return { L, W: { ...pastDone } }; };
@@ -8370,7 +8378,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.202.6";
+const APP_VERSION = "0.203.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8388,6 +8396,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.203.0", "Wochenplanung: Kinder werden jetzt mitgeplant, sobald für sie eine Kapazität eingetragen ist (Kapazität → Kind → Minuten pro Tag). Sie bekommen dabei nur Aufgaben, bei denen sie in der Reihum-Liste angehakt sind, und zählen mit ihrer eigenen Zeit in der Auslastung. Kinder ohne Kapazität und Eigenbereiche bleiben wie bisher unberührt."],
   ["0.202.6", "Suche: Mehrere Wörter funktionieren jetzt – „Spiegel Rebecca“ findet die Spiegel-Aufgaben von Rebecca (Reihenfolge egal, jedes Wort muss irgendwo in Titel, Beschreibung, Raum, Teilaufgaben oder bei den Zuständigen vorkommen). Unter dem Suchfeld in Zuhause steht außerdem die Zahl der Treffer, bei eingeschalteter Aufgabendauer mit Gesamtzeit."],
   ["0.202.5", "Smartphone: Hakst du in der schmalen Ansicht eine Aufgabe mit dem Kreis ab, zeigt die nächste Aufgabe darunter nicht mehr fälschlich einen Haken. Der Haken beim Darüberfahren erscheint jetzt nur noch mit der Maus."],
   ["0.202.4", "„Übernehmen“ ist kein eigener Knopf mehr auf der Karte, sondern steht im Menü ⋯ (für alle, die für andere einspringen dürfen). Die Karte zeigt nur noch Überspringen, Start und Erledigt."],
@@ -9310,7 +9319,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
         : html`<p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">${tf("{n} Änderungen vorgeschlagen", { n: res.changes.length })}</p>`}
       ${res.deficits.map((x) => html`<p key=${x.day} className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">${tf("⚠️ {d}: Es fehlen {x} Zeit.", { d: fmtD(x.day), x: fm(x.miss) })}</p>`)}
       ${res.people.length > 0 && html`<ul className="divide-y divide-stone-200 dark:divide-stone-700">${res.people.map((x) => { const p = person(x.id); return html`<li key=${x.id} className="flex items-center gap-2 py-2"><${Avatar} avatar=${p.avatar} name=${p.name} size=${28} /><span className="min-w-0 flex-1 break-words font-medium">${D(p.name)}</span><span className="shrink-0 text-sm text-stone-600 dark:text-stone-300">${x.before + " % → " + x.after + " %"}</span></li>`; })}</ul>
-      <p className="text-xs text-stone-500 dark:text-stone-400">Auslastung der Woche: Zeit der zugeteilten Aufgaben im Verhältnis zur Kapazität. Kinder und Eigenbereiche bleiben unberührt.</p>`}
+      <p className="text-xs text-stone-500 dark:text-stone-400">Auslastung der Woche: Zeit der zugeteilten Aufgaben im Verhältnis zur Kapazität. Kinder werden mitgeplant, sobald für sie eine Kapazität eingetragen ist, und nur bei Aufgaben, bei denen sie angehakt sind. Eigenbereiche bleiben unberührt.</p>`}
     </div>
     ${res.changes.length > 0 && html`<div className=${card + " space-y-2"}><div className="text-sm font-medium">Änderungen</div>
       <ul className="divide-y divide-stone-200 dark:divide-stone-700">${res.changes.slice(0, 40).map((p, i) => { const who = p.to.who !== p.w0 ? nameOf(p.w0) + " → " + nameOf(p.to.who) : nameOf(p.to.who), day = p.ov ? fmtD(p.o.t.due_date) + " → " + fmtD(p.to.day) : p.to.day !== p.o.day ? fmtD(p.o.day) + " → " + fmtD(p.to.day) : fmtD(p.o.day);
