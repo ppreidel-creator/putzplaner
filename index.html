@@ -305,6 +305,9 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Aufgaben-Tab: Neuer runder „+“-Knopf unten rechts (Aufgabe oder Schnellaufgabe anlegen), der Titel ist größer. Die Option „Schmal“ (Einstellungen → Heute-Ansicht) zeigt die Aufgaben jetzt als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken, rechts wer dran ist. Ein Tipp auf den Titel klappt die Karte mit Überspringen, Start, Menü und Teilaufgaben auf. Das gilt auch in Zuhause (Raumansicht, Suche, Alle Aufgaben) und bei der Mehrfachauswahl. „Normal“ bleibt unverändert.": "Tasks tab: new round “+” button at the bottom right (add a task or a quick task), larger title. The “Slim” option (Settings → Today view) now shows tasks as a slim list: one group per room, a round circle on the left to tick off, who is up on the right. Tapping the title opens the card with Skip, Start, menu and subtasks. This also applies in Home (room view, search, all tasks) and in multi-select. “Normal” is unchanged.",
+  "Wartet auf Bestätigung": "Waiting for confirmation",
+  "Aufgaben als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken. Ein Tipp auf den Titel öffnet die Karte mit allen Knöpfen.": "Tasks as a slim list: one group per room, a round circle on the left to tick off. Tapping the title opens the card with all buttons.",
   "Aufgaben-Tab aufgeräumt: Die Zeile „Eigenbereich: … (nicht in der Gemeinschaftszeit)“ und der Link „Überfälligkeit zurücksetzen“ sind weg. Das Zurücksetzen gibt es weiterhin im Planer („Woche planen“).": "Tasks tab tidied up: the line “Private room: … (not in the shared time)” and the “Reset overdue” link are gone. Resetting is still available in the planner (“Plan the week”).",
   "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“.": "New: “Currently away”. In a member’s profile (owner, admin, full access) there is a tick “This person is currently away”. The person is then no longer shown or planned anywhere: not in pick lists and person bars, not in the planner, not in load and capacity. For in-turn tasks the others take over; the person’s turn order stays saved and applies again once you remove the tick. Tasks only this person does can be handed to someone else when you set it. In the member list the person is greyed out at the end with a “Away” note.",
   "Ist wieder dabei": "Is back",
@@ -1678,6 +1681,9 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Aufgaben-Tab: Neuer runder „+“-Knopf unten rechts (Aufgabe oder Schnellaufgabe anlegen), der Titel ist größer. Die Option „Schmal“ (Einstellungen → Heute-Ansicht) zeigt die Aufgaben jetzt als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken, rechts wer dran ist. Ein Tipp auf den Titel klappt die Karte mit Überspringen, Start, Menü und Teilaufgaben auf. Das gilt auch in Zuhause (Raumansicht, Suche, Alle Aufgaben) und bei der Mehrfachauswahl. „Normal“ bleibt unverändert.": "Pestaña Tareas: nuevo botón redondo «+» abajo a la derecha (crear tarea o tarea rápida) y título más grande. La opción «Estrecha» (Ajustes → Vista de hoy) muestra ahora las tareas como lista fina: un grupo por habitación, a la izquierda un círculo para marcar y a la derecha a quién le toca. Al tocar el título se abre la tarjeta con Omitir, Iniciar, menú y subtareas. Vale también en Inicio (vista de habitación, búsqueda, todas las tareas) y en la selección múltiple. «Normal» no cambia.",
+  "Wartet auf Bestätigung": "Espera confirmación",
+  "Aufgaben als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken. Ein Tipp auf den Titel öffnet die Karte mit allen Knöpfen.": "Tareas como lista fina: un grupo por habitación, a la izquierda un círculo para marcar. Al tocar el título se abre la tarjeta con todos los botones.",
   "Aufgaben-Tab aufgeräumt: Die Zeile „Eigenbereich: … (nicht in der Gemeinschaftszeit)“ und der Link „Überfälligkeit zurücksetzen“ sind weg. Das Zurücksetzen gibt es weiterhin im Planer („Woche planen“).": "Pestaña Tareas ordenada: desaparecen la línea «Espacio propio: … (no cuenta en el tiempo común)» y el enlace «Restablecer vencidas». Restablecer sigue disponible en el planificador («Planificar la semana»).",
   "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“.": "Nuevo: «Ausente por ahora». En el perfil de un miembro (propietario, admin, acceso completo) hay una marca «Esta persona está ausente por ahora». Entonces ya no se muestra ni se planifica en ningún sitio: ni en listas de selección y barras de personas, ni en el planificador, ni en carga y capacidad. En las tareas por turnos les toca a los demás; el orden de la persona se guarda y vuelve a valer al quitar la marca. Las tareas que solo hace esa persona se pueden pasar a otra al activarlo. En la lista de miembros aparece en gris al final con la nota «Ausente».",
   "Ist wieder dabei": "Vuelve a estar",
@@ -3258,6 +3264,9 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Aufgaben-Tab: Neuer runder „+“-Knopf unten rechts (Aufgabe oder Schnellaufgabe anlegen), der Titel ist größer. Die Option „Schmal“ (Einstellungen → Heute-Ansicht) zeigt die Aufgaben jetzt als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken, rechts wer dran ist. Ein Tipp auf den Titel klappt die Karte mit Überspringen, Start, Menü und Teilaufgaben auf. Das gilt auch in Zuhause (Raumansicht, Suche, Alle Aufgaben) und bei der Mehrfachauswahl. „Normal“ bleibt unverändert.": "Onglet Tâches : nouveau bouton rond « + » en bas à droite (ajouter une tâche ou une tâche rapide) et titre plus grand. L’option « Étroite » (Réglages → Vue Aujourd’hui) affiche désormais les tâches en liste fine : un groupe par pièce, à gauche un cercle pour cocher, à droite à qui c’est le tour. Un appui sur le titre ouvre la carte avec Passer, Démarrer, menu et sous-tâches. Cela vaut aussi dans Maison (vue pièce, recherche, toutes les tâches) et en sélection multiple. « Normal » reste inchangé.",
+  "Wartet auf Bestätigung": "En attente de confirmation",
+  "Aufgaben als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken. Ein Tipp auf den Titel öffnet die Karte mit allen Knöpfen.": "Tâches en liste fine : un groupe par pièce, à gauche un cercle pour cocher. Un appui sur le titre ouvre la carte avec tous les boutons.",
   "Aufgaben-Tab aufgeräumt: Die Zeile „Eigenbereich: … (nicht in der Gemeinschaftszeit)“ und der Link „Überfälligkeit zurücksetzen“ sind weg. Das Zurücksetzen gibt es weiterhin im Planer („Woche planen“).": "Onglet Tâches allégé : la ligne « Espace privé : … (hors temps commun) » et le lien « Réinitialiser les retards » disparaissent. La réinitialisation reste disponible dans le planificateur (« Planifier la semaine »).",
   "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“.": "Nouveau : « Absent pour l’instant ». Dans le profil d’un membre (propriétaire, admin, accès complet), il y a une coche « Cette personne est absente pour l’instant ». La personne n’est alors plus affichée ni planifiée nulle part : ni dans les listes de choix et barres de personnes, ni dans le planificateur, ni dans charge et capacité. Pour les tâches chacun son tour, les autres prennent le relais ; l’ordre de la personne reste enregistré et revaut dès que tu retires la coche. Les tâches que seule cette personne fait peuvent être confiées à quelqu’un d’autre lors de l’activation. Dans la liste des membres, elle apparaît en gris à la fin avec la note « Absent ».",
   "Ist wieder dabei": "Est de retour",
@@ -7100,7 +7109,7 @@ function TimerBar({ data, hid, me, onOpen }) {
   return html`<div className="fixed inset-x-0 z-40 px-4" style=${{ bottom: "calc(var(--nav-pad) + 64px)" }}><button type="button" onClick=${() => onOpen(t.id)} className="mx-auto flex min-h-[44px] w-full max-w-2xl items-center gap-2 rounded-full bg-amber-500 px-4 py-2 text-left text-sm font-semibold text-white shadow-lg active:scale-[0.99]"><span aria-hidden="true">${t.timer.paused_at ? "⏸" : "⏱"}</span><${TimerClock} tm=${t.timer} /><span className="min-w-0 flex-1 truncate font-medium">${D(t.title)}</span><span className="shrink-0">Zur Uhr</span><span aria-hidden="true">›</span></button></div>`;
 }
 
-function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount, hideRoom }) {
+function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount, hideRoom, hideTitle }) {
   useSyncExternalStore(orgSel.subscribe, orgSel.get);
   const lbl = (k) => tr(k).replace(/^[^\p{L}]+/u, "");
   const setEditing = () => edit.set(t.id);
@@ -7195,12 +7204,12 @@ function TaskCard({ t, nameOf, me, look, compact, slim, personOf, memberCount, h
         ${d === 0 && html`<span className="rounded-full bg-green-100 px-2 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900/40 dark:text-green-300">${tr("Heute")}</span>`}
         ${d > 0 && !slim && html`<span>${tr(status.txt)}</span>`}`;
     const personRow = (personOf || takeBtn) && !paused && !t.done_at ? html`<div className="mt-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1"><div className="min-w-0">${personOf ? personArea() : null}</div>${selMode ? null : takeBtn}</div>` : null;
-    return html`<li onClick=${selMode ? () => orgSel.toggle(t.id) : undefined} className=${(selMode ? "cursor-pointer " : "") + (picked ? "ring-2 ring-emerald-600 " : "") + "rounded-2xl border px-3 py-2.5 " + (compact && !slim ? "shadow-sm " : "") + (t.done_at ? "opacity-60 " : "") + "border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-800"} style=${look ? { background: look.color + "18", borderColor: look.color + "88", borderLeftColor: look.color, borderLeftWidth: "5px" } : undefined}>
-      <div className="flex items-start gap-2">
+    return html`<li onClick=${selMode ? () => orgSel.toggle(t.id) : undefined} className=${(hideTitle ? "relative " : "") + (selMode ? "cursor-pointer " : "") + (picked ? "ring-2 ring-emerald-600 " : "") + "rounded-2xl border px-3 py-2.5 " + (compact && !slim ? "shadow-sm " : "") + (t.done_at ? "opacity-60 " : "") + "border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-800"} style=${look ? { background: look.color + "18", borderColor: look.color + "88", borderLeftColor: look.color, borderLeftWidth: "5px" } : undefined}>
+      ${hideTitle ? html`<div className="absolute right-1.5 top-1.5">${selMode ? null : menuBtn()}</div>` : html`<div className="flex items-start gap-2">
         ${selCircle}<h3 className=${"min-w-0 flex-1 break-words font-semibold leading-snug " + (slim ? "text-base" : "text-lg")}>${wcIco}${D(t.title)}</h3>
         <div className="shrink-0">${selMode ? null : menuBtn()}</div>
-      </div>
-      <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-stone-500 dark:text-stone-400">
+      </div>`}
+      <div className=${(hideTitle ? "pr-10 " : "") + "mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] text-stone-500 dark:text-stone-400"}>
         ${hideRoom ? null : html`<span className="inline-flex min-w-0 items-center gap-1 break-words">${look ? ri(look.icon, "1.05em") : null}${D(t.room)}</span>`}
         ${durOn && !t.done_at && html`<span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">${ri("mdi:timer-outline", "1.05em")}${slim ? fmtTotal(Math.max(60, t.duration_sec)) : fmtDur(t.duration_sec) + mTag}</span>`}
         ${statusEl}
@@ -7419,7 +7428,7 @@ function RoomEditor({ data, h, name, rooms, onClose, onDelete }) {
   </form>`;
 }
 
-function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, startOpen, compact, slim, personOf, memberCount }) {
+function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, startOpen, compact, slim, personOf, memberCount, listA }) {
   /* Beim Betreten (Heute und Aufgaben) sind alle Räume zugeklappt; aufgeklappte Räume werden nicht gemerkt. */
   const [opened, setOpened] = useState([]);
   const toggle = (k) => setOpened((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k]));
@@ -7436,7 +7445,8 @@ function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, startOpen, 
         ${late > 0 && html`<span role="img" aria-label=${late + " " + tr("überfällig")} title=${late + " " + tr("überfällig")} className="inline-flex h-5 shrink-0 items-center justify-center gap-0.5 rounded-full bg-red-600 px-1.5 text-xs font-bold text-white"><span aria-hidden="true">!</span>${late}</span>`}
         <span aria-hidden="true" className=${"shrink-0 text-stone-500 transition-transform dark:text-stone-400 " + (open ? "" : "-rotate-90")}>${ri("mdi:chevron-down", "1.3rem")}</span>
       </button>
-      ${open && html`<ul className=${"mt-3 " + (slim || compact ? "space-y-2" : "space-y-3")}>${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look} compact=${compact} slim=${slim} personOf=${personOf} memberCount=${memberCount} />`)}</ul>`}
+      ${open && listA ? html`<ul className=${"mt-2 " + rowsCard}>${list.map((t, i) => html`<${TaskRowA} key=${t.id} t=${t} nameOf=${nameOf} me=${me} personOf=${personOf} look=${look} durOn=${featOn(h, "duration")} memberCount=${memberCount} last=${i === list.length - 1} inRoom=${true} />`)}</ul>` : null}
+      ${open && !listA && html`<ul className=${"mt-3 " + (slim || compact ? "space-y-2" : "space-y-3")}>${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look} compact=${compact} slim=${slim} personOf=${personOf} memberCount=${memberCount} />`)}</ul>`}
     </section>`;
   })}</div>`;
 }
@@ -7483,7 +7493,7 @@ function WcCard({ data, h, tasks, nameOf, me, slim, personOf, memberCount, start
         <div role="group" aria-label="Hausputz-Tag wählen" className="flex flex-wrap gap-1.5">${days.map((dy) => { const on = pick === dy; return html`<button type="button" key=${dy} aria-pressed=${on} onClick=${() => setPick(dy)} className=${"flex min-h-[48px] min-w-[56px] flex-col items-center justify-center rounded-xl border px-2 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><span className="font-semibold">${dy === t0 ? tr("Heute") : wdL(dy, "short")}</span><span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span></button>`; })}</div>
         <div className="flex justify-end gap-2"><button type="button" className=${btn2} onClick=${() => { setMv(false); setPick(null); }}>Abbrechen</button><button type="button" className=${btn} disabled=${!pick} onClick=${doMove}>Speichern</button></div></div>`}
       ${openT.length > 0 && html`<button type="button" aria-expanded=${list} onClick=${() => setList(!list)} className="flex min-h-[44px] w-full items-center gap-3 border-t border-black/5 px-3.5 py-2 text-left dark:border-white/10"><span className="min-w-0 flex-1 text-[15px] font-medium">${tf("Enthaltene Aufgaben ({n})", { n: openT.length })}</span>${chev(list)}</button>`}
-      ${list && openT.length > 0 && html`<div className="border-t border-black/5 p-3 dark:border-white/10"><${TaskGroups} data=${data} h=${h} shown=${openT} nameOf=${nameOf} me=${me} showTime=${true} compact=${true} openAll=${true} slim=${slim} personOf=${personOf} memberCount=${memberCount} /></div>`}
+      ${list && openT.length > 0 && html`<div className="border-t border-black/5 p-3 dark:border-white/10"><${TaskGroups} data=${data} h=${h} shown=${openT} nameOf=${nameOf} me=${me} showTime=${true} compact=${true} openAll=${true} slim=${slim} personOf=${personOf} memberCount=${memberCount} listA=${slim} /></div>`}
     </div>`}
   </section>`;
 }
@@ -7631,6 +7641,41 @@ function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, s
   </section>`;
 }
 
+/* Schmale Ansicht: Aufgabe als ruhige Zeile mit rundem Abhak-Kreis; ein Tipp auf den Titel klappt die Karte mit allen Knöpfen auf. */
+function TaskRowA({ t, nameOf, me, personOf, look, durOn, memberCount, last, inRoom }) {
+  useSyncExternalStore(orgSel.subscribe, orgSel.get);
+  const [open, setOpen] = useState(false);
+  const dnow = store.get(), myRole = effRole(dnow, t.household_id, me), canEdit = can(myRole, "tasks.edit"), canAct = can(myRole, "tasks.other") || isMine(t, me);
+  const d = diffDays(t.due_date, today()), paused = isPaused(t.household_id) && !t.done_at, late = d < 0 && !t.done_at && !paused, openSubs = (t.subtasks || []).filter((x) => !x.done).length;
+  const selMode = canEdit && orgSel.area() && orgSel.on(), picked = selMode && orgSel.has(t.id);
+  const cur = t.rotate === false ? null : curWho(t), p = cur && personOf ? personOf(cur) : null;
+  const check = (e) => {
+    e.stopPropagation();
+    if (selMode) { orgSel.toggle(t.id); return; }
+    if (t.done_at) { if (canAct) api.reopenTask(t.id); return; }
+    if (openSubs > 0 || t.pending || paused || !canAct) { setOpen(true); return; }
+    api.completeTask(t.id, me);
+  };
+  const ring = selMode ? (picked ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 text-transparent") : t.done_at ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 text-transparent hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-600 dark:border-stone-500";
+  return html`<li className=${last && !open ? "" : "border-b border-stone-200 dark:border-stone-700"}>
+    <div className=${"flex items-center gap-3 px-3 py-3 " + (picked ? "bg-emerald-50 dark:bg-emerald-900/20" : "") + (t.done_at ? " opacity-60" : "")} onClick=${selMode ? () => orgSel.toggle(t.id) : undefined}>
+      <button type="button" role=${selMode ? "checkbox" : undefined} aria-checked=${selMode ? picked : undefined} aria-label=${D((selMode ? tr("Auswählen") : t.done_at ? tr("Wieder öffnen") : tr("Erledigt")) + ": " + t.title)} onClick=${check} className=${"flex h-7 w-7 !min-h-0 !min-w-0 shrink-0 items-center justify-center rounded-full border-2 " + ring}>${ri("mdi:check", "1em")}</button>
+      <button type="button" aria-expanded=${open} onClick=${selMode ? undefined : () => setOpen(!open)} className="min-w-0 flex-1 text-left">
+        <span className=${"block break-words text-base font-medium leading-snug " + (t.done_at ? "line-through" : "")}>${D(t.title)}</span>
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[13px] text-stone-500 dark:text-stone-400">
+          ${inRoom ? null : html`<span className="inline-flex min-w-0 items-center gap-1">${look ? ri(look.icon, "1.05em", look.color) : null}${D(t.room)}</span>`}
+          ${durOn && !t.done_at && t.duration_sec > 0 && html`<span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">${ri("mdi:timer-outline", "1.05em")}${fmtTotal(Math.max(60, t.duration_sec))}</span>`}
+          ${late && html`<span role="img" aria-label=${tr("Überfällig seit " + -d + (d === -1 ? " Tag" : " Tagen"))} className="inline-flex h-5 shrink-0 items-center rounded-full bg-red-600 px-1.5 text-xs font-bold text-white"><span aria-hidden="true">!</span>&nbsp;${-d}&nbsp;${-d === 1 ? tr("Tag") : tr("Tage")}</span>`}
+          ${t.pending && html`<span className="shrink-0">${ri("mdi:timer-sand", "1.05em")} ${tr("Wartet auf Bestätigung")}</span>`}
+          ${t.rotate !== false && (t.rotation || []).length > 1 && !t.done_at && html`<span className="inline-flex shrink-0 items-center" title=${tr("Reihum")}>${ri("mdi:account-sync-outline", "1.05em")}</span>`}
+        </span></button>
+      ${t.rotate === false ? html`<span className="shrink-0 text-stone-400" title=${tr("Gemeinsam")}>${ri("mdi:account-group-outline", "1.4rem")}</span>` : p && !t.done_at ? html`<span className="shrink-0"><${Avatar} avatar=${p.avatar} name=${p.name} size=${28} /></span>` : null}
+    </div>
+    ${open && !selMode && html`<div className="px-2 pb-3"><ul><${TaskCard} t=${t} nameOf=${nameOf} me=${me} compact=${true} slim=${true} hideRoom=${true} hideTitle=${true} personOf=${personOf} memberCount=${memberCount} /></ul></div>`}
+  </li>`;
+}
+const rowsCard = "overflow-hidden rounded-2xl border border-stone-200 bg-white dark:border-stone-700 dark:bg-stone-800";
+
 function TodayView({ data, h, tasks, members, nameOf, me }) {
   const slim = useSyncExternalStore(slimStore.subscribe, slimStore.get);
   const [who, setWho] = useState(() => (members.some((x) => x.id === me) ? me : "all"));
@@ -7638,7 +7683,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
   const [, setBackTick] = useState(0);
   const nextBack = tasks.reduce((m, t) => { const a = multiBackAt(data, t); return a && (!m || a < m) ? a : m; }, 0);
   React.useEffect(() => { if (!nextBack) return; const id = setTimeout(() => setBackTick((x) => x + 1), Math.max(500, nextBack - Date.now() + 500)); return () => clearTimeout(id); }, [nextBack]);
-  const [q, setQ] = useState(""), [resetOpen, setResetOpen] = useState(false);
+  const [q, setQ] = useState(""), [resetOpen, setResetOpen] = useState(false), [fab, setFab] = useState(false), [addMode, setAddMode] = useState(null);
   /* Kopfbereich (Kennzahlen und Personenwahl) einklappbar, im Profil gemerkt. */
   const head = usePref("todayHead") !== false;
   const toggleHead = () => PPPrefs.set("todayHead", !head);
@@ -7687,10 +7732,12 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     </div></div>`;
   };
   const date = new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" });
+  const canAddT = can(effRole(data, h.id, me), "tasks.edit"), canAddQ = canAddT && quickOn(h.id);
+  if (addMode === "quick") return html`<section className="space-y-4"><${BackButton} onClick=${() => setAddMode(null)} /><${QuickTask} members=${members} householdId=${h.id} rooms=${roomNames(data, h.id)} initialRoom="" onClose=${() => setAddMode(null)} /></section>`;
   if (day !== t0) return html`<${DayOther} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} who=${who} setWho=${setWho} day=${day} setDay=${setDay} q=${q} setQ=${setQ} />`;
   return html`<section className="space-y-4">
     <div className="flex items-start justify-between gap-2">
-      <div><h2 className="text-2xl font-bold">Aufgaben</h2>
+      <div><h2 className="text-3xl font-bold">Aufgaben</h2>
         <p className="text-sm text-stone-500 dark:text-stone-400">${date}</p></div>
     </div>
     <${DayStrip} data=${data} h=${h} me=${me} members=${members} day=${day} setDay=${setDay} plain=${true} />
@@ -7700,12 +7747,20 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     ${due.length === 0
       ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${paused ? "Urlaubsmodus: Alle Aufgaben sind pausiert. 🌴" : who !== "all" && offToday(h, who) ? tf("🌙 {n} ist heute nicht da. Die Liste ist leer.", { n: D(nameOf(who)) }) : who !== "all" ? "Für diese Person ist heute nichts offen. 🎉" : "Für heute ist alles erledigt. 🎉"}</p>`
       : dueShown.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: q.trim() })}</p>`
-      : html`${tookBox}<${TaskGroups} data=${data} h=${h} shown=${dueShown} openAll=${!!nq} startOpen=${true} nameOf=${nameOf} me=${me} showTime=${true} compact=${true} slim=${slim} personOf=${slim && who !== "all" ? null : personOf} memberCount=${members.length} />`}
+      : html`${tookBox}<${TaskGroups} data=${data} h=${h} shown=${dueShown} openAll=${!!nq} startOpen=${true} nameOf=${nameOf} me=${me} showTime=${true} compact=${true} slim=${slim} personOf=${slim && who !== "all" ? null : personOf} memberCount=${members.length} listA=${slim} />`}
     ${doneToday.length > 0 && html`<div className="space-y-3 pt-1">
       <div className="flex items-center gap-3"><span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span>
         <button type="button" aria-expanded=${doneOpen} onClick=${toggleDone} className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-600 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"><span aria-hidden="true">${doneOpen ? "▴" : "▾"}</span>${tf("✓ Heute erledigt ({n})", { n: doneToday.length })}</button>
         <span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span></div>
       ${doneOpen && html`<ul className=${card + " divide-y divide-stone-200 text-sm dark:divide-stone-700"}>${doneToday.map((e) => { const c = e.c, t = e.t; const r = roomLook(data, h.id, t.room || ""); return html`<li key=${e.id} className="flex items-center gap-3 py-2"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl" style=${{ background: r.color + "33" }} title=${D(t.room)}>${ri(r.icon, "1.25rem", r.color)}</span><span className="min-w-0 flex-1"><span className="block truncate font-medium">${c ? "✓" : "⏳"} ${D(t.title)}</span><span className="block truncate text-stone-500 dark:text-stone-400">${D(t.room)} · ${D(nameOf(e.by))} · ${new Date(e.at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}</span>${!c && html`<span className="block text-xs text-amber-700 dark:text-amber-300">${tr("⏳ Wartet auf Bestätigung")}</span>`}</span>${c && canUndo(c) && html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.undoComplete(c.id)}>↩ Rückgängig</button>`}</li>`; })}</ul>`}
+    </div>`}
+    ${addMode === "task" && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => setAddMode(null)} />`}
+    ${canAddT && html`<div className="fixed right-4 z-30 flex flex-col items-end gap-2" style=${{ bottom: "calc(var(--nav-pad) + 76px)" }}>
+      ${fab && html`<div className="flex flex-col items-stretch gap-1 rounded-2xl border border-stone-200 bg-white p-1.5 shadow-lg dark:border-stone-700 dark:bg-stone-800">
+        <button type="button" className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-base font-medium hover:bg-stone-100 dark:hover:bg-stone-700" onClick=${() => { setFab(false); setAddMode("task"); }}>${ri("mdi:plus", "1.2em")} ${tr("Aufgabe")}</button>
+        ${canAddQ && html`<button type="button" className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-left text-base font-medium hover:bg-stone-100 dark:hover:bg-stone-700" onClick=${() => { setFab(false); setAddMode("quick"); }}>${ri("mdi:flash-outline", "1.2em")} ${tr("Schnell")}</button>`}
+      </div>`}
+      <button type="button" aria-label=${tr("Neue Aufgabe")} aria-expanded=${fab} onClick=${() => setFab(!fab)} className="flex h-14 w-14 !min-h-0 !min-w-0 items-center justify-center rounded-full bg-emerald-600 text-white shadow-lg hover:bg-emerald-700"><span className=${"transition-transform " + (fab ? "rotate-45" : "")}>${ri("mdi:plus", "1.9rem", "#fff")}</span></button>
     </div>`}
   </section>`;
 }
@@ -8009,7 +8064,7 @@ function TodayPage({ onBack }) {
       <p className="text-sm text-stone-500 dark:text-stone-400">Wird in deinem Profil gespeichert.</p>
       <button type="button" role="switch" aria-checked=${on} onClick=${() => setOn(!on)} className="flex w-full items-center gap-3 rounded-xl border border-stone-200 px-3 py-3 text-left hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700">
         <span className="text-2xl">📏</span>
-        <span className="min-w-0 flex-1"><span className="block font-medium">Schmale Aufgaben</span><span className="block text-sm text-stone-500 dark:text-stone-400">Zeigt in „Heute“ pro Aufgabe nur Zimmer, Titel, Beschreibung und die Buttons. Überfällige Aufgaben bekommen ein rotes Ausrufezeichen.</span></span>
+        <span className="min-w-0 flex-1"><span className="block font-medium">Schmale Aufgaben</span><span className="block text-sm text-stone-500 dark:text-stone-400">Aufgaben als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken. Ein Tipp auf den Titel öffnet die Karte mit allen Knöpfen.</span></span>
         <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (on ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (on ? "left-[22px]" : "left-0.5")}></span></span>
       </button>
     </div>
@@ -8255,7 +8310,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.200.11";
+const APP_VERSION = "0.201.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8273,6 +8328,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.201.0", "Aufgaben-Tab: Neuer runder „+“-Knopf unten rechts (Aufgabe oder Schnellaufgabe anlegen), der Titel ist größer. Die Option „Schmal“ (Einstellungen → Heute-Ansicht) zeigt die Aufgaben jetzt als schlanke Liste: pro Raum eine Gruppe, links ein runder Kreis zum Abhaken, rechts wer dran ist. Ein Tipp auf den Titel klappt die Karte mit Überspringen, Start, Menü und Teilaufgaben auf. Das gilt auch in Zuhause (Raumansicht, Suche, Alle Aufgaben) und bei der Mehrfachauswahl. „Normal“ bleibt unverändert."],
   ["0.200.11", "Aufgaben-Tab aufgeräumt: Die Zeile „Eigenbereich: … (nicht in der Gemeinschaftszeit)“ und der Link „Überfälligkeit zurücksetzen“ sind weg. Das Zurücksetzen gibt es weiterhin im Planer („Woche planen“)."],
   ["0.200.10", "Neu: „Aktuell nicht dabei“. Im Profil eines Mitglieds (Besitzer, Admin, Vollzugriff) gibt es den Haken „Diese Person ist aktuell nicht dabei“. Die Person wird dann nirgends mehr angezeigt oder eingeplant: nicht in Auswahllisten und Personenleisten, nicht beim Planer, nicht in Auslastung und Kapazität. Bei Reihum-Aufgaben kommen die anderen dran, die Reihenfolge der Person bleibt gespeichert und gilt wieder, sobald du den Haken entfernst. Aufgaben, die nur diese Person macht, kannst du beim Setzen einer anderen Person geben. In der Mitgliederliste steht die Person grau am Ende mit dem Hinweis „Nicht dabei“."],
   ["0.200.9", "Kapazität: Die Zeilen von „Woche im Überblick“ laufen nicht mehr über den Rand. Tag und Zeiten stehen jetzt oben in einer Zeile (Tag links, Zeiten rechts), der Balken darunter über die ganze Breite."],
@@ -9754,7 +9810,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
       ${modal}
       ${adding && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${rooms} initialRoom=${sel} onClose=${() => setAdding(false)} />`}
       ${list.length
-        ? html`<ul className="space-y-2">${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look(t.room)} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} hideRoom=${true} />`)}</ul>`
+        ? (slim ? html`<ul className=${rowsCard}>${list.map((t, i) => html`<${TaskRowA} key=${t.id} t=${t} nameOf=${nameOf} me=${me} personOf=${personOf} look=${look(t.room)} durOn=${featOn(h, "duration")} memberCount=${members.length} last=${i === list.length - 1} inRoom=${true} />`)}</ul>` : html`<ul className="space-y-2">${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look(t.room)} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} hideRoom=${true} />`)}</ul>`)
         : html`<p className="py-8 text-center text-stone-500 dark:text-stone-400">In diesem Raum gibt es noch keine Aufgaben.</p>`}
       ${selUi}
     </section>`;
@@ -9776,7 +9832,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     </div>
     ${editing !== null && html`<${RoomEditor} key=${editing || "neu"} data=${data} h=${h} name=${editing} rooms=${rooms} onClose=${() => setEditing(null)} onDelete=${() => { const n = editing; setEditing(null); setDel(n); }} />`}
     ${modal}
-    ${nz ? (found.length ? html`<${TaskGroups} data=${data} h=${h} shown=${found} nameOf=${nameOf} me=${me} openAll=${true} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: zq.trim() })}</p>`) : (zv === "tasks" ? (tasks.length ? html`<${TaskGroups} data=${data} h=${h} shown=${tasks} nameOf=${nameOf} me=${me} openAll=${selOn} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Noch keine Aufgaben. Mit „+ Aufgabe“ legst du die erste an.</p>`) : html`<ul className=${rv === "list" ? "space-y-2" : "grid grid-cols-2 gap-3 sm:grid-cols-3"}>${roomsShown.map((r) => {
+    ${nz ? (found.length ? html`<${TaskGroups} data=${data} h=${h} shown=${found} nameOf=${nameOf} me=${me} openAll=${true} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} listA=${slim} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: zq.trim() })}</p>`) : (zv === "tasks" ? (tasks.length ? html`<${TaskGroups} data=${data} h=${h} shown=${tasks} nameOf=${nameOf} me=${me} openAll=${selOn} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} listA=${slim} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Noch keine Aufgaben. Mit „+ Aufgabe“ legst du die erste an.</p>`) : html`<ul className=${rv === "list" ? "space-y-2" : "grid grid-cols-2 gap-3 sm:grid-cols-3"}>${roomsShown.map((r) => {
       const list = inRoom(r), lk = look(r), own = ownersOfRoom(data, h.id, r), mdi = isMdi(lk.icon), go = () => { setSel(r); window.scrollTo({ top: 0 }); };
       const tile = (sz, fs) => html`<span aria-hidden="true" className="flex shrink-0 items-center justify-center rounded-xl" style=${{ width: sz, height: sz, fontSize: fs, background: mdi ? lk.color : lk.color + "33" }}>${ri(lk.icon, fs, "#fff")}</span>`;
       const who = own && html`<span className="block text-xs text-stone-600 dark:text-stone-300">🔒 ${own.map((id) => nameOf(id)).join(", ")}</span>`;
