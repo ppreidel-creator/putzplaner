@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf.": "Area view (Home → tap an area): task rows now look like in “All tasks”: title, repeat, due date and assigned people, without check circle and start button.",
   "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen.": "All tasks: for rotating tasks, the person whose turn it is stands in front (larger, with a green ring and a little space); the other assignees follow close together behind, in the order they are next.",
   "Dran": "Up next",
   "Zuhause → Alle Aufgaben: Unter dem Titel stehen jetzt Wiederholung und Fälligkeit (rot bei überfällig, grün bei heute), rechts die zugewiesenen Personen (alle in der Aufgabe, ohne Hervorhebung, wer dran ist; „Alle“, wenn alle zugeordnet sind).": "Home → All tasks: below the title you now see the repeat interval and due date (red if overdue, green if today), and on the right the assigned people (everyone in the task, without highlighting whose turn it is; “All” if everyone is assigned).",
@@ -1709,6 +1710,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf.": "Vista de zona (Hogar → tocar una zona): las filas de tareas son ahora como en «Todas las tareas»: título, repetición, vencimiento y personas asignadas, sin círculo ni botón de inicio.",
   "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen.": "Todas las tareas: en las tareas rotativas, la persona a la que le toca va delante (más grande, con aro verde y algo de espacio); las demás asignadas van detrás, juntas, en el orden en que les toca.",
   "Dran": "Le toca",
   "Zuhause → Alle Aufgaben: Unter dem Titel stehen jetzt Wiederholung und Fälligkeit (rot bei überfällig, grün bei heute), rechts die zugewiesenen Personen (alle in der Aufgabe, ohne Hervorhebung, wer dran ist; „Alle“, wenn alle zugeordnet sind).": "Hogar → Todas las tareas: bajo el título ahora se ven la repetición y el vencimiento (rojo si está atrasada, verde si es hoy) y, a la derecha, las personas asignadas (todas las de la tarea, sin resaltar a quién le toca; «Todos» si están todos asignados).",
@@ -3320,6 +3322,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf.": "Vue d’une zone (Maison → toucher une zone) : les lignes de tâches sont désormais comme dans « Toutes les tâches » : titre, répétition, échéance et personnes assignées, sans cercle ni bouton de démarrage.",
   "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen.": "Toutes les tâches : pour les tâches à tour de rôle, la personne dont c’est le tour est devant (plus grande, avec un anneau vert et un peu d’espace) ; les autres personnes assignées suivent derrière, serrées, dans l’ordre de passage.",
   "Dran": "Au tour de",
   "Zuhause → Alle Aufgaben: Unter dem Titel stehen jetzt Wiederholung und Fälligkeit (rot bei überfällig, grün bei heute), rechts die zugewiesenen Personen (alle in der Aufgabe, ohne Hervorhebung, wer dran ist; „Alle“, wenn alle zugeordnet sind).": "Maison → Toutes les tâches : sous le titre, on voit désormais la répétition et l’échéance (rouge si en retard, vert si aujourd’hui) et, à droite, les personnes assignées (toutes celles de la tâche, sans mettre en avant à qui c’est le tour ; « Tous » si tout le monde est assigné).",
@@ -8455,7 +8458,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.204.4";
+const APP_VERSION = "0.204.5";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8473,6 +8476,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.204.5", "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf."],
   ["0.204.4", "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen."],
   ["0.204.3", "Zuhause → Alle Aufgaben: Unter dem Titel stehen jetzt Wiederholung und Fälligkeit (rot bei überfällig, grün bei heute), rechts die zugewiesenen Personen (alle in der Aufgabe, ohne Hervorhebung, wer dran ist; „Alle“, wenn alle zugeordnet sind)."],
   ["0.204.2", "Zuhause → Alle Aufgaben (Organisationsebene): Die Zeilen zeigen nur noch den Titel. Abhak-Kreis, Start-Knopf, Person, Dauer, Beschreibung und Hinweise erscheinen erst beim Aufklappen. Der Kreis kommt nur noch, wenn du Aufgaben auswählst."],
@@ -9980,7 +9984,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
       ${modal}
       ${adding && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${rooms} initialRoom=${sel} onClose=${() => setAdding(false)} />`}
       ${list.length
-        ? (slim ? html`<ul className=${rowsCard}>${list.map((t, i) => html`<${TaskRowA} key=${t.id} t=${t} nameOf=${nameOf} me=${me} personOf=${personOf} look=${look(t.room)} durOn=${featOn(h, "duration")} memberCount=${members.length} last=${i === list.length - 1} inRoom=${true} />`)}</ul>` : html`<ul className="space-y-2">${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look(t.room)} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} hideRoom=${true} />`)}</ul>`)
+        ? (slim ? html`<ul className=${rowsCard}>${list.map((t, i) => html`<${TaskRowA} key=${t.id} t=${t} nameOf=${nameOf} me=${me} personOf=${personOf} look=${look(t.room)} durOn=${featOn(h, "duration")} memberCount=${members.length} last=${i === list.length - 1} inRoom=${true} orga=${true} />`)}</ul>` : html`<ul className="space-y-2">${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look(t.room)} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} hideRoom=${true} />`)}</ul>`)
         : html`<p className="py-8 text-center text-stone-500 dark:text-stone-400">In diesem Bereich gibt es noch keine Aufgaben.</p>`}
       ${selUi}
     </section>`;
