@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Sortierung: In Zuhause → Alle Aufgaben und in der Bereichsansicht stehen die Aufgaben alphabetisch nach Titel; die Bereiche dort sind alphabetisch. Im Aufgaben-Tab sind die Bereiche alphabetisch, die Aufgaben nach Fälligkeit (bei gleichem Datum alphabetisch).": "Sorting: in Home → All tasks and in the area view, tasks are in alphabetical order by title; areas there are alphabetical. In the Tasks tab, areas are alphabetical and tasks are ordered by due date (alphabetical for the same date).",
   "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf.": "Area view (Home → tap an area): task rows now look like in “All tasks”: title, repeat, due date and assigned people, without check circle and start button.",
   "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen.": "All tasks: for rotating tasks, the person whose turn it is stands in front (larger, with a green ring and a little space); the other assignees follow close together behind, in the order they are next.",
   "Dran": "Up next",
@@ -1710,6 +1711,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Sortierung: In Zuhause → Alle Aufgaben und in der Bereichsansicht stehen die Aufgaben alphabetisch nach Titel; die Bereiche dort sind alphabetisch. Im Aufgaben-Tab sind die Bereiche alphabetisch, die Aufgaben nach Fälligkeit (bei gleichem Datum alphabetisch).": "Orden: en Hogar → Todas las tareas y en la vista de zona, las tareas van en orden alfabético por título; las zonas también. En la pestaña Tareas, las zonas van en orden alfabético y las tareas por vencimiento (alfabético si coincide la fecha).",
   "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf.": "Vista de zona (Hogar → tocar una zona): las filas de tareas son ahora como en «Todas las tareas»: título, repetición, vencimiento y personas asignadas, sin círculo ni botón de inicio.",
   "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen.": "Todas las tareas: en las tareas rotativas, la persona a la que le toca va delante (más grande, con aro verde y algo de espacio); las demás asignadas van detrás, juntas, en el orden en que les toca.",
   "Dran": "Le toca",
@@ -3322,6 +3324,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Sortierung: In Zuhause → Alle Aufgaben und in der Bereichsansicht stehen die Aufgaben alphabetisch nach Titel; die Bereiche dort sind alphabetisch. Im Aufgaben-Tab sind die Bereiche alphabetisch, die Aufgaben nach Fälligkeit (bei gleichem Datum alphabetisch).": "Tri : dans Maison → Toutes les tâches et dans la vue d’une zone, les tâches sont classées par ordre alphabétique du titre ; les zones aussi. Dans l’onglet Tâches, les zones sont classées par ordre alphabétique et les tâches par échéance (ordre alphabétique à date égale).",
   "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf.": "Vue d’une zone (Maison → toucher une zone) : les lignes de tâches sont désormais comme dans « Toutes les tâches » : titre, répétition, échéance et personnes assignées, sans cercle ni bouton de démarrage.",
   "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen.": "Toutes les tâches : pour les tâches à tour de rôle, la personne dont c’est le tour est devant (plus grande, avec un anneau vert et un peu d’espace) ; les autres personnes assignées suivent derrière, serrées, dans l’ordre de passage.",
   "Dran": "Au tour de",
@@ -7550,9 +7553,10 @@ function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, startOpen, 
   const toggle = (k) => setOpened((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k]));
   /* startOpen: im Aufgaben-Tab sind alle Bereiche aufgeklappt, „opened“ merkt dann die zugeklappten. */
   const showT = showTime && featOn(h, "duration");
-  const rooms = roomNames(data, h.id).filter((r) => shown.some((t) => t.room.toLowerCase() === r.toLowerCase()));
+  const byTitle = (a, b) => String(a.title).localeCompare(String(b.title), "de", { sensitivity: "base", numeric: true });
+  const rooms = roomNames(data, h.id).filter((r) => shown.some((t) => t.room.toLowerCase() === r.toLowerCase())).sort((x, y) => String(x).localeCompare(String(y), "de", { sensitivity: "base" }));
   return html`<div className="space-y-4">${rooms.map((r) => {
-    const k = r.toLowerCase(), list = shown.filter((t) => t.room.toLowerCase() === k).sort((a, b) => (a.done_at ? 1 : 0) - (b.done_at ? 1 : 0)), look = roomLook(data, h.id, r);
+    const k = r.toLowerCase(), list = shown.filter((t) => t.room.toLowerCase() === k).sort((a, b) => (a.done_at ? 1 : 0) - (b.done_at ? 1 : 0) || (orga ? byTitle(a, b) : String(a.due_date || "").localeCompare(String(b.due_date || "")) || byTitle(a, b))), look = roomLook(data, h.id, r);
     const late = isPaused(h.id) ? 0 : list.filter((t) => !t.done_at && t.due_date < today() && !replacedBy(data, t, today())).length, open = openAll || (startOpen ? !opened.includes(h.id + ":" + k) : opened.includes(h.id + ":" + k));
     return html`<section key=${k}>
       <button onClick=${() => toggle(h.id + ":" + k)} aria-expanded=${open} className="flex w-full items-center gap-2 rounded-xl px-3 py-1.5 text-left" style=${{ background: look.color + "22", border: "1px solid " + look.color + "88" }}>
@@ -8458,7 +8462,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.204.5";
+const APP_VERSION = "0.204.6";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8476,6 +8480,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.204.6", "Sortierung: In Zuhause → Alle Aufgaben und in der Bereichsansicht stehen die Aufgaben alphabetisch nach Titel; die Bereiche dort sind alphabetisch. Im Aufgaben-Tab sind die Bereiche alphabetisch, die Aufgaben nach Fälligkeit (bei gleichem Datum alphabetisch)."],
   ["0.204.5", "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf."],
   ["0.204.4", "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen."],
   ["0.204.3", "Zuhause → Alle Aufgaben: Unter dem Titel stehen jetzt Wiederholung und Fälligkeit (rot bei überfällig, grün bei heute), rechts die zugewiesenen Personen (alle in der Aufgabe, ohne Hervorhebung, wer dran ist; „Alle“, wenn alle zugeordnet sind)."],
@@ -9939,7 +9944,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   const normZ = (x) => String(x || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), nz = normZ(zq.trim());
   const found = nz ? tasks.filter((t) => qHit(nz, normZ([t.title, t.room, t.description, ...(t.subtasks || []).map((x) => x.text), ...(t.rotation || []).map(nameOf)].join(" ")))) : [];
   const pill = "inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3.5 py-1.5 text-sm font-medium text-stone-700 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-200 dark:hover:bg-stone-700";
-  const inRoom = (r) => tasks.filter((t) => t.room.toLowerCase() === r.toLowerCase());
+  const inRoom = (r) => tasks.filter((t) => t.room.toLowerCase() === r.toLowerCase()).sort((a, b) => String(a.title).localeCompare(String(b.title), "de", { sensitivity: "base", numeric: true }));
   const selOn = canTasks && orgSel.on(), visible = sel ? inRoom(sel) : nz ? found : zv === "tasks" ? tasks : [];
   const selBtn = canTasks && visible.length > 0 && html`<button type="button" aria-label=${tr("Auswählen")} aria-pressed=${orgSel.on()} title=${tr("Auswählen")} onClick=${() => (orgSel.on() ? orgSel.stop() : orgSel.start())} className=${"flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border " + (orgSel.on() ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white text-stone-600 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700")}>${ri("mdi:format-list-checks", "1.3rem")}</button>`;
   const selUi = selOn && html`<${React.Fragment}><div className="h-52" aria-hidden="true"></div><${SelBar} data=${data} h=${h} members=${members} nameOf=${nameOf} rooms=${roomsShown} visible=${visible} /><//>`;
