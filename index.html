@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Zuhause → Alle Aufgaben: Die Räume sind beim Öffnen aufgeklappt (ein Tipp auf die Raumzeile klappt einen Raum zu).": "Home → All tasks: the rooms are expanded when you open it (tapping a room row collapses that room).",
   "Aufgaben-Tab: Das runde „+“ rutscht nach oben, solange der orangefarbene Streifen einer laufenden Messung unten eingeblendet ist, und liegt nicht mehr darunter.": "Tasks tab: the round “+” moves up while the orange strip of a running measurement is shown at the bottom, so it no longer sits underneath.",
   "Start": "Start",
   "Schmale Aufgabenansicht: Bei eingeschalteter Zeiterfassung steht rechts in jeder Zeile ein kleiner Start-Knopf (▶), der die Messung mit einem Tipp startet und die Uhr öffnet. Läuft eine Messung, zeigt die Zeile die laufende Zeit, und der Knopf führt zurück zur Uhr.": "Slim task view: with time tracking on, every row has a small start button (▶) on the right that starts the measurement with one tap and opens the clock. While a measurement is running, the row shows the elapsed time and the button leads back to the clock.",
@@ -1698,6 +1699,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Zuhause → Alle Aufgaben: Die Räume sind beim Öffnen aufgeklappt (ein Tipp auf die Raumzeile klappt einen Raum zu).": "Hogar → Todas las tareas: las habitaciones están desplegadas al abrir (un toque en la fila de la habitación la cierra).",
   "Aufgaben-Tab: Das runde „+“ rutscht nach oben, solange der orangefarbene Streifen einer laufenden Messung unten eingeblendet ist, und liegt nicht mehr darunter.": "Pestaña Tareas: el «+» redondo sube mientras se muestra abajo la franja naranja de una medición en curso, y ya no queda debajo.",
   "Start": "Iniciar",
   "Schmale Aufgabenansicht: Bei eingeschalteter Zeiterfassung steht rechts in jeder Zeile ein kleiner Start-Knopf (▶), der die Messung mit einem Tipp startet und die Uhr öffnet. Läuft eine Messung, zeigt die Zeile die laufende Zeit, und der Knopf führt zurück zur Uhr.": "Vista compacta de tareas: con la medición de tiempo activada, cada fila tiene a la derecha un pequeño botón de inicio (▶) que inicia la medición con un toque y abre el reloj. Mientras corre una medición, la fila muestra el tiempo transcurrido y el botón lleva de vuelta al reloj.",
@@ -3298,6 +3300,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Zuhause → Alle Aufgaben: Die Räume sind beim Öffnen aufgeklappt (ein Tipp auf die Raumzeile klappt einen Raum zu).": "Maison → Toutes les tâches : les pièces sont dépliées à l’ouverture (un toucher sur la ligne d’une pièce la replie).",
   "Aufgaben-Tab: Das runde „+“ rutscht nach oben, solange der orangefarbene Streifen einer laufenden Messung unten eingeblendet ist, und liegt nicht mehr darunter.": "Onglet Tâches : le « + » rond monte tant que la bande orange d’une mesure en cours est affichée en bas, et ne se retrouve plus dessous.",
   "Start": "Démarrer",
   "Schmale Aufgabenansicht: Bei eingeschalteter Zeiterfassung steht rechts in jeder Zeile ein kleiner Start-Knopf (▶), der die Messung mit einem Tipp startet und die Uhr öffnet. Läuft eine Messung, zeigt die Zeile die laufende Zeit, und der Knopf führt zurück zur Uhr.": "Vue compacte des tâches : lorsque le chronométrage est activé, chaque ligne a à droite un petit bouton de démarrage (▶) qui lance la mesure d’un seul toucher et ouvre l’horloge. Pendant une mesure, la ligne affiche le temps écoulé et le bouton ramène à l’horloge.",
@@ -8399,7 +8402,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.203.4";
+const APP_VERSION = "0.203.5";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8417,6 +8420,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.203.5", "Zuhause → Alle Aufgaben: Die Räume sind beim Öffnen aufgeklappt (ein Tipp auf die Raumzeile klappt einen Raum zu)."],
   ["0.203.4", "Aufgaben-Tab: Das runde „+“ rutscht nach oben, solange der orangefarbene Streifen einer laufenden Messung unten eingeblendet ist, und liegt nicht mehr darunter."],
   ["0.203.3", "Schmale Aufgabenansicht: Bei eingeschalteter Zeiterfassung steht rechts in jeder Zeile ein kleiner Start-Knopf (▶), der die Messung mit einem Tipp startet und die Uhr öffnet. Läuft eine Messung, zeigt die Zeile die laufende Zeit, und der Knopf führt zurück zur Uhr."],
   ["0.203.2", "Schmale Aufgabenansicht: Das Menü ⋯ steht nicht mehr mittendrin oben rechts, sondern als eigener Knopf unten links in der Knopfzeile (Übernehmen, Bearbeiten, Duplizieren, Löschen …). Das Menü öffnet sich nach oben."],
@@ -9934,7 +9938,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     </div>
     ${editing !== null && html`<${RoomEditor} key=${editing || "neu"} data=${data} h=${h} name=${editing} rooms=${rooms} onClose=${() => setEditing(null)} onDelete=${() => { const n = editing; setEditing(null); setDel(n); }} />`}
     ${modal}
-    ${nz ? (found.length ? html`<${TaskGroups} data=${data} h=${h} shown=${found} nameOf=${nameOf} me=${me} openAll=${true} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} listA=${slim} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: zq.trim() })}</p>`) : (zv === "tasks" ? (tasks.length ? html`<${TaskGroups} data=${data} h=${h} shown=${tasks} nameOf=${nameOf} me=${me} openAll=${selOn} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} listA=${slim} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Noch keine Aufgaben. Mit „+ Aufgabe“ legst du die erste an.</p>`) : html`<ul className=${rv === "list" ? "space-y-2" : "grid grid-cols-2 gap-3 sm:grid-cols-3"}>${roomsShown.map((r) => {
+    ${nz ? (found.length ? html`<${TaskGroups} data=${data} h=${h} shown=${found} nameOf=${nameOf} me=${me} openAll=${true} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} listA=${slim} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: zq.trim() })}</p>`) : (zv === "tasks" ? (tasks.length ? html`<${TaskGroups} data=${data} h=${h} shown=${tasks} nameOf=${nameOf} me=${me} openAll=${selOn} startOpen=${true} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} listA=${slim} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Noch keine Aufgaben. Mit „+ Aufgabe“ legst du die erste an.</p>`) : html`<ul className=${rv === "list" ? "space-y-2" : "grid grid-cols-2 gap-3 sm:grid-cols-3"}>${roomsShown.map((r) => {
       const list = inRoom(r), lk = look(r), own = ownersOfRoom(data, h.id, r), mdi = isMdi(lk.icon), go = () => { setSel(r); window.scrollTo({ top: 0 }); };
       const tile = (sz, fs) => html`<span aria-hidden="true" className="flex shrink-0 items-center justify-center rounded-xl" style=${{ width: sz, height: sz, fontSize: fs, background: mdi ? lk.color : lk.color + "33" }}>${ri(lk.icon, fs, "#fff")}</span>`;
       const who = own && html`<span className="block text-xs text-stone-600 dark:text-stone-300">🔒 ${own.map((id) => nameOf(id)).join(", ")}</span>`;
