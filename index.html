@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Zuhause → Alle Aufgaben (Organisationsebene): Die Zeilen zeigen nur noch den Titel. Abhak-Kreis, Start-Knopf, Person, Dauer, Beschreibung und Hinweise erscheinen erst beim Aufklappen. Der Kreis kommt nur noch, wenn du Aufgaben auswählst.": "Home → All tasks (organisation level): rows now show only the title. Check circle, start button, person, duration, description and notes appear only when expanded. The circle shows only while you select tasks.",
   "Haushalt: Oben in Zuhause gibt es beim aktuellen Haushalt jetzt einen Stift, der direkt die Haushaltsseite (Name, Symbol, Farbe) öffnet; „Zurück“ führt wieder nach Zuhause. Das Haushaltssymbol hat eine Farbe (wie die Bereiche) und es gibt 30 Symbole für typische Orte (Wohnen, Arbeit, Urlaub, Familie), in sechs gleichmäßigen Reihen.": "Household: at the top of Home, the current household now has a pencil that opens the household page (name, icon, colour) directly; “Back” returns to Home. The household icon has a colour (like areas) and there are 30 icons for typical places (home, work, holiday, family), in six even rows.",
   "Ohne Farbe": "No colour",
   "Haushalt bearbeiten": "Edit household",
@@ -1703,6 +1704,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Zuhause → Alle Aufgaben (Organisationsebene): Die Zeilen zeigen nur noch den Titel. Abhak-Kreis, Start-Knopf, Person, Dauer, Beschreibung und Hinweise erscheinen erst beim Aufklappen. Der Kreis kommt nur noch, wenn du Aufgaben auswählst.": "Hogar → Todas las tareas (nivel de organización): las filas muestran solo el título. Círculo, botón de inicio, persona, duración, descripción y avisos aparecen solo al desplegar. El círculo solo aparece al seleccionar tareas.",
   "Haushalt: Oben in Zuhause gibt es beim aktuellen Haushalt jetzt einen Stift, der direkt die Haushaltsseite (Name, Symbol, Farbe) öffnet; „Zurück“ führt wieder nach Zuhause. Das Haushaltssymbol hat eine Farbe (wie die Bereiche) und es gibt 30 Symbole für typische Orte (Wohnen, Arbeit, Urlaub, Familie), in sechs gleichmäßigen Reihen.": "Hogar: arriba en Hogar, el hogar actual tiene ahora un lápiz que abre directamente la página del hogar (nombre, icono, color); «Atrás» vuelve a Hogar. El icono del hogar tiene un color (como las zonas) y hay 30 iconos para lugares típicos (vivienda, trabajo, vacaciones, familia), en seis filas iguales.",
   "Ohne Farbe": "Sin color",
   "Haushalt bearbeiten": "Editar hogar",
@@ -3308,6 +3310,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Zuhause → Alle Aufgaben (Organisationsebene): Die Zeilen zeigen nur noch den Titel. Abhak-Kreis, Start-Knopf, Person, Dauer, Beschreibung und Hinweise erscheinen erst beim Aufklappen. Der Kreis kommt nur noch, wenn du Aufgaben auswählst.": "Maison → Toutes les tâches (niveau organisation) : les lignes n’affichent plus que le titre. Cercle, bouton de démarrage, personne, durée, description et indications n’apparaissent qu’en dépliant. Le cercle n’apparaît que lors de la sélection de tâches.",
   "Haushalt: Oben in Zuhause gibt es beim aktuellen Haushalt jetzt einen Stift, der direkt die Haushaltsseite (Name, Symbol, Farbe) öffnet; „Zurück“ führt wieder nach Zuhause. Das Haushaltssymbol hat eine Farbe (wie die Bereiche) und es gibt 30 Symbole für typische Orte (Wohnen, Arbeit, Urlaub, Familie), in sechs gleichmäßigen Reihen.": "Foyer : en haut de Maison, le foyer actuel a désormais un crayon qui ouvre directement la page du foyer (nom, icône, couleur) ; « Retour » ramène à Maison. L’icône du foyer a une couleur (comme les zones) et il y a 30 icônes pour des lieux typiques (logement, travail, vacances, famille), en six rangées régulières.",
   "Ohne Farbe": "Sans couleur",
   "Haushalt bearbeiten": "Modifier le foyer",
@@ -7523,7 +7526,7 @@ function RoomEditor({ data, h, name, rooms, onClose, onDelete }) {
   </form>`;
 }
 
-function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, startOpen, compact, slim, personOf, memberCount, listA }) {
+function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, startOpen, compact, slim, personOf, memberCount, listA, orga }) {
   /* Beim Betreten (Heute und Aufgaben) sind alle Bereiche zugeklappt; aufgeklappte Bereiche werden nicht gemerkt. */
   const [opened, setOpened] = useState([]);
   const toggle = (k) => setOpened((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k]));
@@ -7540,7 +7543,7 @@ function TaskGroups({ data, h, shown, nameOf, me, showTime, openAll, startOpen, 
         ${late > 0 && html`<span role="img" aria-label=${late + " " + tr("überfällig")} title=${late + " " + tr("überfällig")} className="inline-flex h-5 shrink-0 items-center justify-center gap-0.5 rounded-full bg-red-600 px-1.5 text-xs font-bold text-white"><span aria-hidden="true">!</span>${late}</span>`}
         <span aria-hidden="true" className=${"shrink-0 text-stone-500 transition-transform dark:text-stone-400 " + (open ? "" : "-rotate-90")}>${ri("mdi:chevron-down", "1.3rem")}</span>
       </button>
-      ${open && listA ? html`<ul className=${"mt-2 " + rowsCard}>${list.map((t, i) => html`<${TaskRowA} key=${t.id} t=${t} nameOf=${nameOf} me=${me} personOf=${personOf} look=${look} durOn=${featOn(h, "duration")} memberCount=${memberCount} last=${i === list.length - 1} inRoom=${true} />`)}</ul>` : null}
+      ${open && listA ? html`<ul className=${"mt-2 " + rowsCard}>${list.map((t, i) => html`<${TaskRowA} key=${t.id} t=${t} nameOf=${nameOf} me=${me} personOf=${personOf} look=${look} durOn=${featOn(h, "duration")} memberCount=${memberCount} last=${i === list.length - 1} inRoom=${true} orga=${!!orga} />`)}</ul>` : null}
       ${open && !listA && html`<ul className=${"mt-3 " + (slim || compact ? "space-y-2" : "space-y-3")}>${list.map((t) => html`<${TaskCard} key=${t.id} t=${t} nameOf=${nameOf} me=${me} look=${look} compact=${compact} slim=${slim} personOf=${personOf} memberCount=${memberCount} />`)}</ul>`}
     </section>`;
   })}</div>`;
@@ -7738,7 +7741,7 @@ function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, s
 }
 
 /* Schmale Ansicht: Aufgabe als ruhige Zeile mit rundem Abhak-Kreis; ein Tipp auf den Titel klappt die Karte mit allen Knöpfen auf. */
-function TaskRowA({ t, nameOf, me, personOf, look, durOn, memberCount, last, inRoom }) {
+function TaskRowA({ t, nameOf, me, personOf, look, durOn, memberCount, last, inRoom, orga }) {
   useSyncExternalStore(orgSel.subscribe, orgSel.get);
   const [open, setOpen] = useState(false);
   const dnow = store.get(), myRole = effRole(dnow, t.household_id, me), canEdit = can(myRole, "tasks.edit"), canAct = can(myRole, "tasks.other") || isMine(t, me);
@@ -7746,7 +7749,7 @@ function TaskRowA({ t, nameOf, me, personOf, look, durOn, memberCount, last, inR
   const selMode = canEdit && orgSel.area() && orgSel.on(), picked = selMode && orgSel.has(t.id);
   const cur = t.rotate === false ? null : curWho(t), p = cur && personOf ? personOf(cur) : null;
   const tmr = t.timer && !timerStale(t.timer) ? t.timer : null;
-  const tOn = timingOn(t.household_id) && !t.quick && !t.done_at && !t.pending && !paused && canAct && !selMode;
+  const tOn = timingOn(t.household_id) && !t.quick && !t.done_at && !t.pending && !paused && canAct && !selMode && !orga;
   const myActive = tOn && !tmr ? dnow.tasks.find((x) => x.timer && x.timer.by === me && !timerStale(x.timer)) : null;
   const check = (e) => {
     e.stopPropagation();
@@ -7758,20 +7761,20 @@ function TaskRowA({ t, nameOf, me, personOf, look, durOn, memberCount, last, inR
   const ring = selMode ? (picked ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 text-transparent") : t.done_at ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 text-transparent dark:border-stone-500 [@media(hover:hover)]:hover:border-emerald-600 [@media(hover:hover)]:hover:bg-emerald-50 [@media(hover:hover)]:hover:text-emerald-600";
   return html`<li className=${"relative " + (last && !open ? "" : "border-b border-stone-200 dark:border-stone-700")}>
     ${look && html`<span aria-hidden="true" data-roombar="1" className="absolute bottom-2 left-0 top-2 w-1 rounded-r-full" style=${{ background: look.color }}></span>`}
-    <div className=${"flex items-center gap-3 px-3 py-3 " + (picked ? "bg-emerald-50 dark:bg-emerald-900/20" : "") + (t.done_at ? " opacity-60" : "")} onClick=${selMode ? () => orgSel.toggle(t.id) : undefined}>
-      <button type="button" role=${selMode ? "checkbox" : undefined} aria-checked=${selMode ? picked : undefined} aria-label=${D((selMode ? tr("Auswählen") : t.done_at ? tr("Wieder öffnen") : tr("Erledigt")) + ": " + t.title)} onClick=${check} className=${"flex h-7 w-7 !min-h-0 !min-w-0 shrink-0 items-center justify-center rounded-full border-2 " + ring}>${ri("mdi:check", "1em")}</button>
+    <div data-orga=${orga ? "1" : undefined} className=${"flex items-center gap-3 px-3 py-3 " + (picked ? "bg-emerald-50 dark:bg-emerald-900/20" : "") + (t.done_at ? " opacity-60" : "")} onClick=${selMode ? () => orgSel.toggle(t.id) : undefined}>
+      ${(!orga || selMode) && html`<button type="button" role=${selMode ? "checkbox" : undefined} aria-checked=${selMode ? picked : undefined} aria-label=${D((selMode ? tr("Auswählen") : t.done_at ? tr("Wieder öffnen") : tr("Erledigt")) + ": " + t.title)} onClick=${check} className=${"flex h-7 w-7 !min-h-0 !min-w-0 shrink-0 items-center justify-center rounded-full border-2 " + ring}>${ri("mdi:check", "1em")}</button>`}
       <button type="button" aria-expanded=${open} onClick=${selMode ? undefined : () => setOpen(!open)} className="min-w-0 flex-1 text-left">
         <span className=${"block break-words text-base font-medium leading-snug " + (t.done_at ? "line-through" : "")}>${D(t.title)}</span>
-        ${t.description && !open && html`<span data-rowdesc="1" className="mt-0.5 line-clamp-2 block break-words text-sm leading-snug text-stone-600 dark:text-stone-300">${D(t.description)}</span>`}
+        ${t.description && !open && !orga && html`<span data-rowdesc="1" className="mt-0.5 line-clamp-2 block break-words text-sm leading-snug text-stone-600 dark:text-stone-300">${D(t.description)}</span>`}
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[13px] text-stone-500 empty:hidden dark:text-stone-400">
           ${inRoom ? null : html`<span className="inline-flex min-w-0 items-center gap-1">${look ? ri(look.icon, "1.05em", look.color) : null}${D(t.room)}</span>`}
-          ${!open && durOn && !t.done_at && t.duration_sec > 0 && html`<span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">${ri("mdi:timer-outline", "1.05em")}${fmtTotal(Math.max(60, t.duration_sec))}</span>`}
-          ${!open && late && html`<span role="img" aria-label=${tr("Überfällig seit " + -d + (d === -1 ? " Tag" : " Tagen"))} className="inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-red-600 px-1.5 text-xs font-bold text-white"><span aria-hidden="true">!</span><span>${-d} ${-d === 1 ? tr("Tag") : tr("Tage")}</span></span>`}
-          ${!open && t.pending && html`<span className="shrink-0">${ri("mdi:timer-sand", "1.05em")} ${tr("Wartet auf Bestätigung")}</span>`}
-          ${!open && tmr && html`<span data-rowclock="1" className="inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-amber-100 px-1.5 text-xs font-semibold text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">${ri(tmr.paused_at ? "mdi:pause" : "mdi:timer-outline", "1.05em")}<${TimerClock} tm=${tmr} /></span>`}
-          ${!open && t.rotate !== false && (t.rotation || []).length > 1 && !t.done_at && html`<span className="inline-flex shrink-0 items-center" title=${tr("Reihum")}>${ri("mdi:account-sync-outline", "1.05em")}</span>`}
+          ${!open && !orga && durOn && !t.done_at && t.duration_sec > 0 && html`<span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap">${ri("mdi:timer-outline", "1.05em")}${fmtTotal(Math.max(60, t.duration_sec))}</span>`}
+          ${!open && !orga && late && html`<span role="img" aria-label=${tr("Überfällig seit " + -d + (d === -1 ? " Tag" : " Tagen"))} className="inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-red-600 px-1.5 text-xs font-bold text-white"><span aria-hidden="true">!</span><span>${-d} ${-d === 1 ? tr("Tag") : tr("Tage")}</span></span>`}
+          ${!open && !orga && t.pending && html`<span className="shrink-0">${ri("mdi:timer-sand", "1.05em")} ${tr("Wartet auf Bestätigung")}</span>`}
+          ${!open && !orga && tmr && html`<span data-rowclock="1" className="inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-amber-100 px-1.5 text-xs font-semibold text-amber-900 dark:bg-amber-900/40 dark:text-amber-100">${ri(tmr.paused_at ? "mdi:pause" : "mdi:timer-outline", "1.05em")}<${TimerClock} tm=${tmr} /></span>`}
+          ${!open && !orga && t.rotate !== false && (t.rotation || []).length > 1 && !t.done_at && html`<span className="inline-flex shrink-0 items-center" title=${tr("Reihum")}>${ri("mdi:account-sync-outline", "1.05em")}</span>`}
         </span></button>
-      ${t.rotate === false ? html`<span className="shrink-0 text-stone-400" title=${tr("Gemeinsam")}>${ri("mdi:account-group-outline", "1.4rem")}</span>` : p && !t.done_at ? html`<span className="shrink-0"><${Avatar} avatar=${p.avatar} name=${p.name} size=${28} /></span>` : null}
+      ${orga ? null : t.rotate === false ? html`<span className="shrink-0 text-stone-400" title=${tr("Gemeinsam")}>${ri("mdi:account-group-outline", "1.4rem")}</span>` : p && !t.done_at ? html`<span className="shrink-0"><${Avatar} avatar=${p.avatar} name=${p.name} size=${28} /></span>` : null}
       ${tOn && tmr && tmr.by === me ? html`<button type="button" data-rowstart="clock" aria-label=${tr("Zur Uhr")} onClick=${(e) => { e.stopPropagation(); timerFocus.set(t.id); }} className="flex h-8 w-8 !min-h-0 !min-w-0 shrink-0 items-center justify-center rounded-full border border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-600 dark:bg-amber-900/40 dark:text-amber-100">${ri("mdi:timer-outline", "1.1rem")}</button>` : tOn && !tmr && !myActive ? html`<button type="button" data-rowstart="start" aria-label=${tr("Start")} onClick=${(e) => { e.stopPropagation(); api.startTimer(t.id, me); timerFocus.set(t.id); }} className="flex h-8 w-8 !min-h-0 !min-w-0 shrink-0 items-center justify-center rounded-full border border-emerald-600 text-emerald-700 hover:bg-emerald-50 dark:border-emerald-500 dark:text-emerald-300 dark:hover:bg-emerald-900/30">${ri("mdi:play", "1.1rem")}</button>` : null}
       ${!selMode && html`<button type="button" data-rowarrow="1" aria-hidden="true" tabIndex=${-1} onClick=${() => setOpen(!open)} className="-mr-1 flex h-8 w-7 !min-h-0 !min-w-0 shrink-0 items-center justify-center text-stone-400 dark:text-stone-500">${ri(open ? "mdi:chevron-up" : "mdi:chevron-down", "1.5rem")}</button>`}
     </div>
@@ -8416,7 +8419,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.204.1";
+const APP_VERSION = "0.204.2";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8434,6 +8437,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.204.2", "Zuhause → Alle Aufgaben (Organisationsebene): Die Zeilen zeigen nur noch den Titel. Abhak-Kreis, Start-Knopf, Person, Dauer, Beschreibung und Hinweise erscheinen erst beim Aufklappen. Der Kreis kommt nur noch, wenn du Aufgaben auswählst."],
   ["0.204.1", "Haushalt: Oben in Zuhause gibt es beim aktuellen Haushalt jetzt einen Stift, der direkt die Haushaltsseite (Name, Symbol, Farbe) öffnet; „Zurück“ führt wieder nach Zuhause. Das Haushaltssymbol hat eine Farbe (wie die Bereiche) und es gibt 30 Symbole für typische Orte (Wohnen, Arbeit, Urlaub, Familie), in sechs gleichmäßigen Reihen."],
   ["0.204.0", "„Räume“ heißen jetzt „Bereiche“ (überall: Zuhause, Formulare, Einstellungen, Hinweise, Protokoll, alle Sprachen). Der Begriff passt damit auch auf Dinge wie Müll, Garten oder den Staubsaugerroboter. Deine eigenen Namen bleiben unverändert."],
   ["0.203.5", "Zuhause → Alle Aufgaben: Die Bereiche sind beim Öffnen aufgeklappt (ein Tipp auf die Bereichszeile klappt einen Bereich zu)."],
@@ -9960,7 +9964,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
     </div>
     ${editing !== null && html`<${RoomEditor} key=${editing || "neu"} data=${data} h=${h} name=${editing} rooms=${rooms} onClose=${() => setEditing(null)} onDelete=${() => { const n = editing; setEditing(null); setDel(n); }} />`}
     ${modal}
-    ${nz ? (found.length ? html`<${TaskGroups} data=${data} h=${h} shown=${found} nameOf=${nameOf} me=${me} openAll=${true} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} listA=${slim} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: zq.trim() })}</p>`) : (zv === "tasks" ? (tasks.length ? html`<${TaskGroups} data=${data} h=${h} shown=${tasks} nameOf=${nameOf} me=${me} openAll=${selOn} startOpen=${true} compact=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} listA=${slim} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Noch keine Aufgaben. Mit „+ Aufgabe“ legst du die erste an.</p>`) : html`<ul className=${rv === "list" ? "space-y-2" : "grid grid-cols-2 gap-3 sm:grid-cols-3"}>${roomsShown.map((r) => {
+    ${nz ? (found.length ? html`<${TaskGroups} data=${data} h=${h} shown=${found} nameOf=${nameOf} me=${me} openAll=${true} compact=${true} orga=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} listA=${slim} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: zq.trim() })}</p>`) : (zv === "tasks" ? (tasks.length ? html`<${TaskGroups} data=${data} h=${h} shown=${tasks} nameOf=${nameOf} me=${me} openAll=${selOn} startOpen=${true} compact=${true} orga=${true} slim=${slim} personOf=${personOf} memberCount=${members.length} listA=${slim} />` : html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">Noch keine Aufgaben. Mit „+ Aufgabe“ legst du die erste an.</p>`) : html`<ul className=${rv === "list" ? "space-y-2" : "grid grid-cols-2 gap-3 sm:grid-cols-3"}>${roomsShown.map((r) => {
       const list = inRoom(r), lk = look(r), own = ownersOfRoom(data, h.id, r), mdi = isMdi(lk.icon), go = () => { setSel(r); window.scrollTo({ top: 0 }); };
       const tile = (sz, fs) => html`<span aria-hidden="true" className="flex shrink-0 items-center justify-center rounded-xl" style=${{ width: sz, height: sz, fontSize: fs, background: mdi ? lk.color : lk.color + "33" }}>${ri(lk.icon, fs, "#fff")}</span>`;
       const who = own && html`<span className="block text-xs text-stone-600 dark:text-stone-300">🔒 ${own.map((id) => nameOf(id)).join(", ")}</span>`;
