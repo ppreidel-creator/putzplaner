@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Filter: Das Filter-Blatt hat oben rechts ein X zum Schließen.": "Filter: the filter sheet has an X at the top right to close it.",
   "Zuhause: Neuer Filter-Knopf neben „Auswählen“ (in Alle Aufgaben, Suche und Bereichsansicht). Filter: Dauer (keine Dauer, nie gemessen), Fällig (heute, überfällig, diese Woche, später), Person (auch niemand zugeordnet), Reihum / ohne Reihum, Einmalig, Hausputz. Mehrere Filter gelten zusammen, an jedem Filter steht die Trefferzahl. Aktive Filter stehen als Chips unter der Suche. „Alle“ in der Auswahl wählt genau die gefilterten Aufgaben. Auswahlleiste: Der Auswahlkreis steht links, „Fertig“ ist ein eigener Knopf rechts.": "Home: new filter button next to “Select” (in All tasks, search and area view). Filters: duration (no duration, never measured), due (today, overdue, this week, later), person (also nobody assigned), in turns / not in turns, one-time, big clean. Several filters apply together and each shows its count. Active filters appear as chips below the search. “Select all” picks exactly the filtered tasks. Selection bar: the select circle is on the left, “Done” is its own button on the right.",
   "Auswahl aufheben": "Clear selection",
   "Alle auswählen": "Select all",
@@ -1740,6 +1741,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Filter: Das Filter-Blatt hat oben rechts ein X zum Schließen.": "Filtro: la hoja de filtros tiene una X arriba a la derecha para cerrarla.",
   "Zuhause: Neuer Filter-Knopf neben „Auswählen“ (in Alle Aufgaben, Suche und Bereichsansicht). Filter: Dauer (keine Dauer, nie gemessen), Fällig (heute, überfällig, diese Woche, später), Person (auch niemand zugeordnet), Reihum / ohne Reihum, Einmalig, Hausputz. Mehrere Filter gelten zusammen, an jedem Filter steht die Trefferzahl. Aktive Filter stehen als Chips unter der Suche. „Alle“ in der Auswahl wählt genau die gefilterten Aufgaben. Auswahlleiste: Der Auswahlkreis steht links, „Fertig“ ist ein eigener Knopf rechts.": "Inicio: nuevo botón de filtro junto a «Seleccionar» (en Todas las tareas, búsqueda y vista de área). Filtros: duración (sin duración, nunca medida), vencimiento (hoy, atrasadas, esta semana, más tarde), persona (también nadie asignado), por turnos / sin turnos, única, limpieza general. Varios filtros se combinan y cada uno muestra su número. Los filtros activos aparecen como chips bajo la búsqueda. «Seleccionar todo» elige justo las tareas filtradas. Barra de selección: el círculo a la izquierda, «Listo» como botón propio a la derecha.",
   "Auswahl aufheben": "Quitar selección",
   "Alle auswählen": "Seleccionar todo",
@@ -3382,6 +3384,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Filter: Das Filter-Blatt hat oben rechts ein X zum Schließen.": "Filtre : la feuille de filtres a une croix en haut à droite pour la fermer.",
   "Zuhause: Neuer Filter-Knopf neben „Auswählen“ (in Alle Aufgaben, Suche und Bereichsansicht). Filter: Dauer (keine Dauer, nie gemessen), Fällig (heute, überfällig, diese Woche, später), Person (auch niemand zugeordnet), Reihum / ohne Reihum, Einmalig, Hausputz. Mehrere Filter gelten zusammen, an jedem Filter steht die Trefferzahl. Aktive Filter stehen als Chips unter der Suche. „Alle“ in der Auswahl wählt genau die gefilterten Aufgaben. Auswahlleiste: Der Auswahlkreis steht links, „Fertig“ ist ein eigener Knopf rechts.": "Accueil : nouveau bouton de filtre à côté de « Sélectionner » (dans Toutes les tâches, la recherche et la vue d’un domaine). Filtres : durée (sans durée, jamais mesurée), échéance (aujourd’hui, en retard, cette semaine, plus tard), personne (aussi personne d’assigné), à tour de rôle / sans, unique, grand ménage. Plusieurs filtres se combinent et chacun affiche son nombre. Les filtres actifs apparaissent en puces sous la recherche. « Tout sélectionner » choisit exactement les tâches filtrées. Barre de sélection : le cercle à gauche, « Terminé » en bouton à droite.",
   "Auswahl aufheben": "Désélectionner",
   "Alle auswählen": "Tout sélectionner",
@@ -8585,7 +8588,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.206.0";
+const APP_VERSION = "0.206.1";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8603,6 +8606,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.206.1", "Filter: Das Filter-Blatt hat oben rechts ein X zum Schließen."],
   ["0.206.0", "Zuhause: Neuer Filter-Knopf neben „Auswählen“ (in Alle Aufgaben, Suche und Bereichsansicht). Filter: Dauer (keine Dauer, nie gemessen), Fällig (heute, überfällig, diese Woche, später), Person (auch niemand zugeordnet), Reihum / ohne Reihum, Einmalig, Hausputz. Mehrere Filter gelten zusammen, an jedem Filter steht die Trefferzahl. Aktive Filter stehen als Chips unter der Suche. „Alle“ in der Auswahl wählt genau die gefilterten Aufgaben. Auswahlleiste: Der Auswahlkreis steht links, „Fertig“ ist ein eigener Knopf rechts."],
   ["0.205.1", "Sammelaktionen (Massenbearbeitung, Löschen, Duplizieren): Während die App arbeitet, erscheint eine Ladeanzeige mit Fortschritt („3 / 20“). Die App bleibt nicht mehr scheinbar stehen, und man kann nicht versehentlich doppelt tippen. Auch „Rückgängig“ zeigt den Fortschritt."],
   ["0.205.0", "Planung verteilt jetzt klüger: Rückstand geht immer auf den leersten Tag, der Hausputz-Tag zählt als feste Grundlast und bekommt nichts Zusätzliches, solange andere Tage freier sind. Neuer Zeitraum „Nächste 7 Tage“ (ab Freitag vorgeschlagen, mit Hinweis bei wenigen Resttagen); ab 18 Uhr zählt heute nicht mehr als Planungstag. „Überfälligkeit zurücksetzen“ verteilt die neuen Termine über die nächsten Tage, statt sie alle auf „heute plus Intervall“ zu bündeln. „Rückstand streichen“ steht jetzt abgesetzt als „Überfälligkeit löschen“ mit Warnung, zeigt „Heute offen: vorher/nachher“, fragt beim Übernehmen nach und lässt sich danach rückgängig machen. Ausreißer-Tage (mindestens 2 Std., mehr als das 2,5-Fache der anderen) werden in der Vorschau orange gemeldet."],
@@ -9849,11 +9853,11 @@ const bulkApply = async (ids, mk) => {
 function SegPick({ items, value, onChange, label }) {
   return html`<div role="radiogroup" aria-label=${label} className="inline-flex max-w-full gap-1 rounded-xl bg-stone-100 p-1 dark:bg-stone-900">${items.map(([k, l]) => html`<button key=${k} type="button" role="radio" aria-checked=${value === k} onClick=${() => onChange(k)} className=${"min-h-[40px] rounded-lg px-3 py-1.5 text-sm font-medium " + (value === k ? "bg-white shadow dark:bg-stone-700" : "text-stone-600 dark:text-stone-300")}>${l}</button>`)}</div>`;
 }
-function BulkSheet({ title, onClose, children }) {
+function BulkSheet({ title, onClose, children, closable }) {
   React.useEffect(() => { const f = (e) => { if (e.key === "Escape") onClose(); }; document.addEventListener("keydown", f); return () => document.removeEventListener("keydown", f); }, []);
   return html`<div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-3 sm:items-center" onClick=${onClose}>
     <div role="dialog" aria-modal="true" aria-label=${D(title)} className=${card + " max-h-[85vh] w-full max-w-md space-y-3 overflow-y-auto"} onClick=${(e) => e.stopPropagation()}>
-      <h3 className="text-lg font-semibold">${D(title)}</h3>
+      ${closable ? html`<div className="flex items-center justify-between gap-2"><h3 className="text-lg font-semibold">${D(title)}</h3><button type="button" aria-label=${tr("Schließen")} title=${tr("Schließen")} data-sheet-close="1" onClick=${onClose} className="-mr-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-stone-600 hover:bg-stone-100 dark:text-stone-300 dark:hover:bg-stone-700">${ri("mdi:close", "1.3rem")}</button></div>` : html`<h3 className="text-lg font-semibold">${D(title)}</h3>`}
       ${children}
     </div></div>`;
 }
@@ -10094,7 +10098,7 @@ function FilterSheet({ data, h, members, nameOf, base, f, setF, onClose }) {
     ["kind", "Art", ["once", ...(featOn(h, "weeklyclean") ? ["hc"] : [])]],
   ].filter(Boolean);
   const pick = (k, v) => setF((x) => { const y = { ...x }; if (y[k] === v) delete y[k]; else y[k] = v; return y; });
-  return html`<${BulkSheet} title=${tr("Filter")} onClose=${onClose}>
+  return html`<${BulkSheet} title=${tr("Filter")} onClose=${onClose} closable=${true}>
     ${groups.map(([k, label, vals]) => html`<div key=${k}><div className="mb-1 text-sm font-medium text-stone-600 dark:text-stone-300">${tr(label)}</div>
       <div className="flex flex-wrap gap-1.5" role="group" aria-label=${tr(label)}>${vals.map((v) => { const on = f[k] === v, c = base.filter((t) => fltOk(data, t, { ...f, [k]: v })).length; return html`<button type="button" key=${v} aria-pressed=${on} disabled=${!on && c === 0} data-flt=${k + ":" + v} onClick=${() => pick(k, v)} className=${ch(on)}>${fltLabel(k, v, nameOf)} <span className=${on ? "opacity-80" : "text-stone-500 dark:text-stone-400"}>${c}</span></button>`; })}</div></div>`)}
     <div className="flex justify-end gap-2"><button type="button" className=${btn2 + " disabled:opacity-40"} disabled=${!Object.keys(f).length} onClick=${() => setF({})}>${tr("Zurücksetzen")}</button><button type="button" className=${btn} data-flt-ok="1" onClick=${onClose}>${tf("{n} Treffer anzeigen", { n })}</button></div>
