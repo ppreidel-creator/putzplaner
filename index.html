@@ -305,6 +305,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Auswahlleiste: Der große Kreis zum Alles-Markieren ist wieder ein kleiner Textlink „Alle“ (bzw. „Keine“) neben der Anzahl; „Fertig“ bleibt der eigene Knopf rechts.": "Selection bar: the big circle for selecting all is a small “All” (or “None”) text link next to the count again; “Done” stays its own button on the right.",
   "Filter: Das Filter-Blatt hat oben rechts ein X zum Schließen.": "Filter: the filter sheet has an X at the top right to close it.",
   "Zuhause: Neuer Filter-Knopf neben „Auswählen“ (in Alle Aufgaben, Suche und Bereichsansicht). Filter: Dauer (keine Dauer, nie gemessen), Fällig (heute, überfällig, diese Woche, später), Person (auch niemand zugeordnet), Reihum / ohne Reihum, Einmalig, Hausputz. Mehrere Filter gelten zusammen, an jedem Filter steht die Trefferzahl. Aktive Filter stehen als Chips unter der Suche. „Alle“ in der Auswahl wählt genau die gefilterten Aufgaben. Auswahlleiste: Der Auswahlkreis steht links, „Fertig“ ist ein eigener Knopf rechts.": "Home: new filter button next to “Select” (in All tasks, search and area view). Filters: duration (no duration, never measured), due (today, overdue, this week, later), person (also nobody assigned), in turns / not in turns, one-time, big clean. Several filters apply together and each shows its count. Active filters appear as chips below the search. “Select all” picks exactly the filtered tasks. Selection bar: the select circle is on the left, “Done” is its own button on the right.",
   "Auswahl aufheben": "Clear selection",
@@ -1741,6 +1742,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Auswahlleiste: Der große Kreis zum Alles-Markieren ist wieder ein kleiner Textlink „Alle“ (bzw. „Keine“) neben der Anzahl; „Fertig“ bleibt der eigene Knopf rechts.": "Barra de selección: el círculo grande para seleccionar todo vuelve a ser un pequeño enlace «Todas» (o «Ninguna») junto al número; «Listo» sigue siendo un botón aparte a la derecha.",
   "Filter: Das Filter-Blatt hat oben rechts ein X zum Schließen.": "Filtro: la hoja de filtros tiene una X arriba a la derecha para cerrarla.",
   "Zuhause: Neuer Filter-Knopf neben „Auswählen“ (in Alle Aufgaben, Suche und Bereichsansicht). Filter: Dauer (keine Dauer, nie gemessen), Fällig (heute, überfällig, diese Woche, später), Person (auch niemand zugeordnet), Reihum / ohne Reihum, Einmalig, Hausputz. Mehrere Filter gelten zusammen, an jedem Filter steht die Trefferzahl. Aktive Filter stehen als Chips unter der Suche. „Alle“ in der Auswahl wählt genau die gefilterten Aufgaben. Auswahlleiste: Der Auswahlkreis steht links, „Fertig“ ist ein eigener Knopf rechts.": "Inicio: nuevo botón de filtro junto a «Seleccionar» (en Todas las tareas, búsqueda y vista de área). Filtros: duración (sin duración, nunca medida), vencimiento (hoy, atrasadas, esta semana, más tarde), persona (también nadie asignado), por turnos / sin turnos, única, limpieza general. Varios filtros se combinan y cada uno muestra su número. Los filtros activos aparecen como chips bajo la búsqueda. «Seleccionar todo» elige justo las tareas filtradas. Barra de selección: el círculo a la izquierda, «Listo» como botón propio a la derecha.",
   "Auswahl aufheben": "Quitar selección",
@@ -3384,6 +3386,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Auswahlleiste: Der große Kreis zum Alles-Markieren ist wieder ein kleiner Textlink „Alle“ (bzw. „Keine“) neben der Anzahl; „Fertig“ bleibt der eigene Knopf rechts.": "Barre de sélection : le grand cercle pour tout sélectionner redevient un petit lien « Toutes » (ou « Aucune ») à côté du nombre ; « Terminé » reste un bouton à droite.",
   "Filter: Das Filter-Blatt hat oben rechts ein X zum Schließen.": "Filtre : la feuille de filtres a une croix en haut à droite pour la fermer.",
   "Zuhause: Neuer Filter-Knopf neben „Auswählen“ (in Alle Aufgaben, Suche und Bereichsansicht). Filter: Dauer (keine Dauer, nie gemessen), Fällig (heute, überfällig, diese Woche, später), Person (auch niemand zugeordnet), Reihum / ohne Reihum, Einmalig, Hausputz. Mehrere Filter gelten zusammen, an jedem Filter steht die Trefferzahl. Aktive Filter stehen als Chips unter der Suche. „Alle“ in der Auswahl wählt genau die gefilterten Aufgaben. Auswahlleiste: Der Auswahlkreis steht links, „Fertig“ ist ein eigener Knopf rechts.": "Accueil : nouveau bouton de filtre à côté de « Sélectionner » (dans Toutes les tâches, la recherche et la vue d’un domaine). Filtres : durée (sans durée, jamais mesurée), échéance (aujourd’hui, en retard, cette semaine, plus tard), personne (aussi personne d’assigné), à tour de rôle / sans, unique, grand ménage. Plusieurs filtres se combinent et chacun affiche son nombre. Les filtres actifs apparaissent en puces sous la recherche. « Tout sélectionner » choisit exactement les tâches filtrées. Barre de sélection : le cercle à gauche, « Terminé » en bouton à droite.",
   "Auswahl aufheben": "Désélectionner",
@@ -8588,7 +8591,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.206.1";
+const APP_VERSION = "0.206.2";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8606,6 +8609,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.206.2", "Auswahlleiste: Der große Kreis zum Alles-Markieren ist wieder ein kleiner Textlink „Alle“ (bzw. „Keine“) neben der Anzahl; „Fertig“ bleibt der eigene Knopf rechts."],
   ["0.206.1", "Filter: Das Filter-Blatt hat oben rechts ein X zum Schließen."],
   ["0.206.0", "Zuhause: Neuer Filter-Knopf neben „Auswählen“ (in Alle Aufgaben, Suche und Bereichsansicht). Filter: Dauer (keine Dauer, nie gemessen), Fällig (heute, überfällig, diese Woche, später), Person (auch niemand zugeordnet), Reihum / ohne Reihum, Einmalig, Hausputz. Mehrere Filter gelten zusammen, an jedem Filter steht die Trefferzahl. Aktive Filter stehen als Chips unter der Suche. „Alle“ in der Auswahl wählt genau die gefilterten Aufgaben. Auswahlleiste: Der Auswahlkreis steht links, „Fertig“ ist ein eigener Knopf rechts."],
   ["0.205.1", "Sammelaktionen (Massenbearbeitung, Löschen, Duplizieren): Während die App arbeitet, erscheint eine Ladeanzeige mit Fortschritt („3 / 20“). Die App bleibt nicht mehr scheinbar stehen, und man kann nicht versehentlich doppelt tippen. Auch „Rückgängig“ zeigt den Fortschritt."],
@@ -10009,9 +10013,10 @@ function SelBar({ data, h, members, nameOf, rooms, visible }) {
   return html`<${React.Fragment}>
     <div role="toolbar" aria-label=${"Massenbearbeitung"} className="fixed inset-x-0 z-40 px-3" style=${{ bottom: "calc(var(--nav-pad) + 64px)" }}>
       <div className="mx-auto w-full max-w-2xl space-y-2 rounded-2xl border border-stone-300 bg-white p-2.5 shadow-lg dark:border-stone-600 dark:bg-stone-800">
-        <div className="flex items-center gap-2.5 px-1">
-          <button type="button" role="checkbox" aria-checked=${allIn ? "true" : someIn ? "mixed" : "false"} aria-label=${tr(allIn ? "Auswahl aufheben" : "Alle auswählen")} title=${tr(allIn ? "Auswahl aufheben" : "Alle auswählen")} data-selall="1" disabled=${vis.length === 0} onClick=${toggleAll} className=${"flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 disabled:opacity-40 " + (allIn || someIn ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400 bg-white dark:border-stone-500 dark:bg-stone-800")}>${allIn ? ri("mdi:check", "1rem") : someIn ? ri("mdi:minus", "1rem") : null}</button>
-          <span className="min-w-0 flex-1 text-sm font-semibold" aria-live="polite">${tf("{n} ausgewählt", { n: ids.length })}</span>
+        <div className="flex items-center gap-2 px-1">
+          <span className="text-sm font-semibold" aria-live="polite">${tf("{n} ausgewählt", { n: ids.length })}</span>
+          <button type="button" data-selall="1" disabled=${vis.length === 0} onClick=${toggleAll} className="min-h-[32px] rounded-lg px-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50 disabled:opacity-40 dark:text-emerald-300 dark:hover:bg-emerald-900/30">${tr(allIn ? "Keine" : "Alle")}</button>
+          <span className="min-w-0 flex-1"></span>
           <button type="button" className=${btn + " !min-h-[36px] !px-4 !py-1.5"} onClick=${() => orgSel.stop()}>Fertig</button></div>
         <div className="flex flex-wrap gap-2">
           <button type="button" disabled=${none} className=${ab} onClick=${() => setDlg("date")}>${ri("mdi:calendar-edit-outline", "1.1em")}<span>Datum</span></button>
