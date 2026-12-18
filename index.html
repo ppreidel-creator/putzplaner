@@ -305,6 +305,18 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Planung verteilt jetzt klüger: Rückstand geht immer auf den leersten Tag, der Hausputz-Tag zählt als feste Grundlast und bekommt nichts Zusätzliches, solange andere Tage freier sind. Neuer Zeitraum „Nächste 7 Tage“ (ab Freitag vorgeschlagen, mit Hinweis bei wenigen Resttagen); ab 18 Uhr zählt heute nicht mehr als Planungstag. „Überfälligkeit zurücksetzen“ verteilt die neuen Termine über die nächsten Tage, statt sie alle auf „heute plus Intervall“ zu bündeln. „Rückstand streichen“ steht jetzt abgesetzt als „Überfälligkeit löschen“ mit Warnung, zeigt „Heute offen: vorher/nachher“, fragt beim Übernehmen nach und lässt sich danach rückgängig machen. Ausreißer-Tage (mindestens 2 Std., mehr als das 2,5-Fache der anderen) werden in der Vorschau orange gemeldet.": "Planning now distributes more cleverly: backlog always goes to the emptiest day, the housework day counts as fixed base load and gets nothing extra while other days are freer. New range “Next 7 days” (suggested from Friday, with a hint when few days are left); from 6 pm today no longer counts as a planning day. “Reset overdue” spreads the new dates over the next days instead of bundling them all on “today plus interval”. “Clear backlog” is now set apart as “Clear overdue” with a warning, shows “Open today: before/after”, asks for confirmation and can be undone. Outlier days (at least 2 h, more than 2.5 times the others) are flagged in orange in the preview.",
+  "Die Überfälligkeit ist wiederhergestellt. Der Plan bleibt bestehen; mit „Plan zurücksetzen“ kannst du ihn verwerfen.": "The overdue state is restored. The plan stays; use “Reset plan” to discard it.",
+  "↩ Überfälligkeit wiederherstellen": "↩ Restore overdue",
+  "Ja, übernehmen": "Yes, apply",
+  "{n} überfällige Aufgaben werden auf neue Termine gesetzt. Heute kann dadurch weniger oder nichts mehr offen sein. Wirklich übernehmen?": "{n} overdue tasks get new dates. Less or nothing may be open today as a result. Really apply?",
+  "{d}: {x} geplant, an den anderen Tagen im Schnitt {y}.": "{d}: {x} planned, on the other days {y} on average.",
+  "Heute offen: vorher {a}, nachher {b}.": "Open today: before {a}, after {b}.",
+  "Achtung: Diese Aufgaben verschwinden aus „Heute“ und „Überfällig“ und stehen erst an ihrem neuen Termin wieder an. Sinnvoll nur nach einer längeren Pause. Die neuen Termine werden über die nächsten Tage verteilt.": "Careful: these tasks disappear from “Today” and “Overdue” and only come back on their new date. Only useful after a longer break. The new dates are spread over the next days.",
+  "Überfälligkeit löschen (Aufgaben erst zum nächsten Turnus)": "Clear overdue (tasks only at their next interval)",
+  "Neustart nach längerer Pause": "Fresh start after a longer break",
+  "Diese Woche bleiben nur noch wenige Tage, die Last pro Tag steigt. Empfehlung: „Nächste 7 Tage“.": "Only a few days are left this week, so the load per day goes up. Recommendation: “Next 7 days”.",
+  "Nächste 7 Tage": "Next 7 days",
   "Sortierung: In Zuhause → Alle Aufgaben und in der Bereichsansicht stehen die Aufgaben alphabetisch nach Titel; die Bereiche dort sind alphabetisch. Im Aufgaben-Tab sind die Bereiche alphabetisch, die Aufgaben nach Fälligkeit (bei gleichem Datum alphabetisch).": "Sorting: in Home → All tasks and in the area view, tasks are in alphabetical order by title; areas there are alphabetical. In the Tasks tab, areas are alphabetical and tasks are ordered by due date (alphabetical for the same date).",
   "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf.": "Area view (Home → tap an area): task rows now look like in “All tasks”: title, repeat, due date and assigned people, without check circle and start button.",
   "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen.": "All tasks: for rotating tasks, the person whose turn it is stands in front (larger, with a green ring and a little space); the other assignees follow close together behind, in the order they are next.",
@@ -1711,6 +1723,18 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Planung verteilt jetzt klüger: Rückstand geht immer auf den leersten Tag, der Hausputz-Tag zählt als feste Grundlast und bekommt nichts Zusätzliches, solange andere Tage freier sind. Neuer Zeitraum „Nächste 7 Tage“ (ab Freitag vorgeschlagen, mit Hinweis bei wenigen Resttagen); ab 18 Uhr zählt heute nicht mehr als Planungstag. „Überfälligkeit zurücksetzen“ verteilt die neuen Termine über die nächsten Tage, statt sie alle auf „heute plus Intervall“ zu bündeln. „Rückstand streichen“ steht jetzt abgesetzt als „Überfälligkeit löschen“ mit Warnung, zeigt „Heute offen: vorher/nachher“, fragt beim Übernehmen nach und lässt sich danach rückgängig machen. Ausreißer-Tage (mindestens 2 Std., mehr als das 2,5-Fache der anderen) werden in der Vorschau orange gemeldet.": "La planificación reparte con más inteligencia: lo atrasado va siempre al día más vacío, el día de limpieza a fondo cuenta como carga fija y no recibe nada extra mientras otros días estén más libres. Nuevo periodo «Próximos 7 días» (sugerido desde el viernes, con aviso si quedan pocos días); a partir de las 18:00 hoy ya no cuenta como día de planificación. «Restablecer atrasadas» reparte las nuevas fechas en los próximos días en lugar de juntarlas todas en «hoy más intervalo». «Borrar lo atrasado» aparece ahora aparte con aviso, muestra «Abiertas hoy: antes/después», pide confirmación y se puede deshacer. Los días atípicos (al menos 2 h, más de 2,5 veces los demás) se marcan en naranja en la vista previa.",
+  "Die Überfälligkeit ist wiederhergestellt. Der Plan bleibt bestehen; mit „Plan zurücksetzen“ kannst du ihn verwerfen.": "Lo atrasado está restaurado. El plan se mantiene; con «Restablecer plan» puedes descartarlo.",
+  "↩ Überfälligkeit wiederherstellen": "↩ Restaurar lo atrasado",
+  "Ja, übernehmen": "Sí, aplicar",
+  "{n} überfällige Aufgaben werden auf neue Termine gesetzt. Heute kann dadurch weniger oder nichts mehr offen sein. Wirklich übernehmen?": "{n} tareas atrasadas reciben nuevas fechas. Hoy puede quedar menos o nada abierto. ¿Aplicar de verdad?",
+  "{d}: {x} geplant, an den anderen Tagen im Schnitt {y}.": "{d}: {x} previstos, los demás días {y} de media.",
+  "Heute offen: vorher {a}, nachher {b}.": "Abiertas hoy: antes {a}, después {b}.",
+  "Achtung: Diese Aufgaben verschwinden aus „Heute“ und „Überfällig“ und stehen erst an ihrem neuen Termin wieder an. Sinnvoll nur nach einer längeren Pause. Die neuen Termine werden über die nächsten Tage verteilt.": "Atención: estas tareas desaparecen de «Hoy» y «Atrasadas» y solo vuelven en su nueva fecha. Útil solo tras una pausa larga. Las nuevas fechas se reparten en los próximos días.",
+  "Überfälligkeit löschen (Aufgaben erst zum nächsten Turnus)": "Borrar lo atrasado (tareas solo en su próximo ciclo)",
+  "Neustart nach längerer Pause": "Nuevo comienzo tras una pausa larga",
+  "Diese Woche bleiben nur noch wenige Tage, die Last pro Tag steigt. Empfehlung: „Nächste 7 Tage“.": "Esta semana quedan pocos días, así que aumenta la carga por día. Recomendación: «Próximos 7 días».",
+  "Nächste 7 Tage": "Próximos 7 días",
   "Sortierung: In Zuhause → Alle Aufgaben und in der Bereichsansicht stehen die Aufgaben alphabetisch nach Titel; die Bereiche dort sind alphabetisch. Im Aufgaben-Tab sind die Bereiche alphabetisch, die Aufgaben nach Fälligkeit (bei gleichem Datum alphabetisch).": "Orden: en Hogar → Todas las tareas y en la vista de zona, las tareas van en orden alfabético por título; las zonas también. En la pestaña Tareas, las zonas van en orden alfabético y las tareas por vencimiento (alfabético si coincide la fecha).",
   "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf.": "Vista de zona (Hogar → tocar una zona): las filas de tareas son ahora como en «Todas las tareas»: título, repetición, vencimiento y personas asignadas, sin círculo ni botón de inicio.",
   "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen.": "Todas las tareas: en las tareas rotativas, la persona a la que le toca va delante (más grande, con aro verde y algo de espacio); las demás asignadas van detrás, juntas, en el orden en que les toca.",
@@ -3324,6 +3348,18 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Planung verteilt jetzt klüger: Rückstand geht immer auf den leersten Tag, der Hausputz-Tag zählt als feste Grundlast und bekommt nichts Zusätzliches, solange andere Tage freier sind. Neuer Zeitraum „Nächste 7 Tage“ (ab Freitag vorgeschlagen, mit Hinweis bei wenigen Resttagen); ab 18 Uhr zählt heute nicht mehr als Planungstag. „Überfälligkeit zurücksetzen“ verteilt die neuen Termine über die nächsten Tage, statt sie alle auf „heute plus Intervall“ zu bündeln. „Rückstand streichen“ steht jetzt abgesetzt als „Überfälligkeit löschen“ mit Warnung, zeigt „Heute offen: vorher/nachher“, fragt beim Übernehmen nach und lässt sich danach rückgängig machen. Ausreißer-Tage (mindestens 2 Std., mehr als das 2,5-Fache der anderen) werden in der Vorschau orange gemeldet.": "La planification répartit plus intelligemment : le retard va toujours sur le jour le plus libre, le jour de grand ménage compte comme charge fixe et ne reçoit rien en plus tant que d’autres jours sont plus libres. Nouvelle période « 7 prochains jours » (proposée dès le vendredi, avec une remarque s’il reste peu de jours) ; à partir de 18 h, aujourd’hui ne compte plus comme jour de planification. « Réinitialiser les retards » répartit les nouvelles dates sur les jours suivants au lieu de les regrouper toutes sur « aujourd’hui plus intervalle ». « Effacer le retard » est maintenant séparé sous « Effacer les retards » avec un avertissement, affiche « Ouvertes aujourd’hui : avant/après », demande confirmation et peut être annulé. Les jours atypiques (au moins 2 h, plus de 2,5 fois les autres) sont signalés en orange dans l’aperçu.",
+  "Die Überfälligkeit ist wiederhergestellt. Der Plan bleibt bestehen; mit „Plan zurücksetzen“ kannst du ihn verwerfen.": "Les retards sont rétablis. Le plan reste ; avec « Réinitialiser le plan », tu peux l’écarter.",
+  "↩ Überfälligkeit wiederherstellen": "↩ Rétablir les retards",
+  "Ja, übernehmen": "Oui, appliquer",
+  "{n} überfällige Aufgaben werden auf neue Termine gesetzt. Heute kann dadurch weniger oder nichts mehr offen sein. Wirklich übernehmen?": "{n} tâches en retard reçoivent de nouvelles dates. Il peut y avoir moins ou plus rien d’ouvert aujourd’hui. Vraiment appliquer ?",
+  "{d}: {x} geplant, an den anderen Tagen im Schnitt {y}.": "{d} : {x} prévus, les autres jours {y} en moyenne.",
+  "Heute offen: vorher {a}, nachher {b}.": "Ouvertes aujourd’hui : avant {a}, après {b}.",
+  "Achtung: Diese Aufgaben verschwinden aus „Heute“ und „Überfällig“ und stehen erst an ihrem neuen Termin wieder an. Sinnvoll nur nach einer längeren Pause. Die neuen Termine werden über die nächsten Tage verteilt.": "Attention : ces tâches disparaissent de « Aujourd’hui » et « En retard » et ne reviennent qu’à leur nouvelle date. Utile seulement après une longue pause. Les nouvelles dates sont réparties sur les jours suivants.",
+  "Überfälligkeit löschen (Aufgaben erst zum nächsten Turnus)": "Effacer les retards (tâches seulement à leur prochain cycle)",
+  "Neustart nach längerer Pause": "Nouveau départ après une longue pause",
+  "Diese Woche bleiben nur noch wenige Tage, die Last pro Tag steigt. Empfehlung: „Nächste 7 Tage“.": "Il ne reste que quelques jours cette semaine, la charge par jour augmente. Recommandation : « 7 prochains jours ».",
+  "Nächste 7 Tage": "7 prochains jours",
   "Sortierung: In Zuhause → Alle Aufgaben und in der Bereichsansicht stehen die Aufgaben alphabetisch nach Titel; die Bereiche dort sind alphabetisch. Im Aufgaben-Tab sind die Bereiche alphabetisch, die Aufgaben nach Fälligkeit (bei gleichem Datum alphabetisch).": "Tri : dans Maison → Toutes les tâches et dans la vue d’une zone, les tâches sont classées par ordre alphabétique du titre ; les zones aussi. Dans l’onglet Tâches, les zones sont classées par ordre alphabétique et les tâches par échéance (ordre alphabétique à date égale).",
   "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf.": "Vue d’une zone (Maison → toucher une zone) : les lignes de tâches sont désormais comme dans « Toutes les tâches » : titre, répétition, échéance et personnes assignées, sans cercle ni bouton de démarrage.",
   "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen.": "Toutes les tâches : pour les tâches à tour de rôle, la personne dont c’est le tour est devant (plus grande, avec un anneau vert et un peu d’espace) ; les autres personnes assignées suivent derrière, serrées, dans l’ordre de passage.",
@@ -5300,11 +5336,23 @@ const skipOne = (d, t, memberId) => {
    Kein Verlaufseintrag, die Rotation rückt nicht weiter. Gibt die alten Zustände zurück (für „Rückgängig“). */
 const overdueOf = (d, hid) => d.tasks.filter((t) => t.household_id === hid && !t.done_at && !t.pending && (t.rotation || []).length && !isMulti(t) && t.due_date < today());
 const resetOverdueIn = (d, hid) => {
-  const t0 = today(), saved = [];
-  overdueOf(d, hid).forEach((t) => {
+  const t0 = today(), saved = [], st = firstPlanDay();
+  /* Last je Tag aus festen, nicht überfälligen Terminen der nächsten zwei Wochen: darauf verteilt das Zurücksetzen die neuen Termine, statt alle auf „heute plus Intervall“ zu setzen. */
+  const load = {}, wt = (t) => Math.max(durS(t.duration_sec) / 60, 5);
+  d.tasks.forEach((t) => { if (t.household_id === hid && !t.done_at && !t.pending && (t.rotation || []).length && t.due_date >= t0 && t.due_date <= inDays(14)) load[t.due_date] = (load[t.due_date] || 0) + wt(t); });
+  const ivOf = (t) => { const n = nextDue(t0, t); return n ? diffDays(n, t0) : 0; };
+  const list = overdueOf(d, hid).sort((a, c) => (isWc(c) ? 1 : 0) - (isWc(a) ? 1 : 0) || ivOf(a) - ivOf(c) || wt(c) - wt(a) || String(a.title).localeCompare(String(c.title)));
+  list.forEach((t) => {
     saved.push({ id: t.id, due_date: t.due_date, soll: t.soll || null, pp: t.pp || 0, sub: t.sub || null, sub_day: t.sub_day || null, sub_to: t.sub_to || null, took: t.took || null });
     let nd = isWc(t) ? wcNext(t, t0) : nextDue(t0, t); if (!nd) nd = t0;
-    t.due_date = dueSnap(t, nd, t.weekdays); delete t.pp; delete t.sub; delete t.sub_day; delete t.sub_to; delete t.took;
+    const iv = ivOf(t);
+    if (!isWc(t) && iv >= 2) {
+      /* Fenster: bis zu 7 Tage innerhalb des Turnus; leerster Tag zuerst, bei Gleichstand der frühere. */
+      const win = Math.min(iv, 7), w0 = iv <= 7 ? st : isoAdd(nd, -(win - 1)); let best = null;
+      for (let i = 0; i < win; i++) { const dy = dueSnap(t, isoAdd(w0, i), t.weekdays), u = (load[dy] || 0) + i * 0.001; if (dy >= st && (!best || u < best.u)) best = { dy, u }; }
+      if (best) nd = best.dy;
+    }
+    t.due_date = dueSnap(t, nd, t.weekdays); load[t.due_date] = (load[t.due_date] || 0) + wt(t); delete t.pp; delete t.sub; delete t.sub_day; delete t.sub_to; delete t.took;
     if (t.flex > 0) t.soll = t.due_date; else delete t.soll;
   });
   return saved;
@@ -5315,6 +5363,9 @@ const ppMove = (t) => {
   if (t.rotate !== false && who !== t.rotation[t.current_index]) { t.sub = who; t.sub_day = nd; } else { delete t.sub; delete t.sub_day; }
 };
 const isoAdd = (s, n) => { const x = parse(s); x.setDate(x.getDate() + n); return iso(x); };
+/* Ab 18 Uhr ist der Tag praktisch vorbei: neue Termine kommen dann frühestens auf morgen. */
+const eveningNow = () => new Date().getHours() >= 18;
+const firstPlanDay = () => (eveningNow() ? inDays(1) : today());
 const planStartOf = (h) => (h && h.plan_start >= 1 && h.plan_start <= 7 ? h.plan_start : 1);
 const planWkStart = (h, day) => isoAdd(day, -((((parse(day).getDay() || 7) - planStartOf(h)) + 7) % 7));
 /* Hinweisschild „Woche planen“ (nur Organisatoren, nur mit Automatischer Planung): ab dem Abend vor dem Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist; oder wenn seit der letzten Planung mehrere Aufgaben mit Dauer dazugekommen sind. Geplant wird nie automatisch, die Vorschau muss bestätigt werden. */
@@ -5330,7 +5381,7 @@ const planHintOf = (d, h) => {
   }
   return null;
 };
-const planBounds = (h, off) => { const t0 = today(), back = ((parse(t0).getDay() || 7) - planStartOf(h) + 7) % 7; return [off === 0 ? t0 : inDays(-back + 7), inDays(-back + 7 * off + 6)]; };
+const planBounds = (h, off) => { const t0 = today(); if (off === 2) return [t0, inDays(6)]; const back = ((parse(t0).getDay() || 7) - planStartOf(h) + 7) % 7; return [off === 0 ? t0 : inDays(-back + 7), inDays(-back + 7 * off + 6)]; };
 function planWeek(d, h, from, to, opt) {
   opt = opt || {};
   const t0 = today(), mem = d.members.filter((m) => m.household_id === h.id && !m.away), vac = vacOf(h.id);
@@ -5365,7 +5416,8 @@ function planWeek(d, h, from, to, opt) {
   const wdOk = (t, dy) => !(t.weekdays && t.weekdays.length && t.weekdays.length < 7) || t.weekdays.includes(parse(dy).getDay() || 7);
   /* Überfällige Aufgaben (optional): jede bekommt genau einen neuen Termin in der Planwoche; danach ist sie nicht mehr überfällig. */
   const ovOn = !!opt.overdue, isOv = (o) => o.k === 0 && o.t.due_date < t0;
-  const anyDaysOf = () => days.filter((dy) => dy >= t0 && !(vac && vac.from <= dy && dy <= vac.to));
+  const start0 = firstPlanDay();
+  const anyDaysOf = () => days.filter((dy) => dy >= start0 && !(vac && vac.from <= dy && dy <= vac.to));
   const okDaysOf = (t) => anyDaysOf().filter((dy) => wdOk(t, dy));
   const occs = allOccs.filter((o) => durS(o.t.duration_sec) > 0 || (ovOn && isOv(o)));
   const isHc = (o) => !!hcDay && isWc(o.t) && o.k === 0;
@@ -5391,15 +5443,20 @@ function planWeek(d, h, from, to, opt) {
     return [over > 0 ? 1 : 0, over / Math.max(c, 1), rs && rs.size > 0 && !rs.has(id) ? 1 : 0, mode === "flex" ? varPen(p.o.t, id) : 0, util + (id !== p.w0 ? 0.04 : 0) + (dy !== p.o.day ? 0.03 : 0)];
   };
   const WHY = ["Sonst reicht die Zeit nicht", "Sonst reicht die Zeit nicht", "Im selben Bereich wie andere Aufgaben dieses Tages", "Zur Abwechslung", "Gleichmäßigere Auslastung"];
+  /* Der Hausputz-Tag zählt als feste Grundlast: Bewegliches (Rückstand) geht zuerst auf freiere Tage. */
+  const hb = {}; plan.forEach((p) => { if (p.hc && hcDay) { (hb[hcDay] = hb[hcDay] || {})[p.w0] = (hb[hcDay][p.w0] || 0) + p.dur; } });
+  const dayU = (dy) => { let l = 0, c = 0; adults.forEach((id) => { const cc = cap(id, dy); if (cc > 0) { c += cc; l += (B.L[dy] && B.L[dy][id] || 0) + ((hb[dy] || {})[id] || 0); } }); return c > 0 ? l / c : 9; };
   plan.forEach((p) => {
     const t = p.o.t;
     if (p.ovp) {
       /* Möglichst früh; die Aufgabe bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht, sonst darf jemand anderes (außer bei „Nach Rotation“). */
       const okD = okDaysOf(t), restD = anyDaysOf().filter((dy) => !okD.includes(dy)), adult = t.rotate !== false && !kid(p.w0) && WC[p.w0] > 0;
       const cands = adult ? [p.w0, ...(mode === "flex" ? t.rotation.filter((id) => id !== p.w0 && !kid(id) && WC[id] > 0) : [])] : [p.w0];
-      const fits = (dy, id) => { const c = cap(id, dy); return c != null && !(dy === t0 && offToday(h, id)) && (B.L[dy][id] || 0) + p.dur <= c; };
+      const fits = (dy, id) => { const c = cap(id, dy); return c != null && !(dy === t0 && offToday(h, id)) && (B.L[dy][id] || 0) + ((hb[dy] || {})[id] || 0) + p.dur <= c; };
       let best = null;
-      if (adult) for (const dy of [...okD, ...restD]) { const id = cands.find((x) => fits(dy, x)); if (id) { best = { dy, id }; break; } }
+      /* Leerster Tag zuerst (Auslastung des Tages), bei Gleichstand der frühere. */
+      const pick = (list) => { let bd = null; list.forEach((dy, i) => { const id = cands.find((x) => fits(dy, x)); if (!id) return; const u = dayU(dy) + i * 0.02; if (!bd || u < bd.u) bd = { dy, id, u }; }); return bd; };
+      if (adult) best = pick(okD) || pick(restD);
       if (!best) { const pool = okD.length ? okD : restD; best = { dy: pool.find((dy) => !(dy === t0 && offToday(h, p.w0))) || pool[0], id: p.w0 }; }
       (p.o.who.length > 1 ? p.o.who : [best.id]).forEach((id) => { add(B, best.dy, id, p.dur); roomAdd(best.dy, t, id); });
       p.to = { day: best.dy, who: best.id }; p.why = ["Überfällig, neuer Termin"]; if (!okD.includes(best.dy)) p.why.push(okD.length ? "Erlaubte Wochentage sind voll, deshalb ein anderer Tag" : "Kein erlaubter Wochentag in dieser Woche"); if (best.id !== p.w0) p.why.push("Sonst reicht die Zeit nicht");
@@ -5446,7 +5503,9 @@ function planWeek(d, h, from, to, opt) {
   const hcAll = hcDay ? allOccs.filter(isHc) : [];
   const noDur = d.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isOwnTask(d, t) && !(durS(t.duration_sec) > 0)).length;
   const all = [...plan, ...hcRest];
-  return { changes: all.filter((p) => p.ov || p.to.who !== p.w0 || p.to.day !== p.o.day), total: all.length, ov: all.filter((p) => p.ov).length, people, deficits, from, to, mode, noDur,
+  const hcMin = {}; all.forEach((p) => { if (p.hc) hcMin[p.to.day] = (hcMin[p.to.day] || 0) + p.dur; });
+  const dayLoads = days.map((dy) => ({ day: dy, min: adults.reduce((a, id) => a + (B.L[dy][id] || 0), 0), hc: hcMin[dy] || 0, cap: adults.reduce((a, id) => a + (cap(id, dy) || 0), 0) }));
+  return { dayLoads, changes: all.filter((p) => p.ov || p.to.who !== p.w0 || p.to.day !== p.o.day), total: all.length, ov: all.filter((p) => p.ov).length, people, deficits, from, to, mode, noDur,
     pastDone: adults.filter((id) => pastDone[id] > 0).map((id) => ({ id, min: pastDone[id] })),
     hc: { day: hcDay, n: hcAll.length, restricted: hcAll.filter((o) => !wdOk(o.t, hcDay)).length } };
 }
@@ -8462,7 +8521,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.204.6";
+const APP_VERSION = "0.205.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8480,6 +8539,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.205.0", "Planung verteilt jetzt klüger: Rückstand geht immer auf den leersten Tag, der Hausputz-Tag zählt als feste Grundlast und bekommt nichts Zusätzliches, solange andere Tage freier sind. Neuer Zeitraum „Nächste 7 Tage“ (ab Freitag vorgeschlagen, mit Hinweis bei wenigen Resttagen); ab 18 Uhr zählt heute nicht mehr als Planungstag. „Überfälligkeit zurücksetzen“ verteilt die neuen Termine über die nächsten Tage, statt sie alle auf „heute plus Intervall“ zu bündeln. „Rückstand streichen“ steht jetzt abgesetzt als „Überfälligkeit löschen“ mit Warnung, zeigt „Heute offen: vorher/nachher“, fragt beim Übernehmen nach und lässt sich danach rückgängig machen. Ausreißer-Tage (mindestens 2 Std., mehr als das 2,5-Fache der anderen) werden in der Vorschau orange gemeldet."],
   ["0.204.6", "Sortierung: In Zuhause → Alle Aufgaben und in der Bereichsansicht stehen die Aufgaben alphabetisch nach Titel; die Bereiche dort sind alphabetisch. Im Aufgaben-Tab sind die Bereiche alphabetisch, die Aufgaben nach Fälligkeit (bei gleichem Datum alphabetisch)."],
   ["0.204.5", "Bereichsansicht (Zuhause → Bereich antippen): Die Aufgabenzeilen sind jetzt wie in „Alle Aufgaben“: Titel, Wiederholung, Fälligkeit und zugewiesene Personen, ohne Abhak-Kreis und Start-Knopf."],
   ["0.204.4", "Alle Aufgaben: Bei Aufgaben mit Reihum steht die Person, die gerade dran ist, vorn (größer, mit grünem Ring und etwas Abstand); die übrigen Zugewiesenen folgen dahinter eng beieinander in der Reihenfolge, in der sie drankommen."],
@@ -9379,7 +9439,8 @@ function CapBar({ a, b, cap, label }) {
 function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   useTop();
   const t0 = today(), s = planStartOf(h), canCfg = canDo(data, h.id, me, "settings.edit");
-  const [off, setOff] = useState(() => (startOff != null ? startOff : ((parse(t0).getDay() || 7) - s + 7) % 7 >= 5 ? 1 : 0)), [hcSel, setHcSel] = useState(null);
+  const [off, setOff] = useState(() => (startOff != null ? startOff : ((parse(t0).getDay() || 7) - s + 7) % 7 >= 5 ? 1 : ((parse(t0).getDay() || 7) - s + 7) % 7 === 4 ? 2 : 0)), [hcSel, setHcSel] = useState(null);
+  const [conf, setConf] = useState(false), [undoOk, setUndoOk] = useState(false), [undone, setUndone] = useState(false);
   const [done, setDone] = useState(null), [note, setNote] = useState(""), [ovOn, setOvOn] = useState(false), [rsOn, setRsOn] = useState(false);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const [from, to] = planBounds(h, off);
@@ -9396,29 +9457,41 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   const res = planWeek(sim, hS, from, to, { hcDay, overdue: ovOn && ovCnt > 0 && !rsOn });
   const fmtD = (x) => parse(x).toLocaleDateString(loc(), { weekday: "short", day: "2-digit", month: "2-digit" });
   const fm = (n) => tr(fmtTotal(Math.round(n) * 60));
+  const openToday = (dd) => dd.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isMulti(t) && t.due_date <= t0).length;
+  /* Ausreißer-Tage: deutlich voller als der Rest der Planung (mind. 2 Std. und mehr als das 2,5-Fache der anderen Tage). */
+  /* Der Hausputz selbst zählt nicht als Ausreißer, nur alles andere, was an einem Tag zusammenkommt. */
+  const dl = (res.dayLoads || []).map((x) => ({ day: x.day, min: x.min - x.hc })), sumAll = dl.reduce((a, y) => a + y.min, 0);
+  const outl = dl.length > 1 ? dl.filter((x) => x.min >= 120 && x.min >= (2.5 * (sumAll - x.min)) / (dl.length - 1)).map((x) => ({ d: x.day, x: x.min, y: (sumAll - x.min) / (dl.length - 1) })) : [];
   const person = (id) => { const m = members.find((x) => x.id === id) || {}, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name || nameOf(id) }; };
   const anyPlan = data.tasks.some((t) => t.household_id === h.id && t.sub) || ((h.plan && h.plan.items) || []).length > 0;
-  const apply = async () => { const n = res.changes.length + (rsOn && rstCnt > 0 ? rstCnt : 0); if (rsOn && rstCnt > 0) await api.resetOverdue(h.id, true); await api.applyPlan(h.id, res.changes.map((p) => ({ t: p.o.t.id, k: p.o.k, day0: p.o.day, day1: p.to.day, who: p.to.who, hc: !!p.hc, ov: !!p.ov })), planWkStart(h, from)); setDone(n); };
+  const apply = async () => { const n = res.changes.length + (rsOn && rstCnt > 0 ? rstCnt : 0); if (rsOn && rstCnt > 0) await api.resetOverdue(h.id, true); await api.applyPlan(h.id, res.changes.map((p) => ({ t: p.o.t.id, k: p.o.k, day0: p.o.day, day1: p.to.day, who: p.to.who, hc: !!p.hc, ov: !!p.ov })), planWkStart(h, from)); setUndoOk(rsOn && rstCnt > 0); setConf(false); setDone(n); };
   const reset = async () => { await api.clearPlan(h.id); setNote("Plan zurückgesetzt. Alles läuft wieder nach der normalen Rotation."); };
   const head = html`<div className="flex items-center gap-3"><${BackButton} onClick=${onBack} /><h2 className="text-2xl font-bold"><span aria-hidden="true">📅</span> Woche planen</h2></div>`;
   if (done !== null) return html`<section className="space-y-4">${head}
     <div className=${card + " space-y-3"}><p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">${tf("✅ Plan übernommen: {n} Änderungen.", { n: done })}</p>
+      ${undoOk && !undone && html`<div className="flex justify-end"><button type="button" data-undoreset="1" className=${btn2} onClick=${async () => { await api.undoResetOverdue(h.id); setUndone(true); }}>${tr("↩ Überfälligkeit wiederherstellen")}</button></div>`}
+      ${undone && html`<p className="text-sm text-stone-600 dark:text-stone-300">${tr("Die Überfälligkeit ist wiederhergestellt. Der Plan bleibt bestehen; mit „Plan zurücksetzen“ kannst du ihn verwerfen.")}</p>`}
       <div className="flex justify-end"><button type="button" className=${btn} onClick=${onBack}>Fertig</button></div></div></section>`;
   const dayNames = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, i + 1).toLocaleDateString(loc(), { weekday: "long" }));
   return html`<section className="space-y-4">${head}
     <${ResetOverdueBox} data=${data} h=${h} me=${me} />
     <div className=${card + " space-y-3"}>
-      <div role="group" aria-label="Woche wählen" className="grid grid-cols-2 gap-2">${[0, 1].map((o) => { const [a, z] = planBounds(h, o); return html`<button type="button" key=${o} aria-pressed=${off === o} onClick=${() => { setOff(o); setHcSel(null); setNote(""); }} className=${"rounded-xl border px-3 py-2 text-left text-sm " + (off === o ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-300 dark:border-stone-600")}><span className="block font-medium">${o === 0 ? "Diese Woche" : "Nächste Woche"}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${fmtD(a) + " – " + fmtD(z)}</span></button>`; })}</div>
+      <div role="group" aria-label="Woche wählen" className="grid grid-cols-3 gap-1.5">${[0, 1, 2].map((o) => { const [a, z] = planBounds(h, o); return html`<button type="button" key=${o} aria-pressed=${off === o} onClick=${() => { setOff(o); setHcSel(null); setNote(""); }} className=${"rounded-xl border px-3 py-2 text-left text-sm " + (off === o ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-300 dark:border-stone-600")}><span className="block font-medium">${o === 0 ? "Diese Woche" : o === 1 ? "Nächste Woche" : "Nächste 7 Tage"}</span><span className="block break-words text-[11px] text-stone-500 dark:text-stone-400">${fmtD(a) + " – " + fmtD(z)}</span></button>`; })}</div>
+      ${off === 0 && diffDays(to, firstPlanDay()) <= 2 && html`<p data-planhint="1" className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-900/20 dark:text-amber-200">${tr("Diese Woche bleiben nur noch wenige Tage, die Last pro Tag steigt. Empfehlung: „Nächste 7 Tage“.")}</p>`}
       ${hcDay && html`<div className="space-y-1.5"><div className="text-sm font-medium">Hausputz am:</div>
         <div role="group" aria-label=${tr("Hausputz-Tag wählen")} className="flex flex-wrap gap-1.5">${hcDays.map((dy) => { const on = dy === hcDay; return html`<button type="button" key=${dy} aria-pressed=${on} onClick=${() => { setHcSel(dy); setNote(""); }} className=${"flex min-h-[48px] min-w-[56px] flex-col items-center justify-center rounded-xl border px-2 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><span className="font-semibold">${dy === t0 ? tr("Heute") : parse(dy).toLocaleDateString(loc(), { weekday: "short" })}</span><span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span></button>`; })}</div>
         ${res.hc.restricted > 0 && html`<p className="text-xs text-stone-600 dark:text-stone-300">${tf("{n} Aufgaben sind sonst nur an anderen Wochentagen dran. Sie wandern auf {d}.", { n: res.hc.restricted, d: parse(hcDay).toLocaleDateString(loc(), { weekday: "long" }) })}</p>`}</div>`}
       ${ovCnt > 0 && html`<label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked=${ovOn && !rsOn} onChange=${(e) => { setOvOn(e.target.checked); if (e.target.checked) setRsOn(false); setNote(""); }} /><span className="min-w-0"><span className="block font-medium">${tr("Rückstand auf die Woche verteilen")} (${ovCnt})</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Alles Überfällige wird nachgeholt: Jede Aufgabe bekommt einen neuen Termin in der gewählten Woche, kurze Turnusse zuerst und möglichst früh.")}${rstCnt > ovCnt ? " " + tr("Aufgaben aus Eigenbereichen plant der Planer nicht.") : ""}</span></span></label>`}
-      ${rstCnt > 0 && html`<label className="flex min-h-[44px] cursor-pointer items-start gap-3 rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked=${rsOn} onChange=${(e) => { setRsOn(e.target.checked); if (e.target.checked) setOvOn(false); setNote(""); }} /><span className="min-w-0"><span className="block font-medium">${tr("Rückstand streichen und neu starten")} (${rstCnt})</span><span className="block text-xs text-stone-500 dark:text-stone-400">${tr("Nichts wird nachgeholt. Alle überfälligen Aufgaben bekommen ihren nächsten regulären Termin nach dem Turnus, danach wird geplant.")}</span></span></label>`}
+      ${rstCnt > 0 && html`<div data-reset-box="1" className="space-y-1.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-sm dark:border-amber-700 dark:bg-amber-900/20">
+        <div className="text-xs font-semibold uppercase tracking-wide text-amber-800 dark:text-amber-300">${tr("Neustart nach längerer Pause")}</div>
+        <label className="flex min-h-[44px] cursor-pointer items-start gap-3"><input type="checkbox" className="mt-0.5 h-5 w-5 shrink-0 accent-emerald-600" checked=${rsOn} onChange=${(e) => { setRsOn(e.target.checked); if (e.target.checked) setOvOn(false); setNote(""); setConf(false); }} /><span className="min-w-0"><span className="block font-medium">${tr("Überfälligkeit löschen (Aufgaben erst zum nächsten Turnus)")} (${rstCnt})</span><span className="block text-xs text-amber-900 dark:text-amber-200">${tr("Achtung: Diese Aufgaben verschwinden aus „Heute“ und „Überfällig“ und stehen erst an ihrem neuen Termin wieder an. Sinnvoll nur nach einer längeren Pause. Die neuen Termine werden über die nächsten Tage verteilt.")}</span></span></label>
+        ${rsOn && html`<p data-reset-effect="1" className="text-xs font-medium text-amber-900 dark:text-amber-200">${tf("Heute offen: vorher {a}, nachher {b}.", { a: openToday(data), b: openToday(sim) })}</p>`}</div>`}
       ${res.pastDone.length > 0 && html`<p className="text-xs text-stone-600 dark:text-stone-300">${tr("Schon erledigt diese Woche:")} ${D(res.pastDone.map((x) => nameOf(x.id) + " " + fm(x.min)).join(" · "))}</p>`}
       ${note && html`<p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">${tr(note)}</p>`}
       ${res.total === 0 ? html`<p className="text-sm text-stone-600 dark:text-stone-300">Für diese Woche gibt es nichts zu verteilen. Es braucht Aufgaben mit Dauer, die reihum von mehreren Erwachsenen gemacht werden, und Kapazitäten.</p>`
         : res.changes.length === 0 ? html`<p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">✅ Die Verteilung passt schon. Es ist nichts zu ändern.</p>`
         : html`<p className="rounded-xl bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200">${tf("{n} Änderungen vorgeschlagen", { n: res.changes.length })}</p>`}
+      ${outl.map((x) => html`<p key=${"o" + x.d} data-outlier="1" className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">${tf("{d}: {x} geplant, an den anderen Tagen im Schnitt {y}.", { d: fmtD(x.d), x: fm(x.x), y: fm(x.y) })}</p>`)}
       ${res.deficits.map((x) => html`<p key=${x.day} className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">${tf("⚠️ {d}: Es fehlen {x} Zeit.", { d: fmtD(x.day), x: fm(x.miss) })}</p>`)}
       ${res.people.length > 0 && html`<ul className="divide-y divide-stone-200 dark:divide-stone-700">${res.people.map((x) => { const p = person(x.id); return html`<li key=${x.id} className="flex items-center gap-2 py-2"><${Avatar} avatar=${p.avatar} name=${p.name} size=${28} /><span className="min-w-0 flex-1 break-words font-medium">${D(p.name)}</span><span className="shrink-0 text-sm text-stone-600 dark:text-stone-300">${x.before + " % → " + x.after + " %"}</span></li>`; })}</ul>
       <p className="text-xs text-stone-500 dark:text-stone-400">Auslastung der Woche: Zeit der zugeteilten Aufgaben im Verhältnis zur Kapazität. Kinder werden mitgeplant, sobald für sie eine Kapazität eingetragen ist, und nur bei Aufgaben, bei denen sie angehakt sind. Eigenbereiche bleiben unberührt.</p>`}
@@ -9434,7 +9507,8 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
       ${res.noDur > 0 && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tf("{n} Aufgaben haben keine Dauer und bleiben bei ihrer Rotation.", { n: res.noDur })}</p>`}
       ${anyPlan && html`<div><button type="button" className=${btn2} onClick=${reset}>Plan zurücksetzen</button></div>`}
     </div>
-    <div className="flex flex-nowrap items-center justify-end gap-1.5"><button type="button" className=${btn2} onClick=${onBack}>Abbrechen</button><button type="button" className=${btn} disabled=${res.changes.length === 0 && !(rsOn && ovCnt > 0)} onClick=${apply}>Plan übernehmen</button></div>
+    ${conf && html`<p data-reset-confirm="1" className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900 dark:bg-amber-900/30 dark:text-amber-200">${tf("{n} überfällige Aufgaben werden auf neue Termine gesetzt. Heute kann dadurch weniger oder nichts mehr offen sein. Wirklich übernehmen?", { n: rstCnt })}</p>`}
+    <div className="flex flex-nowrap items-center justify-end gap-1.5"><button type="button" className=${btn2} onClick=${conf ? () => setConf(false) : onBack}>${conf ? "Zurück" : "Abbrechen"}</button><button type="button" className=${btn} disabled=${res.changes.length === 0 && !(rsOn && ovCnt > 0)} onClick=${rsOn && rstCnt > 0 && !conf ? () => setConf(true) : apply}>${conf ? tr("Ja, übernehmen") : "Plan übernehmen"}</button></div>
   </section>`;
 }
 
