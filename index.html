@@ -313,6 +313,11 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz.": "Fewer switches: task duration, capacity and automatic planning are now one feature, “Fair planning” (one switch, with default duration and assignment on one page). Quick task is always there and no longer needs a switch. Five features remain: fair planning, time tracking, own areas, not here today, house clean.",
+  "Auf einer Aufgabe eine Stoppuhr starten. Ab der dritten Messung wird der Median der letzten 10 Messungen als Aufgabendauer eingetragen.": "Start a stopwatch on a task. From the third measurement on, the median of the last 10 measurements is set as the task duration.",
+  "Einstellungen → Funktionen → Faire Planung": "Settings → Features → Fair planning",
+  "Verteilt die Aufgaben fair auf alle Erwachsenen: Dauer je Aufgabe, Zeit pro Person und Tag (Kapazität) und ein Klick auf „Woche planen“. Ändern dürfen nur Besitzer und Vollzugriff.": "Spreads tasks fairly over all adults: duration per task, time per person and day (capacity) and one click on “Plan week”. Only owners and full access can change it.",
+  "Faire Planung": "Fair planning",
   "Woche planen einfacher: Heute offene und überfällige Aufgaben werden immer mitgeplant (die Häkchen dafür entfallen), auch bei Start ab morgen oder bei „Nächste Woche“. Hausputz-Tag, Neustart nach Pause und Wochenbeginn stehen unter „Mehr Optionen“.": "Plan week made simpler: tasks open today and overdue tasks are always planned (the checkboxes are gone), also when starting tomorrow or for “Next week”. House-clean day, restart after a break and week start are under “More options”.",
   "Die Zeit reicht nicht für den ganzen Rückstand. Unter „Mehr Optionen“ kannst du Überfälliges löschen und neu starten.": "There is not enough time for the whole backlog. Under “More options” you can delete overdue items and start fresh.",
   "Dazu kommen {n} überfällige Aufgaben, die ebenfalls verteilt werden.": "In addition, {n} overdue tasks are spread as well.",
@@ -1781,6 +1786,11 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz.": "Menos interruptores: duración de tareas, capacidad y planificación automática son ahora una sola función, «Planificación justa» (un interruptor, con duración estándar y asignación en una página). La tarea rápida siempre está y ya no necesita interruptor. Quedan cinco funciones: planificación justa, medición de tiempo, áreas propias, hoy no está y limpieza general.",
+  "Auf einer Aufgabe eine Stoppuhr starten. Ab der dritten Messung wird der Median der letzten 10 Messungen als Aufgabendauer eingetragen.": "Inicia un cronómetro en una tarea. A partir de la tercera medición se usa la mediana de las últimas 10 como duración de la tarea.",
+  "Einstellungen → Funktionen → Faire Planung": "Ajustes → Funciones → Planificación justa",
+  "Verteilt die Aufgaben fair auf alle Erwachsenen: Dauer je Aufgabe, Zeit pro Person und Tag (Kapazität) und ein Klick auf „Woche planen“. Ändern dürfen nur Besitzer und Vollzugriff.": "Reparte las tareas de forma justa entre todos los adultos: duración por tarea, tiempo por persona y día (capacidad) y un clic en «Planificar la semana». Solo propietarios y acceso completo pueden cambiarlo.",
+  "Faire Planung": "Planificación justa",
   "Woche planen einfacher: Heute offene und überfällige Aufgaben werden immer mitgeplant (die Häkchen dafür entfallen), auch bei Start ab morgen oder bei „Nächste Woche“. Hausputz-Tag, Neustart nach Pause und Wochenbeginn stehen unter „Mehr Optionen“.": "Planificar la semana, más simple: las tareas abiertas hoy y las vencidas siempre se planifican (desaparecen las casillas), también al empezar mañana o en «Próxima semana». Día de limpieza general, reinicio tras una pausa e inicio de semana están en «Más opciones».",
   "Die Zeit reicht nicht für den ganzen Rückstand. Unter „Mehr Optionen“ kannst du Überfälliges löschen und neu starten.": "No hay tiempo para todo el atraso. En «Más opciones» puedes borrar lo vencido y empezar de nuevo.",
   "Dazu kommen {n} überfällige Aufgaben, die ebenfalls verteilt werden.": "Además se reparten {n} tareas vencidas.",
@@ -3456,6 +3466,11 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz.": "Moins d’interrupteurs : durée des tâches, capacité et planification automatique forment désormais une seule fonction, « Planification équitable » (un interrupteur, avec durée par défaut et attribution sur une page). La tâche rapide est toujours là et n’a plus d’interrupteur. Il reste cinq fonctions : planification équitable, chronométrage, zones privées, absent aujourd’hui et grand ménage.",
+  "Auf einer Aufgabe eine Stoppuhr starten. Ab der dritten Messung wird der Median der letzten 10 Messungen als Aufgabendauer eingetragen.": "Lance un chronomètre sur une tâche. À partir de la troisième mesure, la médiane des 10 dernières devient la durée de la tâche.",
+  "Einstellungen → Funktionen → Faire Planung": "Réglages → Fonctions → Planification équitable",
+  "Verteilt die Aufgaben fair auf alle Erwachsenen: Dauer je Aufgabe, Zeit pro Person und Tag (Kapazität) und ein Klick auf „Woche planen“. Ändern dürfen nur Besitzer und Vollzugriff.": "Répartit équitablement les tâches entre tous les adultes : durée par tâche, temps par personne et par jour (capacité) et un clic sur « Planifier la semaine ». Seuls les propriétaires et l’accès complet peuvent le modifier.",
+  "Faire Planung": "Planification équitable",
   "Woche planen einfacher: Heute offene und überfällige Aufgaben werden immer mitgeplant (die Häkchen dafür entfallen), auch bei Start ab morgen oder bei „Nächste Woche“. Hausputz-Tag, Neustart nach Pause und Wochenbeginn stehen unter „Mehr Optionen“.": "Planifier la semaine, plus simple : les tâches ouvertes aujourd’hui et en retard sont toujours planifiées (les cases disparaissent), même en commençant demain ou pour « Semaine prochaine ». Jour de grand ménage, redémarrage après une pause et début de semaine sont sous « Plus d’options ».",
   "Die Zeit reicht nicht für den ganzen Rückstand. Unter „Mehr Optionen“ kannst du Überfälliges löschen und neu starten.": "Il n’y a pas assez de temps pour tout le retard. Sous « Plus d’options », tu peux effacer les retards et repartir à zéro.",
   "Dazu kommen {n} überfällige Aufgaben, die ebenfalls verteilt werden.": "S’y ajoutent {n} tâches en retard, également réparties.",
@@ -5380,16 +5395,23 @@ const isMine = (t, me) => (t.rotate === false ? t.rotation.includes(me) : curWho
    Neue Funktion: Eintrag hier ergänzen (key, icon, name, desc, def = Standard an/aus) und im Code mit
    featOn(haushalt, "key") bzw. featOnId(haushaltsId, "key") abfragen. Name und Beschreibung laufen durch die Übersetzung. */
 const FEATURES = [
-  { key: "duration", icon: "⏱", name: "Aufgabendauer", desc: "Dauer je Aufgabe festlegen und anzeigen, mit Zeitsummen in „Heute“.", def: true },
-  { key: "timing", icon: "⏲️", name: "Zeitmessung", desc: "Auf einer Aufgabe eine Stoppuhr starten. Ab der dritten Messung wird der Median der letzten 10 Messungen als Aufgabendauer eingetragen. Braucht „Aufgabendauer“.", def: false },
+  { key: "fair", icon: "⚖️", name: "Faire Planung", desc: "Verteilt die Aufgaben fair auf alle Erwachsenen: Dauer je Aufgabe, Zeit pro Person und Tag (Kapazität) und ein Klick auf „Woche planen“. Ändern dürfen nur Besitzer und Vollzugriff.", def: false },
+  { key: "duration", hide: true, icon: "⏱", name: "Aufgabendauer", desc: "Dauer je Aufgabe festlegen und anzeigen, mit Zeitsummen in „Heute“.", def: true },
+  { key: "timing", icon: "⏲️", name: "Zeitmessung", desc: "Auf einer Aufgabe eine Stoppuhr starten. Ab der dritten Messung wird der Median der letzten 10 Messungen als Aufgabendauer eingetragen.", def: false },
   { key: "own", icon: "🔒", name: "Eigenbereiche", desc: "Bereiche, die einer oder mehreren Personen gehören (z. B. das eigene Zimmer). Ihre Aufgaben gehören nur den Eigentümern, zählen nicht zur Gemeinschaft und sind nur für sie und die Organisatoren sichtbar.", def: false },
-  { key: "capacity", icon: "📊", name: "Kapazität", desc: "Wie viele Minuten pro Tag jede Person für Gemeinschaftsaufgaben hat (je Wochentag, mit Notizen und Ausnahmen) und eine Übersicht, ob die Zeit für alle Aufgaben reicht. Ändern dürfen nur Besitzer und Vollzugriff. Braucht „Aufgabendauer“.", def: false },
-  { key: "autoplan", icon: "📅", name: "Automatische Planung", desc: "Ein Klick auf „Woche planen“ verteilt die Aufgaben der Woche möglichst fair auf die Erwachsenen, passend zu ihrer Kapazität. Aufgaben können einen Spielraum von ± Tagen haben. Braucht „Aufgabendauer“ und „Kapazität“.", def: false },
+  { key: "capacity", hide: true, icon: "📊", name: "Kapazität", desc: "Wie viele Minuten pro Tag jede Person für Gemeinschaftsaufgaben hat (je Wochentag, mit Notizen und Ausnahmen) und eine Übersicht, ob die Zeit für alle Aufgaben reicht. Ändern dürfen nur Besitzer und Vollzugriff. Braucht „Aufgabendauer“.", def: false },
+  { key: "autoplan", hide: true, icon: "📅", name: "Automatische Planung", desc: "Ein Klick auf „Woche planen“ verteilt die Aufgaben der Woche möglichst fair auf die Erwachsenen, passend zu ihrer Kapazität. Aufgaben können einen Spielraum von ± Tagen haben. Braucht „Aufgabendauer“ und „Kapazität“.", def: false },
   { key: "postpone", icon: "🌙", name: "Heute nicht da", desc: "Besitzer und Vollzugriff können eine Person für heute abmelden („🌙 Heute nicht da“): Ihre Liste ist heute leer, auch Gemeinsam-Aufgaben (bei den anderen bleiben sie sichtbar). Ihre Reihum-Aufgaben entfallen oder wandern auf morgen. Eingeschränkte Konten und Kinder haben den Knopf nicht.", def: false },
-  { key: "quick", icon: "⚡", name: "Schnellaufgabe", desc: "Ein „⚡ Schnell“-Knopf legt in wenigen Tipps eine einmalige Aufgabe an, wenn dir etwas auffällt (z. B. Spinnenweben). Bereich ist Pflicht, die Dauer ist mit 5 Min vorbelegt, zuständig sind alle außer Kinderprofilen (Gemeinsam: wer zuerst abhakt, erledigt sie für alle), fällig heute. Nur Besitzer und Vollzugriff.", def: false },
+  { key: "quick", hide: true, icon: "⚡", name: "Schnellaufgabe", desc: "Ein „⚡ Schnell“-Knopf legt in wenigen Tipps eine einmalige Aufgabe an, wenn dir etwas auffällt (z. B. Spinnenweben). Bereich ist Pflicht, die Dauer ist mit 5 Min vorbelegt, zuständig sind alle außer Kinderprofilen (Gemeinsam: wer zuerst abhakt, erledigt sie für alle), fällig heute. Nur Besitzer und Vollzugriff.", def: false },
   { key: "weeklyclean", icon: "🧹", name: "Hausputz", desc: "Aufgaben als Hausputz markieren. Der Hausputz liegt in jeder Woche an einem Tag (der übliche Tag steht darunter) und lässt sich für eine Woche verschieben.", def: false },
 ];
-const featOn = (h, key) => { const f = FEATURES.find((x) => x.key === key), v = h && h.features ? h.features[key] : undefined; return v === undefined ? (f ? f.def : true) : !!v; };
+/* Sichtbare Funktionen (Einstellungen): „Faire Planung“ fasst Aufgabendauer, Kapazität und Automatische Planung zusammen, die Schnellaufgabe ist immer da. Die Teilfunktionen bleiben im Code eigene Schalter. */
+const FEATS_VIS = FEATURES.filter((x) => !x.hide);
+const featOn = (h, key) => {
+  if (key === "quick") return true;
+  if (key === "fair") return featOn(h, "duration") && featOn(h, "capacity") && featOn(h, "autoplan");
+  const f = FEATURES.find((x) => x.key === key), v = h && h.features ? h.features[key] : undefined; return v === undefined ? (f ? f.def : true) : !!v;
+};
 /* Standard-Dauer für neue Aufgaben in Minuten (1 bis 10), 0 = keine. */
 const defDurOf = (hid) => { const h = store.get().households.find((x) => x.id === hid), v = h && h.features ? Number(h.features.defdur) : 0; return v >= 1 && v <= 10 ? v : 0; };
 const featOnId = (hid, key) => featOn(store.get().households.find((x) => x.id === hid), key);
@@ -8425,7 +8447,10 @@ function FeaturesPage({ h, fkey, onBack }) {
   const [on, setOn] = useState(() => featOn(h, x.key));
   const [wcd, setWcd] = useState(() => wcDayOf(h.id));
   const [pm, setPm] = useState(() => (h.features && h.features.planmode === "rot" ? "rot" : "flex")), [dd, setDd] = useState(() => defDurOf(h.id));
-  const save = () => { api.setFeatures(h.id, { [x.key]: on, ...(x.key === "weeklyclean" ? { wcday: wcd } : {}), ...(x.key === "autoplan" ? { planmode: pm } : {}), ...(x.key === "duration" ? { defdur: dd } : {}) }); onBack(); };
+  const save = () => {
+    const base = x.key === "fair" ? (on ? { duration: true, capacity: true, autoplan: true, planmode: pm, defdur: dd } : { capacity: false, autoplan: false }) : { [x.key]: on, ...(x.key === "timing" && on ? { duration: true } : {}) };
+    api.setFeatures(h.id, { ...base, ...(x.key === "weeklyclean" ? { wcday: wcd } : {}) }); onBack();
+  };
   return html`<section className="space-y-4">
     <div><${BackButton} onClick=${onBack} /></div>
     <h2 className="text-2xl font-bold">${x.icon} ${x.name}</h2>
@@ -8437,9 +8462,9 @@ function FeaturesPage({ h, fkey, onBack }) {
         <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (on ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (on ? "left-[22px]" : "left-0.5")}></span></span>
       </button>
       ${x.key === "weeklyclean" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">Üblicher Hausputz-Tag<select className=${inp + " mt-1"} value=${wcd} onChange=${(e) => setWcd(Number(e.target.value))}>${[1, 2, 3, 4, 5, 6, 7].map((n) => html`<option key=${n} value=${n}>${new Date(2024, 0, n).toLocaleDateString(loc(), { weekday: "long" })}</option>`)}</select><span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">Nur zur Orientierung: Der Hausputz kann jederzeit gemacht werden. Eine Aufgabe zählt für die Woche, in der sie erledigt wird, und ist in der Folgewoche wieder an diesem Tag fällig.</span></label>`}
-      ${x.key === "duration" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">${tr("Standard-Dauer für neue Aufgaben")}<select className=${inp + " mt-1"} value=${dd} onChange=${(e) => setDd(Number(e.target.value))}><option value=${0}>${tr("Keine")}</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => html`<option key=${n} value=${n}>${n + " " + tr("Min")}</option>`)}</select>
+      ${x.key === "fair" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">${tr("Standard-Dauer für neue Aufgaben")}<select className=${inp + " mt-1"} value=${dd} onChange=${(e) => setDd(Number(e.target.value))}><option value=${0}>${tr("Keine")}</option>${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => html`<option key=${n} value=${n}>${n + " " + tr("Min")}</option>`)}</select>
         <span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">${tr("Neue Aufgaben bekommen diese Dauer vorbelegt, du kannst sie bei jeder Aufgabe ändern. Bestehende Aufgaben bleiben unverändert.")}</span></label>`}
-      ${x.key === "autoplan" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">Zuteilung bei der Planung<select className=${inp + " mt-1"} value=${pm} onChange=${(e) => setPm(e.target.value)}><option value="flex">${tr("Flexibel, so fair wie möglich")}</option><option value="rot">${tr("Nach Rotation")}</option></select>
+      ${x.key === "fair" && on && html`<label className="block rounded-xl bg-stone-50 px-3 py-2 text-sm dark:bg-stone-900/40">Zuteilung bei der Planung<select className=${inp + " mt-1"} value=${pm} onChange=${(e) => setPm(e.target.value)}><option value="flex">${tr("Flexibel, so fair wie möglich")}</option><option value="rot">${tr("Nach Rotation")}</option></select>
         <span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">${pm === "rot" ? tr("Die Rotation bleibt fest. Es werden keine Personen getauscht, höchstens Termine im Spielraum verschoben.") : tr("Personen dürfen getauscht werden: nach Zeit, ganzen Bereichen, Abwechslung und gleichmäßiger Auslastung. Die Rotation entscheidet bei Gleichstand.")}</span>
         <span className="mt-1 block text-xs text-stone-500 dark:text-stone-400">${tr("Für ein gutes Ergebnis sollten alle Aufgaben eine Dauer haben. Aufgaben ohne Dauer bleiben bei ihrer Rotation.")}</span></label>`}
     </div>
@@ -8538,7 +8563,7 @@ function FeaturesListPage({ h, onOpen, onBack }) {
     <h2 className="text-2xl font-bold">⚙️ Funktionen</h2>
     <p className="text-sm text-stone-500 dark:text-stone-400">Schalte Funktionen für den ganzen Haushalt ein oder aus. Tippe eine Funktion an, um sie zu ändern.</p>
     <div className=${card + " space-y-3"}>
-      ${FEATURES.map((x) => html`<${Tile} key=${x.key} icon=${x.icon} title=${x.name} value=${featOn(h, x.key) ? "An" : "Aus"} onClick=${() => onOpen("features:" + x.key)} />`)}
+      ${FEATS_VIS.map((x) => html`<${Tile} key=${x.key} icon=${x.icon} title=${x.name} value=${featOn(h, x.key) ? "An" : "Aus"} onClick=${() => onOpen("features:" + x.key)} />`)}
     </div>
   </section>`;
 }
@@ -8594,7 +8619,7 @@ function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm,
       ${canSet && html`<${Tile} icon="🧒" title="Kindermodus" value=${h.kid_pin ? "PIN gesetzt" : "Keine PIN"} onClick=${() => open("kid")} />`}
       ${canBackup && html`<${Tile} icon="💾" title="Sicherung" value="Bereiche und Aufgaben sichern und wiederherstellen" onClick=${() => open("backup")} />`}
     `)}
-    ${h && canSet && grp(tf("🧩 Funktionen · {n} von {m} aktiv", { n: FEATURES.filter((x) => featOn(h, x.key)).length, m: FEATURES.length }), html`${FEATURES.map((x) => html`<${Tile} key=${x.key} icon=${x.icon} title=${x.name} value=${featOn(h, x.key) ? "An" : "Aus"} onClick=${() => open("features:" + x.key)} />`)}`)}
+    ${h && canSet && grp(tf("🧩 Funktionen · {n} von {m} aktiv", { n: FEATS_VIS.filter((x) => featOn(h, x.key)).length, m: FEATS_VIS.length }), html`${FEATS_VIS.map((x) => html`<${Tile} key=${x.key} icon=${x.icon} title=${x.name} value=${featOn(h, x.key) ? "An" : "Aus"} onClick=${() => open("features:" + x.key)} />`)}`)}
     ${grp("ℹ️ App", html`
       <${Tile} icon="✨" title="Über" value=${tf("Version {v}", { v: APP_VERSION })} onClick=${() => open("about")} />
     `)}
@@ -8743,7 +8768,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.211.0";
+const APP_VERSION = "0.212.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8761,6 +8786,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.212.0", "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz."],
   ["0.211.0", "Woche planen einfacher: Heute offene und überfällige Aufgaben werden immer mitgeplant (die Häkchen dafür entfallen), auch bei Start ab morgen oder bei „Nächste Woche“. Hausputz-Tag, Neustart nach Pause und Wochenbeginn stehen unter „Mehr Optionen“."],
   ["0.210.0", "Woche planen: Neue Zeile „Planen ab“. Du wählst selbst, ab welchem Tag geplant wird (Heute, Morgen, …). Darunter steht, wie viele Aufgaben heute noch offen sind. Ist heute alles erledigt, ist „Morgen“ vorgewählt. Die feste 18-Uhr-Grenze entfällt."],
   ["0.209.1", "Woche planen: Abends (ab 18 Uhr) beginnt die Planung erst morgen. Der heutige Tag wird nicht mehr mitgeplant, weder bei „Diese Woche“ noch bei „Nächste 7 Tage“; der Hausputz-Tag kann nicht mehr auf heute fallen, und was heute schon erledigt wurde, zählt für die Fairness der Woche."],
@@ -9754,7 +9780,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
         ${rsOn && html`<p data-reset-effect="1" className="text-xs font-medium text-amber-900 dark:text-amber-200">${tf("Heute offen: vorher {a}, nachher {b}.", { a: openToday(data), b: openToday(sim) })}</p>`}</div>`}
       <div className="flex items-center justify-between gap-2"><label htmlFor="plan-start" className="text-sm">Die Woche beginnt am</label>
         <select id="plan-start" className=${inp + " !w-auto"} value=${String(s)} disabled=${!canCfg} onChange=${(e) => { api.setPlanStart(h.id, Number(e.target.value)); setNote(""); }}>${dayNames.map((nm, i) => html`<option key=${i} value=${String(i + 1)}>${nm}</option>`)}</select></div>
-      <p className="text-xs text-stone-500 dark:text-stone-400">${tr("Zuteilung bei der Planung")}: ${tr(res.mode === "rot" ? "Nach Rotation" : "Flexibel, so fair wie möglich")} · ${tr("Einstellungen → Funktionen → Automatische Planung")}</p>
+      <p className="text-xs text-stone-500 dark:text-stone-400">${tr("Zuteilung bei der Planung")}: ${tr(res.mode === "rot" ? "Nach Rotation" : "Flexibel, so fair wie möglich")} · ${tr("Einstellungen → Funktionen → Faire Planung")}</p>
       ${res.noDur > 0 && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tf("{n} Aufgaben haben keine Dauer und bleiben bei ihrer Rotation.", { n: res.noDur })}</p>`}
       ${anyPlan && html`<div><button type="button" className=${btn2} onClick=${reset}>Plan zurücksetzen</button></div>`}
       </div>`}
