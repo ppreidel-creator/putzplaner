@@ -313,6 +313,9 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl.": "Task form: you now pick the duration with quick values (None, 5, 10, 15, 30, 60 min). For other values there is “Other …” with the minute picker.",
+  "Andere …": "Other …",
+  "Dauer wählen": "Choose duration",
   "Einstellungen aufgeräumt: Themes, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“ stehen jetzt gesammelt unter „Darstellung“. Der Ton beim Erledigen sitzt in den Kindermodus-Einstellungen. Das Protokoll ist von Funktionen in die Einstellungen (Haushalt) gewandert.": "Settings tidied up: themes, task view, area view and “Back to tasks” are now together under “Appearance”. The done sound moved to the kid mode settings. The log moved from Features to Settings (household).",
   "Anhören": "Listen",
   "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz.": "Fewer switches: task duration, capacity and automatic planning are now one feature, “Fair planning” (one switch, with default duration and assignment on one page). Quick task is always there and no longer needs a switch. Five features remain: fair planning, time tracking, own areas, not here today, house clean.",
@@ -1788,6 +1791,9 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl.": "Formulario de tarea: ahora eliges la duración con valores rápidos (ninguna, 5, 10, 15, 30, 60 min). Para otros valores está «Otra …» con la selección de minutos.",
+  "Andere …": "Otra …",
+  "Dauer wählen": "Elegir duración",
   "Einstellungen aufgeräumt: Themes, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“ stehen jetzt gesammelt unter „Darstellung“. Der Ton beim Erledigen sitzt in den Kindermodus-Einstellungen. Das Protokoll ist von Funktionen in die Einstellungen (Haushalt) gewandert.": "Ajustes ordenados: temas, vista de tareas, vista de áreas y «Volver a tareas» están ahora juntos en «Apariencia». El sonido al completar está en los ajustes del modo infantil. El registro pasó de Funciones a Ajustes (hogar).",
   "Anhören": "Escuchar",
   "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz.": "Menos interruptores: duración de tareas, capacidad y planificación automática son ahora una sola función, «Planificación justa» (un interruptor, con duración estándar y asignación en una página). La tarea rápida siempre está y ya no necesita interruptor. Quedan cinco funciones: planificación justa, medición de tiempo, áreas propias, hoy no está y limpieza general.",
@@ -3470,6 +3476,9 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl.": "Formulaire de tâche : tu choisis la durée avec des valeurs rapides (aucune, 5, 10, 15, 30, 60 min). Pour d’autres valeurs, il y a « Autre … » avec le choix des minutes.",
+  "Andere …": "Autre …",
+  "Dauer wählen": "Choisir la durée",
   "Einstellungen aufgeräumt: Themes, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“ stehen jetzt gesammelt unter „Darstellung“. Der Ton beim Erledigen sitzt in den Kindermodus-Einstellungen. Das Protokoll ist von Funktionen in die Einstellungen (Haushalt) gewandert.": "Réglages rangés : thèmes, vue des tâches, vue des zones et « Retour aux tâches » sont maintenant réunis sous « Apparence ». Le son de fin est dans les réglages du mode enfant. Le journal est passé de Fonctions à Réglages (foyer).",
   "Anhören": "Écouter",
   "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz.": "Moins d’interrupteurs : durée des tâches, capacité et planification automatique forment désormais une seule fonction, « Planification équitable » (un interrupteur, avec durée par défaut et attribution sur une page). La tâche rapide est toujours là et n’a plus d’interrupteur. Il reste cinq fonctions : planification équitable, chronométrage, zones privées, absent aujourd’hui et grand ménage.",
@@ -7253,7 +7262,8 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
   const [wd, setWd] = useState(task && task.weekdays ? task.weekdays : []);
   const [flex, setFlex] = useState(task && task.flex ? task.flex : 0);
   const useDur = featOnId(householdId, "duration");
-  const [mins, setMins] = useState(task && task.duration_sec ? Math.min(60, Math.max(1, Math.round(task.duration_sec / 60))) : task || !useDur ? 0 : defDurOf(householdId));
+  const [mins, setMins] = useState(task && task.duration_sec ? Math.min(60, Math.max(1, Math.round(task.duration_sec / 60))) : task || !useDur ? 0 : defDurOf(householdId)), [durOther, setDurOther] = useState(false);
+  const DUR_QUICK = [5, 10, 15, 30, 60], durIsOther = durOther || (mins > 0 && !DUR_QUICK.includes(mins));
   const useTim = !!task && timingOn(householdId);
   const [autoDur, setAutoDur] = useState(task ? task.auto_dur !== false : true);
   const [resetM, setResetM] = useState(false);
@@ -7358,9 +7368,9 @@ function TaskFormBody({ members: membersIn, householdId, onClose, rooms, initial
       ${subs.length < 15 ? html`<button type="button" className=${btn2 + (subs.length ? " mt-2" : "")} onClick=${addSub}>+ Teilaufgabe hinzufügen</button>` : html`<p className="mt-2 text-xs text-stone-500 dark:text-stone-400">Maximal 15 Teilaufgaben.</p>`}
       ${subs.length > 0 && html`<p className="mt-1 text-xs text-stone-500 dark:text-stone-400">Beim Erledigen werden alle Haken für den nächsten Durchgang zurückgesetzt.</p>`}</div>
     ${useDur && html`<div><div className="mb-1 text-sm">Dauer <span className="text-stone-500 dark:text-stone-400">(ungefähr, optional)</span></div>
-      <div className="flex items-center gap-2 text-sm">
-        <select aria-label="Minuten" className=${inp + " !w-24"} value=${mins} onChange=${(e) => setMins(Number(e.target.value))}>${Array.from({ length: 61 }, (_, i) => i).map((n) => html`<option key=${n} value=${n}>${n}</option>`)}</select><span>Min</span>
-      </div>
+      <div role="group" aria-label=${tr("Dauer wählen")} className="flex flex-wrap gap-1.5">${[0, ...DUR_QUICK].map((n) => { const on = !durIsOther && mins === n; return html`<button type="button" key=${n} aria-pressed=${on} onClick=${() => { setMins(n); setDurOther(false); }} className=${"min-h-[44px] rounded-xl border px-3 py-1.5 text-sm font-medium " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${n === 0 ? tr("Keine") : n + " " + tr("Min")}</button>`; })}
+        <button type="button" aria-pressed=${durIsOther} onClick=${() => { setDurOther(true); if (mins === 0 || DUR_QUICK.includes(mins)) setMins(mins === 0 ? 1 : mins); }} className=${"min-h-[44px] rounded-xl border px-3 py-1.5 text-sm font-medium " + (durIsOther ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}>${tr("Andere …")}</button></div>
+      ${durIsOther && html`<div className="mt-2 flex items-center gap-2 text-sm"><select aria-label="Minuten" className=${inp + " !w-24"} value=${mins} onChange=${(e) => setMins(Number(e.target.value))}>${Array.from({ length: 60 }, (_, i) => i + 1).map((n) => html`<option key=${n} value=${n}>${n}</option>`)}</select><span>Min</span></div>`}
       <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">Dauern gelten in ganzen Minuten, mindestens 1.</p></div>`}
     ${useTim && html`<div className="space-y-2 rounded-xl border border-stone-200 p-3 dark:border-stone-700">
       <button type="button" role="switch" aria-checked=${autoDur} onClick=${() => setAutoDur(!autoDur)} className="flex w-full items-center gap-3 text-left">
@@ -8780,7 +8790,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.213.0";
+const APP_VERSION = "0.214.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8798,6 +8808,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.214.0", "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl."],
   ["0.213.0", "Einstellungen aufgeräumt: Themes, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“ stehen jetzt gesammelt unter „Darstellung“. Der Ton beim Erledigen sitzt in den Kindermodus-Einstellungen. Das Protokoll ist von Funktionen in die Einstellungen (Haushalt) gewandert."],
   ["0.212.0", "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz."],
   ["0.211.0", "Woche planen einfacher: Heute offene und überfällige Aufgaben werden immer mitgeplant (die Häkchen dafür entfallen), auch bei Start ab morgen oder bei „Nächste Woche“. Hausputz-Tag, Neustart nach Pause und Wochenbeginn stehen unter „Mehr Optionen“."],
