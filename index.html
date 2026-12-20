@@ -313,6 +313,8 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Woche planen: Abends (ab 18 Uhr) beginnt die Planung erst morgen. Der heutige Tag wird nicht mehr mitgeplant, weder bei „Diese Woche“ noch bei „Nächste 7 Tage“; der Hausputz-Tag kann nicht mehr auf heute fallen, und was heute schon erledigt wurde, zählt für die Fairness der Woche.": "Plan week: in the evening (from 6 pm) planning starts tomorrow. Today is no longer planned, neither for “This week” nor “Next 7 days”; the house-clean day can no longer fall on today, and what was already done today counts for the week’s fairness.",
+  "Keine Tage mehr": "No days left",
   "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt.": "Tasks tab: the summary row now shows the total time for today including overdue, with “of which overdue” on the right. Tapping the row opens each person’s workload below (as on other days, including what is already done). Open or closed is remembered.",
   "Dunkel: heute schon erledigt, hell: noch offen.": "Dark: already done today, light: still open.",
   "davon überfällig": "of which overdue",
@@ -1763,6 +1765,8 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Woche planen: Abends (ab 18 Uhr) beginnt die Planung erst morgen. Der heutige Tag wird nicht mehr mitgeplant, weder bei „Diese Woche“ noch bei „Nächste 7 Tage“; der Hausputz-Tag kann nicht mehr auf heute fallen, und was heute schon erledigt wurde, zählt für die Fairness der Woche.": "Planificar la semana: por la noche (desde las 18:00) la planificación empieza mañana. Hoy ya no se planifica, ni en «Esta semana» ni en «Próximos 7 días»; el día de limpieza general ya no puede ser hoy, y lo hecho hoy cuenta para la equidad de la semana.",
+  "Keine Tage mehr": "Ya no quedan días",
   "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt.": "Pestaña Tareas: la fila de resumen muestra ahora el tiempo total de hoy incluidas las vencidas, y a la derecha «de ellas vencidas». Al tocar la fila se despliega la carga de cada persona (como en otros días, con lo ya hecho). Se recuerda si está abierta o cerrada.",
   "Dunkel: heute schon erledigt, hell: noch offen.": "Oscuro: ya hecho hoy, claro: aún pendiente.",
   "davon überfällig": "de ellas vencidas",
@@ -3420,6 +3424,8 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Woche planen: Abends (ab 18 Uhr) beginnt die Planung erst morgen. Der heutige Tag wird nicht mehr mitgeplant, weder bei „Diese Woche“ noch bei „Nächste 7 Tage“; der Hausputz-Tag kann nicht mehr auf heute fallen, und was heute schon erledigt wurde, zählt für die Fairness der Woche.": "Planifier la semaine : le soir (dès 18 h), la planification commence demain. Aujourd’hui n’est plus planifié, ni pour « Cette semaine » ni pour « 7 prochains jours » ; le jour de grand ménage ne peut plus tomber aujourd’hui, et ce qui est déjà fait aujourd’hui compte pour l’équité de la semaine.",
+  "Keine Tage mehr": "Plus de jours",
   "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt.": "Onglet Tâches : la ligne de résumé affiche désormais le temps total d’aujourd’hui, retards compris, avec « dont en retard » à droite. Un appui sur la ligne déplie la charge de chaque personne (comme les autres jours, avec ce qui est déjà fait). L’état ouvert ou fermé est mémorisé.",
   "Dunkel: heute schon erledigt, hell: noch offen.": "Foncé : déjà fait aujourd’hui, clair : encore à faire.",
   "davon überfällig": "dont en retard",
@@ -5508,7 +5514,8 @@ const planHintOf = (d, h) => {
   }
   return null;
 };
-const planBounds = (h, off) => { const t0 = today(); if (off === 2) return [t0, inDays(6)]; const back = ((parse(t0).getDay() || 7) - planStartOf(h) + 7) % 7; return [off === 0 ? t0 : inDays(-back + 7), inDays(-back + 7 * off + 6)]; };
+/* Abends (ab 18 Uhr) ist der heutige Tag nicht mehr Teil der Planung: Das Fenster beginnt erst morgen („Nächste 7 Tage“ sind dann morgen bis in 7 Tagen). Kann dadurch eine Woche leer werden (von > bis), gibt es nichts mehr zu planen. */
+const planBounds = (h, off) => { const t0 = today(), fp = firstPlanDay(); if (off === 2) return [fp, inDays(6 + diffDays(fp, t0))]; const back = ((parse(t0).getDay() || 7) - planStartOf(h) + 7) % 7, a = off === 0 ? t0 : inDays(-back + 7); return [a < fp ? fp : a, inDays(-back + 7 * off + 6)]; };
 function planWeek(d, h, from, to, opt) {
   opt = opt || {};
   const t0 = today(), mem = d.members.filter((m) => m.household_id === h.id && !m.away), vac = vacOf(h.id);
@@ -5519,7 +5526,7 @@ function planWeek(d, h, from, to, opt) {
   const mode = h.features && h.features.planmode === "rot" ? "rot" : "flex";
   const hcDay = featOn(h, "weeklyclean") && opt.hcDay && days.includes(opt.hcDay) && opt.hcDay >= t0 ? opt.hcDay : null;
   /* Schon vergangene Tage der Planwoche: erledigte Minuten zählen für die Fairness mit (und deren Kapazität). */
-  const wk0 = planWkStart(h, from), past = []; for (let c = wk0; c < from && c < t0; c = isoAdd(c, 1)) past.push(c);
+  const wk0 = planWkStart(h, from), past = []; for (let c = wk0; c < from; c = isoAdd(c, 1)) past.push(c);
   const hasCap = (id) => days.concat(past).some((dy) => (cap(id, dy) || 0) > 0);
   const adults = mem.filter((m) => !isChild(m) || hasCap(m.id)).map((m) => m.id), WC = {}, pastDone = {};
   adults.forEach((id) => { WC[id] = days.reduce((a, dy) => a + (cap(id, dy) || 0), 0) + past.reduce((a, dy) => a + (cap(id, dy) || 0), 0); pastDone[id] = 0; });
@@ -8691,7 +8698,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.209.0";
+const APP_VERSION = "0.209.1";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8709,6 +8716,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.209.1", "Woche planen: Abends (ab 18 Uhr) beginnt die Planung erst morgen. Der heutige Tag wird nicht mehr mitgeplant, weder bei „Diese Woche“ noch bei „Nächste 7 Tage“; der Hausputz-Tag kann nicht mehr auf heute fallen, und was heute schon erledigt wurde, zählt für die Fairness der Woche."],
   ["0.209.0", "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt."],
   ["0.208.2", "„Zurück zu Aufgaben“ ist jetzt vorbelegt: Ohne eigene Einstellung springt die App nach 5 Minuten ohne Nutzung auf den Aufgaben-Tab. Wer „Nie“ oder eine andere Zeit wählt, behält seine Wahl."],
   ["0.208.1", "Die Auswahlliste „Bereich“ (neue Aufgabe, Aufgabe bearbeiten, Massenbearbeitung) ist jetzt alphabetisch sortiert."],
@@ -9656,7 +9664,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   return html`<section className="space-y-4">${head}
     <${ResetOverdueBox} data=${data} h=${h} me=${me} />
     <div className=${card + " space-y-3"}>
-      <div role="group" aria-label="Woche wählen" className="grid grid-cols-3 gap-1.5">${[0, 1, 2].map((o) => { const [a, z] = planBounds(h, o); return html`<button type="button" key=${o} aria-pressed=${off === o} onClick=${() => { setOff(o); setHcSel(null); setNote(""); }} className=${"rounded-xl border px-3 py-2 text-left text-sm " + (off === o ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-300 dark:border-stone-600")}><span className="block font-medium">${o === 0 ? "Diese Woche" : o === 1 ? "Nächste Woche" : "Nächste 7 Tage"}</span><span className="block break-words text-[11px] text-stone-500 dark:text-stone-400">${fmtD(a) + " – " + fmtD(z)}</span></button>`; })}</div>
+      <div role="group" aria-label="Woche wählen" className="grid grid-cols-3 gap-1.5">${[0, 1, 2].map((o) => { const [a, z] = planBounds(h, o), none = a > z; return html`<button type="button" key=${o} aria-pressed=${off === o} disabled=${none} onClick=${() => { setOff(o); setHcSel(null); setNote(""); }} className=${"rounded-xl border px-3 py-2 text-left text-sm " + (off === o ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-300 dark:border-stone-600")}><span className="block font-medium">${o === 0 ? "Diese Woche" : o === 1 ? "Nächste Woche" : "Nächste 7 Tage"}</span><span className="block break-words text-[11px] text-stone-500 dark:text-stone-400">${none ? tr("Keine Tage mehr") : fmtD(a) + " – " + fmtD(z)}</span></button>`; })}</div>
       ${off === 0 && diffDays(to, firstPlanDay()) <= 2 && html`<p data-planhint="1" className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-900/20 dark:text-amber-200">${tr("Diese Woche bleiben nur noch wenige Tage, die Last pro Tag steigt. Empfehlung: „Nächste 7 Tage“.")}</p>`}
       ${hcDay && html`<div className="space-y-1.5"><div className="text-sm font-medium">Hausputz am:</div>
         <div role="group" aria-label=${tr("Hausputz-Tag wählen")} className="flex flex-wrap gap-1.5">${hcDays.map((dy) => { const on = dy === hcDay; return html`<button type="button" key=${dy} aria-pressed=${on} onClick=${() => { setHcSel(dy); setNote(""); }} className=${"flex min-h-[48px] min-w-[56px] flex-col items-center justify-center rounded-xl border px-2 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><span className="font-semibold">${dy === t0 ? tr("Heute") : parse(dy).toLocaleDateString(loc(), { weekday: "short" })}</span><span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span></button>`; })}</div>
