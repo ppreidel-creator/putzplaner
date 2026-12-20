@@ -313,6 +313,15 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Woche planen: Neue Zeile „Planen ab“. Du wählst selbst, ab welchem Tag geplant wird (Heute, Morgen, …). Darunter steht, wie viele Aufgaben heute noch offen sind. Ist heute alles erledigt, ist „Morgen“ vorgewählt. Die feste 18-Uhr-Grenze entfällt.": "Plan week: new “Plan from” row. You choose the day planning starts (today, tomorrow, …). Below it shows how many tasks are still open today. If everything is done today, “tomorrow” is preselected. The fixed 6 pm cutoff is gone.",
+  "Heute ist nichts fällig.": "Nothing is due today.",
+  "✅ Heute alles erledigt.": "✅ Everything done today.",
+  "Diese bleiben heute stehen und sind morgen überfällig. Mit „Rückstand auf die Woche verteilen“ legst du sie auf die Tage ab dem Starttag.": "These stay on today and are overdue tomorrow. “Spread backlog over the week” puts them on the days from the start day.",
+  "Diese werden mitgeplant und können auf andere Tage oder Personen wandern.": "These are planned too and can move to other days or people.",
+  "Heute noch offen: {n} Aufgaben": "Still open today: {n} tasks",
+  "Heute noch offen: 1 Aufgabe": "Still open today: 1 task",
+  "Starttag wählen": "Choose start day",
+  "Planen ab:": "Plan from:",
   "Woche planen: Abends (ab 18 Uhr) beginnt die Planung erst morgen. Der heutige Tag wird nicht mehr mitgeplant, weder bei „Diese Woche“ noch bei „Nächste 7 Tage“; der Hausputz-Tag kann nicht mehr auf heute fallen, und was heute schon erledigt wurde, zählt für die Fairness der Woche.": "Plan week: in the evening (from 6 pm) planning starts tomorrow. Today is no longer planned, neither for “This week” nor “Next 7 days”; the house-clean day can no longer fall on today, and what was already done today counts for the week’s fairness.",
   "Keine Tage mehr": "No days left",
   "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt.": "Tasks tab: the summary row now shows the total time for today including overdue, with “of which overdue” on the right. Tapping the row opens each person’s workload below (as on other days, including what is already done). Open or closed is remembered.",
@@ -1765,6 +1774,15 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Woche planen: Neue Zeile „Planen ab“. Du wählst selbst, ab welchem Tag geplant wird (Heute, Morgen, …). Darunter steht, wie viele Aufgaben heute noch offen sind. Ist heute alles erledigt, ist „Morgen“ vorgewählt. Die feste 18-Uhr-Grenze entfällt.": "Planificar la semana: nueva fila «Planificar desde». Tú eliges desde qué día se planifica (hoy, mañana, …). Debajo se ve cuántas tareas siguen abiertas hoy. Si hoy está todo hecho, «mañana» viene preseleccionado. Desaparece el límite fijo de las 18:00.",
+  "Heute ist nichts fällig.": "Hoy no vence nada.",
+  "✅ Heute alles erledigt.": "✅ Todo hecho hoy.",
+  "Diese bleiben heute stehen und sind morgen überfällig. Mit „Rückstand auf die Woche verteilen“ legst du sie auf die Tage ab dem Starttag.": "Se quedan en hoy y mañana estarán vencidas. Con «Repartir el atraso en la semana» las pasas a los días desde el día de inicio.",
+  "Diese werden mitgeplant und können auf andere Tage oder Personen wandern.": "Se planifican también y pueden pasar a otros días o personas.",
+  "Heute noch offen: {n} Aufgaben": "Hoy aún abiertas: {n} tareas",
+  "Heute noch offen: 1 Aufgabe": "Hoy aún abierta: 1 tarea",
+  "Starttag wählen": "Elegir día de inicio",
+  "Planen ab:": "Planificar desde:",
   "Woche planen: Abends (ab 18 Uhr) beginnt die Planung erst morgen. Der heutige Tag wird nicht mehr mitgeplant, weder bei „Diese Woche“ noch bei „Nächste 7 Tage“; der Hausputz-Tag kann nicht mehr auf heute fallen, und was heute schon erledigt wurde, zählt für die Fairness der Woche.": "Planificar la semana: por la noche (desde las 18:00) la planificación empieza mañana. Hoy ya no se planifica, ni en «Esta semana» ni en «Próximos 7 días»; el día de limpieza general ya no puede ser hoy, y lo hecho hoy cuenta para la equidad de la semana.",
   "Keine Tage mehr": "Ya no quedan días",
   "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt.": "Pestaña Tareas: la fila de resumen muestra ahora el tiempo total de hoy incluidas las vencidas, y a la derecha «de ellas vencidas». Al tocar la fila se despliega la carga de cada persona (como en otros días, con lo ya hecho). Se recuerda si está abierta o cerrada.",
@@ -3424,6 +3442,15 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Woche planen: Neue Zeile „Planen ab“. Du wählst selbst, ab welchem Tag geplant wird (Heute, Morgen, …). Darunter steht, wie viele Aufgaben heute noch offen sind. Ist heute alles erledigt, ist „Morgen“ vorgewählt. Die feste 18-Uhr-Grenze entfällt.": "Planifier la semaine : nouvelle ligne « Planifier à partir de ». Tu choisis le jour de départ (aujourd’hui, demain, …). En dessous : combien de tâches sont encore ouvertes aujourd’hui. Si tout est fait aujourd’hui, « demain » est présélectionné. La limite fixe de 18 h disparaît.",
+  "Heute ist nichts fällig.": "Rien n’est dû aujourd’hui.",
+  "✅ Heute alles erledigt.": "✅ Tout est fait aujourd’hui.",
+  "Diese bleiben heute stehen und sind morgen überfällig. Mit „Rückstand auf die Woche verteilen“ legst du sie auf die Tage ab dem Starttag.": "Elles restent sur aujourd’hui et seront en retard demain. « Répartir le retard sur la semaine » les place sur les jours à partir du jour de départ.",
+  "Diese werden mitgeplant und können auf andere Tage oder Personen wandern.": "Elles sont planifiées aussi et peuvent passer à d’autres jours ou personnes.",
+  "Heute noch offen: {n} Aufgaben": "Encore ouvertes aujourd’hui : {n} tâches",
+  "Heute noch offen: 1 Aufgabe": "Encore ouverte aujourd’hui : 1 tâche",
+  "Starttag wählen": "Choisir le jour de départ",
+  "Planen ab:": "Planifier à partir de :",
   "Woche planen: Abends (ab 18 Uhr) beginnt die Planung erst morgen. Der heutige Tag wird nicht mehr mitgeplant, weder bei „Diese Woche“ noch bei „Nächste 7 Tage“; der Hausputz-Tag kann nicht mehr auf heute fallen, und was heute schon erledigt wurde, zählt für die Fairness der Woche.": "Planifier la semaine : le soir (dès 18 h), la planification commence demain. Aujourd’hui n’est plus planifié, ni pour « Cette semaine » ni pour « 7 prochains jours » ; le jour de grand ménage ne peut plus tomber aujourd’hui, et ce qui est déjà fait aujourd’hui compte pour l’équité de la semaine.",
   "Keine Tage mehr": "Plus de jours",
   "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt.": "Onglet Tâches : la ligne de résumé affiche désormais le temps total d’aujourd’hui, retards compris, avec « dont en retard » à droite. Un appui sur la ligne déplie la charge de chaque personne (comme les autres jours, avec ce qui est déjà fait). L’état ouvert ou fermé est mémorisé.",
@@ -5468,8 +5495,8 @@ const skipOne = (d, t, memberId) => {
 /* Überfälligkeit zurücksetzen: Jede überfällige Aufgabe bekommt ihren regulären nächsten Termin nach dem Turnus (ab heute, Wochentags-Regeln beachtet, Hausputz auf den nächsten Hausputz-Tag).
    Kein Verlaufseintrag, die Rotation rückt nicht weiter. Gibt die alten Zustände zurück (für „Rückgängig“). */
 const overdueOf = (d, hid) => d.tasks.filter((t) => t.household_id === hid && !t.done_at && !t.pending && (t.rotation || []).length && !isMulti(t) && t.due_date < today());
-const resetOverdueIn = (d, hid) => {
-  const t0 = today(), saved = [], st = firstPlanDay();
+const resetOverdueIn = (d, hid, from0) => {
+  const t0 = today(), saved = [], st = from0 && from0 > t0 ? from0 : t0;
   /* Last je Tag aus festen, nicht überfälligen Terminen der nächsten zwei Wochen: darauf verteilt das Zurücksetzen die neuen Termine, statt alle auf „heute plus Intervall“ zu setzen. */
   const load = {}, wt = (t) => Math.max(durS(t.duration_sec) / 60, 5);
   d.tasks.forEach((t) => { if (t.household_id === hid && !t.done_at && !t.pending && (t.rotation || []).length && t.due_date >= t0 && t.due_date <= inDays(14)) load[t.due_date] = (load[t.due_date] || 0) + wt(t); });
@@ -5485,7 +5512,7 @@ const resetOverdueIn = (d, hid) => {
       for (let i = 0; i < win; i++) { const dy = dueSnap(t, isoAdd(w0, i), t.weekdays), u = (load[dy] || 0) + i * 0.001; if (dy >= st && (!best || u < best.u)) best = { dy, u }; }
       if (best) nd = best.dy;
     }
-    t.due_date = dueSnap(t, nd, t.weekdays); load[t.due_date] = (load[t.due_date] || 0) + wt(t); delete t.pp; delete t.sub; delete t.sub_day; delete t.sub_to; delete t.took;
+    t.due_date = dueSnap(t, nd < st ? st : nd, t.weekdays); load[t.due_date] = (load[t.due_date] || 0) + wt(t); delete t.pp; delete t.sub; delete t.sub_day; delete t.sub_to; delete t.took;
     if (t.flex > 0) t.soll = t.due_date; else delete t.soll;
   });
   return saved;
@@ -5496,9 +5523,6 @@ const ppMove = (t) => {
   if (t.rotate !== false && who !== t.rotation[t.current_index]) { t.sub = who; t.sub_day = nd; } else { delete t.sub; delete t.sub_day; }
 };
 const isoAdd = (s, n) => { const x = parse(s); x.setDate(x.getDate() + n); return iso(x); };
-/* Ab 18 Uhr ist der Tag praktisch vorbei: neue Termine kommen dann frühestens auf morgen. */
-const eveningNow = () => new Date().getHours() >= 18;
-const firstPlanDay = () => (eveningNow() ? inDays(1) : today());
 const planStartOf = (h) => (h && h.plan_start >= 1 && h.plan_start <= 7 ? h.plan_start : 1);
 const planWkStart = (h, day) => isoAdd(day, -((((parse(day).getDay() || 7) - planStartOf(h)) + 7) % 7));
 /* Hinweisschild „Woche planen“ (nur Organisatoren, nur mit Automatischer Planung): ab dem Abend vor dem Wochenbeginn bzw. am Wochenbeginn, wenn die Woche noch nicht geplant ist; oder wenn seit der letzten Planung mehrere Aufgaben mit Dauer dazugekommen sind. Geplant wird nie automatisch, die Vorschau muss bestätigt werden. */
@@ -5514,8 +5538,8 @@ const planHintOf = (d, h) => {
   }
   return null;
 };
-/* Abends (ab 18 Uhr) ist der heutige Tag nicht mehr Teil der Planung: Das Fenster beginnt erst morgen („Nächste 7 Tage“ sind dann morgen bis in 7 Tagen). Kann dadurch eine Woche leer werden (von > bis), gibt es nichts mehr zu planen. */
-const planBounds = (h, off) => { const t0 = today(), fp = firstPlanDay(); if (off === 2) return [fp, inDays(6 + diffDays(fp, t0))]; const back = ((parse(t0).getDay() || 7) - planStartOf(h) + 7) % 7, a = off === 0 ? t0 : inDays(-back + 7); return [a < fp ? fp : a, inDays(-back + 7 * off + 6)]; };
+/* Planfenster: ab dem gewählten Starttag st (Vorgabe heute). „Nächste 7 Tage“ sind st bis st + 6; „Diese Woche“ beginnt am Starttag. Liegt der Starttag hinter dem Wochenende (von > bis), gibt es für die Woche nichts mehr zu planen. */
+const planBounds = (h, off, st) => { const t0 = today(), s = st && st > t0 ? st : t0; if (off === 2) return [s, isoAdd(s, 6)]; const back = ((parse(t0).getDay() || 7) - planStartOf(h) + 7) % 7; return [off === 0 ? s : inDays(-back + 7), inDays(-back + 7 * off + 6)]; };
 function planWeek(d, h, from, to, opt) {
   opt = opt || {};
   const t0 = today(), mem = d.members.filter((m) => m.household_id === h.id && !m.away), vac = vacOf(h.id);
@@ -5550,7 +5574,7 @@ function planWeek(d, h, from, to, opt) {
   const wdOk = (t, dy) => !(t.weekdays && t.weekdays.length && t.weekdays.length < 7) || t.weekdays.includes(parse(dy).getDay() || 7);
   /* Überfällige Aufgaben (optional): jede bekommt genau einen neuen Termin in der Planwoche; danach ist sie nicht mehr überfällig. */
   const ovOn = !!opt.overdue, isOv = (o) => o.k === 0 && o.t.due_date < t0;
-  const start0 = firstPlanDay();
+  const start0 = from > t0 ? from : t0;
   const anyDaysOf = () => days.filter((dy) => dy >= start0 && !(vac && vac.from <= dy && dy <= vac.to));
   const okDaysOf = (t) => anyDaysOf().filter((dy) => wdOk(t, dy));
   const occs = allOccs.filter((o) => durS(o.t.duration_sec) > 0 || (ovOn && isOv(o)));
@@ -6013,10 +6037,10 @@ const api = {
   async rollMulti(hid) {
     mutate((d) => { d.tasks.forEach((t) => { if (t.household_id === hid && isMulti(t) && !t.done_at && t.due_date !== today()) t.due_date = today(); }); return d; });
   },
-  async resetOverdue(hid, quiet) {
+  async resetOverdue(hid, quiet, from0) {
     mutate((d) => {
       const h = d.households.find((x) => x.id === hid); if (!h) return d;
-      const saved = resetOverdueIn(d, hid); h.reset_undo = saved.length ? { at: new Date().toISOString(), items: saved } : null;
+      const saved = resetOverdueIn(d, hid, from0); h.reset_undo = saved.length ? { at: new Date().toISOString(), items: saved } : null;
       return d;
     });
   },
@@ -8698,7 +8722,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.209.1";
+const APP_VERSION = "0.210.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8716,6 +8740,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.210.0", "Woche planen: Neue Zeile „Planen ab“. Du wählst selbst, ab welchem Tag geplant wird (Heute, Morgen, …). Darunter steht, wie viele Aufgaben heute noch offen sind. Ist heute alles erledigt, ist „Morgen“ vorgewählt. Die feste 18-Uhr-Grenze entfällt."],
   ["0.209.1", "Woche planen: Abends (ab 18 Uhr) beginnt die Planung erst morgen. Der heutige Tag wird nicht mehr mitgeplant, weder bei „Diese Woche“ noch bei „Nächste 7 Tage“; der Hausputz-Tag kann nicht mehr auf heute fallen, und was heute schon erledigt wurde, zählt für die Fairness der Woche."],
   ["0.209.0", "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt."],
   ["0.208.2", "„Zurück zu Aufgaben“ ist jetzt vorbelegt: Ohne eigene Einstellung springt die App nach 5 Minuten ohne Nutzung auf den Aufgaben-Tab. Wer „Nie“ oder eine andere Zeit wählt, behält seine Wahl."],
@@ -9627,11 +9652,16 @@ function CapBar({ a, b, cap, label }) {
 function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   useTop();
   const t0 = today(), s = planStartOf(h), canCfg = canDo(data, h.id, me, "settings.edit");
-  const [off, setOff] = useState(() => (startOff != null ? startOff : ((parse(t0).getDay() || 7) - s + 7) % 7 >= 5 ? 1 : ((parse(t0).getDay() || 7) - s + 7) % 7 === 4 ? 2 : 0)), [hcSel, setHcSel] = useState(null);
+  const [off, setOff] = useState(() => (startOff != null ? startOff : ((parse(t0).getDay() || 7) - s + 7) % 7 >= 5 ? 1 : ((parse(t0).getDay() || 7) - s + 7) % 7 === 4 ? 2 : 0)), [hcSel, setHcSel] = useState(null), [stSel, setStSel] = useState(null);
   const [conf, setConf] = useState(false), [undoOk, setUndoOk] = useState(false), [undone, setUndone] = useState(false);
   const [done, setDone] = useState(null), [note, setNote] = useState(""), [ovOn, setOvOn] = useState(false), [rsOn, setRsOn] = useState(false);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
-  const [from, to] = planBounds(h, off);
+  /* Heute noch offen (für die Wahl des Starttags): fällige Aufgaben von heute; „alles erledigt“ nur, wenn heute auch etwas erledigt wurde. */
+  const todayOpen = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isMulti(t) && t.due_date === t0 && !isOwnTask(data, t));
+  const doneToday = data.completions.some((c) => { if (c.skipped || c.replaced_by || iso(new Date(c.completed_at)) !== t0) return false; const t = data.tasks.find((x) => x.id === c.task_id); return !!t && t.household_id === h.id; });
+  const stDay = stSel || (todayOpen.length === 0 && doneToday ? isoAdd(t0, 1) : t0);
+  const stDays = []; if (off !== 1) { const e = off === 0 ? planBounds(h, 0)[1] : isoAdd(t0, 4); for (let c = t0; c <= e && stDays.length < 5; c = isoAdd(c, 1)) stDays.push(c); }
+  const [from, to] = planBounds(h, off, stDay);
   /* Hausputz-Tag der Planwoche: nur Tage ab heute; Vorgabe = üblicher Hausputz-Tag (liegt er schon hinter uns, dann heute) */
   const hcDays = []; for (let c = from > t0 ? from : t0; c <= to; c = isoAdd(c, 1)) hcDays.push(c);
   const hcTasks = featOn(h, "weeklyclean") ? data.tasks.filter((t) => t.household_id === h.id && isWc(t) && !t.done_at && !t.pending && (t.rotation || []).length && t.due_date <= to) : [];
@@ -9640,11 +9670,15 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   const ovCnt = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isMulti(t) && t.due_date < t0 && !isOwnTask(data, t)).length;
   const rstCnt = overdueOf(data, h.id).length; /* das Zurücksetzen erfasst auch Aufgaben aus Eigenbereichen, der Planer nicht */
   /* „Vorher zurücksetzen“: Vorschau auf einer Kopie der Daten, in der die Überfälligkeit schon zurückgesetzt ist */
-  const sim = rsOn && rstCnt > 0 ? (() => { const c = JSON.parse(JSON.stringify(data)); resetOverdueIn(c, h.id); return c; })() : data;
+  const sim = rsOn && rstCnt > 0 ? (() => { const c = JSON.parse(JSON.stringify(data)); resetOverdueIn(c, h.id, from); return c; })() : data;
   const hS = sim === data ? h : sim.households.find((x) => x.id === h.id);
   const res = planWeek(sim, hS, from, to, { hcDay, overdue: ovOn && ovCnt > 0 && !rsOn });
   const fmtD = (x) => parse(x).toLocaleDateString(loc(), { weekday: "short", day: "2-digit", month: "2-digit" });
   const fm = (n) => tr(fmtTotal(Math.round(n) * 60));
+  const tdMin = todayOpen.reduce((a, t) => a + durS(t.duration_sec), 0) / 60, tdWho = {};
+  todayOpen.forEach((t) => { const w = curWho(t); tdWho[w] = (tdWho[w] || 0) + 1; });
+  const tdNames = Object.keys(tdWho).length > 1 ? " (" + Object.keys(tdWho).map((id) => nameOf(id) + " " + tdWho[id]).join(", ") + ")" : "";
+  const tdLine = todayOpen.length === 1 ? tr("Heute noch offen: 1 Aufgabe") + (tdMin > 0 ? " · " + fm(tdMin) : "") : tf("Heute noch offen: {n} Aufgaben", { n: todayOpen.length }) + (tdMin > 0 ? " · " + fm(tdMin) : "");
   const openToday = (dd) => dd.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isMulti(t) && t.due_date <= t0).length;
   /* Ausreißer-Tage: deutlich voller als der Rest der Planung (mind. 2 Std. und mehr als das 2,5-Fache der anderen Tage). */
   /* Der Hausputz selbst zählt nicht als Ausreißer, nur alles andere, was an einem Tag zusammenkommt. */
@@ -9652,7 +9686,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   const outl = dl.length > 1 ? dl.filter((x) => x.min >= 120 && x.min >= (2.5 * (sumAll - x.min)) / (dl.length - 1)).map((x) => ({ d: x.day, x: x.min, y: (sumAll - x.min) / (dl.length - 1) })) : [];
   const person = (id) => { const m = members.find((x) => x.id === id) || {}, acc = m.user_id ? (users.find((u) => u.id === m.user_id) || {}) : {}; return { avatar: acc.avatar || m.avatar, name: m.name || nameOf(id) }; };
   const anyPlan = data.tasks.some((t) => t.household_id === h.id && t.sub) || ((h.plan && h.plan.items) || []).length > 0;
-  const apply = async () => { const n = res.changes.length + (rsOn && rstCnt > 0 ? rstCnt : 0); if (rsOn && rstCnt > 0) await api.resetOverdue(h.id, true); await api.applyPlan(h.id, res.changes.map((p) => ({ t: p.o.t.id, k: p.o.k, day0: p.o.day, day1: p.to.day, who: p.to.who, hc: !!p.hc, ov: !!p.ov })), planWkStart(h, from)); setUndoOk(rsOn && rstCnt > 0); setConf(false); setDone(n); };
+  const apply = async () => { const n = res.changes.length + (rsOn && rstCnt > 0 ? rstCnt : 0); if (rsOn && rstCnt > 0) await api.resetOverdue(h.id, true, from); await api.applyPlan(h.id, res.changes.map((p) => ({ t: p.o.t.id, k: p.o.k, day0: p.o.day, day1: p.to.day, who: p.to.who, hc: !!p.hc, ov: !!p.ov })), planWkStart(h, from)); setUndoOk(rsOn && rstCnt > 0); setConf(false); setDone(n); };
   const reset = async () => { await api.clearPlan(h.id); setNote("Plan zurückgesetzt. Alles läuft wieder nach der normalen Rotation."); };
   const head = html`<div className="flex items-center gap-3"><${BackButton} onClick=${onBack} /><h2 className="text-2xl font-bold"><span aria-hidden="true">📅</span> Woche planen</h2></div>`;
   if (done !== null) return html`<section className="space-y-4">${head}
@@ -9664,8 +9698,11 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   return html`<section className="space-y-4">${head}
     <${ResetOverdueBox} data=${data} h=${h} me=${me} />
     <div className=${card + " space-y-3"}>
-      <div role="group" aria-label="Woche wählen" className="grid grid-cols-3 gap-1.5">${[0, 1, 2].map((o) => { const [a, z] = planBounds(h, o), none = a > z; return html`<button type="button" key=${o} aria-pressed=${off === o} disabled=${none} onClick=${() => { setOff(o); setHcSel(null); setNote(""); }} className=${"rounded-xl border px-3 py-2 text-left text-sm " + (off === o ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-300 dark:border-stone-600")}><span className="block font-medium">${o === 0 ? "Diese Woche" : o === 1 ? "Nächste Woche" : "Nächste 7 Tage"}</span><span className="block break-words text-[11px] text-stone-500 dark:text-stone-400">${none ? tr("Keine Tage mehr") : fmtD(a) + " – " + fmtD(z)}</span></button>`; })}</div>
-      ${off === 0 && diffDays(to, firstPlanDay()) <= 2 && html`<p data-planhint="1" className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-900/20 dark:text-amber-200">${tr("Diese Woche bleiben nur noch wenige Tage, die Last pro Tag steigt. Empfehlung: „Nächste 7 Tage“.")}</p>`}
+      <div role="group" aria-label="Woche wählen" className="grid grid-cols-3 gap-1.5">${[0, 1, 2].map((o) => { const [a, z] = planBounds(h, o, stDay), none = a > z; return html`<button type="button" key=${o} aria-pressed=${off === o} disabled=${none} onClick=${() => { setOff(o); setHcSel(null); setNote(""); }} className=${"rounded-xl border px-3 py-2 text-left text-sm " + (off === o ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-300 dark:border-stone-600")}><span className="block font-medium">${o === 0 ? "Diese Woche" : o === 1 ? "Nächste Woche" : "Nächste 7 Tage"}</span><span className="block break-words text-[11px] text-stone-500 dark:text-stone-400">${none ? tr("Keine Tage mehr") : fmtD(a) + " – " + fmtD(z)}</span></button>`; })}</div>
+      ${off !== 1 && html`<div data-planstart="1" className="space-y-1.5"><div className="text-sm font-medium">Planen ab:</div>
+        <div role="group" aria-label=${tr("Starttag wählen")} className="flex flex-wrap gap-1.5">${stDays.map((dy) => { const on = dy === stDay; return html`<button type="button" key=${dy} aria-pressed=${on} onClick=${() => { setStSel(dy); setHcSel(null); setNote(""); }} className=${"flex min-h-[48px] min-w-[56px] flex-col items-center justify-center rounded-xl border px-2 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><span className="font-semibold">${dy === t0 ? tr("Heute") : parse(dy).toLocaleDateString(loc(), { weekday: "short" })}</span><span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span></button>`; })}</div>
+        <p data-planstatus="1" className="text-xs text-stone-600 dark:text-stone-300">${todayOpen.length > 0 ? html`<span className="block font-medium">${tdLine}${D(tdNames)}</span>${stDay === t0 ? tr("Diese werden mitgeplant und können auf andere Tage oder Personen wandern.") : tr("Diese bleiben heute stehen und sind morgen überfällig. Mit „Rückstand auf die Woche verteilen“ legst du sie auf die Tage ab dem Starttag.")}` : doneToday ? tr("✅ Heute alles erledigt.") : tr("Heute ist nichts fällig.")}</p></div>`}
+      ${off === 0 && diffDays(to, from) <= 2 && html`<p data-planhint="1" className="rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-900 dark:bg-amber-900/20 dark:text-amber-200">${tr("Diese Woche bleiben nur noch wenige Tage, die Last pro Tag steigt. Empfehlung: „Nächste 7 Tage“.")}</p>`}
       ${hcDay && html`<div className="space-y-1.5"><div className="text-sm font-medium">Hausputz am:</div>
         <div role="group" aria-label=${tr("Hausputz-Tag wählen")} className="flex flex-wrap gap-1.5">${hcDays.map((dy) => { const on = dy === hcDay; return html`<button type="button" key=${dy} aria-pressed=${on} onClick=${() => { setHcSel(dy); setNote(""); }} className=${"flex min-h-[48px] min-w-[56px] flex-col items-center justify-center rounded-xl border px-2 py-1 text-xs " + (on ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white dark:border-stone-600 dark:bg-stone-800")}><span className="font-semibold">${dy === t0 ? tr("Heute") : parse(dy).toLocaleDateString(loc(), { weekday: "short" })}</span><span className="opacity-80">${parse(dy).toLocaleDateString(loc(), { day: "2-digit", month: "2-digit" })}</span></button>`; })}</div>
         ${res.hc.restricted > 0 && html`<p className="text-xs text-stone-600 dark:text-stone-300">${tf("{n} Aufgaben sind sonst nur an anderen Wochentagen dran. Sie wandern auf {d}.", { n: res.hc.restricted, d: parse(hcDay).toLocaleDateString(loc(), { weekday: "long" }) })}</p>`}</div>`}
