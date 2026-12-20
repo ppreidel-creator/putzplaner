@@ -313,6 +313,8 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Einstellungen aufgeräumt: Themes, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“ stehen jetzt gesammelt unter „Darstellung“. Der Ton beim Erledigen sitzt in den Kindermodus-Einstellungen. Das Protokoll ist von Funktionen in die Einstellungen (Haushalt) gewandert.": "Settings tidied up: themes, task view, area view and “Back to tasks” are now together under “Appearance”. The done sound moved to the kid mode settings. The log moved from Features to Settings (household).",
+  "Anhören": "Listen",
   "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz.": "Fewer switches: task duration, capacity and automatic planning are now one feature, “Fair planning” (one switch, with default duration and assignment on one page). Quick task is always there and no longer needs a switch. Five features remain: fair planning, time tracking, own areas, not here today, house clean.",
   "Auf einer Aufgabe eine Stoppuhr starten. Ab der dritten Messung wird der Median der letzten 10 Messungen als Aufgabendauer eingetragen.": "Start a stopwatch on a task. From the third measurement on, the median of the last 10 measurements is set as the task duration.",
   "Einstellungen → Funktionen → Faire Planung": "Settings → Features → Fair planning",
@@ -1786,6 +1788,8 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Einstellungen aufgeräumt: Themes, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“ stehen jetzt gesammelt unter „Darstellung“. Der Ton beim Erledigen sitzt in den Kindermodus-Einstellungen. Das Protokoll ist von Funktionen in die Einstellungen (Haushalt) gewandert.": "Ajustes ordenados: temas, vista de tareas, vista de áreas y «Volver a tareas» están ahora juntos en «Apariencia». El sonido al completar está en los ajustes del modo infantil. El registro pasó de Funciones a Ajustes (hogar).",
+  "Anhören": "Escuchar",
   "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz.": "Menos interruptores: duración de tareas, capacidad y planificación automática son ahora una sola función, «Planificación justa» (un interruptor, con duración estándar y asignación en una página). La tarea rápida siempre está y ya no necesita interruptor. Quedan cinco funciones: planificación justa, medición de tiempo, áreas propias, hoy no está y limpieza general.",
   "Auf einer Aufgabe eine Stoppuhr starten. Ab der dritten Messung wird der Median der letzten 10 Messungen als Aufgabendauer eingetragen.": "Inicia un cronómetro en una tarea. A partir de la tercera medición se usa la mediana de las últimas 10 como duración de la tarea.",
   "Einstellungen → Funktionen → Faire Planung": "Ajustes → Funciones → Planificación justa",
@@ -3466,6 +3470,8 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Einstellungen aufgeräumt: Themes, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“ stehen jetzt gesammelt unter „Darstellung“. Der Ton beim Erledigen sitzt in den Kindermodus-Einstellungen. Das Protokoll ist von Funktionen in die Einstellungen (Haushalt) gewandert.": "Réglages rangés : thèmes, vue des tâches, vue des zones et « Retour aux tâches » sont maintenant réunis sous « Apparence ». Le son de fin est dans les réglages du mode enfant. Le journal est passé de Fonctions à Réglages (foyer).",
+  "Anhören": "Écouter",
   "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz.": "Moins d’interrupteurs : durée des tâches, capacité et planification automatique forment désormais une seule fonction, « Planification équitable » (un interrupteur, avec durée par défaut et attribution sur une page). La tâche rapide est toujours là et n’a plus d’interrupteur. Il reste cinq fonctions : planification équitable, chronométrage, zones privées, absent aujourd’hui et grand ménage.",
   "Auf einer Aufgabe eine Stoppuhr starten. Ab der dritten Messung wird der Median der letzten 10 Messungen als Aufgabendauer eingetragen.": "Lance un chronomètre sur une tâche. À partir de la troisième mesure, la médiane des 10 dernières devient la durée de la tâche.",
   "Einstellungen → Funktionen → Faire Planung": "Réglages → Fonctions → Planification équitable",
@@ -8529,23 +8535,32 @@ function TodayPage({ onBack }) {
   </section>`;
 }
 
-function SoundPage({ onBack }) {
-  useTop();
+/* Ton beim Erledigen (nur Kinderansicht): als Zeile in den Kindermodus-Einstellungen, wirkt sofort und gehört zum Profil. */
+function SoundRow() {
   const [on, setOn] = useState(soundOn);
-  const save = () => { PPPrefs.set("sound", !!on); onBack(); };
+  const flip = () => { const v = !on; setOn(v); PPPrefs.set("sound", v); };
+  return html`<div className="space-y-2 border-t border-stone-200 pt-3 dark:border-stone-700">
+    <button type="button" role="switch" aria-checked=${on} onClick=${flip} className="flex w-full items-center gap-3 rounded-xl border border-stone-200 px-3 py-3 text-left hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700">
+      <span className="min-w-0 flex-1"><span className="block font-medium">${tr("Ton beim Erledigen")}</span><span className="block text-sm text-stone-500 dark:text-stone-400">${tr("Ein kleiner Klang, wenn ein Kind im Kindermodus „Fertig“ tippt. In den normalen Profilen bleibt es still. Bei stummgeschaltetem iPhone bleibt er stumm.")}</span></span>
+      <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (on ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (on ? "left-[22px]" : "left-0.5")}></span></span>
+    </button>
+    <div className="flex justify-end"><button type="button" className=${btn2} onClick=${() => playDone(true)}>${tr("Anhören")}</button></div>
+  </div>`;
+}
+
+/* Darstellung: Sammelseite für Theme, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“. */
+function LookHub({ onOpen, onBack }) {
+  useTop();
+  const th = PPTheme.get();
   return html`<section className="space-y-4">
     <div><${BackButton} onClick=${onBack} /></div>
-    <h2 className="text-2xl font-bold">🔔 Töne</h2>
+    <h2 className="flex items-center gap-2 text-2xl font-bold">${ri("mdi:palette-outline", "1.2em")}<span>${tr("Darstellung")}</span></h2>
     <div className=${card + " space-y-3"}>
-      <p className="text-sm text-stone-500 dark:text-stone-400">Wird in deinem Profil gespeichert.</p>
-      <button type="button" role="switch" aria-checked=${on} onClick=${() => setOn(!on)} className="flex w-full items-center gap-3 rounded-xl border border-stone-200 px-3 py-3 text-left hover:bg-stone-50 dark:border-stone-700 dark:hover:bg-stone-700">
-        <span className="text-2xl">🎵</span>
-        <span className="min-w-0 flex-1"><span className="block font-medium">Ton beim Erledigen</span><span className="block text-sm text-stone-500 dark:text-stone-400">Ein kleiner Klang, wenn ein Kind im Kindermodus „Fertig“ tippt. In den normalen Profilen bleibt es still. Bei stummgeschaltetem iPhone bleibt er stumm.</span></span>
-        <span aria-hidden="true" className=${"relative h-6 w-11 shrink-0 rounded-full transition-colors " + (on ? "bg-emerald-600" : "bg-stone-300 dark:bg-stone-600")}><span className=${"absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all " + (on ? "left-[22px]" : "left-0.5")}></span></span>
-      </button>
-      <div className="flex justify-end"><button type="button" className=${btn2} onClick=${() => playDone(true)}>▶ Anhören</button></div>
+      <${Tile} icon="🎨" title="Themes" value=${th.kind === "special" ? "✨ " + PPTheme.SPECIAL[th.special].n : tr((THEME_MODES.find((m) => m.k === th.mode) || {}).n) + " · " + tr((PPTheme.ACCENTS[th.accent] || {}).n)} onClick=${() => onOpen("theme")} />
+      <${Tile} icon="📏" title="Aufgabenansicht" value=${slimStore.get() ? "Schmal" : "Normal"} onClick=${() => onOpen("today")} />
+      <${Tile} icon="🗂️" title="Bereichsansicht" value=${PPPrefs.get("roomView") === "list" ? "Liste" : "Kacheln"} onClick=${() => onOpen("roomview")} />
+      <${Tile} icon="mdi:history" title="Zurück zu Aufgaben" value=${idleMins() ? tf("nach {n} Min.", { n: idleMins() }) : tr("Nie")} onClick=${() => onOpen("idleback")} />
     </div>
-    <div className="flex justify-end gap-2"><button className=${btn2} onClick=${onBack}>Abbrechen</button><button className=${btn} onClick=${save}>Speichern</button></div>
   </section>`;
 }
 
@@ -8593,7 +8608,7 @@ function AccountPage({ account, data, memberships, onSignOut, onLeave, onEdit, o
 }
 
 /* Einstellungen: drei Gruppen mit gleichen Kacheln. */
-function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm, nHomes }) {
+function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, canLog, isAdm, nHomes }) {
   const cur = LANGS.find((l) => l.code === LANG) || LANGS[0];
   const ms = h ? hhMembers(data, h.id, true) : [];
   const reqs = isAdm ? ms.filter((m) => m.leave_req && m.id !== me).length : 0;
@@ -8604,12 +8619,8 @@ function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm,
   return html`<div className="space-y-4">
     ${grp("👤 Persönliche Einstellungen", html`
       <${Tile} icon="👤" title="Konto" value=${account ? D((account.name || "") + (account.email ? " · " + account.email : "")) : "Ohne Konto"} onClick=${() => open("account")} />
-      <${Tile} icon="🎨" title="Themes" value=${th.kind === "special" ? "✨ " + PPTheme.SPECIAL[th.special].n : tr((THEME_MODES.find((m) => m.k === th.mode) || {}).n) + " · " + tr((PPTheme.ACCENTS[th.accent] || {}).n)} onClick=${() => open("theme")} />
+      <${Tile} icon="mdi:palette-outline" title="Darstellung" value=${th.kind === "special" ? "✨ " + PPTheme.SPECIAL[th.special].n : tr((THEME_MODES.find((m) => m.k === th.mode) || {}).n) + " · " + tr((PPTheme.ACCENTS[th.accent] || {}).n)} onClick=${() => open("look")} />
       <${Tile} icon="🌐" title="Sprache" value=${cur.flag + " " + cur.name} onClick=${() => open("language")} />
-      <${Tile} icon="🔔" title="Töne" value=${soundOn() ? "An" : "Aus"} onClick=${() => open("sound")} />
-      <${Tile} icon="📏" title="Aufgabenansicht" value=${slimStore.get() ? "Schmal" : "Normal"} onClick=${() => open("today")} />
-      <${Tile} icon="🗂️" title="Bereichsansicht" value=${PPPrefs.get("roomView") === "list" ? "Liste" : "Kacheln"} onClick=${() => open("roomview")} />
-      <${Tile} icon="mdi:history" title="Zurück zu Aufgaben" value=${idleMins() ? tf("nach {n} Min.", { n: idleMins() }) : tr("Nie")} onClick=${() => open("idleback")} />
     `)}
     ${h && grp(tf("🏠 Haushalt · {n}", { n: D(h.name) }), html`
       <${Tile} icon=${h.icon || "mdi:home-outline"} title="Haushalte" value=${nHomes > 1 ? tf("{n} Haushalte · aktiv: {a}", { n: nHomes, a: D(h.name) }) : tr("1 Haushalt")} onClick=${() => open("hh")} />
@@ -8617,6 +8628,7 @@ function SettingsTiles({ data, h, account, me, onOpen, canSet, canBackup, isAdm,
       ${isAdm && html`<${Tile} icon="🔁" title="Neue Aufgaben" value=${defRotOf(h.id) ? "Reihum" : "Gemeinsam"} onClick=${() => open("defrot")} />`}
       ${canSet && html`<${Tile} icon="🌴" title="Urlaubsmodus" value=${v ? fmtDate(v.from) + " – " + fmtDate(v.to) : "Aus"} onClick=${() => open("vacation")} />`}
       ${canSet && html`<${Tile} icon="🧒" title="Kindermodus" value=${h.kid_pin ? "PIN gesetzt" : "Keine PIN"} onClick=${() => open("kid")} />`}
+      ${canLog && html`<${Tile} icon="mdi:text-box-outline" title="Protokoll" value="Wer hat was geändert" onClick=${() => open("log")} />`}
       ${canBackup && html`<${Tile} icon="💾" title="Sicherung" value="Bereiche und Aufgaben sichern und wiederherstellen" onClick=${() => open("backup")} />`}
     `)}
     ${h && canSet && grp(tf("🧩 Funktionen · {n} von {m} aktiv", { n: FEATS_VIS.filter((x) => featOn(h, x.key)).length, m: FEATS_VIS.length }), html`${FEATS_VIS.map((x) => html`<${Tile} key=${x.key} icon=${x.icon} title=${x.name} value=${featOn(h, x.key) ? "An" : "Aus"} onClick=${() => open("features:" + x.key)} />`)}`)}
@@ -8768,7 +8780,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.212.0";
+const APP_VERSION = "0.213.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8786,6 +8798,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.213.0", "Einstellungen aufgeräumt: Themes, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“ stehen jetzt gesammelt unter „Darstellung“. Der Ton beim Erledigen sitzt in den Kindermodus-Einstellungen. Das Protokoll ist von Funktionen in die Einstellungen (Haushalt) gewandert."],
   ["0.212.0", "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz."],
   ["0.211.0", "Woche planen einfacher: Heute offene und überfällige Aufgaben werden immer mitgeplant (die Häkchen dafür entfallen), auch bei Start ab morgen oder bei „Nächste Woche“. Hausputz-Tag, Neustart nach Pause und Wochenbeginn stehen unter „Mehr Optionen“."],
   ["0.210.0", "Woche planen: Neue Zeile „Planen ab“. Du wählst selbst, ab welchem Tag geplant wird (Heute, Morgen, …). Darunter steht, wie viele Aufgaben heute noch offen sind. Ist heute alles erledigt, ist „Morgen“ vorgewählt. Die feste 18-Uhr-Grenze entfällt."],
@@ -9180,15 +9193,16 @@ function SettingsView({ data, memberships, activeId, account, onSwitch, onAddHou
   if (page === "vacation" && data.households.find((x) => x.id === activeId)) return html`<${VacationPage} h=${data.households.find((x) => x.id === activeId)} onBack=${() => setPage(null)} />`;
   if (typeof page === "string" && page.startsWith("features:") && hAct) return html`<${FeaturesPage} key=${page} fkey=${page.slice(9)} h=${hAct} onBack=${() => setPage(null)} />`;
   if (page === "backup" && canBackup && data.households.find((x) => x.id === activeId)) return html`<${BackupPage} h=${data.households.find((x) => x.id === activeId)} data=${data} onBack=${() => setPage(null)} />`;
-  if (page === "today") return html`<${TodayPage} onBack=${() => setPage(null)} />`;
-  if (page === "roomview") return html`<${RoomViewPage} onBack=${() => setPage(null)} />`;
-  if (page === "idleback") return html`<${IdleBackPage} onBack=${() => setPage(null)} />`;
-  if (page === "sound") return html`<${SoundPage} onBack=${() => setPage(null)} />`;
-  if (page === "theme") return html`<${ThemePage} onBack=${() => setPage(null)} />`;
+  if (page === "look") return html`<${LookHub} onOpen=${(p) => { setPage(p); window.scrollTo({ top: 0 }); }} onBack=${() => setPage(null)} />`;
+  if (page === "today") return html`<${TodayPage} onBack=${() => setPage("look")} />`;
+  if (page === "roomview") return html`<${RoomViewPage} onBack=${() => setPage("look")} />`;
+  if (page === "idleback") return html`<${IdleBackPage} onBack=${() => setPage("look")} />`;
+  if (page === "theme") return html`<${ThemePage} onBack=${() => setPage("look")} />`;
+  if (page === "log" && hAct && can(myR, "log.view")) return html`<${LogPage} data=${data} h=${hAct} me=${meId} onBack=${() => setPage(null)} />`;
   if (page === "language") return html`<${LanguagePage} account=${account} onBack=${() => setPage(null)} />`;
   return html`<section className="space-y-4">
     <h2 className="text-2xl font-bold">Einstellungen</h2>
-    <${SettingsTiles} data=${data} h=${hAct} account=${account} me=${meId} onOpen=${setPage} canSet=${canSet} canBackup=${canBackup} isAdm=${isAdm} nHomes=${list.length} />
+    <${SettingsTiles} data=${data} h=${hAct} account=${account} me=${meId} onOpen=${setPage} canSet=${canSet} canBackup=${canBackup} canLog=${!!hAct && can(myR, "log.view")} isAdm=${isAdm} nHomes=${list.length} />
     <p className="text-center text-xs text-stone-500 dark:text-stone-400">${CLOUD ? tr("Deine Daten liegen in der gemeinsamen Datenbank. Deine persönlichen Einstellungen (Theme, Sprache, Töne, Ansichten) gehören zu deinem Profil und folgen dir auf jedes Gerät.") : tr("Vorschau-Version · Die Daten liegen vorerst nur in diesem Browser.")}</p>
     ${testOk && html`<hr className="border-stone-300 dark:border-stone-600" />`}
     ${testOk && html`<div className=${card + " space-y-3"}>
@@ -9565,6 +9579,7 @@ function HouseholdSettings({ data, h, memberId, isActive, onSwitch, onBack, part
     ${canSet && html`<div className=${card + " space-y-3"}>
       <p className="text-sm text-stone-500 dark:text-stone-400">${h.kid_pin ? "Die PIN ist gesetzt." : "Noch keine PIN festgelegt."} Mit der PIN verlassen Erwachsene den Kindermodus.</p>
       <div className="flex justify-end"><button type="button" className=${btn2} onClick=${() => setPinEdit(true)}>${h.kid_pin ? "🔒 PIN ändern" : "🔒 PIN festlegen"}</button></div>
+      <${SoundRow} />
       <${VoicePicker} />
       ${pinEdit && html`<${PinSetup} h=${h} onDone=${() => setPinEdit(false)} onCancel=${() => setPinEdit(false)} />`}
     </div>`}
@@ -10253,7 +10268,6 @@ function FunktionenView({ data, h, members, nameOf, me }) {
   if (page === "hc") return html`<${HausputzPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} tasks=${tasks} onBack=${back} />`;
   if (page === "load") return html`<${LoadPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${back} />`;
   if (page === "cap") return html`<${CapacityPage} data=${data} h=${h} members=${members} nameOf=${nameOf} me=${me} onBack=${back} />`;
-  if (page === "log") return html`<${LogPage} data=${data} h=${h} me=${me} onBack=${back} />`;
   if (page === "hist") return html`<${HistoryPage} data=${data} h=${h} nameOf=${nameOf} me=${me} onBack=${back} />`;
   const hcOk = featOn(h, "weeklyclean") && tasks.some((t) => t.weekly_clean), hcN = hcOk ? tasks.filter((t) => t.weekly_clean && !t.done_at && t.due_date <= weekEnd(today())).length : 0;
   const awayOk = featOn(h, "postpone") && canTasks, kidOk = members.some(isChild) && !isChild(members.find((x) => x.id === me));
@@ -10265,7 +10279,6 @@ function FunktionenView({ data, h, members, nameOf, me }) {
     capOn(h.id) && { k: "cap", g: 1, i: "chart-box-outline", l: "Kapazität", s: "Zeit und Verteilung pro Person", f: go("cap") },
     featOn(h, "duration") && !capOn(h.id) && { k: "load", g: 1, i: "chart-box-outline", l: "Auslastung", s: "Minuten pro Person und Tag", f: go("load") },
     awayOk && { k: "away", g: 2, i: "moon-waning-crescent", l: "Heute nicht da", s: "Aufgaben einer Person für heute freigeben", f: go("away") },
-    can(myRole, "log.view") && { k: "log", g: 2, i: "text-box-outline", l: "Protokoll", s: "Wer hat was geändert", f: go("log") },
     kidOk && { k: "kid", g: -1, i: "human-child", l: "Kindermodus", s: "Einfache Ansicht für Kinder starten", f: () => setKidOpen(!kidOpen) },
   ].filter(Boolean);
   const groups = [[-1, ""], [0, "Planen"], [1, "Auswerten"], [2, "Alltag"]];
