@@ -168,7 +168,7 @@ button,select,input,label,textarea{touch-action:manipulation}
    Am Gerät bleiben: gewählte Vorlese-Stimme (hängt von den Stimmen des Geräts ab), Testmodus, Testzeit, Ausgangskorb, Kindermodus-Start. */
 (function () {
   var KEY = "putzplan:prefs";
-  var DEFAULTS = { theme: null, lang: null, sound: true, slim: false, todayHead: true, todayDone: false, rate: null, homeView: "rooms", roomView: "grid" };
+  var DEFAULTS = { theme: null, lang: null, sound: true, slim: false, todayHead: true, todayDone: false, todayCap: false, rate: null, homeView: "rooms", roomView: "grid" };
   /* Alte Einzel-Schlüssel (bis Version 0.152): werden beim Start einmal übernommen und gelöscht. */
   var LEGACY = {
     theme: ["putzplan:theme", function (s) { return JSON.parse(s); }],
@@ -313,6 +313,9 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt.": "Tasks tab: the summary row now shows the total time for today including overdue, with “of which overdue” on the right. Tapping the row opens each person’s workload below (as on other days, including what is already done). Open or closed is remembered.",
+  "Dunkel: heute schon erledigt, hell: noch offen.": "Dark: already done today, light: still open.",
+  "davon überfällig": "of which overdue",
   "„Zurück zu Aufgaben“ ist jetzt vorbelegt: Ohne eigene Einstellung springt die App nach 5 Minuten ohne Nutzung auf den Aufgaben-Tab. Wer „Nie“ oder eine andere Zeit wählt, behält seine Wahl.": "“Back to Tasks” now has a default: without your own setting the app jumps to the Tasks tab after 5 minutes without use. If you choose “Never” or another time, your choice is kept.",
   "Die Auswahlliste „Bereich“ (neue Aufgabe, Aufgabe bearbeiten, Massenbearbeitung) ist jetzt alphabetisch sortiert.": "The “Area” dropdown (new task, edit task, bulk edit) is now sorted alphabetically.",
   "Kinderbereich bunter und kindlicher: Aufgabenbilder wieder als bunte Emojis auf einem runden, weißen Farbkreis in der Bereichsfarbe (ohne passendes Bild ein weißes Symbol auf einem Farbkreis statt eines schwarzen Symbols). Nach „Fertig“ fällt buntes Konfetti, ein Stern springt ins Bild, das Lob steht groß in einer runden Sprechblase und wird vorgelesen, wenn Vorlesen an ist. Die erledigte Kachel schrumpft weg. Oben zeigt eine Sternleiste, wie viele Aufgaben geschafft sind. „Fertig“ ist größer, runder und federt beim Tippen. Neuer Ton: weiches Glockenspiel statt Piepen, eigener leiser Ton für „wartet auf einen Erwachsenen“, kleines „Plopp“ beim Antippen einer Kachel. Teilaufgaben mit Nummern im Farbkreis, „Alles geschafft!“ mit Pokal und Konfetti. Die Linien-Symbole bleiben überall außerhalb des Kinderbereichs.": "Kids area more colourful and child-friendly: task pictures are colourful emojis again, on a round white circle in the area colour (without a matching picture, a white symbol on a colour circle instead of a black one). After “Done” colourful confetti falls, a star pops up, the praise appears large in a round bubble and is read aloud if read-aloud is on. The finished tile shrinks away. A row of stars at the top shows how many tasks are done. “Done” is bigger, rounder and springs when tapped. New sound: soft glockenspiel instead of beeps, a quieter tone for “waiting for an adult”, a small “pop” when tapping a tile. Subtasks with numbers in a colour circle, “All done!” with trophy and confetti. Line icons stay everywhere outside the kids area.",
@@ -1760,6 +1763,9 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt.": "Pestaña Tareas: la fila de resumen muestra ahora el tiempo total de hoy incluidas las vencidas, y a la derecha «de ellas vencidas». Al tocar la fila se despliega la carga de cada persona (como en otros días, con lo ya hecho). Se recuerda si está abierta o cerrada.",
+  "Dunkel: heute schon erledigt, hell: noch offen.": "Oscuro: ya hecho hoy, claro: aún pendiente.",
+  "davon überfällig": "de ellas vencidas",
   "„Zurück zu Aufgaben“ ist jetzt vorbelegt: Ohne eigene Einstellung springt die App nach 5 Minuten ohne Nutzung auf den Aufgaben-Tab. Wer „Nie“ oder eine andere Zeit wählt, behält seine Wahl.": "«Volver a Tareas» ya viene preajustado: sin ajuste propio, la app salta a la pestaña Tareas tras 5 minutos sin uso. Si eliges «Nunca» u otro tiempo, se mantiene tu elección.",
   "Die Auswahlliste „Bereich“ (neue Aufgabe, Aufgabe bearbeiten, Massenbearbeitung) ist jetzt alphabetisch sortiert.": "La lista «Área» (nueva tarea, editar tarea, edición en bloque) ahora está ordenada alfabéticamente.",
   "Kinderbereich bunter und kindlicher: Aufgabenbilder wieder als bunte Emojis auf einem runden, weißen Farbkreis in der Bereichsfarbe (ohne passendes Bild ein weißes Symbol auf einem Farbkreis statt eines schwarzen Symbols). Nach „Fertig“ fällt buntes Konfetti, ein Stern springt ins Bild, das Lob steht groß in einer runden Sprechblase und wird vorgelesen, wenn Vorlesen an ist. Die erledigte Kachel schrumpft weg. Oben zeigt eine Sternleiste, wie viele Aufgaben geschafft sind. „Fertig“ ist größer, runder und federt beim Tippen. Neuer Ton: weiches Glockenspiel statt Piepen, eigener leiser Ton für „wartet auf einen Erwachsenen“, kleines „Plopp“ beim Antippen einer Kachel. Teilaufgaben mit Nummern im Farbkreis, „Alles geschafft!“ mit Pokal und Konfetti. Die Linien-Symbole bleiben überall außerhalb des Kinderbereichs.": "Zona infantil más colorida y divertida: las imágenes de las tareas vuelven a ser emojis de colores sobre un círculo blanco redondo en el color del área (sin imagen adecuada, un símbolo blanco sobre un círculo de color en vez de uno negro). Tras «Listo» cae confeti de colores, aparece una estrella, el elogio se muestra grande en un globo redondo y se lee en voz alta si la lectura está activada. La tarjeta terminada se encoge y desaparece. Arriba, una fila de estrellas muestra cuántas tareas están hechas. «Listo» es más grande, más redondo y rebota al pulsarlo. Sonido nuevo: carillón suave en vez de pitidos, un tono más suave para «espera a un adulto» y un pequeño «plop» al tocar una tarjeta. Subtareas con números en un círculo de color, «¡Todo hecho!» con trofeo y confeti. Los iconos de línea siguen en todo lo demás.",
@@ -3414,6 +3420,9 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt.": "Onglet Tâches : la ligne de résumé affiche désormais le temps total d’aujourd’hui, retards compris, avec « dont en retard » à droite. Un appui sur la ligne déplie la charge de chaque personne (comme les autres jours, avec ce qui est déjà fait). L’état ouvert ou fermé est mémorisé.",
+  "Dunkel: heute schon erledigt, hell: noch offen.": "Foncé : déjà fait aujourd’hui, clair : encore à faire.",
+  "davon überfällig": "dont en retard",
   "„Zurück zu Aufgaben“ ist jetzt vorbelegt: Ohne eigene Einstellung springt die App nach 5 Minuten ohne Nutzung auf den Aufgaben-Tab. Wer „Nie“ oder eine andere Zeit wählt, behält seine Wahl.": "« Retour aux Tâches » est maintenant préréglé : sans réglage personnel, l’app passe à l’onglet Tâches après 5 minutes sans utilisation. Si tu choisis « Jamais » ou un autre délai, ton choix est conservé.",
   "Die Auswahlliste „Bereich“ (neue Aufgabe, Aufgabe bearbeiten, Massenbearbeitung) ist jetzt alphabetisch sortiert.": "La liste « Domaine » (nouvelle tâche, modifier la tâche, modification groupée) est maintenant triée par ordre alphabétique.",
   "Kinderbereich bunter und kindlicher: Aufgabenbilder wieder als bunte Emojis auf einem runden, weißen Farbkreis in der Bereichsfarbe (ohne passendes Bild ein weißes Symbol auf einem Farbkreis statt eines schwarzen Symbols). Nach „Fertig“ fällt buntes Konfetti, ein Stern springt ins Bild, das Lob steht groß in einer runden Sprechblase und wird vorgelesen, wenn Vorlesen an ist. Die erledigte Kachel schrumpft weg. Oben zeigt eine Sternleiste, wie viele Aufgaben geschafft sind. „Fertig“ ist größer, runder und federt beim Tippen. Neuer Ton: weiches Glockenspiel statt Piepen, eigener leiser Ton für „wartet auf einen Erwachsenen“, kleines „Plopp“ beim Antippen einer Kachel. Teilaufgaben mit Nummern im Farbkreis, „Alles geschafft!“ mit Pokal und Konfetti. Die Linien-Symbole bleiben überall außerhalb des Kinderbereichs.": "Espace enfants plus coloré et plus ludique : les images des tâches redeviennent des emojis colorés sur un rond blanc de la couleur du domaine (sans image adaptée, un symbole blanc sur un rond de couleur au lieu d’un noir). Après « Terminé », des confettis colorés tombent, une étoile apparaît, le compliment s’affiche en grand dans une bulle ronde et est lu à voix haute si la lecture est activée. La tuile terminée rétrécit et disparaît. En haut, une rangée d’étoiles montre combien de tâches sont faites. « Terminé » est plus grand, plus rond et rebondit au toucher. Nouveau son : carillon doux au lieu de bips, un son plus discret pour « attend un adulte », un petit « plop » en touchant une tuile. Sous-tâches avec numéros dans un rond de couleur, « Tout est fait ! » avec trophée et confettis. Les icônes de ligne restent partout ailleurs.",
@@ -7890,13 +7899,16 @@ function DayStrip({ data, h, me, members, day, setDay, plain }) {
   })}</div><//>`;
 }
 function CapDay({ data, h, members, day }) {
-  const L = capLoad(data, h, 14).load, rows = members.map((m) => ({ m, c: capOf(h, m.id, day), o: (L[day] || {})[m.id] || 0 })).filter((x) => x.c.min != null);
+  const cl = capLoad(data, h, 14), L = cl.load, dn = day === today() ? cl.done : {};
+  /* o = Gesamt (offen + heute schon erledigt), d = schon erledigt (nur heute) */
+  const rows = members.map((m) => ({ m, c: capOf(h, m.id, day), d: dn[m.id] || 0, o: ((L[day] || {})[m.id] || 0) + (dn[m.id] || 0) })).filter((x) => x.c.min != null);
   if (!rows.length) return null;
   const fm = (n) => tr(fmtTotal(Math.round(n) * 60)), cs = rows.reduce((a, x) => a + x.c.min, 0), lo = rows.reduce((a, x) => a + x.o, 0), over = rows.filter((x) => x.o > x.c.min).length;
   return html`<div className=${card + " space-y-2"}>
     <p className=${"rounded-xl px-3 py-2 text-sm font-medium " + (lo <= cs && !over ? "bg-emerald-50 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-200" : lo <= cs ? "bg-amber-50 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200" : "bg-red-50 text-red-700 dark:bg-red-900/30 dark:text-red-300")}>${lo > cs ? tf("⚠️ Es fehlen {x}: {l} Aufgaben bei {c} Kapazität.", { x: fm(lo - cs), l: fm(lo), c: fm(cs) }) : over ? tf("⚠️ Insgesamt reicht die Zeit ({l} bei {c}), aber nicht für alle einzeln (über der Kapazität: {n}).", { l: fm(lo), c: fm(cs), n: over }) : tf("✅ Die Zeit reicht: {l} Aufgaben bei {c} Kapazität.", { l: fm(lo), c: fm(cs) })}</p>
+    ${rows.some((x) => x.d > 0) && html`<p className="text-xs text-stone-500 dark:text-stone-400">Dunkel: heute schon erledigt, hell: noch offen.</p>`}
     <ul className="space-y-2">${rows.map((x) => html`<li key=${x.m.id} className="space-y-1"><div className="flex items-center justify-between gap-2 text-sm"><span className="min-w-0 break-words font-medium">${D(x.m.name)}</span><span className=${"shrink-0 " + (x.o > x.c.min ? "font-semibold text-red-600 dark:text-red-400" : "text-stone-600 dark:text-stone-300")}>${fm(x.o)} / ${fm(x.c.min)}</span></div>
-      <${CapBar} a=${0} b=${x.o} cap=${x.c.min} label=${fm(x.o) + " / " + fm(x.c.min)} />
+      <${CapBar} a=${x.d} b=${x.o - x.d} cap=${x.c.min} label=${fm(x.o) + " / " + fm(x.c.min)} />
       ${(x.c.note || x.c.ex) && html`<div className="text-xs text-stone-600 dark:text-stone-300"><span aria-hidden="true">📝</span> ${x.c.note ? D(x.c.note) : ""}${x.c.ex ? html` <span className="rounded-full bg-amber-100 px-1.5 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200">${tr("Ausnahme")}</span>` : ""}</div>`}</li>`)}</ul>
   </div>`;
 }
@@ -8030,6 +8042,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
   /* „Heute erledigt“ unten, standardmäßig eingeklappt, im Profil gemerkt. */
   const doneOpen = usePref("todayDone") === true;
   const toggleDone = () => PPPrefs.set("todayDone", !doneOpen);
+  const capOpen = usePref("todayCap") === true, toggleCap = () => PPPrefs.set("todayCap", !capOpen);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   const t0 = today();
   const paused = isPaused(h.id);
@@ -8064,12 +8077,13 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     const on = who === id;
     const dur = featOn(h, "duration");
     const cell = (val, label, cls) => html`<div className="min-w-0 text-center"><div className=${"text-base font-bold leading-tight " + (cls || "")}>${val}</div><div className=${"text-xs " + (cls || "text-stone-500 dark:text-stone-400")}>${label}</div></div>`;
-    const own = dur ? ownOf(id) : 0;
-    return html`<div key=${id} className="space-y-1"><div aria-label=${m ? m.name : "Alle"} className=${"grid items-center gap-2 rounded-2xl border px-3 py-2 " + (dur ? "grid-cols-[0.6fr_1.2fr_1.2fr] divide-x divide-emerald-200 dark:divide-emerald-800 " : "grid-cols-1 ") + "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30"}>
-      ${cell(n, "offen")}
-      ${dur && cell(tot - late > 0 ? tr(fmtTotal(tot - late)) : "–", "Heute")}
-      ${dur && cell(late > 0 ? tr(fmtTotal(late)) : "–", "überfällig", late > 0 ? "text-red-600 dark:text-red-400" : "")}
-    </div></div>`;
+    const canCap = dur && capOn(h.id);
+    const cls = "grid items-center gap-2 rounded-2xl border px-3 py-2 " + (dur ? "grid-cols-[0.6fr_1.2fr_1.2fr] divide-x divide-emerald-200 dark:divide-emerald-800 " : "grid-cols-1 ") + "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30";
+    /* „Heute“ = Gesamtzeit inklusive Überfälliges, rechts davon der überfällige Teil. */
+    const inner = html`${cell(n, "offen")}${dur && cell(tot > 0 ? tr(fmtTotal(tot)) : "–", "Heute")}${dur && cell(late > 0 ? tr(fmtTotal(late)) : "–", "davon überfällig", late > 0 ? "text-red-600 dark:text-red-400" : "")}`;
+    return html`<div key=${id} className="space-y-1">${canCap
+      ? html`<button type="button" data-capbtn="1" aria-expanded=${capOpen} onClick=${toggleCap} className=${cls + " relative w-full pr-8 text-left"}>${inner}<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="absolute right-2.5 top-1/2 -mt-2 text-stone-400 dark:text-stone-500" style=${{ transform: capOpen ? "rotate(90deg)" : "none", transition: "transform .2s ease" }}><path d="M6 3.5L10.5 8 6 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>`
+      : html`<div aria-label=${m ? m.name : "Alle"} className=${cls}>${inner}</div>`}</div>`;
   };
   const date = new Date().toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" });
   const canAddT = can(effRole(data, h.id, me), "tasks.edit"), canAddQ = canAddT && quickOn(h.id);
@@ -8084,6 +8098,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
     <${ReviewCard} data=${data} h=${h} members=${members} me=${me} />
     <${WhoPills} members=${members} me=${me} who=${who} setWho=${setWho} />
     ${stat(who)}
+    ${capOpen && capOn(h.id) && html`<${CapDay} data=${data} h=${h} members=${members} day=${day} />`}
     ${due.length === 0
       ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${paused ? "Urlaubsmodus: Alle Aufgaben sind pausiert. 🌴" : who !== "all" && offToday(h, who) ? tf("🌙 {n} ist heute nicht da. Die Liste ist leer.", { n: D(nameOf(who)) }) : who !== "all" ? "Für diese Person ist heute nichts offen. 🎉" : "Für heute ist alles erledigt. 🎉"}</p>`
       : dueShown.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${tf("Keine Treffer für „{q}“.", { q: q.trim() })}</p>`
@@ -8676,7 +8691,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.208.2";
+const APP_VERSION = "0.209.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8694,6 +8709,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.209.0", "Aufgaben-Tab: Die Kennzahlenzeile zeigt bei „Heute“ jetzt die Gesamtzeit inklusive Überfälligem, rechts steht „davon überfällig“. Ein Tipp auf die Zeile klappt darunter die Auslastung aller Personen auf (wie an den anderen Tagen, mit dem schon erledigten Teil). Aufgeklappt oder zu wird gemerkt."],
   ["0.208.2", "„Zurück zu Aufgaben“ ist jetzt vorbelegt: Ohne eigene Einstellung springt die App nach 5 Minuten ohne Nutzung auf den Aufgaben-Tab. Wer „Nie“ oder eine andere Zeit wählt, behält seine Wahl."],
   ["0.208.1", "Die Auswahlliste „Bereich“ (neue Aufgabe, Aufgabe bearbeiten, Massenbearbeitung) ist jetzt alphabetisch sortiert."],
   ["0.208.0", "Kinderbereich bunter und kindlicher: Aufgabenbilder wieder als bunte Emojis auf einem runden, weißen Farbkreis in der Bereichsfarbe (ohne passendes Bild ein weißes Symbol auf einem Farbkreis statt eines schwarzen Symbols). Nach „Fertig“ fällt buntes Konfetti, ein Stern springt ins Bild, das Lob steht groß in einer runden Sprechblase und wird vorgelesen, wenn Vorlesen an ist. Die erledigte Kachel schrumpft weg. Oben zeigt eine Sternleiste, wie viele Aufgaben geschafft sind. „Fertig“ ist größer, runder und federt beim Tippen. Neuer Ton: weiches Glockenspiel statt Piepen, eigener leiser Ton für „wartet auf einen Erwachsenen“, kleines „Plopp“ beim Antippen einer Kachel. Teilaufgaben mit Nummern im Farbkreis, „Alles geschafft!“ mit Pokal und Konfetti. Die Linien-Symbole bleiben überall außerhalb des Kinderbereichs."],
