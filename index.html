@@ -313,6 +313,8 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Planen: Aufgaben aus Eigenbereichen, die heute oder schon überfällig sind, bekommen jetzt ebenfalls neue Termine ab dem Starttag. Sie bleiben bei ihren Eigentümern und zählen nicht zur Gemeinschaftslast.": "Planning: tasks in personal areas that are due today or overdue now also get new dates from the start day. They stay with their owners and do not count towards the shared load.",
+  "Eigenbereich, neuer Termin": "Own area, new date",
   "Planen: „Mehr Optionen“ steht jetzt direkt über der Liste der Änderungen.": "Planning: “More options” now sits right above the list of changes.",
   "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl.": "Task form: you now pick the duration with quick values (None, 5, 10, 15, 30, 60 min). For other values there is “Other …” with the minute picker.",
   "Andere …": "Other …",
@@ -1792,6 +1794,8 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Planen: Aufgaben aus Eigenbereichen, die heute oder schon überfällig sind, bekommen jetzt ebenfalls neue Termine ab dem Starttag. Sie bleiben bei ihren Eigentümern und zählen nicht zur Gemeinschaftslast.": "Planificar: las tareas de zonas propias que vencen hoy o están atrasadas también reciben nuevas fechas desde el día de inicio. Siguen con sus propietarios y no cuentan para la carga compartida.",
+  "Eigenbereich, neuer Termin": "Zona propia, nueva fecha",
   "Planen: „Mehr Optionen“ steht jetzt direkt über der Liste der Änderungen.": "Planificar: «Más opciones» está ahora justo encima de la lista de cambios.",
   "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl.": "Formulario de tarea: ahora eliges la duración con valores rápidos (ninguna, 5, 10, 15, 30, 60 min). Para otros valores está «Otra …» con la selección de minutos.",
   "Andere …": "Otra …",
@@ -3478,6 +3482,8 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Planen: Aufgaben aus Eigenbereichen, die heute oder schon überfällig sind, bekommen jetzt ebenfalls neue Termine ab dem Starttag. Sie bleiben bei ihren Eigentümern und zählen nicht zur Gemeinschaftslast.": "Planification : les tâches des zones personnelles dues aujourd’hui ou en retard reçoivent aussi de nouvelles dates à partir du jour de départ. Elles restent chez leurs propriétaires et ne comptent pas dans la charge commune.",
+  "Eigenbereich, neuer Termin": "Zone personnelle, nouvelle date",
   "Planen: „Mehr Optionen“ steht jetzt direkt über der Liste der Änderungen.": "Planification : « Plus d’options » se trouve maintenant juste au-dessus de la liste des modifications.",
   "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl.": "Formulaire de tâche : tu choisis la durée avec des valeurs rapides (aucune, 5, 10, 15, 30, 60 min). Pour d’autres valeurs, il y a « Autre … » avec le choix des minutes.",
   "Andere …": "Autre …",
@@ -5714,6 +5720,16 @@ function planWeek(d, h, from, to, opt) {
       else { let k = 0; while (k < 4 && orig[k] === best.score[k]) k++; p.why.push(WHY[k] || WHY[4]); }
     }
   });
+  /* Eigenbereiche: Rückstand (überfällig, vor dem Starttag) bekommt ebenfalls neue Termine ab dem Starttag. Die Aufgaben bleiben bei ihren Eigentümern, zählen nicht zur Gemeinschaftslast und verbrauchen keine Kapazität; verteilt wird gleichmäßig je Person. */
+  const ownPlan = [], ownLoad = {};
+  if (ovOn && anyDaysOf().length) {
+    occ(d, h, 14).filter((o) => o.k === 0 && isOv(o) && o.day >= t0 && isOwnTask(d, o.t)).sort((a, c) => a.t.due_date.localeCompare(c.t.due_date) || String(a.t.title).localeCompare(String(c.t.title))).forEach((o) => {
+      const t = o.t, w0 = o.who[0], wt = Math.max(durS(t.duration_sec) / 60, 5), okD = okDaysOf(t), base = okD.length ? okD : anyDaysOf(), free = base.filter((dy) => !(dy === t0 && offToday(h, w0))), list = free.length ? free : base;
+      let best = null; list.forEach((dy, i) => { const u = ((ownLoad[w0] || {})[dy] || 0) + i * 0.02; if (!best || u < best.u) best = { dy, u }; });
+      ownLoad[w0] = ownLoad[w0] || {}; ownLoad[w0][best.dy] = (ownLoad[w0][best.dy] || 0) + wt;
+      ownPlan.push({ o, dur: wt, w0, ov: true, own: true, to: { day: best.dy, who: w0 }, why: ["Eigenbereich, neuer Termin"] });
+    });
+  }
   const planned = new Set(plan.map((p) => p.o));
   const hcRest = hcDay ? allOccs.filter((o) => isHc(o) && !planned.has(o)).map((o) => ({ o, dur: durS(o.t.duration_sec) / 60, w0: o.who[0], hc: true, to: { day: hcDay, who: o.who[0] }, ov: ovOn && isOv(o), why: o.day !== hcDay ? ["Auf den Hausputz-Tag gelegt"] : [] })) : [];
   const pct = (S, id) => Math.round(((S.W[id] || 0) / WC[id]) * 100);
@@ -5721,7 +5737,7 @@ function planWeek(d, h, from, to, opt) {
   const deficits = days.map((dy) => ({ day: dy, miss: adults.reduce((a, id) => { const c = cap(id, dy); return c == null ? a : a + Math.max(0, (B.L[dy][id] || 0) - c); }, 0) })).filter((x) => x.miss >= 1);
   const hcAll = hcDay ? allOccs.filter(isHc) : [];
   const noDur = d.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isOwnTask(d, t) && !(durS(t.duration_sec) > 0)).length;
-  const all = [...plan, ...hcRest];
+  const all = [...plan, ...hcRest, ...ownPlan];
   const hcMin = {}; all.forEach((p) => { if (p.hc) hcMin[p.to.day] = (hcMin[p.to.day] || 0) + p.dur; });
   const dayLoads = days.map((dy) => ({ day: dy, min: adults.reduce((a, id) => a + (B.L[dy][id] || 0), 0), hc: hcMin[dy] || 0, cap: adults.reduce((a, id) => a + (cap(id, dy) || 0), 0) }));
   return { dayLoads, changes: all.filter((p) => p.ov || p.to.who !== p.w0 || p.to.day !== p.o.day), total: all.length, ov: all.filter((p) => p.ov).length, people, deficits, from, to, mode, noDur,
@@ -8793,7 +8809,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.215.0";
+const APP_VERSION = "0.216.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8811,6 +8827,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.216.0", "Planen: Aufgaben aus Eigenbereichen, die heute oder schon überfällig sind, bekommen jetzt ebenfalls neue Termine ab dem Starttag. Sie bleiben bei ihren Eigentümern und zählen nicht zur Gemeinschaftslast."],
   ["0.215.0", "Planen: „Mehr Optionen“ steht jetzt direkt über der Liste der Änderungen."],
   ["0.214.0", "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl."],
   ["0.213.0", "Einstellungen aufgeräumt: Themes, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“ stehen jetzt gesammelt unter „Darstellung“. Der Ton beim Erledigen sitzt in den Kindermodus-Einstellungen. Das Protokoll ist von Funktionen in die Einstellungen (Haushalt) gewandert."],
@@ -9735,7 +9752,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   const [done, setDone] = useState(null), [note, setNote] = useState(""), [moreOn, setMoreOn] = useState(false), [rsOn, setRsOn] = useState(false);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
   /* Heute noch offen (für die Wahl des Starttags): fällige Aufgaben von heute; „alles erledigt“ nur, wenn heute auch etwas erledigt wurde. */
-  const todayOpen = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isMulti(t) && t.due_date === t0 && !isOwnTask(data, t));
+  const todayOpen = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isMulti(t) && t.due_date === t0);
   const doneToday = data.completions.some((c) => { if (c.skipped || c.replaced_by || iso(new Date(c.completed_at)) !== t0) return false; const t = data.tasks.find((x) => x.id === c.task_id); return !!t && t.household_id === h.id; });
   const stDay = stSel || (todayOpen.length === 0 && doneToday ? isoAdd(t0, 1) : t0);
   const stDays = []; if (off !== 1) { const e = off === 0 ? planBounds(h, 0)[1] : isoAdd(t0, 4); for (let c = t0; c <= e && stDays.length < 5; c = isoAdd(c, 1)) stDays.push(c); }
@@ -9745,7 +9762,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
   const hcTasks = featOn(h, "weeklyclean") ? data.tasks.filter((t) => t.household_id === h.id && isWc(t) && !t.done_at && !t.pending && (t.rotation || []).length && t.due_date <= to) : [];
   const wcStd = hcDays.find((dy) => (parse(dy).getDay() || 7) === wcDayOf(h.id)) || hcDays[0];
   const hcDay = hcTasks.length && hcDays.length ? (hcSel && hcDays.includes(hcSel) ? hcSel : wcStd) : null;
-  const ovCnt = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isMulti(t) && t.due_date < t0 && !isOwnTask(data, t)).length;
+  const ovCnt = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isMulti(t) && t.due_date < t0).length;
   const rstCnt = overdueOf(data, h.id).length; /* das Zurücksetzen erfasst auch Aufgaben aus Eigenbereichen, der Planer nicht */
   /* „Vorher zurücksetzen“: Vorschau auf einer Kopie der Daten, in der die Überfälligkeit schon zurückgesetzt ist */
   const sim = rsOn && rstCnt > 0 ? (() => { const c = JSON.parse(JSON.stringify(data)); resetOverdueIn(c, h.id, from); return c; })() : data;
