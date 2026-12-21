@@ -313,6 +313,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Planen: „Mehr Optionen“ steht jetzt direkt über der Liste der Änderungen.": "Planning: “More options” now sits right above the list of changes.",
   "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl.": "Task form: you now pick the duration with quick values (None, 5, 10, 15, 30, 60 min). For other values there is “Other …” with the minute picker.",
   "Andere …": "Other …",
   "Dauer wählen": "Choose duration",
@@ -1791,6 +1792,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Planen: „Mehr Optionen“ steht jetzt direkt über der Liste der Änderungen.": "Planificar: «Más opciones» está ahora justo encima de la lista de cambios.",
   "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl.": "Formulario de tarea: ahora eliges la duración con valores rápidos (ninguna, 5, 10, 15, 30, 60 min). Para otros valores está «Otra …» con la selección de minutos.",
   "Andere …": "Otra …",
   "Dauer wählen": "Elegir duración",
@@ -3476,6 +3478,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Planen: „Mehr Optionen“ steht jetzt direkt über der Liste der Änderungen.": "Planification : « Plus d’options » se trouve maintenant juste au-dessus de la liste des modifications.",
   "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl.": "Formulaire de tâche : tu choisis la durée avec des valeurs rapides (aucune, 5, 10, 15, 30, 60 min). Pour d’autres valeurs, il y a « Autre … » avec le choix des minutes.",
   "Andere …": "Autre …",
   "Dauer wählen": "Choisir la durée",
@@ -8790,7 +8793,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.214.0";
+const APP_VERSION = "0.215.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8808,6 +8811,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.215.0", "Planen: „Mehr Optionen“ steht jetzt direkt über der Liste der Änderungen."],
   ["0.214.0", "Aufgabenformular: Die Dauer wählst du jetzt mit Schnellwerten (Keine, 5, 10, 15, 30, 60 Min). Für andere Werte gibt es „Andere …“ mit der Minutenauswahl."],
   ["0.213.0", "Einstellungen aufgeräumt: Themes, Aufgabenansicht, Bereichsansicht und „Zurück zu Aufgaben“ stehen jetzt gesammelt unter „Darstellung“. Der Ton beim Erledigen sitzt in den Kindermodus-Einstellungen. Das Protokoll ist von Funktionen in die Einstellungen (Haushalt) gewandert."],
   ["0.212.0", "Weniger Schalter: Aufgabendauer, Kapazität und Automatische Planung sind jetzt eine Funktion „Faire Planung“ (ein Schalter, mit Standard-Dauer und Zuteilung auf einer Seite). Die Schnellaufgabe ist immer da und braucht keinen Schalter mehr. Es bleiben fünf Funktionen: Faire Planung, Zeitmessung, Eigenbereiche, Heute nicht da, Hausputz."],
@@ -9790,10 +9794,6 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
       ${res.people.length > 0 && html`<ul className="divide-y divide-stone-200 dark:divide-stone-700">${res.people.map((x) => { const p = person(x.id); return html`<li key=${x.id} className="flex items-center gap-2 py-2"><${Avatar} avatar=${p.avatar} name=${p.name} size=${28} /><span className="min-w-0 flex-1 break-words font-medium">${D(p.name)}</span><span className="shrink-0 text-sm text-stone-600 dark:text-stone-300">${x.before + " % → " + x.after + " %"}</span></li>`; })}</ul>
       <p className="text-xs text-stone-500 dark:text-stone-400">Auslastung der Woche: Zeit der zugeteilten Aufgaben im Verhältnis zur Kapazität. Kinder werden mitgeplant, sobald für sie eine Kapazität eingetragen ist, und nur bei Aufgaben, bei denen sie angehakt sind. Eigenbereiche bleiben unberührt.</p>`}
     </div>
-    ${res.changes.length > 0 && html`<div className=${card + " space-y-2"}><div className="text-sm font-medium">Änderungen</div>
-      <ul className="divide-y divide-stone-200 dark:divide-stone-700">${res.changes.slice(0, 40).map((p, i) => { const who = p.to.who !== p.w0 ? nameOf(p.w0) + " → " + nameOf(p.to.who) : nameOf(p.to.who), day = p.ov ? fmtD(p.o.t.due_date) + " → " + fmtD(p.to.day) : p.to.day !== p.o.day ? fmtD(p.o.day) + " → " + fmtD(p.to.day) : fmtD(p.o.day);
-        return html`<li key=${i} className="py-2 text-sm"><div className="break-words font-medium">${D(p.o.t.title)}<span className="font-normal text-stone-500 dark:text-stone-400">${" · "}${D(p.o.t.room)}</span></div><div className="text-xs text-stone-600 dark:text-stone-300">${D(day + " · " + who)}</div>${p.why && p.why.length > 0 && html`<div className="text-xs text-stone-500 dark:text-stone-400">${p.why.map((x) => tr(x)).join(" · ")}</div>`}</li>`; })}</ul>
-      ${res.changes.length > 40 && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tf("… und {n} weitere", { n: res.changes.length - 40 })}</p>`}</div>`}
     <div className=${card + " space-y-3"}>
       <button type="button" data-moreopts="1" aria-expanded=${moreOn} onClick=${() => setMoreOn(!moreOn)} className="flex min-h-[44px] w-full items-center gap-3 text-left"><span className="min-w-0 flex-1"><span className="block text-[15px] font-medium">${tr("Mehr Optionen")}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${moreSub}</span></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0 text-stone-400 dark:text-stone-500" style=${{ transform: moreOn ? "rotate(90deg)" : "none", transition: "transform .2s ease" }}><path d="M6 3.5L10.5 8L6 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
       ${moreOn && html`<div className="space-y-3">
@@ -9811,6 +9811,10 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
       ${anyPlan && html`<div><button type="button" className=${btn2} onClick=${reset}>Plan zurücksetzen</button></div>`}
       </div>`}
     </div>
+    ${res.changes.length > 0 && html`<div className=${card + " space-y-2"}><div className="text-sm font-medium">Änderungen</div>
+      <ul className="divide-y divide-stone-200 dark:divide-stone-700">${res.changes.slice(0, 40).map((p, i) => { const who = p.to.who !== p.w0 ? nameOf(p.w0) + " → " + nameOf(p.to.who) : nameOf(p.to.who), day = p.ov ? fmtD(p.o.t.due_date) + " → " + fmtD(p.to.day) : p.to.day !== p.o.day ? fmtD(p.o.day) + " → " + fmtD(p.to.day) : fmtD(p.o.day);
+        return html`<li key=${i} className="py-2 text-sm"><div className="break-words font-medium">${D(p.o.t.title)}<span className="font-normal text-stone-500 dark:text-stone-400">${" · "}${D(p.o.t.room)}</span></div><div className="text-xs text-stone-600 dark:text-stone-300">${D(day + " · " + who)}</div>${p.why && p.why.length > 0 && html`<div className="text-xs text-stone-500 dark:text-stone-400">${p.why.map((x) => tr(x)).join(" · ")}</div>`}</li>`; })}</ul>
+      ${res.changes.length > 40 && html`<p className="text-xs text-stone-500 dark:text-stone-400">${tf("… und {n} weitere", { n: res.changes.length - 40 })}</p>`}</div>`}
     ${conf && html`<p data-reset-confirm="1" className="rounded-xl bg-amber-50 px-3 py-2 text-sm font-medium text-amber-900 dark:bg-amber-900/30 dark:text-amber-200">${tf("{n} überfällige Aufgaben werden auf neue Termine gesetzt. Heute kann dadurch weniger oder nichts mehr offen sein. Wirklich übernehmen?", { n: rstCnt })}</p>`}
     <div className="flex flex-nowrap items-center justify-end gap-1.5"><button type="button" className=${btn2} onClick=${conf ? () => setConf(false) : onBack}>${conf ? "Zurück" : "Abbrechen"}</button><button type="button" className=${btn} disabled=${res.changes.length === 0 && !(rsOn && ovCnt > 0)} onClick=${rsOn && rstCnt > 0 && !conf ? () => setConf(true) : apply}>${conf ? tr("Ja, übernehmen") : "Plan übernehmen"}</button></div>
   </section>`;
