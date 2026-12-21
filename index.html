@@ -313,6 +313,8 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“.": "Filter: “Type” now also offers “No house cleaning”.",
+  "Kein Hausputz": "No house cleaning",
   "Das Hausputz-Symbol (Besen) steht jetzt überall hinter dem Titel statt davor.": "The house cleaning symbol (broom) now appears after the title everywhere instead of before it.",
   "Hausputz: Aufgaben mit Hausputz-Markierung tragen jetzt überall (Aufgaben, Zuhause, Suche, Verlauf, Auslastung, Planung, Ersetzen-Auswahl) das Besen-Symbol vor dem Titel. Beim Planen kommen auch Hausputz-Aufgaben aus Eigenbereichen auf den Hausputz-Tag, nicht mehr auf einen beliebigen Tag.": "House cleaning: tasks marked as house cleaning now show the broom symbol before the title everywhere (tasks, home, search, history, load, planning, replace picker). When planning, house cleaning tasks in personal areas also go to the house cleaning day instead of any day.",
   "Planen: Aufgaben aus Eigenbereichen, die heute oder schon überfällig sind, bekommen jetzt ebenfalls neue Termine ab dem Starttag. Sie bleiben bei ihren Eigentümern und zählen nicht zur Gemeinschaftslast.": "Planning: tasks in personal areas that are due today or overdue now also get new dates from the start day. They stay with their owners and do not count towards the shared load.",
@@ -1796,6 +1798,8 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“.": "Filtro: en «Tipo» ahora también hay «Sin limpieza general».",
+  "Kein Hausputz": "Sin limpieza general",
   "Das Hausputz-Symbol (Besen) steht jetzt überall hinter dem Titel statt davor.": "El símbolo de limpieza general (escoba) aparece ahora siempre después del título, no antes.",
   "Hausputz: Aufgaben mit Hausputz-Markierung tragen jetzt überall (Aufgaben, Zuhause, Suche, Verlauf, Auslastung, Planung, Ersetzen-Auswahl) das Besen-Symbol vor dem Titel. Beim Planen kommen auch Hausputz-Aufgaben aus Eigenbereichen auf den Hausputz-Tag, nicht mehr auf einen beliebigen Tag.": "Limpieza general: las tareas marcadas como limpieza general muestran ahora en todas partes el símbolo de la escoba antes del título (tareas, inicio, búsqueda, historial, carga, planificación, selector de sustitución). Al planificar, las tareas de limpieza general en zonas propias también van al día de limpieza general, no a un día cualquiera.",
   "Planen: Aufgaben aus Eigenbereichen, die heute oder schon überfällig sind, bekommen jetzt ebenfalls neue Termine ab dem Starttag. Sie bleiben bei ihren Eigentümern und zählen nicht zur Gemeinschaftslast.": "Planificar: las tareas de zonas propias que vencen hoy o están atrasadas también reciben nuevas fechas desde el día de inicio. Siguen con sus propietarios y no cuentan para la carga compartida.",
@@ -3486,6 +3490,8 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“.": "Filtre : sous « Type », il y a maintenant aussi « Pas de grand ménage ».",
+  "Kein Hausputz": "Pas de grand ménage",
   "Das Hausputz-Symbol (Besen) steht jetzt überall hinter dem Titel statt davor.": "Le symbole du grand ménage (balai) apparaît désormais partout après le titre, plus avant.",
   "Hausputz: Aufgaben mit Hausputz-Markierung tragen jetzt überall (Aufgaben, Zuhause, Suche, Verlauf, Auslastung, Planung, Ersetzen-Auswahl) das Besen-Symbol vor dem Titel. Beim Planen kommen auch Hausputz-Aufgaben aus Eigenbereichen auf den Hausputz-Tag, nicht mehr auf einen beliebigen Tag.": "Grand ménage : les tâches marquées grand ménage affichent désormais partout le symbole du balai devant le titre (tâches, accueil, recherche, historique, charge, planification, sélection de remplacement). À la planification, les tâches de grand ménage des zones personnelles vont aussi au jour du grand ménage, plus à un jour quelconque.",
   "Planen: Aufgaben aus Eigenbereichen, die heute oder schon überfällig sind, bekommen jetzt ebenfalls neue Termine ab dem Starttag. Sie bleiben bei ihren Eigentümern und zählen nicht zur Gemeinschaftslast.": "Planification : les tâches des zones personnelles dues aujourd’hui ou en retard reçoivent aussi de nouvelles dates à partir du jour de départ. Elles restent chez leurs propriétaires et ne comptent pas dans la charge commune.",
@@ -8822,7 +8828,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.218.0";
+const APP_VERSION = "0.219.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8840,6 +8846,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.219.0", "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“."],
   ["0.218.0", "Das Hausputz-Symbol (Besen) steht jetzt überall hinter dem Titel statt davor."],
   ["0.217.0", "Hausputz: Aufgaben mit Hausputz-Markierung tragen jetzt überall (Aufgaben, Zuhause, Suche, Verlauf, Auslastung, Planung, Ersetzen-Auswahl) das Besen-Symbol vor dem Titel. Beim Planen kommen auch Hausputz-Aufgaben aus Eigenbereichen auf den Hausputz-Tag, nicht mehr auf einen beliebigen Tag."],
   ["0.216.0", "Planen: Aufgaben aus Eigenbereichen, die heute oder schon überfällig sind, bekommen jetzt ebenfalls neue Termine ab dem Starttag. Sie bleiben bei ihren Eigentümern und zählen nicht zur Gemeinschaftslast."],
@@ -10337,7 +10344,7 @@ function FunktionenView({ data, h, members, nameOf, me }) {
 }
 /* Filter in Zuhause (Alle Aufgaben, Suche, Bereichsansicht): je Gruppe eine Wahl, die Gruppen gelten zusammen („und“). */
 const FLT_KEYS = ["dur", "date", "ppl", "rot", "kind"];
-const FLT_LAB = { dur: { none: "Keine Dauer", unmeasured: "Nie gemessen" }, date: { today: "Heute fällig", over: "Überfällig", week: "Diese Woche", later: "Später" }, rot: { on: "Reihum", off: "Ohne Reihum" }, kind: { once: "Einmalig", hc: "Hausputz" } };
+const FLT_LAB = { dur: { none: "Keine Dauer", unmeasured: "Nie gemessen" }, date: { today: "Heute fällig", over: "Überfällig", week: "Diese Woche", later: "Später" }, rot: { on: "Reihum", off: "Ohne Reihum" }, kind: { once: "Einmalig", hc: "Hausputz", nohc: "Kein Hausputz" } };
 const fltLabel = (k, v, nameOf) => (k === "ppl" ? (v === "nobody" ? tr("Niemand zugeordnet") : D(nameOf(v))) : tr(FLT_LAB[k][v]));
 function fltOk(data, t, f) {
   const t0 = today(), dd = t.due_date || "", rot = t.rotation || [];
@@ -10354,6 +10361,7 @@ function fltOk(data, t, f) {
   if (f.rot === "off" && reihum) return false;
   if (f.kind === "once" && t.interval !== "never") return false;
   if (f.kind === "hc" && !t.weekly_clean) return false;
+  if (f.kind === "nohc" && t.weekly_clean) return false;
   return true;
 }
 function FilterSheet({ data, h, members, nameOf, base, f, setF, onClose }) {
@@ -10364,7 +10372,7 @@ function FilterSheet({ data, h, members, nameOf, base, f, setF, onClose }) {
     ["date", "Fällig", ["today", "over", "week", "later"]],
     ["ppl", "Person", ["nobody", ...members.map((m) => m.id)]],
     ["rot", "Zuteilung", ["on", "off"]],
-    ["kind", "Art", ["once", ...(featOn(h, "weeklyclean") ? ["hc"] : [])]],
+    ["kind", "Art", ["once", ...(featOn(h, "weeklyclean") ? ["hc", "nohc"] : [])]],
   ].filter(Boolean);
   const pick = (k, v) => setF((x) => { const y = { ...x }; if (y[k] === v) delete y[k]; else y[k] = v; return y; });
   return html`<${BulkSheet} title=${tr("Filter")} onClose=${onClose} closable=${true}>
