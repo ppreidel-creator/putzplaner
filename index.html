@@ -313,6 +313,8 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Planen: Der gewählte Hausputz-Tag ist fest. Alle Hausputz-Aufgaben, die in dieser Woche dran sind (heute, überfällig oder bis zum Wochenende), liegen an diesem Tag, unabhängig von Kapazität und Wochentagsregeln, und werden nach Minuten gleichmäßig auf alle Anwesenden verteilt. Frisch Erledigtes oder weit Entferntes (z. B. alle 3 Monate) bleibt unberührt. Die Planung zeigt Minuten gesamt und je Person.": "Planning: the chosen house cleaning day is fixed. All house cleaning tasks that are due this week (today, overdue or until the weekend) are placed on that day regardless of capacity and weekday rules and spread evenly by minutes across everyone present. Tasks just completed or far away (e.g. every 3 months) are left alone. Planning shows total minutes and minutes per person.",
+  "Hausputz am {d}: {n} Aufgaben, {t}, je Person etwa {p}. Die eingestellten Zeiten gelten an diesem Tag nicht.": "House cleaning on {d}: {n} tasks, {t}, about {p} per person. The set capacities do not apply on this day.",
   "Aufgaben-Tab, andere Tage (z. B. morgen): Besitzer, Admin und Vollzugriff können jede Aufgabe direkt bearbeiten – Stift-Symbol an der Zeile oder auf die Zeile tippen.": "Tasks tab, other days (e.g. tomorrow): owners, admins and full-access members can edit any task directly – pencil icon on the row or tap the row.",
   "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“.": "Filter: “Type” now also offers “No house cleaning”.",
   "Kein Hausputz": "No house cleaning",
@@ -1799,6 +1801,8 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Planen: Der gewählte Hausputz-Tag ist fest. Alle Hausputz-Aufgaben, die in dieser Woche dran sind (heute, überfällig oder bis zum Wochenende), liegen an diesem Tag, unabhängig von Kapazität und Wochentagsregeln, und werden nach Minuten gleichmäßig auf alle Anwesenden verteilt. Frisch Erledigtes oder weit Entferntes (z. B. alle 3 Monate) bleibt unberührt. Die Planung zeigt Minuten gesamt und je Person.": "Planificar: el día de limpieza general elegido es fijo. Todas las tareas de limpieza general que toca hacer esta semana (hoy, atrasadas o hasta el fin de semana) se colocan ese día, sin tener en cuenta la capacidad ni las reglas de días, y se reparten por minutos entre todos los presentes. Lo recién hecho o lo lejano (p. ej. cada 3 meses) no se toca. La planificación muestra los minutos totales y por persona.",
+  "Hausputz am {d}: {n} Aufgaben, {t}, je Person etwa {p}. Die eingestellten Zeiten gelten an diesem Tag nicht.": "Limpieza general el {d}: {n} tareas, {t}, unos {p} por persona. Las capacidades configuradas no se aplican ese día.",
   "Aufgaben-Tab, andere Tage (z. B. morgen): Besitzer, Admin und Vollzugriff können jede Aufgabe direkt bearbeiten – Stift-Symbol an der Zeile oder auf die Zeile tippen.": "Pestaña Tareas, otros días (p. ej. mañana): propietarios, administradores y acceso completo pueden editar cualquier tarea directamente – icono de lápiz en la fila o tocar la fila.",
   "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“.": "Filtro: en «Tipo» ahora también hay «Sin limpieza general».",
   "Kein Hausputz": "Sin limpieza general",
@@ -3492,6 +3496,8 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Planen: Der gewählte Hausputz-Tag ist fest. Alle Hausputz-Aufgaben, die in dieser Woche dran sind (heute, überfällig oder bis zum Wochenende), liegen an diesem Tag, unabhängig von Kapazität und Wochentagsregeln, und werden nach Minuten gleichmäßig auf alle Anwesenden verteilt. Frisch Erledigtes oder weit Entferntes (z. B. alle 3 Monate) bleibt unberührt. Die Planung zeigt Minuten gesamt und je Person.": "Planification : le jour de grand ménage choisi est fixe. Toutes les tâches de grand ménage à faire cette semaine (aujourd’hui, en retard ou jusqu’au week-end) y sont placées, sans tenir compte de la capacité ni des règles de jours, et réparties par minutes entre toutes les personnes présentes. Ce qui vient d’être fait ou qui est lointain (p. ex. tous les 3 mois) reste inchangé. La planification affiche les minutes totales et par personne.",
+  "Hausputz am {d}: {n} Aufgaben, {t}, je Person etwa {p}. Die eingestellten Zeiten gelten an diesem Tag nicht.": "Grand ménage le {d} : {n} tâches, {t}, environ {p} par personne. Les capacités définies ne s’appliquent pas ce jour-là.",
   "Aufgaben-Tab, andere Tage (z. B. morgen): Besitzer, Admin und Vollzugriff können jede Aufgabe direkt bearbeiten – Stift-Symbol an der Zeile oder auf die Zeile tippen.": "Onglet Tâches, autres jours (p. ex. demain) : propriétaires, admins et accès complet peuvent modifier directement chaque tâche – icône crayon sur la ligne ou toucher la ligne.",
   "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“.": "Filtre : sous « Type », il y a maintenant aussi « Pas de grand ménage ».",
   "Kein Hausputz": "Pas de grand ménage",
@@ -5660,16 +5666,19 @@ function planWeek(d, h, from, to, opt) {
   const anyDaysOf = () => days.filter((dy) => dy >= start0 && !(vac && vac.from <= dy && dy <= vac.to));
   const okDaysOf = (t) => anyDaysOf().filter((dy) => wdOk(t, dy));
   const occs = allOccs.filter((o) => durS(o.t.duration_sec) > 0 || (ovOn && isOv(o)));
-  const isHc = (o) => !!hcDay && isWc(o.t) && o.k === 0;
+  /* Zum Hausputz-Tag gehören nur Hausputz-Aufgaben, die in dieser Woche ohnehin dran sind (heute, überfällig oder bis zum Wochenende); frisch Erledigtes oder weit Entferntes (z. B. alle 3 Monate) bleibt unberührt. */
+  const isHc = (o) => !!hcDay && isWc(o.t) && o.k === 0 && o.day <= weekEnd(hcDay);
+  const hcPool = hcDay ? adults.filter((id) => !(hcDay === t0 && offToday(h, id))) : [];
   const plan = [];
   occs.forEach((o) => {
     const dur = durS(o.t.duration_sec) / 60, w0 = o.who[0], t = o.t, hcO = isHc(o);
     if (ovOn && isOv(o) && !hcO && anyDaysOf().length) { plan.push({ o, dur, w0, ov: true, ovp: true }); add(A, o.day, w0, dur); return; }
     const cands = t.rotate !== false ? (t.rotation || []).filter((id) => !kid(id) && WC[id] > 0) : [];
     const baseOk = t.rotate !== false && o.who.length === 1 && !kid(w0) && WC[w0] > 0 && cap(w0, o.day) != null;
+    const okBase = hcO ? (t.rotate !== false && o.who.length === 1 && adults.includes(w0)) : baseOk;
     const fresh = hcO || !(o.k === 0 && (t.pp || t.due_date < t0));
     const canMove = hcO || (o.k === 0 && t.flex > 0 && t.due_date === o.day);
-    if (baseOk && fresh && ((mode === "flex" && cands.length > 1) || canMove)) { plan.push({ o, dur, w0, hc: hcO, ov: ovOn && isOv(o) }); add(A, o.day, w0, dur); }
+    if (okBase && fresh && ((mode === "flex" && cands.length > 1) || canMove)) { plan.push({ o, dur, w0, hc: hcO, ov: ovOn && isOv(o) }); add(A, o.day, w0, dur); }
     else o.who.forEach((id) => { add(A, o.day, id, dur); add(B, hcO ? hcDay : o.day, id, dur); roomAdd(hcO ? hcDay : o.day, t, id); });
   });
   /* Überfällige zuerst: kurze Turnusse (täglich, wöchentlich) vor langen, länger Überfälliges vor Frischem, dann die übrigen nach Dauer. */
@@ -5686,8 +5695,20 @@ function planWeek(d, h, from, to, opt) {
   /* Der Hausputz-Tag zählt als feste Grundlast: Bewegliches (Rückstand) geht zuerst auf freiere Tage. */
   const hb = {}; plan.forEach((p) => { if (p.hc && hcDay) { (hb[hcDay] = hb[hcDay] || {})[p.w0] = (hb[hcDay][p.w0] || 0) + p.dur; } });
   const dayU = (dy) => { let l = 0, c = 0; adults.forEach((id) => { const cc = cap(id, dy); if (cc > 0) { c += cc; l += (B.L[dy] && B.L[dy][id] || 0) + ((hb[dy] || {})[id] || 0); } }); return c > 0 ? l / c : 9; };
+  /* Hausputz-Tag: die eingestellte Kapazität gilt hier nicht. Alle Hausputz-Aufgaben bleiben an diesem Tag und werden nach Minuten gleichmäßig auf alle Anwesenden verteilt (Bereich zusammenhalten, solange es fair bleibt). */
+  const hcAcc = {};
   plan.forEach((p) => {
     const t = p.o.t;
+    if (p.hc && hcDay) {
+      const hcC = mode === "flex" ? (t.rotation || []).filter((id) => hcPool.includes(id)) : [p.w0];
+      let hb2 = null;
+      const hcL = (id) => ((B.L[hcDay] || {})[id] || 0) + p.dur, hcA = (id) => (hcAcc[id] || 0) + p.dur, hcMin = Math.min(...(hcC.length ? hcC : [p.w0]).map(hcA));
+      /* Zuerst gleichmäßig nach Minuten (höchstens 25 Min mehr Hausputz als die Person mit dem wenigsten Hausputz), dann Bereich zusammenhalten, dann Abwechslung. */
+      (hcC.length ? hcC : [p.w0]).forEach((id) => { const after = hcL(id), rs = (Rm[hcDay] || {})[rk(t)], sc = [hcA(id) - hcMin > 25 ? 1 : 0, rs && rs.size > 0 && !rs.has(id) ? 1 : 0, mode === "flex" ? varPen(t, id) : 0, after + (id !== p.w0 ? 0.5 : 0)]; if (!hb2 || less(sc, hb2.score)) hb2 = { id, score: sc }; });
+      add(B, hcDay, hb2.id, p.dur); hcAcc[hb2.id] = (hcAcc[hb2.id] || 0) + p.dur; roomAdd(hcDay, t, hb2.id); p.to = { day: hcDay, who: hb2.id };
+      p.why = []; if (p.o.day !== hcDay) p.why.push("Auf den Hausputz-Tag gelegt"); if (hb2.id !== p.w0) p.why.push("Gleichmäßigere Auslastung");
+      return;
+    }
     if (p.ovp) {
       /* Möglichst früh; die Aufgabe bleibt bei ihrer Person, solange deren Zeit an dem Tag reicht, sonst darf jemand anderes (außer bei „Nach Rotation“). */
       const okD = okDaysOf(t), restD = anyDaysOf().filter((dy) => !okD.includes(dy)), adult = t.rotate !== false && !kid(p.w0) && WC[p.w0] > 0;
@@ -5754,7 +5775,7 @@ function planWeek(d, h, from, to, opt) {
   const hcRest = hcDay ? allOccs.filter((o) => isHc(o) && !planned.has(o)).map((o) => ({ o, dur: durS(o.t.duration_sec) / 60, w0: o.who[0], hc: true, to: { day: hcDay, who: o.who[0] }, ov: ovOn && isOv(o), why: o.day !== hcDay ? ["Auf den Hausputz-Tag gelegt"] : [] })) : [];
   const pct = (S, id) => Math.round(((S.W[id] || 0) / WC[id]) * 100);
   const people = adults.filter((id) => WC[id] > 0).map((id) => ({ id, before: pct(A, id), after: pct(B, id) }));
-  const deficits = days.map((dy) => ({ day: dy, miss: adults.reduce((a, id) => { const c = cap(id, dy); return c == null ? a : a + Math.max(0, (B.L[dy][id] || 0) - c); }, 0) })).filter((x) => x.miss >= 1);
+  const deficits = days.map((dy) => ({ day: dy, miss: adults.reduce((a, id) => { const c = cap(id, dy); return c == null ? a : a + Math.max(0, (B.L[dy][id] || 0) - c); }, 0) })).filter((x) => x.miss >= 1 && x.day !== hcDay);
   const hcAll = hcDay ? allOccs.filter(isHc) : [];
   const noDur = d.tasks.filter((t) => t.household_id === h.id && !t.done_at && !t.pending && (t.rotation || []).length && !isOwnTask(d, t) && !(durS(t.duration_sec) > 0)).length;
   const all = [...plan, ...hcRest, ...ownPlan];
@@ -5762,7 +5783,7 @@ function planWeek(d, h, from, to, opt) {
   const dayLoads = days.map((dy) => ({ day: dy, min: adults.reduce((a, id) => a + (B.L[dy][id] || 0), 0), hc: hcMin[dy] || 0, cap: adults.reduce((a, id) => a + (cap(id, dy) || 0), 0) }));
   return { dayLoads, changes: all.filter((p) => p.ov || p.to.who !== p.w0 || p.to.day !== p.o.day), total: all.length, ov: all.filter((p) => p.ov).length, people, deficits, from, to, mode, noDur,
     pastDone: adults.filter((id) => pastDone[id] > 0).map((id) => ({ id, min: pastDone[id] })),
-    hc: { day: hcDay, n: hcAll.length, restricted: hcAll.filter((o) => !wdOk(o.t, hcDay)).length } };
+    hc: { day: hcDay, n: hcAll.length, restricted: hcAll.filter((o) => !wdOk(o.t, hcDay)).length, min: Math.round(hcAll.reduce((a, o) => a + durS(o.t.duration_sec) / 60, 0)), people: hcPool.length } };
 }
 const vacOf = (hid) => { const h = store.get().households.find((x) => x.id === hid); return h && h.vacation ? h.vacation : null; };
 const isPaused = (hid) => { const v = vacOf(hid); return !!(v && v.from <= today() && today() <= v.to); };
@@ -8834,7 +8855,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.220.0";
+const APP_VERSION = "0.221.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8852,6 +8873,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.221.0", "Planen: Der gewählte Hausputz-Tag ist fest. Alle Hausputz-Aufgaben, die in dieser Woche dran sind (heute, überfällig oder bis zum Wochenende), liegen an diesem Tag, unabhängig von Kapazität und Wochentagsregeln, und werden nach Minuten gleichmäßig auf alle Anwesenden verteilt. Frisch Erledigtes oder weit Entferntes (z. B. alle 3 Monate) bleibt unberührt. Die Planung zeigt Minuten gesamt und je Person."],
   ["0.220.0", "Aufgaben-Tab, andere Tage (z. B. morgen): Besitzer, Admin und Vollzugriff können jede Aufgabe direkt bearbeiten – Stift-Symbol an der Zeile oder auf die Zeile tippen."],
   ["0.219.0", "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“."],
   ["0.218.0", "Das Hausputz-Symbol (Besen) steht jetzt überall hinter dem Titel statt davor."],
@@ -9839,6 +9861,7 @@ function PlanPage({ data, h, members, nameOf, me, onBack, startOff }) {
       ${res.deficits.length > 0 && rstCnt > 0 && !rsOn && html`<p data-resethint="1" className="text-xs text-stone-600 dark:text-stone-300">${tr("Die Zeit reicht nicht für den ganzen Rückstand. Unter „Mehr Optionen“ kannst du Überfälliges löschen und neu starten.")}</p>`}
       ${res.people.length > 0 && html`<ul className="divide-y divide-stone-200 dark:divide-stone-700">${res.people.map((x) => { const p = person(x.id); return html`<li key=${x.id} className="flex items-center gap-2 py-2"><${Avatar} avatar=${p.avatar} name=${p.name} size=${28} /><span className="min-w-0 flex-1 break-words font-medium">${D(p.name)}</span><span className="shrink-0 text-sm text-stone-600 dark:text-stone-300">${x.before + " % → " + x.after + " %"}</span></li>`; })}</ul>
       <p className="text-xs text-stone-500 dark:text-stone-400">Auslastung der Woche: Zeit der zugeteilten Aufgaben im Verhältnis zur Kapazität. Kinder werden mitgeplant, sobald für sie eine Kapazität eingetragen ist, und nur bei Aufgaben, bei denen sie angehakt sind. Eigenbereiche bleiben unberührt.</p>`}
+      ${hcDay && res.hc.n > 0 && html`<p data-hcinfo="1" className="rounded-xl bg-emerald-50 px-3 py-2 text-sm text-emerald-900 dark:bg-emerald-900/30 dark:text-emerald-100">${tf("Hausputz am {d}: {n} Aufgaben, {t}, je Person etwa {p}. Die eingestellten Zeiten gelten an diesem Tag nicht.", { d: parse(hcDay).toLocaleDateString(loc(), { weekday: "long", day: "numeric", month: "long" }), n: res.hc.n, t: tr(fmtTotal(res.hc.min * 60)), p: tr(fmtTotal(Math.round(res.hc.min / Math.max(res.hc.people, 1)) * 60)) })}</p>`}
     </div>
     <div className=${card + " space-y-3"}>
       <button type="button" data-moreopts="1" aria-expanded=${moreOn} onClick=${() => setMoreOn(!moreOn)} className="flex min-h-[44px] w-full items-center gap-3 text-left"><span className="min-w-0 flex-1"><span className="block text-[15px] font-medium">${tr("Mehr Optionen")}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${moreSub}</span></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" className="shrink-0 text-stone-400 dark:text-stone-500" style=${{ transform: moreOn ? "rotate(90deg)" : "none", transition: "transform .2s ease" }}><path d="M6 3.5L10.5 8L6 12.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
