@@ -313,6 +313,7 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "Aufgaben-Tab, andere Tage (z. B. morgen): Besitzer, Admin und Vollzugriff können jede Aufgabe direkt bearbeiten – Stift-Symbol an der Zeile oder auf die Zeile tippen.": "Tasks tab, other days (e.g. tomorrow): owners, admins and full-access members can edit any task directly – pencil icon on the row or tap the row.",
   "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“.": "Filter: “Type” now also offers “No house cleaning”.",
   "Kein Hausputz": "No house cleaning",
   "Das Hausputz-Symbol (Besen) steht jetzt überall hinter dem Titel statt davor.": "The house cleaning symbol (broom) now appears after the title everywhere instead of before it.",
@@ -1798,6 +1799,7 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "Aufgaben-Tab, andere Tage (z. B. morgen): Besitzer, Admin und Vollzugriff können jede Aufgabe direkt bearbeiten – Stift-Symbol an der Zeile oder auf die Zeile tippen.": "Pestaña Tareas, otros días (p. ej. mañana): propietarios, administradores y acceso completo pueden editar cualquier tarea directamente – icono de lápiz en la fila o tocar la fila.",
   "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“.": "Filtro: en «Tipo» ahora también hay «Sin limpieza general».",
   "Kein Hausputz": "Sin limpieza general",
   "Das Hausputz-Symbol (Besen) steht jetzt überall hinter dem Titel statt davor.": "El símbolo de limpieza general (escoba) aparece ahora siempre después del título, no antes.",
@@ -3490,6 +3492,7 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "Aufgaben-Tab, andere Tage (z. B. morgen): Besitzer, Admin und Vollzugriff können jede Aufgabe direkt bearbeiten – Stift-Symbol an der Zeile oder auf die Zeile tippen.": "Onglet Tâches, autres jours (p. ex. demain) : propriétaires, admins et accès complet peuvent modifier directement chaque tâche – icône crayon sur la ligne ou toucher la ligne.",
   "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“.": "Filtre : sous « Type », il y a maintenant aussi « Pas de grand ménage ».",
   "Kein Hausputz": "Pas de grand ménage",
   "Das Hausputz-Symbol (Besen) steht jetzt überall hinter dem Titel statt davor.": "Le symbole du grand ménage (balai) apparaît désormais partout après le titre, plus avant.",
@@ -8058,6 +8061,7 @@ function WhoPills({ members, me, who, setWho }) {
 function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, setQ }) {
   const t0 = today(), past = day < t0, dur = featOn(h, "duration"), cap = capOn(h.id);
   const users = useSyncExternalStore(auth.subscribe, auth.get).users;
+  const [editT, setEditT] = useState(null), canEdit = can(effRole(data, h.id, me), "tasks.edit");
   const seen = (t) => !!t && t.household_id === h.id && taskSeen(data, t, me);
   const itemsAll = past
     ? data.completions.filter((c) => !c.skipped && !c.replaced_by && iso(new Date(c.completed_at)) === day).map((c) => ({ id: c.id, t: data.tasks.find((x) => x.id === c.task_id), who: [c.done_by], at: c.completed_at })).filter((e) => seen(e.t) && (who === "all" || e.who[0] === who)).sort((a, b) => a.at.localeCompare(b.at))
@@ -8084,10 +8088,12 @@ function DayOther({ data, h, members, nameOf, me, who, setWho, day, setDay, q, s
       : html`<div className="space-y-4">${rooms.map((r) => { const list = items.filter((e) => e.t.room.toLowerCase() === r.toLowerCase()), look = roomLook(data, h.id, r), rm = Math.round(list.reduce((a, e) => a + durS(e.t.duration_sec), 0) / 60);
         return html`<section key=${r}>
           <div className="flex items-center gap-2 rounded-xl px-3 py-1.5" style=${{ background: look.color + "22", border: "1px solid " + look.color + "88" }}><span aria-hidden="true">${ri(look.icon, "1.25rem", look.color)}</span><span className="min-w-0 flex-1"><span className="block break-words font-semibold leading-tight">${D(r)}</span><span className="block text-sm leading-tight text-stone-500 dark:text-stone-400">${list.length} ${cnt(list.length, "Aufgabe")}${dur && rm > 0 ? " · " + tr(fmtTotal(rm * 60)) : ""}</span></span></div>
-          <ul className="mt-2 divide-y divide-stone-200 rounded-xl border border-stone-200 dark:divide-stone-700 dark:border-stone-700">${list.map((e, i) => html`<li key=${e.id + ":" + i} className="flex items-center gap-3 px-3 py-2 text-sm">
+          <ul className="mt-2 divide-y divide-stone-200 rounded-xl border border-stone-200 dark:divide-stone-700 dark:border-stone-700">${list.map((e, i) => html`<li key=${e.id + ":" + i} data-dayrow="1" className=${"flex items-center gap-3 px-3 py-2 text-sm" + (canEdit ? " cursor-pointer" : "")} onClick=${canEdit ? (ev) => { if (!ev.target.closest("button")) setEditT(e.t); } : undefined}>
             <span className="min-w-0 flex-1"><span className="block break-words font-medium">${D(e.t.title)}${hcMark(e.t)}${isOwnTask(data, e.t) ? " 🔒" : ""}</span><span className="block text-xs text-stone-500 dark:text-stone-400">${past ? new Date(e.at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" }) + " · " : ""}${D(names(e))}</span></span>
-            ${dur && e.t.duration_sec > 0 && html`<span className="shrink-0 whitespace-nowrap text-xs text-stone-500 dark:text-stone-400">⏱ ${fmtDur(e.t.duration_sec)}</span>`}</li>`)}</ul>
+            ${dur && e.t.duration_sec > 0 && html`<span className="shrink-0 whitespace-nowrap text-xs text-stone-500 dark:text-stone-400">⏱ ${fmtDur(e.t.duration_sec)}</span>`}
+            ${canEdit && html`<button type="button" data-dayedit="1" aria-label=${tr("Bearbeiten") + ": " + e.t.title} title=${tr("Bearbeiten")} onClick=${() => setEditT(e.t)} className="flex h-10 w-10 !min-h-0 !min-w-0 shrink-0 items-center justify-center rounded-full text-stone-500 hover:bg-stone-100 dark:text-stone-400 dark:hover:bg-stone-800">${ri("mdi:pencil-outline", "1.25rem")}</button>`}</li>`)}</ul>
         </section>`; })}</div>`}
+    ${editT && html`<${TaskForm} key=${editT.id} task=${editT} members=${members} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => setEditT(null)} />`}
     ${!past && itemsAll.length > 0 && html`<p className="text-xs text-stone-500 dark:text-stone-400">Vorschau: Die Aufgaben sind aus Wiederholung und Reihum-Zuteilung hochgerechnet und können sich noch ändern.</p>`}
   </section>`;
 }
@@ -8828,7 +8834,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.219.0";
+const APP_VERSION = "0.220.0";
 
 function BackButton({ onClick }) {
   return html`<button type="button" aria-label="Zurück" title="Zurück" onClick=${onClick} className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-600 bg-white text-emerald-700 shadow-sm hover:bg-emerald-50 dark:border-emerald-500 dark:bg-stone-800 dark:text-emerald-300 dark:hover:bg-emerald-900/30"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg></button>`;
@@ -8846,6 +8852,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.220.0", "Aufgaben-Tab, andere Tage (z. B. morgen): Besitzer, Admin und Vollzugriff können jede Aufgabe direkt bearbeiten – Stift-Symbol an der Zeile oder auf die Zeile tippen."],
   ["0.219.0", "Filter: Unter „Art“ gibt es jetzt auch „Kein Hausputz“."],
   ["0.218.0", "Das Hausputz-Symbol (Besen) steht jetzt überall hinter dem Titel statt davor."],
   ["0.217.0", "Hausputz: Aufgaben mit Hausputz-Markierung tragen jetzt überall (Aufgaben, Zuhause, Suche, Verlauf, Auslastung, Planung, Ersetzen-Auswahl) das Besen-Symbol vor dem Titel. Beim Planen kommen auch Hausputz-Aufgaben aus Eigenbereichen auf den Hausputz-Tag, nicht mehr auf einen beliebigen Tag."],
