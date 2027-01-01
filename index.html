@@ -313,6 +313,23 @@ const LANGS = [
 const hasLang = (c) => LANGS.some((l) => l.code === c);
 let LANG = (() => { try { const s = PPPrefs.get("lang"); if (hasLang(s)) return s; } catch (e) {} const nav = (navigator.language || "de").toLowerCase(); const hit = LANGS.find((l) => nav.startsWith(l.code)); return hit ? hit.code : hasLang("en") ? "en" : SRC_LANG; })();
 const EN = {
+  "nachgetragen von {n}": "added by {n}",
+  "Bereits beendet und übersprungen: {n}.": "Already finished and skipped: {n}.",
+  "Noch nicht fällig: {n}.": "Not due yet: {n}.",
+  "Aufgaben mit Teilaufgaben: {n}. Die Teilaufgaben werden mit erledigt.": "Tasks with subtasks: {n}. The subtasks are completed too.",
+  "Die Rotation rückt weiter, der nächste Termin wird ab heute berechnet.": "Rotation moves on, the next date is calculated from today.",
+  "Zählt für niemanden in der Wochenbilanz.": "Counts for nobody in the weekly balance.",
+  "ohne Zuordnung": "not attributed",
+  "Ohne Zuordnung": "Not attributed",
+  "Jede Aufgabe wird der Person gutgeschrieben, die gerade dran ist.": "Each task is credited to the person whose turn it is.",
+  "Die eingeteilte Person": "The assigned person",
+  "Wer hat das gemacht?": "Who did it?",
+  "Aufgaben werden erledigt gesetzt …": "Marking tasks as done …",
+  "{n} {w} erledigt gesetzt": "{n} {w} marked as done",
+  "{n} {w} erledigt setzen?": "Mark {n} {w} as done?",
+  "Erledigt setzen": "Mark as done",
+  "Erledigt": "Done",
+  "Neu in der Massenbearbeitung: „Erledigt“. Aufgaben in Zuhause auswählen und für alle auf einmal „Erledigt setzen“, z. B. um nachzutragen, was anderswo schon gemacht wurde. Du wählst, wer es gemacht hat (eine Person, „Die eingeteilte Person“ oder „Ohne Zuordnung“). Es wirkt wie Abhaken: Die Rotation rückt weiter und der nächste Termin wird ab heute berechnet, die Aufgaben fallen also aus der aktuellen Planung und kommen erst zum nächsten Termin wieder. Teilaufgaben werden mit erledigt, es gibt keine Zeitmessung. Im Verlauf steht „nachgetragen von …“. Nachgetragene Aufgaben kommen nicht in die Kontrolle, und „Ohne Zuordnung“ zählt für niemanden in der Wochenbilanz. Die ganze Aktion lässt sich kurz rückgängig machen.": "New in bulk edit: “Done”. Select tasks in Home and “Mark as done” for all of them at once, e.g. to record what was already done elsewhere. You choose who did it (a person, “The assigned person” or “Not attributed”). It works like ticking: rotation moves on and the next date is calculated from today, so the tasks drop out of the current plan and only return at their next date. Subtasks are completed too, no time tracking. The history says “added by …”. Tasks added this way are not drawn for checks, and “Not attributed” counts for nobody in the weekly balance. The whole action can be undone briefly.",
   "kontrolliert": "checked",
   "Kontrolliert von {c}, erledigt von {p}": "Checked by {c}, done by {p}",
   "Kontrolliert von {n}": "Checked by {n}",
@@ -1855,6 +1872,23 @@ const RULES = [
 ];
 /* Spanisch */
 const ES = {
+  "nachgetragen von {n}": "añadido por {n}",
+  "Bereits beendet und übersprungen: {n}.": "Ya terminadas y omitidas: {n}.",
+  "Noch nicht fällig: {n}.": "Aún no vencen: {n}.",
+  "Aufgaben mit Teilaufgaben: {n}. Die Teilaufgaben werden mit erledigt.": "Tareas con subtareas: {n}. Las subtareas se completan también.",
+  "Die Rotation rückt weiter, der nächste Termin wird ab heute berechnet.": "La rotación avanza, la próxima fecha se calcula desde hoy.",
+  "Zählt für niemanden in der Wochenbilanz.": "No cuenta para nadie en el balance semanal.",
+  "ohne Zuordnung": "sin asignar",
+  "Ohne Zuordnung": "Sin asignar",
+  "Jede Aufgabe wird der Person gutgeschrieben, die gerade dran ist.": "Cada tarea se acredita a la persona a quien le toca.",
+  "Die eingeteilte Person": "La persona asignada",
+  "Wer hat das gemacht?": "¿Quién lo hizo?",
+  "Aufgaben werden erledigt gesetzt …": "Marcando tareas como hechas …",
+  "{n} {w} erledigt gesetzt": "{n} {w} marcadas como hechas",
+  "{n} {w} erledigt setzen?": "¿Marcar {n} {w} como hecho?",
+  "Erledigt setzen": "Marcar como hecho",
+  "Erledigt": "Hecho",
+  "Neu in der Massenbearbeitung: „Erledigt“. Aufgaben in Zuhause auswählen und für alle auf einmal „Erledigt setzen“, z. B. um nachzutragen, was anderswo schon gemacht wurde. Du wählst, wer es gemacht hat (eine Person, „Die eingeteilte Person“ oder „Ohne Zuordnung“). Es wirkt wie Abhaken: Die Rotation rückt weiter und der nächste Termin wird ab heute berechnet, die Aufgaben fallen also aus der aktuellen Planung und kommen erst zum nächsten Termin wieder. Teilaufgaben werden mit erledigt, es gibt keine Zeitmessung. Im Verlauf steht „nachgetragen von …“. Nachgetragene Aufgaben kommen nicht in die Kontrolle, und „Ohne Zuordnung“ zählt für niemanden in der Wochenbilanz. Die ganze Aktion lässt sich kurz rückgängig machen.": "Novedad en la edición masiva: «Hecho». Selecciona tareas en Inicio y márcalas todas como hechas a la vez, p. ej. para registrar lo que ya se hizo en otro sitio. Eliges quién lo hizo (una persona, «La persona asignada» o «Sin asignar»). Funciona como marcar: la rotación avanza y la próxima fecha se calcula desde hoy, así que las tareas salen del plan actual y vuelven en su próxima fecha. Las subtareas se completan también, sin medición de tiempo. El historial dice «añadido por …». Las tareas añadidas así no se sortean en controles y «Sin asignar» no cuenta para nadie en el balance semanal. Toda la acción se puede deshacer brevemente.",
   "kontrolliert": "controlada",
   "Kontrolliert von {c}, erledigt von {p}": "Controlada por {c}, hecha por {p}",
   "Kontrolliert von {n}": "Controlada por {n}",
@@ -3604,6 +3638,23 @@ const ES = {
 };
 /* Französisch */
 const FR = {
+  "nachgetragen von {n}": "ajouté par {n}",
+  "Bereits beendet und übersprungen: {n}.": "Déjà terminées et ignorées : {n}.",
+  "Noch nicht fällig: {n}.": "Pas encore dues : {n}.",
+  "Aufgaben mit Teilaufgaben: {n}. Die Teilaufgaben werden mit erledigt.": "Tâches avec sous-tâches : {n}. Les sous-tâches sont terminées aussi.",
+  "Die Rotation rückt weiter, der nächste Termin wird ab heute berechnet.": "La rotation avance, la prochaine date est calculée à partir d’aujourd’hui.",
+  "Zählt für niemanden in der Wochenbilanz.": "Ne compte pour personne dans le bilan hebdomadaire.",
+  "ohne Zuordnung": "sans attribution",
+  "Ohne Zuordnung": "Sans attribution",
+  "Jede Aufgabe wird der Person gutgeschrieben, die gerade dran ist.": "Chaque tâche est créditée à la personne dont c’est le tour.",
+  "Die eingeteilte Person": "La personne prévue",
+  "Wer hat das gemacht?": "Qui l’a fait ?",
+  "Aufgaben werden erledigt gesetzt …": "Tâches en cours de marquage …",
+  "{n} {w} erledigt gesetzt": "{n} {w} marquées comme faites",
+  "{n} {w} erledigt setzen?": "Marquer {n} {w} comme fait ?",
+  "Erledigt setzen": "Marquer comme fait",
+  "Erledigt": "Fait",
+  "Neu in der Massenbearbeitung: „Erledigt“. Aufgaben in Zuhause auswählen und für alle auf einmal „Erledigt setzen“, z. B. um nachzutragen, was anderswo schon gemacht wurde. Du wählst, wer es gemacht hat (eine Person, „Die eingeteilte Person“ oder „Ohne Zuordnung“). Es wirkt wie Abhaken: Die Rotation rückt weiter und der nächste Termin wird ab heute berechnet, die Aufgaben fallen also aus der aktuellen Planung und kommen erst zum nächsten Termin wieder. Teilaufgaben werden mit erledigt, es gibt keine Zeitmessung. Im Verlauf steht „nachgetragen von …“. Nachgetragene Aufgaben kommen nicht in die Kontrolle, und „Ohne Zuordnung“ zählt für niemanden in der Wochenbilanz. Die ganze Aktion lässt sich kurz rückgängig machen.": "Nouveau dans la modification groupée : « Fait ». Sélectionne des tâches dans Accueil et marque-les toutes comme faites en une fois, p. ex. pour noter ce qui a déjà été fait ailleurs. Tu choisis qui l’a fait (une personne, « La personne prévue » ou « Sans attribution »). Cela agit comme un coche : la rotation avance et la prochaine date est calculée à partir d’aujourd’hui, les tâches sortent donc du plan actuel et ne reviennent qu’à leur prochaine date. Les sous-tâches sont terminées aussi, sans mesure du temps. L’historique indique « ajouté par … ». Les tâches ainsi ajoutées ne sont pas tirées pour les contrôles et « Sans attribution » ne compte pour personne dans le bilan hebdomadaire. Toute l’action peut être annulée brièvement.",
   "kontrolliert": "contrôlée",
   "Kontrolliert von {c}, erledigt von {p}": "Contrôlée par {c}, faite par {p}",
   "Kontrolliert von {n}": "Contrôlée par {n}",
@@ -5696,7 +5747,7 @@ const inboxItems = (d, hid, mid) => (d.log || []).filter((e) => e.hid === hid &&
 const inboxNew = (d, hid, mid) => { const s = inboxSeen(mid); return inboxItems(d, hid, mid).filter((e) => e.at > s).length; };
 /* Kandidaten: heute erledigt, von einer Person mit „wird kontrolliert“, nicht von mir, jüngste Erledigung der Aufgabe, noch nicht kontrolliert */
 const ctlCands = (d, hid, me) => d.completions.filter((c) => {
-  if (c.skipped || c.replaced_by || c.ctl || !c.undo || iso(new Date(c.completed_at)) !== today()) return false;
+  if (c.skipped || c.replaced_by || c.ctl || c.bulk || !c.undo || iso(new Date(c.completed_at)) !== today()) return false;
   const t = d.tasks.find((x) => x.id === c.task_id); if (!t || t.household_id !== hid || !taskSeen(d, t, me)) return false;
   const pm = d.members.find((x) => x.id === c.done_by && x.household_id === hid); if (!pm || !pm.checked || c.done_by === me || c.member_id === me) return false;
   return !d.completions.some((x) => x.task_id === c.task_id && x.id !== c.id && !x.skipped && x.completed_at > c.completed_at);
@@ -5746,7 +5797,7 @@ const capLoad = (d, h, n = 7) => {
   const own = (t) => isOwnTask(d, t);
   occ(d, h, n).filter((o) => durS(o.t.duration_sec) > 0 && !own(o.t)).forEach((o) => o.who.forEach((id) => add(o.day, id, durS(o.t.duration_sec))));
   const byId = (id) => d.tasks.find((x) => x.id === id);
-  d.completions.filter((c) => !c.skipped && !c.replaced_by && iso(new Date(c.completed_at)) === t0).forEach((c) => { const t = byId(c.task_id); if (t && t.household_id === h.id && durS(t.duration_sec) > 0 && !own(t)) done[c.done_by] = (done[c.done_by] || 0) + durS(t.duration_sec) / 60; });
+  d.completions.filter((c) => !c.skipped && !c.replaced_by && !c.nz && iso(new Date(c.completed_at)) === t0).forEach((c) => { const t = byId(c.task_id); if (t && t.household_id === h.id && durS(t.duration_sec) > 0 && !own(t)) done[c.done_by] = (done[c.done_by] || 0) + durS(t.duration_sec) / 60; });
   d.tasks.filter((t) => t.household_id === h.id && t.pending && !t.done_at && durS(t.duration_sec) > 0 && !own(t)).forEach((t) => { done[t.pending.by] = (done[t.pending.by] || 0) + durS(t.duration_sec) / 60; });
   return { load, done };
 };
@@ -5840,7 +5891,7 @@ function planWeek(d, h, from, to, opt) {
   const hasCap = (id) => days.concat(past).some((dy) => (cap(id, dy) || 0) > 0);
   const adults = mem.filter((m) => !isChild(m) || hasCap(m.id)).map((m) => m.id), WC = {}, pastDone = {};
   adults.forEach((id) => { WC[id] = days.reduce((a, dy) => a + (cap(id, dy) || 0), 0) + past.reduce((a, dy) => a + (cap(id, dy) || 0), 0); pastDone[id] = 0; });
-  if (past.length) d.completions.forEach((c) => { if (c.skipped || c.replaced_by) return; const dy = iso(new Date(c.completed_at)); if (dy < wk0 || dy >= from) return; const t = d.tasks.find((x) => x.id === c.task_id); if (t && t.household_id === h.id && durS(t.duration_sec) > 0 && !isOwnTask(d, t) && c.done_by in pastDone) pastDone[c.done_by] += durS(t.duration_sec) / 60; });
+  if (past.length) d.completions.forEach((c) => { if (c.skipped || c.replaced_by || c.nz) return; const dy = iso(new Date(c.completed_at)); if (dy < wk0 || dy >= from) return; const t = d.tasks.find((x) => x.id === c.task_id); if (t && t.household_id === h.id && durS(t.duration_sec) > 0 && !isOwnTask(d, t) && c.done_by in pastDone) pastDone[c.done_by] += durS(t.duration_sec) / 60; });
   const mkS = () => { const L = {}; days.forEach((dy) => { L[dy] = {}; }); return { L, W: { ...pastDone } }; };
   const add = (S, dy, id, m) => { if (!S.L[dy]) return; S.L[dy][id] = (S.L[dy][id] || 0) + m; S.W[id] = (S.W[id] || 0) + m; };
   const A = mkS(), B = mkS(), done = capLoad(d, h, 14).done;
@@ -5850,7 +5901,7 @@ function planWeek(d, h, from, to, opt) {
   /* Abwechslung: wer hat die Aufgabe zuletzt gemacht, wer wie oft in den letzten 4 Wochen in welchem Bereich */
   const lastBy = {}, roomCnt = {}, tot28 = {}, since = isoAdd(t0, -28);
   [...d.completions].sort((a, c) => String(c.completed_at).localeCompare(String(a.completed_at))).forEach((c) => {
-    if (c.skipped || c.replaced_by) return; const t = d.tasks.find((x) => x.id === c.task_id); if (!t || t.household_id !== h.id) return;
+    if (c.skipped || c.replaced_by || c.nz) return; const t = d.tasks.find((x) => x.id === c.task_id); if (!t || t.household_id !== h.id) return;
     if (!(t.id in lastBy)) lastBy[t.id] = c.done_by;
     if (iso(new Date(c.completed_at)) >= since) { const k = c.done_by + "|" + rk(t); roomCnt[k] = (roomCnt[k] || 0) + 1; tot28[c.done_by] = (tot28[c.done_by] || 0) + 1; }
   });
@@ -6730,14 +6781,17 @@ const api = {
     mutate((d) => { const t = d.tasks.find((x) => x.id === taskId); if (!t || !t.pending) return d; delete t.pending; t.redo = true; (t.subtasks || []).forEach((u) => { u.done = false; }); return d; });
   },
   async completeTask(taskId, memberId, opts) {
+    let cid = null; const bulk = !!(opts && opts.bulk);
     mutate((d) => {
       const t = d.tasks.find((x) => x.id === taskId); if (!t) return d;
-      if ((t.subtasks || []).some((u) => !u.done)) return d;
+      /* Sammelaktion „Erledigt setzen“ (Organisator): Teilaufgaben werden mit erledigt, beendete Aufgaben übersprungen. */
+      if (bulk && t.done_at) return d;
+      if (!bulk && (t.subtasks || []).some((u) => !u.done)) return d;
       /* Wartet die Aufgabe auf Bestätigung (Kind hat „Fertig“ getippt), zählt die Erledigung für das Kind zum Zeitpunkt seines Tippens; memberId ist dann, wer bestätigt. */
-      const pend = t.pending, by = pend ? pend.by : memberId;
+      const pend = bulk ? null : t.pending, by = pend ? pend.by : memberId;
       /* Zustand davor merken, damit die jüngste Erledigung zurückgenommen werden kann (undoComplete). */
-      const undo = { t: { due_date: t.due_date, current_index: t.current_index, done_at: t.done_at || null, sub: t.sub || null, sub_day: t.sub_day || null, soll: t.soll || null, pp: t.pp || 0 }, subs: (t.subtasks || []).length > 0, pend: pend || null, r: [] };
-      const comp = { id: uid(), task_id: t.id, member_id: t.rotate === false ? by : curWho(t), done_by: by, completed_at: pend ? pend.at : new Date().toISOString(), ...(pend ? { confirmed_by: memberId } : {}), undo }; d.completions.push(comp);
+      const undo = { t: { due_date: t.due_date, current_index: t.current_index, done_at: t.done_at || null, sub: t.sub || null, sub_day: t.sub_day || null, soll: t.soll || null, pp: t.pp || 0 }, subs: !bulk && (t.subtasks || []).length > 0, pend: (bulk ? t.pending : pend) || null, r: [] };
+      const comp = { id: uid(), task_id: t.id, member_id: t.rotate === false ? by : curWho(t), done_by: by, completed_at: pend ? pend.at : new Date().toISOString(), ...(pend ? { confirmed_by: memberId } : {}), ...(bulk ? { bulk: opts.bulk, ...(opts.nz ? { nz: true } : {}) } : {}), undo }; d.completions.push(comp); cid = comp.id;
       delete t.pending; delete t.redo; delete t.ctl;
       /* Tagesaufgabe: nur die Erledigung festhalten, Termin und Reihenfolge bleiben (sie ist heute weiter aktiv). */
       if (isMulti(t)) { delete t.timer; (t.subtasks || []).forEach((u) => { u.done = false; }); t.due_date = today(); return d; }
@@ -6775,6 +6829,7 @@ const api = {
       } else { t.done_at = new Date().toISOString(); }
       return d;
     });
+    return cid;
   },
   /* Nimmt die jüngste Erledigung einer Aufgabe zurück: Fälligkeit, Reihenfolge, Teilaufgaben und ersetzte Aufgaben kommen zurück. */
   async undoComplete(completionId) {
@@ -8683,7 +8738,7 @@ function TodayView({ data, h, tasks, members, nameOf, me }) {
       <div className="flex items-center gap-3"><span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span>
         <button type="button" aria-expanded=${doneOpen} onClick=${toggleDone} className="inline-flex items-center gap-1.5 rounded-full border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-600 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700"><span aria-hidden="true">${doneOpen ? "▴" : "▾"}</span>${tf("✓ Heute erledigt ({n})", { n: doneToday.length })}</button>
         <span className="h-px flex-1 bg-stone-300 dark:bg-stone-600" aria-hidden="true"></span></div>
-      ${doneOpen && html`<ul className=${card + " divide-y divide-stone-200 text-sm dark:divide-stone-700"}>${doneToday.map((e) => { const c = e.c, t = e.t; const r = roomLook(data, h.id, t.room || ""); return html`<li key=${e.id} className="flex items-center gap-3 py-2"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl" style=${{ background: r.color + "33" }} title=${D(t.room)}>${ri(r.icon, "1.25rem", r.color)}</span><span className="min-w-0 flex-1"><span className="block truncate font-medium">${c ? "✓" : "⏳"} ${D(t.title)}${hcMark(t)}</span><span className="block truncate text-stone-500 dark:text-stone-400">${D(t.room)} · ${D(nameOf(e.by))} · ${new Date(e.at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}</span>${!c && html`<span className="block text-xs text-amber-700 dark:text-amber-300">${tr("⏳ Wartet auf Bestätigung")}</span>`}</span>${c && canUndo(c) && html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.undoComplete(c.id)}>↩ Rückgängig</button>`}</li>`; })}</ul>`}
+      ${doneOpen && html`<ul className=${card + " divide-y divide-stone-200 text-sm dark:divide-stone-700"}>${doneToday.map((e) => { const c = e.c, t = e.t; const r = roomLook(data, h.id, t.room || ""); return html`<li key=${e.id} className="flex items-center gap-3 py-2"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl" style=${{ background: r.color + "33" }} title=${D(t.room)}>${ri(r.icon, "1.25rem", r.color)}</span><span className="min-w-0 flex-1"><span className="block truncate font-medium">${c ? "✓" : "⏳"} ${D(t.title)}${hcMark(t)}</span><span className="block truncate text-stone-500 dark:text-stone-400">${D(t.room)} · ${c && c.nz ? tr("Ohne Zuordnung") : D(nameOf(e.by))} · ${new Date(e.at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}${c && c.bulk ? " · " + tf("nachgetragen von {n}", { n: D(nameOf(c.bulk)) }) : ""}</span>${!c && html`<span className="block text-xs text-amber-700 dark:text-amber-300">${tr("⏳ Wartet auf Bestätigung")}</span>`}</span>${c && canUndo(c) && html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.undoComplete(c.id)}>↩ Rückgängig</button>`}</li>`; })}</ul>`}
     </div>`}
     ${addMode === "task" && html`<${TaskForm} members=${members} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => setAddMode(null)} />`}
     ${canAddT && html`<div className="fixed right-4 z-30 flex flex-col items-end gap-2" style=${{ bottom: "calc(var(--nav-pad) + " + (timingOn(h.id) && data.tasks.some((x) => x.household_id === h.id && x.timer && x.timer.by === me && !timerStale(x.timer)) ? 128 : 76) + "px)" }}>
@@ -9278,7 +9333,7 @@ function BackupPage({ h, data, onBack }) {
 
 
 /* Versionierung: Bei jedem neuen Build wird die Minor-Nummer erhöht (0.0.0 → 0.1.0 → 0.2.0 …). */
-const APP_VERSION = "0.224.0";
+const APP_VERSION = "0.225.0";
 
 /* Dauer wählen: 1 bis 5 Minuten als Knöpfe, längere Zeiten im Dropdown (6 bis 10, dann in 5er-Schritten bis 60; ein gemessener Wert dazwischen bleibt wählbar). */
 const DUR_LONG = [6, 7, 8, 9, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60];
@@ -9307,6 +9362,7 @@ const PLAT = { ios: "📱 iPhone / iPad · App Store", android: "🤖 Android ·
 
 /* Changelog: pro Build ein Eintrag (neueste zuerst). Bei jedem neuen Build hier ergänzen. */
 const CHANGELOG = [
+  ["0.225.0", "Neu in der Massenbearbeitung: „Erledigt“. Aufgaben in Zuhause auswählen und für alle auf einmal „Erledigt setzen“, z. B. um nachzutragen, was anderswo schon gemacht wurde. Du wählst, wer es gemacht hat (eine Person, „Die eingeteilte Person“ oder „Ohne Zuordnung“). Es wirkt wie Abhaken: Die Rotation rückt weiter und der nächste Termin wird ab heute berechnet, die Aufgaben fallen also aus der aktuellen Planung und kommen erst zum nächsten Termin wieder. Teilaufgaben werden mit erledigt, es gibt keine Zeitmessung. Im Verlauf steht „nachgetragen von …“. Nachgetragene Aufgaben kommen nicht in die Kontrolle, und „Ohne Zuordnung“ zählt für niemanden in der Wochenbilanz. Die ganze Aktion lässt sich kurz rückgängig machen."],
   ["0.224.0", "Kontrolle und Postfach (neue Funktion „Kontrolle“, standardmäßig aus): Unter „Funktionen“ zieht „Kontrolle“ zufällig einige der heute erledigten Aufgaben (1 bis 5, einstellbar, wichtige Aufgaben bevorzugt). Wer kontrolliert, gibt jede Aufgabe mit „In Ordnung“ frei oder mit „Nicht in Ordnung“ zurück, auf Wunsch mit einem Kommentar. Zurückgegebene Aufgaben stehen heute wieder bei derselben Person an, mit rotem Hinweis „Bei Kontrolle beanstandet“, bis sie neu erledigt sind. Kontrolliert werden nur Personen mit „Wird kontrolliert“ (im Profil), eigene Aufgaben kontrolliert niemand selbst. Aufgaben lassen sich als „Wichtig“ (Stern) markieren. Das neue „Postfach“ zeigt Meldungen aus Kontrollen mit Zähler; erledigte Aufgaben, die in Ordnung waren, tragen im Verlauf ein Häkchen."],
   ["0.223.0", "Fotos an Aufgaben (neue Funktion „Fotos an Aufgaben“, standardmäßig aus): In der Aufgabe und in der Schnellaufgabe lassen sich bis zu 3 Fotos aufnehmen oder aus der Galerie wählen, z. B. um zu zeigen, was gemeint ist. Die Bilder werden auf dem Gerät auf etwa 800 Pixel verkleinert und nur für den Haushalt gespeichert. Ein kleines Kamera-Symbol hinter dem Titel öffnet sie groß; beim Aufklappen einer Aufgabe stehen sie als Vorschau darunter."],
   ["0.222.0", "Planen: Der gewählte Hausputz-Tag ist fest. Alle Hausputz-Aufgaben, die in dieser Woche dran sind (heute, überfällig oder bis zum Wochenende), liegen an diesem Tag, unabhängig von Kapazität und Wochentagsregeln, und werden nach Minuten gleichmäßig auf alle Anwesenden verteilt. Frisch Erledigtes oder weit Entferntes (z. B. alle 3 Monate) bleibt unberührt. Die Planung zeigt Minuten gesamt und je Person."],
@@ -10226,7 +10282,7 @@ function HistoryPage({ data, h, nameOf, me, onBack }) {
       <select aria-label=${tr("Zeitraum")} className=${inp} value=${per} onChange=${(e) => setPer(e.target.value)}>${[["all", "Gesamter Zeitraum"], ["today", "Heute"], ["yday", "Gestern"], ["d7", "Letzte 7 Tage"], ["d14", "Letzte 14 Tage"], ["d30", "Letzte 30 Tage"], ["m6", "Letzte 6 Monate"], ["m12", "Letzte 12 Monate"]].map(([k, l]) => html`<option key=${k} value=${k}>${tr(l)}</option>`)}</select>
       <select aria-label=${tr("Person")} className=${inp} value=${who} onChange=${(e) => setWho(e.target.value)}><option value="all">${tr("Alle Mitglieder")}</option>${hMembers.map((m) => html`<option key=${m.id} value=${m.id}>${D(m.name)}</option>`)}</select>
     </div>`}
-    ${log.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${allLog.length === 0 ? tr("Noch nichts erledigt.") : tr("Keine Einträge für diese Auswahl.")}</p>` : html`<ul className=${card + " divide-y divide-stone-200 text-sm dark:divide-stone-700"}>${log.map((c) => { const t = data.tasks.find((x) => x.id === c.task_id) || {}; const r = roomLook(data, h.id, t.room || ""); const edit = !!t.id && can(myRole, "tasks.edit"), canU = !!c.undo && latestId[c.task_id] === c.id && (can(myRole, "tasks.other") || c.done_by === me); return html`<li key=${c.id} className=${"flex items-center gap-3 py-2" + (c.skipped ? " -mx-2 rounded-xl bg-orange-100 px-2 text-orange-900 dark:bg-orange-900/40 dark:text-orange-100" : "")}><${edit ? "button" : "div"} type=${edit ? "button" : undefined} onClick=${edit ? () => setEditT(t) : undefined} aria-label=${edit ? tr("Aufgabe bearbeiten") + ": " + t.title : undefined} className="flex min-w-0 flex-1 items-center gap-3 text-left"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl" style=${{ background: r.color + "33" }} title=${D(t.room)}>${ri(r.icon, "1.25rem", r.color)}</span><span className="min-w-0 flex-1"><span className="block truncate font-medium">${c.skipped ? "⏭" : "✓"} ${D(t.title)}${hcMark(t)}${c.ctl && c.ctl.ok ? html`<span data-ctlcheck="1" className="ml-1.5 inline-flex align-[-0.15em] text-emerald-600 dark:text-emerald-400" title=${tr("kontrolliert")}>${ri("mdi:check-circle-outline", "1.05em")}</span>` : null}</span><span className=${"block " + (c.skipped ? "text-orange-800 dark:text-orange-200" : "text-stone-500 dark:text-stone-400")}>${D(t.room)} · ${D(nameOf(c.member_id))} · ${new Date(c.completed_at).toLocaleDateString(loc())} ${new Date(c.completed_at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}${c.skipped ? " · " + tf("übersprungen von {n}", { n: nameOf(c.done_by || c.member_id) }) : ""}${c.replaced_by ? " · 🧹 durch Hausputz erledigt" : ""}${c.confirmed_by ? " · ✓ " + tf("bestätigt von {n}", { n: nameOf(c.confirmed_by) }) : ""}${c.sec && can(myRole, "tasks.edit") && timingOn(h.id) ? " · ⏱ " + fmtTime(c.sec) + (c.done_by && c.done_by !== c.member_id ? " (" + nameOf(c.done_by) + ")" : "") : ""}</span></span><//>${canU ? html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.undoComplete(c.id)}>${tr("↩ Rückgängig")}</button>` : t.done_at && latestId[c.task_id] === c.id && (can(myRole, "tasks.other") || isMine(t, me)) && html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.reopenTask(t.id)}>↺ Wieder öffnen</button>`}</li>`; })}</ul>`}
+    ${log.length === 0 ? html`<p className="py-10 text-center text-stone-500 dark:text-stone-400">${allLog.length === 0 ? tr("Noch nichts erledigt.") : tr("Keine Einträge für diese Auswahl.")}</p>` : html`<ul className=${card + " divide-y divide-stone-200 text-sm dark:divide-stone-700"}>${log.map((c) => { const t = data.tasks.find((x) => x.id === c.task_id) || {}; const r = roomLook(data, h.id, t.room || ""); const edit = !!t.id && can(myRole, "tasks.edit"), canU = !!c.undo && latestId[c.task_id] === c.id && (can(myRole, "tasks.other") || c.done_by === me); return html`<li key=${c.id} className=${"flex items-center gap-3 py-2" + (c.skipped ? " -mx-2 rounded-xl bg-orange-100 px-2 text-orange-900 dark:bg-orange-900/40 dark:text-orange-100" : "")}><${edit ? "button" : "div"} type=${edit ? "button" : undefined} onClick=${edit ? () => setEditT(t) : undefined} aria-label=${edit ? tr("Aufgabe bearbeiten") + ": " + t.title : undefined} className="flex min-w-0 flex-1 items-center gap-3 text-left"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xl" style=${{ background: r.color + "33" }} title=${D(t.room)}>${ri(r.icon, "1.25rem", r.color)}</span><span className="min-w-0 flex-1"><span className="block truncate font-medium">${c.skipped ? "⏭" : "✓"} ${D(t.title)}${hcMark(t)}${c.ctl && c.ctl.ok ? html`<span data-ctlcheck="1" className="ml-1.5 inline-flex align-[-0.15em] text-emerald-600 dark:text-emerald-400" title=${tr("kontrolliert")}>${ri("mdi:check-circle-outline", "1.05em")}</span>` : null}</span><span className=${"block " + (c.skipped ? "text-orange-800 dark:text-orange-200" : "text-stone-500 dark:text-stone-400")}>${D(t.room)} · ${D(nameOf(c.bulk && !c.nz ? c.done_by : c.member_id))} · ${new Date(c.completed_at).toLocaleDateString(loc())} ${new Date(c.completed_at).toLocaleTimeString(loc(), { hour: "2-digit", minute: "2-digit" })}${c.skipped ? " · " + tf("übersprungen von {n}", { n: nameOf(c.done_by || c.member_id) }) : ""}${c.replaced_by ? " · 🧹 durch Hausputz erledigt" : ""}${c.bulk ? " · " + (c.nz ? tr("ohne Zuordnung") + ", " : "") + tf("nachgetragen von {n}", { n: D(nameOf(c.bulk)) }) : ""}${c.confirmed_by ? " · ✓ " + tf("bestätigt von {n}", { n: nameOf(c.confirmed_by) }) : ""}${c.sec && can(myRole, "tasks.edit") && timingOn(h.id) ? " · ⏱ " + fmtTime(c.sec) + (c.done_by && c.done_by !== c.member_id ? " (" + nameOf(c.done_by) + ")" : "") : ""}</span></span><//>${canU ? html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.undoComplete(c.id)}>${tr("↩ Rückgängig")}</button>` : t.done_at && latestId[c.task_id] === c.id && (can(myRole, "tasks.other") || isMine(t, me)) && html`<button type="button" className=${btn2 + " shrink-0 !px-2.5 !py-1.5 text-xs"} onClick=${() => api.reopenTask(t.id)}>↺ Wieder öffnen</button>`}</li>`; })}</ul>`}
     ${editT && html`<${TaskForm} key=${editT.id} task=${editT} members=${hMembers} householdId=${h.id} rooms=${roomNames(data, h.id)} onClose=${() => setEditT(null)} />`}
   </section>`;
 }
@@ -10736,6 +10792,40 @@ function BulkMore({ ids, data, h, onClose }) {
     <div className="flex justify-end"><button type="button" className=${btn2} onClick=${onClose}>Abbrechen</button></div>
   <//>`;
 }
+/* „Erledigt setzen“ für alle ausgewählten Aufgaben (z. B. nachtragen, was anderswo schon erledigt wurde). Wirkt wie Abhaken: Rotation, nächster Termin, Ersetzen. */
+function BulkDone({ ids, data, members, nameOf, me, onClose }) {
+  const [who, setWho] = useState("");
+  const tasks = bulkTasks(data, ids), t0 = today();
+  const open = tasks.filter((t) => !t.done_at), notDue = open.filter((t) => !isMulti(t) && t.due_date > t0).length, withSubs = open.filter((t) => (t.subtasks || []).length > 0).length, closed = tasks.length - open.length;
+  const opt = (k, label, sub) => html`<button type="button" key=${k} role="radio" aria-checked=${who === k} data-donewho=${k} onClick=${() => setWho(k)} className=${"flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left text-sm " + (who === k ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-900/30" : "border-stone-300 dark:border-stone-600")}>
+    <span className=${"flex h-5 w-5 shrink-0 items-center justify-center rounded-full border " + (who === k ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-400")}>${who === k ? ri("mdi:check", "0.9em") : null}</span>
+    <span className="min-w-0"><span className="block font-medium">${label}</span>${sub && html`<span className="block text-xs text-stone-500 dark:text-stone-400">${sub}</span>`}</span></button>`;
+  const go = async () => {
+    const nz = who === "nz", cids = [];
+    await busy.run(tr("Aufgaben werden erledigt gesetzt …"), open.map((t) => t.id), async (id) => {
+      const t = store.get().tasks.find((x) => x.id === id); if (!t) return;
+      const by = who === "due" ? curWho(t) : nz ? me : who;
+      const c = await api.completeTask(id, by, { bulk: me, nz, noTime: true }); if (c) cids.push(c);
+    });
+    orgSel.stop(); onClose();
+    if (cids.length) undoToast.say(tf("{n} {w} erledigt gesetzt", { n: cids.length, w: cnt(cids.length, "Aufgabe") }), async () => { await busy.run(tr("Änderungen werden zurückgenommen …"), [...cids].reverse(), (cid) => api.undoComplete(cid)); });
+  };
+  return html`<${BulkSheet} title=${tf("{n} {w} erledigt setzen?", { n: open.length, w: cnt(open.length, "Aufgabe") })} onClose=${onClose}>
+    <p className="text-sm text-stone-600 dark:text-stone-300">${tr("Wer hat das gemacht?")}</p>
+    <div role="radiogroup" aria-label=${tr("Wer hat das gemacht?")} className="space-y-2">
+      ${members.map((m) => opt(m.id, D(m.name)))}
+      ${opt("due", tr("Die eingeteilte Person"), tr("Jede Aufgabe wird der Person gutgeschrieben, die gerade dran ist."))}
+      ${opt("nz", tr("Ohne Zuordnung"), tr("Zählt für niemanden in der Wochenbilanz."))}
+    </div>
+    <ul className="space-y-1 text-xs text-stone-500 dark:text-stone-400">
+      <li>${tr("Die Rotation rückt weiter, der nächste Termin wird ab heute berechnet.")}</li>
+      ${withSubs > 0 && html`<li>${tf("Aufgaben mit Teilaufgaben: {n}. Die Teilaufgaben werden mit erledigt.", { n: withSubs })}</li>`}
+      ${notDue > 0 && html`<li className="font-medium text-amber-700 dark:text-amber-300">${tf("Noch nicht fällig: {n}.", { n: notDue })}</li>`}
+      ${closed > 0 && html`<li>${tf("Bereits beendet und übersprungen: {n}.", { n: closed })}</li>`}
+    </ul>
+    ${sheetBtns(onClose, go, !who || open.length === 0, false, "Erledigt setzen")}
+  <//>`;
+}
 function BulkDelete({ ids, onClose }) {
   const go = async () => { await busy.run(tr("Aufgaben werden gelöscht …"), ids, (id) => api.deleteTask(id)); orgSel.stop(); onClose(); };
   return html`<${BulkSheet} title=${tf("{n} {w} löschen?", { n: ids.length, w: cnt(ids.length, "Aufgabe") })} onClose=${onClose}>
@@ -10745,7 +10835,7 @@ function BulkDelete({ ids, onClose }) {
 }
 
 /* Leiste unten im Auswahlmodus: Anzahl, Alle/Keine, Fertig und die Aktionen für alle ausgewählten Aufgaben. */
-function SelBar({ data, h, members, nameOf, rooms, visible }) {
+function SelBar({ data, h, members, nameOf, rooms, visible, me }) {
   useSyncExternalStore(orgSel.subscribe, orgSel.get);
   const [dlg, setDlg] = useState(null);
   const ids = orgSel.ids().filter((id) => data.tasks.some((t) => t.id === id));
@@ -10773,6 +10863,7 @@ function SelBar({ data, h, members, nameOf, rooms, visible }) {
           <button type="button" disabled=${none} className=${ab} onClick=${() => setDlg("person")}>${ri("mdi:account-switch-outline", "1.1em")}<span>Person</span></button>
           <button type="button" disabled=${none} className=${ab} onClick=${() => setDlg("room")}>${ri("mdi:door-open", "1.1em")}<span>Bereich</span></button>
           <button type="button" disabled=${none} className=${ab} onClick=${() => setDlg("more")}>${ri("mdi:dots-horizontal", "1.1em")}<span>Mehr …</span></button>
+          <button type="button" disabled=${none} data-bulkdone="1" className=${ab} onClick=${() => setDlg("done")}>${ri("mdi:check-circle-outline", "1.1em")}<span>Erledigt</span></button>
           <button type="button" disabled=${none} className=${ab} onClick=${dupAll}>${ri("mdi:content-copy", "1.1em")}<span>Duplizieren</span></button>
           <button type="button" disabled=${none} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl border border-red-600 px-3 py-2 text-sm font-medium text-red-700 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40 dark:border-red-500 dark:text-red-300 dark:hover:bg-red-900/30" onClick=${() => setDlg("del")}>${ri("mdi:delete-outline", "1.1em")}<span>Löschen</span></button>
         </div>
@@ -10782,6 +10873,7 @@ function SelBar({ data, h, members, nameOf, rooms, visible }) {
     ${dlg === "person" && html`<${BulkPerson} ids=${ids} data=${data} members=${members} nameOf=${nameOf} onClose=${close} />`}
     ${dlg === "room" && html`<${BulkRoom} ids=${ids} data=${data} h=${h} members=${members} rooms=${rooms} onClose=${close} />`}
     ${dlg === "more" && html`<${BulkMore} ids=${ids} data=${data} h=${h} onClose=${close} />`}
+    ${dlg === "done" && html`<${BulkDone} ids=${ids} data=${data} members=${members} nameOf=${nameOf} me=${me} onClose=${close} />`}
     ${dlg === "del" && html`<${BulkDelete} ids=${ids} onClose=${close} />`}
   <//>`;
 }
@@ -10968,7 +11060,7 @@ function ZuhauseView({ data, h, members, nameOf, me, onGo }) {
   const fltBar = nF > 0 && listing && html`<${FltBar} f=${flt} setF=${setFlt} nameOf=${nameOf} n=${visible.length} total=${baseL.length} />`;
   const fltUi = fOpen && listing && html`<${FilterSheet} data=${data} h=${h} members=${members} nameOf=${nameOf} base=${baseL} f=${flt} setF=${setFlt} onClose=${() => setFOpen(false)} />`;
   const selBtn = canTasks && visible.length > 0 && html`<button type="button" aria-label=${tr("Auswählen")} aria-pressed=${orgSel.on()} title=${tr("Auswählen")} onClick=${() => (orgSel.on() ? orgSel.stop() : orgSel.start())} className=${"flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border " + (orgSel.on() ? "border-emerald-600 bg-emerald-600 text-white" : "border-stone-300 bg-white text-stone-600 hover:bg-stone-50 dark:border-stone-600 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700")}>${ri("mdi:format-list-checks", "1.3rem")}</button>`;
-  const selUi = selOn && html`<${React.Fragment}><div className="h-52" aria-hidden="true"></div><${SelBar} data=${data} h=${h} members=${members} nameOf=${nameOf} rooms=${roomsShown} visible=${visible} /><//>`;
+  const selUi = selOn && html`<${React.Fragment}><div className="h-52" aria-hidden="true"></div><${SelBar} data=${data} h=${h} members=${members} nameOf=${nameOf} rooms=${roomsShown} visible=${visible} me=${me} /><//>`;
   const stored = (r) => (data.rooms || []).find((x) => x.household_id === h.id && x.name.toLowerCase() === r.toLowerCase());
   const addRoom = async (e) => {
     e.preventDefault();
@@ -11167,7 +11259,7 @@ function KidMode({ h, m, onExit }) {
   const t0 = today();
   const list = isPaused(h.id) ? [] : data.tasks.filter((t) => t.household_id === h.id && !t.done_at && onTodayList(data, t, t0) && isMine(t, m.id)).sort((a, b) => a.due_date.localeCompare(b.due_date) || a.title.localeCompare(b.title, loc()));
   const waiting = data.tasks.filter((t) => t.household_id === h.id && !t.done_at && t.pending && t.pending.by === m.id);
-  const stars = data.completions.filter((c) => c.done_by === m.id && !c.skipped && !c.replaced_by && iso(new Date(c.completed_at)) === t0).length + waiting.filter((t) => iso(new Date(t.pending.at)) === t0).length;
+  const stars = data.completions.filter((c) => c.done_by === m.id && !c.skipped && !c.replaced_by && !c.nz && iso(new Date(c.completed_at)) === t0).length + waiting.filter((t) => iso(new Date(t.pending.at)) === t0).length;
   const countText = list.length === 1 ? tr("Du hast heute 1 Aufgabe.") : tf("Du hast heute {n} Aufgaben.", { n: list.length });
   const hello = tf("Hallo {n}!", { n: m.name });
   /* Tipp auf die Kachel selbst (🧸 und 🎒) liest genau diese Aufgabe vor (Bereich und Titel). */
